@@ -1,0 +1,136 @@
+.chapter-seal {
+  display: flex;
+  margin: 12px auto;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  font-size: 14px;
+  color: #873925;
+  background: #ffeed6;
+  border: 2px dashed #ca7655;
+  border-radius: 16px;
+}
+.chapter-seal strong {
+  display: block;
+  font-size: 17px;
+}
+.chapter-seal:disabled {
+  color: #316747;
+  background: #f8ffec;
+  border-color: currentColor;
+  cursor: default;
+  opacity: 1;
+}
+
+/* 只在孩子刚刚按下的那枚印章上落印，历史印章和翻页保持静止。 */
+@media (prefers-reduced-motion: no-preference) {
+  .fresh-imprint {
+    position: relative;
+    animation: ink-press 460ms ease-out;
+  }
+  .fresh-imprint::before,
+  .fresh-imprint::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    top: 50%;
+    pointer-events: none;
+  }
+  .fresh-imprint::before {
+    width: 74px;
+    height: 74px;
+    margin: -70px -37px;
+    background:
+      linear-gradient(
+        transparent 71%,
+        #693515 72%,
+        #ae602c 77%,
+        #733614 88%,
+        #57250e 89% 92%,
+        #b13624 93%
+      ),
+      linear-gradient(
+        90deg,
+        #703416 22%,
+        #c98045 35%,
+        #ffcc86 43%,
+        #bb7036 63%,
+        #763915 78%
+      );
+    clip-path: polygon(
+      31% 0,
+      69% 0,
+      76% 7%,
+      76% 22%,
+      62% 32%,
+      60% 58%,
+      71% 70%,
+      95% 70%,
+      100% 76%,
+      100% 100%,
+      0 100%,
+      0 76%,
+      5% 70%,
+      29% 70%,
+      40% 58%,
+      38% 32%,
+      24% 22%,
+      24% 7%
+    );
+    border-radius: 45% 45% 6% 6%;
+    animation: wooden-stamp 600ms ease-in-out both;
+  }
+  .fresh-imprint::after {
+    width: 70px;
+    height: 54px;
+    margin: -27px -35px;
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 3px currentColor,
+      0 0 0 7px #ce714940;
+    animation: ink-spread 450ms 100ms ease-out both;
+  }
+}
+@keyframes wooden-stamp {
+  from {
+    opacity: 0;
+    transform: translateY(-32px) rotate(-13deg);
+  }
+  17%,
+  35% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-54px) rotate(10deg);
+  }
+}
+@keyframes ink-spread {
+  from {
+    opacity: 0.65;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+@keyframes ink-press {
+  from {
+    opacity: 0.5;
+    scale: 1.06;
+  }
+  28% {
+    opacity: 1;
+    scale: 0.92;
+  }
+  64% {
+    scale: 1.025;
+  }
+  to {
+    scale: 1;
+  }
+}

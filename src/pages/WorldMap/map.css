@@ -1,0 +1,236 @@
+.trail {
+  max-width: 880px;
+  margin: 0 auto 35px;
+}
+.trail header,
+.trail h1,
+.trail-pages,
+.trail-stone,
+.trail-aside > *,
+.trail-pages button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.trail header,
+.trail-pages {
+  justify-content: space-between;
+}
+.trail h1 {
+  font-size: clamp(23px, 3vw, 33px);
+  color: #3a6145;
+  margin: 0;
+}
+.trail-chapters {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 18px 0 12px;
+}
+.trail-chapters button {
+  background: #f4ecd7;
+  color: #64492d;
+  border-radius: 18px;
+  padding: 10px 1px;
+  font-weight: bold;
+}
+.trail-chapters small {
+  display: block;
+  margin-bottom: 3px;
+  font-weight: normal;
+}
+.trail-chapters [aria-pressed="true"] {
+  color: white;
+  background: #397253;
+  box-shadow: 0 3px #28523b;
+}
+.trail-land {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow:
+    inset 0 0 30px #69451924,
+    0 5px 0 #dec997;
+}
+.trail-land > svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  fill: none;
+  stroke-linecap: round;
+}
+.trail-node {
+  position: absolute;
+}
+.trail-stone {
+  position: absolute;
+  top: -30px;
+  left: -76px;
+  width: 152px;
+  justify-content: center;
+  height: 60px;
+  box-shadow:
+    0 5px #a5814d,
+    0 6px 15px #65452050;
+  border: 3px solid #fff9ea;
+  border-radius: 45px;
+  background: #fff0c5;
+  color: #805329;
+  font: 700 23px/1 serif;
+  white-space: nowrap;
+}
+.trail-stone span {
+  display: grid;
+  place-items: center;
+  font: 700 15px/1 sans-serif;
+  background: #0001;
+  border-radius: 100%;
+  height: 26px;
+  width: 26px;
+}
+.trail-stone:disabled,
+.trail-aside button:disabled {
+  opacity: 1;
+  color: #6b6053;
+  background: #f4ecdc;
+}
+.trail-stone.current {
+  background: #ffc851;
+  box-shadow:
+    0 5px #ae6829,
+    0 0 21px 7px #ffdc72;
+}
+.trail-stone.walked {
+  background: #3d7351;
+  color: #fff;
+  box-shadow: 0 5px #244a34;
+}
+.trail-node .trail-rabbit {
+  position: absolute;
+  width: 72px;
+  top: -53px;
+  left: -136px;
+}
+.trail-node.west .trail-rabbit {
+  left: 65px;
+}
+.trail-aside {
+  position: absolute;
+  left: 88px;
+  top: 0;
+  transform: translateY(-50%);
+  display: grid;
+  gap: 5px;
+}
+.west .trail-aside {
+  left: auto;
+  right: 88px;
+}
+.trail-aside > * {
+  background: #fffae9;
+  color: #774022;
+  border-radius: 16px;
+  font-weight: 650;
+  white-space: nowrap;
+  font-size: 15px;
+  min-height: 42px;
+  padding: 5px 13px;
+  box-shadow: 0 3px 0 #996836;
+}
+.trail-aside svg {
+  color: #ad502b;
+  font-size: 21px;
+}
+.trail-pages {
+  margin: 15px 0;
+  color: #46704c;
+}
+.trail-pages button {
+  min-height: 46px;
+  background: #ecefdc;
+  padding: 7px 14px;
+  border-radius: 30px;
+}
+.root-grove {
+  background: #f4efde;
+  padding: 18px;
+  border-radius: 20px;
+}
+.root-grove summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+.root-grove div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.root-grove b {
+  min-width: 42px;
+}
+.root-grove button {
+  background: #fffaf1;
+  border-radius: 14px;
+  width: 46px;
+  height: 46px;
+  font-size: 22px;
+}
+@media (max-width: 610px) {
+  .trail header .button {
+    min-height: 44px;
+    font-size: 16px;
+    padding: 7px 13px;
+  }
+  .trail-chapters {
+    gap: 4px;
+  }
+  .trail-chapters button {
+    font-size: clamp(11px, 3.4vw, 15px);
+    border-radius: 12px;
+  }
+  .trail-stone {
+    width: 118px;
+    left: -59px;
+    font-size: 19px;
+    height: 54px;
+    top: -27px;
+    gap: 5px;
+  }
+  .trail-stone span {
+    width: 21px;
+    height: 21px;
+  }
+  .trail-aside {
+    left: 64px;
+  }
+  .west .trail-aside {
+    right: 64px;
+  }
+  .trail-aside > * {
+    padding: 5px 8px;
+    font-size: 13px;
+    gap: 4px;
+  }
+  .trail-aside svg {
+    font-size: 16px;
+  }
+  .trail-node .trail-rabbit,
+  .trail-node.west .trail-rabbit {
+    width: 48px;
+    left: -70px;
+    top: -61px;
+  }
+  .trail-pages button {
+    font-size: 13px;
+    padding: 6px 9px;
+  }
+}
+.trail-aside .garden-artwork {
+  width: 27px;
+  flex-shrink: 0;
+}

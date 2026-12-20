@@ -1,0 +1,65 @@
+.scene-explorer {
+  width: 100%;
+  color: #4d583c;
+  font-family: "Nunito", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.scene-stage {
+  position: relative;
+  width: min(100%, 960px);
+  aspect-ratio: 16 / 10;
+  margin: 0 auto;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  isolation: isolate;
+}
+.scene-world,
+.scene-control-row {
+  position: absolute;
+  inset: 0;
+}
+.scene-world {
+  z-index: 0;
+  overflow: hidden;
+  background: #c9dca9;
+}
+.scene-world-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.scene-actor {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  transform-origin: 50% 100%;
+}
+.scene-actor > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.scene-control-row {
+  z-index: 3;
+  pointer-events: none;
+}
+.scene-control-row button {
+  position: absolute;
+  pointer-events: auto;
+}
+.scene-status {
+  min-height: 36px;
+  margin: 8px auto 0;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-explorer *,
+  .scene-explorer *::before,
+  .scene-explorer *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

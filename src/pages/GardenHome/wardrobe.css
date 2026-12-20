@@ -1,0 +1,114 @@
+.dialog.wardrobe-dialog,
+.dialog.meadow-dialog {
+  background: #fffaec;
+  width: min(490px, calc(100% - 22px));
+  max-height: 94vh;
+  max-height: 94dvh;
+}
+.wardrobe-dialog .dialog-inner,
+.meadow-dialog .dialog-inner {
+  padding: 12px 16px 18px;
+}
+.wardrobe-dialog .dialog-heading,
+.meadow-dialog .dialog-heading {
+  margin-bottom: 9px;
+}
+.wardrobe-dialog .dialog-heading h2,
+.meadow-dialog .dialog-heading h2 {
+  font-size: 22px;
+  color: #674023;
+  margin-left: 4px;
+}
+.wardrobe-mirror {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(#fffaf11a, #ffefd757),
+    url("/assets/garden/meadow.webp") center 58% / cover;
+  border-radius: 50% 50% 17px 17px / 28% 28% 17px 17px;
+  box-shadow:
+    inset 0 0 10px #6d45181f,
+    0 3px #d3a76c;
+}
+.wardrobe-mirror > span {
+  position: absolute;
+  right: 8px;
+  bottom: 7px;
+  font-size: 13px;
+  color: #684415;
+  background: #fff5dadd;
+  font-weight: bold;
+  padding: 2px 8px;
+  border-radius: 18px;
+}
+.wardrobe-mirror .rabbit-companion {
+  width: clamp(134px, 23vh, 208px);
+  margin: 7px 0 0;
+}
+.wardrobe-tip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 0 6px;
+  min-height: 44px;
+  font-size: clamp(13px, 3.45vw, 16px);
+  color: #704220;
+}
+.wardrobe-tabs,
+.wardrobe-shelf {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+.wardrobe-tabs {
+  border-bottom: 3px solid #c99960;
+  gap: 6px;
+  padding: 0 4px;
+  margin-bottom: 12px;
+}
+.wardrobe-tabs button {
+  min-height: 44px;
+  border-radius: 16px 16px 0 0;
+  background: #f2e6c8;
+  color: #70523a;
+  font-weight: 700;
+}
+.wardrobe-tabs button[aria-pressed="true"] {
+  background: #427454;
+  color: white;
+}
+.wardrobe-shelf {
+  row-gap: 12px;
+}
+.wardrobe-shelf button {
+  background: #ffefd2;
+  color: #754018;
+  box-shadow: 0 3px #d6b680;
+  border: 2px solid #f4dbac;
+  border-radius: 15px;
+  display: grid;
+  justify-items: center;
+  padding: 4px 1px;
+}
+.wardrobe-shelf button[aria-pressed="true"] {
+  background: #edf6d5;
+  box-shadow: 0 3px #58805a;
+  border-color: #729b59;
+  color: #33552d;
+}
+.wardrobe-shelf .garden-artwork {
+  width: clamp(47px, 7.8vh, 74px);
+}
+.wardrobe-shelf strong {
+  font-size: clamp(13px, 3.5vw, 16px);
+  white-space: nowrap;
+}
+.wardrobe-shelf small {
+  font-size: 12px;
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  color: #715536;
+}

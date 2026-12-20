@@ -1,0 +1,111 @@
+.dialog.morph-dialog {
+  width: min(490px, calc(100% - 20px));
+  max-height: 95vh;
+  max-height: 95dvh;
+}
+.morph-dialog .dialog-inner {
+  padding: 12px clamp(14px, 4vw, 26px) 22px;
+}
+.morph-dialog .dialog-heading {
+  margin-bottom: 4px;
+}
+.morph-dialog .dialog-heading h2 {
+  font-size: 21px;
+}
+.morph-intro {
+  --sun: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg stroke='%23b96717' stroke-width='3' stroke-linecap='round'%3E%3Ccircle cx='24' cy='24' r='14' fill='%23ffce4b'/%3E%3Cpath d='M24 2v4M24 42v4M2 24h4M42 24h4M9 9l3 3M36 36l3 3M9 39l3-3M36 12l3-3'/%3E%3C/g%3E%3C/svg%3E");
+}
+.morph-stage {
+  height: clamp(148px, 34vh, 300px);
+  height: clamp(148px, 34dvh, 300px);
+  position: relative;
+  border-radius: 24px;
+  background: #fffef6;
+  display: grid;
+  place-items: center;
+}
+.morph-stage > svg,
+.morph-picture {
+  grid-area: 1/1;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.morph-picture {
+  padding: 12px;
+  display: grid;
+  place-items: center;
+}
+.morph-stage .morph-picture svg {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  position: absolute;
+  inset: 0;
+  padding: 18px;
+}
+.morph-stage > span {
+  position: absolute;
+  bottom: 6px;
+  right: 12px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.morph-fallback {
+  fill: #304e3e;
+  font:
+    850px "Kaiti SC",
+    KaiTi,
+    serif;
+  text-anchor: middle;
+}
+.morph-intro input {
+  display: block;
+  appearance: none;
+  margin: 10px 0 0;
+  width: 100%;
+  cursor: pointer;
+  height: 50px;
+  background: linear-gradient(90deg, #efc370, #90b173) center/95% 7px no-repeat;
+  touch-action: pan-y;
+}
+.morph-intro input::-webkit-slider-thumb {
+  appearance: none;
+  background: var(--sun) center/contain no-repeat #fff9ea;
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+}
+.morph-intro input::-moz-range-thumb {
+  background: var(--sun) center/contain no-repeat #fff9ea;
+  border: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+}
+.morph-stops,
+.morph-actions {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  color: #696e59;
+}
+.morph-stops [aria-current] {
+  font-weight: 700;
+  color: #28583e;
+}
+.morph-intro p {
+  margin: 14px 0;
+  font-size: 18px;
+  text-align: left;
+}
+.morph-actions {
+  gap: 10px;
+}
+.morph-actions .button {
+  padding: 10px 6px;
+  flex: 1;
+  gap: 8px;
+  font-size: 17px;
+}

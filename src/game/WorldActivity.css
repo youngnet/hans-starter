@@ -1,0 +1,95 @@
+.world-activity { max-width: 1180px; margin: 0 auto; padding: 18px 28px 24px; color: #294e3d; }
+.startup-error { min-height:80vh; min-height:80dvh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; padding:30px; text-align:center; }
+.world-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; }
+.world-toolbar-actions { display:flex; gap:9px; }
+.world-guide { display:flex; align-items:center; gap:7px; margin-top:13px; font-size:14px; }
+.world-task-voice { display:grid; place-items:center; flex-shrink:0; width:56px; height:56px; border-radius:50%; background:#e9eedf; margin-left:auto; }
+.world-back,.world-pause { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; }
+.world-pause { width: 48px; border-radius: 50%; background: #e9eddf; }
+.world-location { display:flex; align-items:center; gap:10px; font-size:15px; color:#6f7966; }
+.world-location-divider { color:#bdc5b5; }
+.world-progress { display:flex; align-items:center; justify-content:center; gap:10px; margin:4px 0 14px; }
+.world-progress > span { display:flex; align-items:center; justify-content:center; height:24px; width:24px; border-radius:50%; background:#e7e8dd; color:#8a927f; font-size:12px; }
+.world-progress > .is-current { background:#e9c775; color:#4f5739; }
+.world-progress > .is-finished { background:#547a53; color:#fffdf5; }
+.world-progress small { color:#7c8473; margin-left:7px; font-size:13px; }
+.world-content { position:relative; border-radius:22px; overflow:hidden; background:#f4f0df; min-height:440px; }
+.world-playfield { position:relative; width:100%; }
+.world-phase-intro .world-playfield,.world-phase-reward .world-playfield,.world-phase-complete .world-playfield { min-height:490px; }
+.world-story-panel { position:absolute; z-index:2; inset:0; display:flex; align-items:flex-start; justify-content:center; flex-direction:column; padding:38px 8%; background:linear-gradient(90deg,rgba(251,248,235,.97) 0%,rgba(251,248,235,.89) 32%,rgba(251,248,235,.25) 65%,transparent 85%); }
+.world-kicker { font-size:13px; letter-spacing:.08em; color:#758062; font-weight:500; }
+.world-story-panel h1 { font-size:clamp(29px,3.7vw,46px); line-height:1.5; margin:14px 0; letter-spacing:.015em; }
+.world-story-panel p { color:#69735f; font-size:17px; line-height:1.9; margin:0 0 25px; }
+.world-story-panel .button { min-height:58px; border-radius:14px; padding:12px 24px; }
+.world-duration { font-size:13px; color:#8c927c; margin-top:15px; }
+.world-task-dock { display:flex; gap:18px; align-items:center; background:#fffdf5; padding:19px 28px; border-top:1px solid #e5e7d7; }
+.world-step-number { flex-shrink:0; display:grid; place-items:center; border-radius:50%; width:50px; height:50px; background:#e8eddc; color:#526943; font-size:23px; font-weight:600; }
+.world-task-dock h1 { font-size:25px; line-height:1.6; letter-spacing:.02em; }
+.world-task-dock p { font-size:14px; color:#7a8270; margin-top:2px; }
+.world-phase-explore .world-task-dock { padding:12px 24px 15px; border-top:0; border-bottom:1px solid #e5e7d7; }
+.world-phase-explore .world-playfield { padding-top:12px; }
+.world-phase-explore .world-task-dock h1 { font-size:23px; }
+/* 开场和收尾仅用场景作背景，操作中的提示不应透到故事面板上。 */
+.world-content:not(.world-phase-explore) .world-playfield :is(.park-control-row,.scene-control-row,.park-status,.scene-status) { display:none; }
+.world-content:not(.world-phase-explore) .world-playfield :is(.park-stage,.scene-stage) { position:absolute; inset:0; width:100%; max-width:none; height:100%; aspect-ratio:auto; border-radius:0; }
+.world-content:not(.world-phase-explore) .world-playfield :is(.park-actor,.scene-actor) { visibility:hidden; }
+.world-story-panel h1 { max-width:12em; }
+.world-story-panel p { max-width:24em; }
+.world-word-card,.world-quiz { min-height:490px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:30px; background:radial-gradient(ellipse at 50% 20%,#fffdf6,#f1f1e2); }
+.world-discovery { display:flex; align-items:center; justify-content:center; gap:50px; margin:12px 0; }
+.world-letter { font-size:124px; font-family:"Kaiti SC","STKaiti","KaiTi",serif; line-height:1.4; position:relative; }
+.world-letter small { display:block; font:20px "PingFang SC",sans-serif; color:#7b846d; }
+.world-picture { width:145px; height:145px; }
+.world-picture svg { width:100%; height:100%; }
+.world-word-card h1 { font-size:25px; letter-spacing:0; margin-bottom:7px; }
+.world-word-card > p { max-width:520px; color:#7b816e; }
+.world-card-actions { display:flex; gap:14px; margin-top:25px; flex-wrap:wrap; justify-content:center; }
+.world-card-actions .button { min-height:56px; }
+.world-notice { min-height:23px; font-size:14px; margin-top:12px; }
+.world-quiz h1 { font-size:31px; letter-spacing:.025em; margin:9px 0; }
+.world-quiz > p { color:#838a76; font-size:15px; }
+.world-listen { margin:20px 0; display:flex; align-items:center; gap:12px; min-height:60px; padding:10px 26px; border-radius:30px; background:#e6eddc; color:#456141; font-size:17px; }
+.world-listen:hover { background:#dce6cd; }
+.world-answers { display:flex; gap:25px; }
+.world-answer { position:relative; font-family:"Kaiti SC","STKaiti","KaiTi",serif; display:grid; place-items:center; width:142px; height:148px; border-radius:18px; background:#fffdf7; border:2px solid #e0e4d3; font-size:83px; box-shadow:0 5px 0 #e6e8d9; transition:transform .15s,background .15s; }
+.world-answer:hover:not(:disabled) { background:#f5f4df; border-color:#a6b98e; transform:translateY(-3px); }
+.world-answer.is-correct { background:#e4edd6; border-color:#85a86e; opacity:1; }
+.world-answer.is-correct > svg { position:absolute; right:9px; bottom:8px; }
+.world-quiz-feedback { min-height:28px; color:#707b61; margin:18px 0 12px; font-size:15px; }
+.world-hint { display:flex; align-items:center; justify-content:center; gap:15px; padding:10px 16px; margin-bottom:15px; background:#e8ecd9; border-radius:12px; }
+.world-hint > svg { width:65px; height:65px; }
+.world-hint strong { font-size:25px; }
+.world-footer-note { display:flex; align-items:center; justify-content:center; gap:8px; margin-top:15px; color:#879078; font-size:13px; }
+.world-reward-flower { color:#bd9452; width:90px; height:90px; background:#f5e8c0; border-radius:50%; display:grid; place-items:center; margin-bottom:10px; }
+.world-reward h1 { font-size:clamp(26px,3vw,37px); max-width:500px; }
+.world-keepsakes { display:flex; flex-wrap:wrap;gap:5px; margin-bottom:22px; font-size:30px; font-family:"Kaiti SC","STKaiti","KaiTi",serif; }
+.world-keepsakes span { color:#38583b; }
+@media(max-width:600px){.world-keepsakes{font-size:21px;gap:2px}.world-story-panel p{max-width:30ch}}
+.world-reward .text-button { margin-top:14px; }
+.world-pause-dialog { max-width:460px; background:#faf8ed; }
+.world-pause-dialog .dialog-heading h2 { font-size:23px; }
+.world-pause-body { text-align:center; display:flex; align-items:center; flex-direction:column; gap:19px; padding:12px 0; }
+.world-pause-body p { color:#7c836f; }
+.world-entry { display:flex; align-items:center; gap:25px; margin:20px 0 30px; padding:24px 30px; border-radius:21px; background:#eaf0df; }
+.world-entry-icon { color:#789456; flex-shrink:0; }
+.world-entry-copy { flex:1; }
+.world-entry-copy small { display:block; color:#7b846b; font-size:12px; letter-spacing:.08em; margin-bottom:3px; }
+.world-entry-copy h2 { font-size:23px; }
+.world-entry-copy p { color:#78836c; font-size:14px; margin-top:4px; }
+.world-entry .button { flex-shrink:0; min-height:54px; }
+@media (min-width:851px) and (max-height:850px) { .world-activity { padding-top:8px; } .world-progress { margin-bottom:8px; } .world-phase-intro .world-playfield,.world-phase-reward .world-playfield,.world-phase-complete .world-playfield { min-height:430px; } .world-story-panel { padding-top:20px; padding-bottom:20px; } }
+@media (max-width:850px) { .world-activity { padding:12px 18px 22px; } .world-location { font-size:13px; gap:7px; } .world-task-dock { padding:16px 19px; gap:13px; } .world-task-dock h1 { font-size:23px; } .world-story-panel { padding-left:7%; } }
+@media (max-width:600px) { .world-activity { padding:8px 12px 22px; } .world-location > span:last-of-type,.world-location-divider { display:none; } .world-back,.world-location,.world-toolbar-actions {white-space:nowrap;flex-shrink:0} .world-toolbar{gap:6px} .world-location{gap:4px} .world-content { border-radius:16px; min-height:420px; } .world-phase-intro .world-playfield,.world-phase-reward .world-playfield,.world-phase-complete .world-playfield { min-height:470px; } .world-story-panel { padding:30px 25px; background:linear-gradient(90deg,#fbf8ebed,#fbf8ebc9 65%,#fbf8eb66); } .world-story-panel h1 { font-size:30px; } .world-story-panel p { font-size:16px; } .world-progress small { display:none; } .world-task-dock { padding:15px; align-items:flex-start; gap:11px; } .world-step-number { width:35px; height:35px; font-size:19px; margin-top:6px; } .world-task-dock h1 { font-size:21px; } .world-task-dock p { font-size:13px; line-height:1.8; } .world-word-card,.world-quiz { padding:24px 16px; min-height:490px; } .world-discovery { gap:25px; } .world-letter { font-size:98px; } .world-picture { width:115px; height:115px; } .world-word-card h1 { font-size:20px; } .world-word-card > p { font-size:14px; } .world-card-actions { gap:10px; } .world-card-actions .button { padding:12px 17px; font-size:15px; } .world-quiz h1 { font-size:26px; } .world-answer { width:122px; height:130px; font-size:75px; } .world-answers { gap:19px; } .world-footer-note { font-size:11px; } .world-entry { flex-wrap:wrap; gap:13px; padding:21px; } .world-entry-icon { width:35px; } .world-entry-copy h2 { font-size:21px; } .world-entry .button { width:100%; } }
+@media (prefers-reduced-motion:reduce) { .world-activity *, .world-entry * { animation:none!important; transition:none!important; } }
+@media (max-width:600px) {
+  .world-phase-explore { min-height:0; }
+  .world-phase-explore .world-task-dock { padding:13px 14px; gap:10px; }
+  .world-phase-explore .world-task-dock h1 { font-size:20px; }
+  .world-phase-explore .world-kicker { display:none; }
+  .world-phase-explore .world-task-dock p { font-size:12px; }
+  .world-phase-explore .world-step-number { width:32px; height:32px; font-size:17px; }
+  .world-phase-explore .world-task-voice { width:44px; height:44px; }
+  .world-phase-explore .world-playfield { padding-top:0; }
+}
+
+.world-reward .passport-mark{display:inline-block;color:#a54c34;font-weight:bold;transform:rotate(-6deg);border:4px double;border-radius:50%;padding:10px 16px}

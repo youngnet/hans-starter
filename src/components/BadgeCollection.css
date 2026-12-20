@@ -1,0 +1,370 @@
+.badge-collection {
+  --badge-collection-ink: #304e3e;
+  --badge-collection-muted: #5e7057;
+  --badge-collection-card: #fffdf7;
+  margin-top: 34px;
+  padding: 30px 30px 25px;
+  border: 1px solid #e1e7d8;
+  border-radius: 25px;
+  background: #f1f4e8;
+}
+
+.badge-collection-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #dfe6d3;
+}
+
+.badge-collection-heading-copy {
+  min-width: 0;
+}
+
+.badge-collection-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 7px;
+  color: #66805a;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.badge-collection-heading h2 {
+  color: var(--badge-collection-ink);
+  font-size: 26px;
+  line-height: 1.45;
+}
+
+.badge-collection-heading p {
+  margin-top: 4px;
+  color: var(--badge-collection-muted);
+  font-size: 13px;
+}
+
+.badge-collection-count {
+  display: inline-flex;
+  align-items: baseline;
+  flex-shrink: 0;
+  gap: 4px;
+  min-height: 44px;
+  padding: 9px 15px;
+  border: 1px solid #d7e0ca;
+  border-radius: 999px;
+  background: #fbfcf3;
+  color: #718063;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.badge-collection-count strong {
+  color: #45683f;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.badge-collection-empty {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0 22px;
+  padding: 13px 17px;
+  border: 1px dashed #cad7bb;
+  border-radius: 16px;
+  background: #f8faef;
+  color: #6e7d68;
+}
+
+.badge-collection-empty-art {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #e6eed7;
+  color: #7f9a63;
+}
+
+.badge-collection-empty p {
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.badge-collection-group {
+  margin-top: 24px;
+}
+
+.badge-collection-group:first-of-type {
+  margin-top: 22px;
+}
+
+.badge-collection-group-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: #63765a;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+}
+
+.badge-collection-group-title::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: #dfe6d3;
+}
+
+.badge-collection-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.badge-collection-card {
+  min-height: 118px;
+  padding: 15px 13px;
+  border-radius: 17px;
+  text-align: left;
+}
+
+.badge-collection-card-earned {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  border: 1px solid #dbe3ca;
+  background: var(--badge-collection-card);
+  box-shadow: 0 3px 0 #dce5d0;
+  color: var(--badge-collection-ink);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    border-color 0.2s;
+}
+
+.badge-collection-card-earned:hover {
+  transform: translateY(-3px);
+  border-color: #b9cda8;
+  box-shadow: 0 7px 15px #5b733b18;
+}
+
+.badge-collection-card-earned:active {
+  transform: translateY(0);
+}
+
+.badge-collection-card-unearned {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border: 1px dashed #d1dbc8;
+  background: #f8faf2;
+  color: #71806e;
+}
+
+.badge-collection-card-unearned .badge-collection-medal {
+  background: #e8eee2;
+  color: #96a68d;
+}
+
+.badge-collection-medal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  border: 1px solid #dfcd92;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #fff7d2, #eee0aa);
+  color: #668044;
+  box-shadow: inset 0 0 0 3px #fff8df;
+}
+
+.badge-collection-medal-sparkle {
+  position: absolute;
+  right: -2px;
+  top: -5px;
+  color: #b99549;
+}
+
+.badge-collection-card-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.badge-collection-card-copy strong {
+  overflow-wrap: anywhere;
+  color: var(--badge-collection-ink);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.badge-collection-card-copy > span {
+  color: var(--badge-collection-muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.badge-collection-card-copy time {
+  display: block;
+}
+
+.badge-collection-card-unearned .badge-collection-card-copy strong {
+  color: #6e7d6a;
+}
+
+.badge-collection-footnote {
+  margin-top: 22px;
+  color: #5e7057;
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+@media (max-width: 850px) {
+  .badge-collection {
+    padding: 24px 20px 21px;
+  }
+
+  .badge-collection-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .badge-collection {
+    margin-top: 26px;
+    padding: 20px 13px 19px;
+    border-radius: 21px;
+  }
+
+  .badge-collection-heading {
+    align-items: flex-start;
+    gap: 11px;
+    padding-bottom: 18px;
+  }
+
+  .badge-collection-heading h2 {
+    font-size: 22px;
+  }
+
+  .badge-collection-heading p {
+    font-size: 13px;
+  }
+
+  .badge-collection-count {
+    min-height: 40px;
+    padding: 7px 10px;
+    font-size: 11px;
+  }
+
+  .badge-collection-count strong {
+    font-size: 19px;
+  }
+
+  .badge-collection-group {
+    margin-top: 20px;
+  }
+
+  .badge-collection-card {
+    min-height: 126px;
+    padding: 13px 10px;
+    gap: 8px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .badge-collection-medal {
+    width: 47px;
+    height: 47px;
+  }
+
+  .badge-collection-card-copy strong {
+    font-size: 16px;
+  }
+
+  .badge-collection-card-copy > span {
+    font-size: 13px;
+  }
+
+  .badge-collection-empty {
+    margin-bottom: 18px;
+    padding: 11px 12px;
+  }
+
+  .badge-collection-empty p {
+    font-size: 12px;
+  }
+
+  .badge-collection-empty-break {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge-collection-card-earned {
+    transition: none;
+  }
+
+  .badge-collection-card-earned:hover {
+    transform: none;
+  }
+}
+.badge-collection-medal[data-shape="shield"] {
+  border-radius: 18% 18% 55% 55%;
+  background: linear-gradient(145deg, #dfefde, #86b592);
+  color: #205d42;
+}
+.badge-collection-medal[data-shape="leaf"] {
+  border-radius: 90% 15%;
+  background: linear-gradient(140deg, #f8d7a4, #d6a06b);
+  color: #79411e;
+}
+.badge-collection-medal[data-shape="star"] {
+  border-radius: 0;
+  clip-path: polygon(
+    50% 0,
+    65% 28%,
+    100% 31%,
+    75% 58%,
+    86% 94%,
+    50% 78%,
+    14% 94%,
+    25% 58%,
+    0 31%,
+    35% 28%
+  );
+  background: #ffcc69;
+  color: #955415;
+}
+.badge-collection-medal[data-shape="foil"] {
+  border: 4px double currentColor;
+  color: #815224;
+}
+.badge-collection-medal[data-tier="1"] {
+  background: #e7ae7e;
+}
+.badge-collection-medal[data-tier="2"] {
+  background: #dee6ec;
+  color: #42536d;
+}
+.badge-collection-medal[data-tier="3"] {
+  background: #ffcf55;
+}
+.badge-collection-card-unearned .badge-collection-medal {
+  filter: grayscale(0.8);
+  opacity: 0.65;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .badge-collection-card-earned:hover .badge-collection-medal {
+    transform: perspective(130px) rotateY(15deg);
+    filter: brightness(1.13);
+  }
+}

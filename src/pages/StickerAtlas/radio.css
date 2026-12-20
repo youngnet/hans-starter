@@ -1,0 +1,248 @@
+.rhythm-radio {
+  margin: 26px 0 38px;
+  padding: clamp(16px, 2.5vw, 25px);
+  border: 1px solid #e8d2a8;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 91% 9%, #fff8d8 0 30px, transparent 31px),
+    linear-gradient(135deg, #fff7dc, #fffdf4 65%);
+  box-shadow: 0 6px #dbc09766;
+}
+.rhythm-radio-intro {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 17px;
+}
+.rhythm-radio-mascot,
+.rhythm-radio-player-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  color: #bd693e;
+  background: #fff0c6;
+  border: 3px solid #fffefa;
+  border-radius: 50%;
+  box-shadow: 0 3px #e3bd7c;
+}
+.rhythm-radio-mascot .rabbit-companion,
+.rhythm-radio-player-art .rabbit-companion {
+  width: 77%;
+}
+.rhythm-radio-mascot > svg,
+.rhythm-radio-player-art > svg {
+  position: absolute;
+  right: -4px;
+  bottom: 0;
+}
+.rhythm-radio-mascot {
+  width: 63px;
+  height: 63px;
+}
+.rhythm-radio-mascot svg:last-child {
+  color: #638a64;
+}
+.rhythm-radio-kicker {
+  margin: 0 0 2px;
+  color: #a26337;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.rhythm-radio h2 {
+  scroll-margin-top: calc(116px + env(safe-area-inset-top, 0px));
+  margin: 0;
+  color: #553d27;
+  font:
+    700 clamp(23px, 3vw, 31px)/1.2 "Kaiti SC",
+    KaiTi,
+    serif;
+}
+.rhythm-radio-intro p:last-child {
+  margin: 5px 0 0;
+  color: #796549;
+  font-size: 14px;
+}
+.rhythm-radio-sparkle {
+  margin-left: auto;
+  align-self: flex-start;
+  color: #e1a33d;
+}
+.rhythm-radio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+}
+.rhythm-radio-card {
+  min-width: 0;
+  min-height: 76px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+  border: 1px solid #e7d8bf;
+  border-radius: 17px;
+  background: #f6ecd9;
+  color: #a49178;
+  cursor: not-allowed;
+}
+.rhythm-radio-card.is-unlocked {
+  color: #5d462d;
+  border-color: #e8c273;
+  background: #fffdf5;
+  cursor: pointer;
+  box-shadow: 0 3px #e4bf7b;
+}
+.rhythm-radio-card.is-unlocked:hover {
+  transform: translateY(-2px) rotate(-1deg);
+}
+.rhythm-radio-card:disabled {
+  opacity: 0.82;
+}
+.rhythm-radio-card-icon {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 11px;
+  background: #eee1ca;
+}
+.rhythm-radio-card.is-unlocked .rhythm-radio-card-icon {
+  color: #be6c42;
+  background: #ffe7b5;
+}
+.rhythm-radio-card-copy {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+.rhythm-radio-card-copy strong {
+  color: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.rhythm-radio-card-copy span {
+  color: #715d44;
+  font-size: 12px;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.rhythm-radio-card.is-unlocked .rhythm-radio-card-copy span {
+  color: #a06439;
+}
+.rhythm-radio-check {
+  margin-left: auto;
+  flex: 0 0 auto;
+  color: #6d9b65;
+}
+.rhythm-radio-dialog .dialog-inner {
+  padding: 22px 25px 26px;
+}
+.rhythm-radio-player {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.rhythm-radio-player-art {
+  width: 104px;
+  height: 104px;
+  margin: 3px auto 7px;
+  color: #b65e38;
+  background: #fff0c4;
+}
+.rhythm-radio-player-art svg:last-child {
+  color: #618d67;
+}
+.rhythm-radio-player-note {
+  margin: 5px 0 11px;
+  color: #917353;
+  font-size: 14px;
+}
+.rhythm-radio-lines {
+  width: 100%;
+  margin: 0 0 17px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 7px;
+}
+.rhythm-radio-lines li {
+  padding: 8px 10px;
+  border-radius: 11px;
+  background: #fff8e9;
+  color: #6a5236;
+  font-size: 16px;
+  transition:
+    background-color 0.2s,
+    transform 0.2s;
+}
+.rhythm-radio-lines li span {
+  display: inline-block;
+  min-width: 34px;
+  margin-right: 6px;
+  color: #b15f3b;
+  font-size: 12px;
+  font-weight: 700;
+}
+.rhythm-radio-lines li.is-speaking {
+  background: #ffe6ad;
+  transform: translateX(4px);
+}
+.rhythm-radio-error {
+  margin: -4px 0 12px;
+  color: #b15f3b;
+  font-size: 13px;
+}
+.rhythm-radio-play {
+  min-width: 175px;
+  min-height: 48px;
+  justify-content: center;
+  gap: 8px;
+}
+@media (max-width: 705px) {
+  .rhythm-radio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 510px) {
+  .rhythm-radio-check {
+    display: none;
+  }
+}
+@media (max-width: 420px) {
+  .rhythm-radio {
+    margin-inline: -5px;
+    border-radius: 22px;
+  }
+  .rhythm-radio-grid {
+    gap: 8px;
+  }
+  .rhythm-radio-card {
+    min-height: 70px;
+    padding: 8px;
+    gap: 6px;
+  }
+  .rhythm-radio-card-icon {
+    width: 30px;
+    height: 30px;
+  }
+  .rhythm-radio-card-copy strong {
+    font-size: 13px;
+  }
+  .rhythm-radio-card-copy span {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rhythm-radio-card,
+  .rhythm-radio-lines li {
+    transition: none;
+  }
+  .rhythm-radio-card.is-unlocked:hover {
+    transform: none;
+  }
+}

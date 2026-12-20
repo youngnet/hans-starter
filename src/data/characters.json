@@ -1,0 +1,8408 @@
+[
+  {
+    "id": "ri",
+    "char": "日",
+    "pinyin": "rì",
+    "word": "日出",
+    "meaning": "日就是太阳。早上太阳升起来，叫日出。",
+    "parentTip": "和孩子翻看日历，找出今天的日期并圈起来。",
+    "emoji": "☀️",
+    "theme": "park",
+    "words": [
+      "日出",
+      "日历",
+      "日光"
+    ],
+    "sentence": "我们一起看日出，天空慢慢亮起来。",
+    "question": "你想在日历上圈出哪一天？",
+    "shapeHint": "“日”外面是长长的方框，里面还有一条横线。",
+    "category": "pictograph",
+    "confusables": [
+      "mu-eye",
+      "tian-field",
+      "kou"
+    ],
+    "level": 1
+  },
+  {
+    "id": "yue",
+    "char": "月",
+    "pinyin": "yuè",
+    "word": "月亮",
+    "meaning": "晚上抬头看，弯弯的、圆圆的，那是月亮。",
+    "parentTip": "睡前一起看月亮，用手比出它是弯的还是圆的。",
+    "emoji": "🌙",
+    "theme": "park",
+    "words": [
+      "月亮",
+      "月牙",
+      "月饼"
+    ],
+    "sentence": "今晚的月牙像一只弯弯的小船。",
+    "question": "你看到的月亮像什么？",
+    "shapeHint": "“月”里面有两条短横，找一找它们和外面的长笔画。",
+    "category": "pictograph",
+    "confusables": [
+      "peng",
+      "men",
+      "bei"
+    ],
+    "level": 1
+  },
+  {
+    "id": "shan",
+    "char": "山",
+    "pinyin": "shān",
+    "word": "大山",
+    "meaning": "大山高高的。用手比一比山顶的样子。",
+    "parentTip": "看山的照片，用手指沿着山脚到山顶画一遍轮廓。",
+    "emoji": "⛰️",
+    "theme": "park",
+    "words": [
+      "大山",
+      "山顶",
+      "山路"
+    ],
+    "sentence": "远处的大山披着一层淡淡的雾。",
+    "question": "你想从哪条山路走走？",
+    "shapeHint": "“山”中间高，两边低，像不像连在一起的山峰？",
+    "category": "pictograph",
+    "confusables": [
+      "chu",
+      "dao",
+      "niao"
+    ],
+    "level": 1
+  },
+  {
+    "id": "shui",
+    "char": "水",
+    "pinyin": "shuǐ",
+    "word": "喝水",
+    "meaning": "杯子里有水，小河里也有水。",
+    "parentTip": "给孩子准备一杯温开水或凉白开，让孩子自己端稳并说“喝水”。",
+    "emoji": "💧",
+    "theme": "park",
+    "words": [
+      "喝水",
+      "水杯",
+      "水花"
+    ],
+    "sentence": "运动以后，我用自己的水杯喝水。",
+    "question": "你喜欢用什么杯子喝水？",
+    "shapeHint": "“水”中间有一条长笔画，两边向外伸，像不像流开的水？",
+    "category": "pictograph",
+    "confusables": [
+      "bing",
+      "quan",
+      "huo"
+    ],
+    "level": 1
+  },
+  {
+    "id": "mu",
+    "char": "木",
+    "pinyin": "mù",
+    "word": "木头",
+    "meaning": "木头来自树。桌子和积木都可以用木头做。",
+    "parentTip": "和孩子找一件木头物品，摸一摸并说说它的样子。",
+    "emoji": "🪵",
+    "theme": "park",
+    "words": [
+      "木头",
+      "积木",
+      "木马"
+    ],
+    "sentence": "我用积木搭了一座小木桥。",
+    "question": "你想用积木搭什么？",
+    "shapeHint": "“木”中间像树干，两边伸开，像不像树枝？",
+    "category": "pictograph",
+    "confusables": [
+      "ben",
+      "mi",
+      "lin"
+    ],
+    "level": 1
+  },
+  {
+    "id": "hua",
+    "char": "花",
+    "pinyin": "huā",
+    "word": "花朵",
+    "meaning": "花儿开了，有红的、黄的，还有粉色的。",
+    "parentTip": "和孩子观察一朵花，只看不摘，说出它的颜色和花瓣。",
+    "emoji": "🌸",
+    "theme": "park",
+    "words": [
+      "花朵",
+      "花园",
+      "花瓣"
+    ],
+    "sentence": "花园里的花朵被雨水洗得亮晶晶。",
+    "question": "你最想画哪一朵花？",
+    "shapeHint": "“花”上面有草字头，下面藏着一个“化”。",
+    "radicals": {
+      "parts": [
+        "艹",
+        "化"
+      ],
+      "distractor": "日",
+      "hint": "草字头在上面，下面躲着一个“化”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "cao",
+      "miao",
+      "ya-sprout"
+    ],
+    "level": 2
+  },
+  {
+    "id": "cao",
+    "char": "草",
+    "pinyin": "cǎo",
+    "word": "小草",
+    "meaning": "小草绿绿的，长在地上。",
+    "parentTip": "在安全的草地边观察小草长短，离开前把鞋底泥土抖掉。",
+    "emoji": "🌱",
+    "theme": "park",
+    "words": [
+      "小草",
+      "草地",
+      "草帽"
+    ],
+    "sentence": "小草在风里轻轻地摇来摇去。",
+    "question": "你发现草地上有什么？",
+    "shapeHint": "“草”上面是草字头，下面是“早”，找找小小的“日”。",
+    "radicals": {
+      "parts": [
+        "艹",
+        "早"
+      ],
+      "distractor": "日",
+      "hint": "草字头常常和植物有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "hua",
+      "miao",
+      "ya-sprout"
+    ],
+    "level": 2
+  },
+  {
+    "id": "shi",
+    "char": "石",
+    "pinyin": "shí",
+    "word": "石头",
+    "meaning": "石头硬硬的。轻轻摸一摸，不往外扔。",
+    "parentTip": "找一块安全小石头比大小，观察后放回原处并洗手。",
+    "emoji": "🪨",
+    "theme": "park",
+    "words": [
+      "石头",
+      "石块",
+      "石桥"
+    ],
+    "sentence": "小溪旁的石头摸起来凉凉的。",
+    "question": "你想怎样给石头排队？",
+    "shapeHint": "“石”上面一横一撇，下面偏右藏着一个“口”。",
+    "category": "pictograph",
+    "confusables": [
+      "you",
+      "ying",
+      "zuo-left"
+    ],
+    "level": 1
+  },
+  {
+    "id": "tian-field",
+    "char": "田",
+    "pinyin": "tián",
+    "word": "田地",
+    "meaning": "田里可以种水稻，长出我们吃的粮食。",
+    "parentTip": "路过田地时站在安全处观察，数一数看见的作物行数。",
+    "emoji": "🌾",
+    "theme": "park",
+    "words": [
+      "田地",
+      "田野",
+      "田埂"
+    ],
+    "sentence": "田地里一行行长出了绿色的秧苗。",
+    "question": "你在田地里看到了什么？",
+    "shapeHint": "“田”方框里面有横线和竖线，分成四个小格子。",
+    "category": "pictograph",
+    "confusables": [
+      "ri",
+      "mu-eye",
+      "dian"
+    ],
+    "level": 1
+  },
+  {
+    "id": "tu-soil",
+    "char": "土",
+    "pinyin": "tǔ",
+    "word": "泥土",
+    "meaning": "泥土里可以种花，也可以种小树。",
+    "parentTip": "在花盆旁捏一小撮干土观察，结束后认真洗手。",
+    "emoji": "🟫",
+    "theme": "park",
+    "words": [
+      "泥土",
+      "土地",
+      "土豆"
+    ],
+    "sentence": "花盆里的泥土闻起来有淡淡的气味。",
+    "question": "你觉得泥土摸起来怎么样？",
+    "shapeHint": "“土”竖线穿过短横，下面还有一条更长的横线。",
+    "category": "pictograph",
+    "confusables": [
+      "shi-ten",
+      "shang",
+      "zuo"
+    ],
+    "level": 1
+  },
+  {
+    "id": "niao",
+    "char": "鸟",
+    "pinyin": "niǎo",
+    "word": "鸟儿",
+    "meaning": "小鸟有羽毛。拍拍小手，学学它扇翅膀。",
+    "parentTip": "和孩子远远看鸟，不追赶，用手指比出它飞行的方向。",
+    "emoji": "🐦",
+    "theme": "animals",
+    "words": [
+      "小鸟",
+      "鸟巢",
+      "鸟鸣"
+    ],
+    "sentence": "一只小鸟停在树枝上唱歌。",
+    "question": "你想怎样学一学鸟鸣？",
+    "shapeHint": "“鸟”里面有一个小点，和“乌”比一比就能找到它。",
+    "category": "pictograph",
+    "confusables": [
+      "ji",
+      "ya-duck",
+      "e"
+    ],
+    "level": 1
+  },
+  {
+    "id": "yu",
+    "char": "鱼",
+    "pinyin": "yú",
+    "word": "鱼儿",
+    "meaning": "小鱼在水里游，尾巴摆呀摆。",
+    "parentTip": "观察鱼缸里的鱼儿，不敲玻璃，用手指慢慢追随它的路线。",
+    "emoji": "🐟",
+    "theme": "animals",
+    "words": [
+      "鱼儿",
+      "鱼缸",
+      "鱼尾"
+    ],
+    "sentence": "鱼儿摆着鱼尾，在水草间游来游去。",
+    "question": "你想给鱼儿画什么颜色？",
+    "shapeHint": "“鱼”中间有个“田”，最下面是一条长横。",
+    "category": "pictograph",
+    "confusables": [
+      "xia-shrimp",
+      "gui",
+      "dian"
+    ],
+    "level": 1
+  },
+  {
+    "id": "chong",
+    "char": "虫",
+    "pinyin": "chóng",
+    "word": "虫子",
+    "meaning": "小虫子爬呀爬，有的还会飞。",
+    "parentTip": "发现虫子时保持距离，只观察它的动作，不用手触碰。",
+    "emoji": "🐛",
+    "theme": "animals",
+    "words": [
+      "虫子",
+      "小虫",
+      "虫鸣"
+    ],
+    "sentence": "叶子上有一只小虫慢慢爬过。",
+    "question": "你发现虫子在做什么？",
+    "shapeHint": "“虫”上面像“口”，中间的竖线穿下来，右下还有一点。",
+    "category": "pictograph",
+    "confusables": [
+      "yi-ant",
+      "dan",
+      "niao"
+    ],
+    "level": 3
+  },
+  {
+    "id": "ma",
+    "char": "马",
+    "pinyin": "mǎ",
+    "word": "小马",
+    "meaning": "小马有四条腿，哒哒哒地跑。",
+    "parentTip": "看马的图片，和孩子找鬃毛、四条腿，再做慢跑动作。",
+    "emoji": "🐴",
+    "theme": "animals",
+    "words": [
+      "小马",
+      "马车",
+      "马尾"
+    ],
+    "sentence": "小马甩甩马尾，快乐地跑过草地。",
+    "question": "你想给小马画什么？",
+    "shapeHint": "“马”找找下面的长横，再看看右边弯下来的大钩。",
+    "category": "pictograph",
+    "confusables": [
+      "ma-parent",
+      "niao",
+      "xiang"
+    ],
+    "level": 1
+  },
+  {
+    "id": "niu",
+    "char": "牛",
+    "pinyin": "niú",
+    "word": "小牛",
+    "meaning": "牛儿低头吃草，哞哞叫。",
+    "parentTip": "看牛的图片或包装上的字，指一指牛角和四条腿，不把包装当玩具。",
+    "emoji": "🐄",
+    "theme": "animals",
+    "words": [
+      "小牛",
+      "牛奶",
+      "牛角"
+    ],
+    "sentence": "小牛低头吃草，尾巴轻轻摆动。",
+    "question": "你觉得小牛的叫声是什么样？",
+    "shapeHint": "“牛”长竖穿过两条横线，左上还有一小撇。",
+    "category": "pictograph",
+    "confusables": [
+      "yang"
+    ],
+    "level": 1
+  },
+  {
+    "id": "yang",
+    "char": "羊",
+    "pinyin": "yáng",
+    "word": "小羊",
+    "meaning": "小羊身上有毛，咩咩叫。",
+    "parentTip": "摸一摸干净的羊毛制品，描述软硬，不接近陌生动物。",
+    "emoji": "🐑",
+    "theme": "animals",
+    "words": [
+      "小羊",
+      "羊毛",
+      "羊角"
+    ],
+    "sentence": "小羊身上的羊毛看起来软绵绵。",
+    "question": "你想和小羊说什么？",
+    "shapeHint": "“羊”上面两笔分开，中间一竖穿过几条横线。",
+    "category": "pictograph",
+    "confusables": [
+      "niu"
+    ],
+    "level": 1
+  },
+  {
+    "id": "gou",
+    "char": "狗",
+    "pinyin": "gǒu",
+    "word": "小狗",
+    "meaning": "小狗摇尾巴，汪汪叫。",
+    "parentTip": "遇到小狗先问主人，保持距离观察耳朵和尾巴，不突然伸手。",
+    "emoji": "🐕",
+    "theme": "animals",
+    "words": [
+      "小狗",
+      "狗叫",
+      "狗窝"
+    ],
+    "sentence": "小狗摇着尾巴，在门口等主人。",
+    "question": "你觉得小狗现在想做什么？",
+    "shapeHint": "“狗”左边是反犬旁，右边的“句”里有个小“口”。",
+    "category": "compound",
+    "confusables": [
+      "mao",
+      "zhu-pig",
+      "lang"
+    ],
+    "level": 3
+  },
+  {
+    "id": "mao",
+    "char": "猫",
+    "pinyin": "māo",
+    "word": "小猫",
+    "meaning": "小猫有胡子，喵喵叫。",
+    "parentTip": "看见小猫时轻声观察，不追赶、不拉尾巴，学叫声要保持距离。",
+    "emoji": "🐈",
+    "theme": "animals",
+    "words": [
+      "小猫",
+      "猫咪",
+      "猫爪"
+    ],
+    "sentence": "小猫蜷在垫子上，安静地晒太阳。",
+    "question": "你想给小猫取什么名字？",
+    "shapeHint": "“猫”左边和“狗”一样，右边的“苗”上面有草字头。",
+    "radicals": {
+      "parts": [
+        "犭",
+        "苗"
+      ],
+      "distractor": "日",
+      "hint": "反犬旁常常和动物有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "gou",
+      "zhu-pig",
+      "lang"
+    ],
+    "level": 2
+  },
+  {
+    "id": "tu-rabbit",
+    "char": "兔",
+    "pinyin": "tù",
+    "word": "兔子",
+    "meaning": "兔子耳朵长，蹦蹦跳跳走。",
+    "parentTip": "看兔子图片找长耳朵和短尾巴，用双手做跳跃动作。",
+    "emoji": "🐇",
+    "theme": "animals",
+    "words": [
+      "兔子",
+      "白兔",
+      "兔耳"
+    ],
+    "sentence": "兔子竖起长长的兔耳听声音。",
+    "question": "你觉得兔子最喜欢吃什么？",
+    "shapeHint": "“兔”找找右下角的小点，别把它和“免”认混了。",
+    "category": "pictograph",
+    "confusables": [
+      "wan",
+      "shu-rat",
+      "mao"
+    ],
+    "level": 3
+  },
+  {
+    "id": "ji",
+    "char": "鸡",
+    "pinyin": "jī",
+    "word": "小鸡",
+    "meaning": "小鸡有尖尖的嘴，会啄米吃。",
+    "parentTip": "听到鸡叫时学一声“喔喔”，看图片找尖嘴和脚，不追赶活鸡。",
+    "emoji": "🐥",
+    "theme": "animals",
+    "words": [
+      "小鸡",
+      "鸡蛋",
+      "鸡毛"
+    ],
+    "sentence": "小鸡跟着妈妈，在院子里找食物。",
+    "question": "你想怎样画一只小鸡？",
+    "shapeHint": "“鸡”左边是“又”，右边是“鸟”，两边合在一起。",
+    "radicals": {
+      "parts": [
+        "又",
+        "鸟"
+      ],
+      "distractor": "日",
+      "hint": "找到“又”和“鸟”，拼出了“鸡”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "niao",
+      "ya-duck",
+      "e"
+    ],
+    "level": 2
+  },
+  {
+    "id": "ren",
+    "char": "人",
+    "pinyin": "rén",
+    "word": "人们",
+    "meaning": "你、我和家里人，都是人。",
+    "parentTip": "和孩子翻家庭照片，找出家人并说说每个人正在做什么。",
+    "emoji": "🧑",
+    "theme": "body",
+    "words": [
+      "人们",
+      "大人",
+      "家人"
+    ],
+    "sentence": "公园里的人们正在安静地散步。",
+    "question": "你想和哪些家人一起玩？",
+    "shapeHint": "“人”两笔向两边分开，像不像人迈开的两条腿？",
+    "category": "pictograph",
+    "confusables": [
+      "ba-number",
+      "ru",
+      "da"
+    ],
+    "level": 1
+  },
+  {
+    "id": "kou",
+    "char": "口",
+    "pinyin": "kǒu",
+    "word": "张口",
+    "meaning": "口就是嘴巴。张开嘴巴，就是张口。",
+    "parentTip": "照镜子指嘴巴，练习张口、闭口和微笑，不把小物品放入口中。",
+    "emoji": "👄",
+    "theme": "body",
+    "words": [
+      "张口",
+      "口袋",
+      "口罩"
+    ],
+    "sentence": "吃东西前，我先用清水漱漱口。",
+    "question": "你的小口还能说出哪些词？",
+    "shapeHint": "“口”像一个小方框，里面空空的。",
+    "category": "pictograph",
+    "confusables": [
+      "ri",
+      "tian-field",
+      "chi"
+    ],
+    "level": 1
+  },
+  {
+    "id": "shou",
+    "char": "手",
+    "pinyin": "shǒu",
+    "word": "手心",
+    "meaning": "拍拍小手。我们用手拿东西。",
+    "parentTip": "和孩子摊开手掌数手指，再用手指做一个简单影子。",
+    "emoji": "🖐️",
+    "theme": "body",
+    "words": [
+      "手心",
+      "手指",
+      "手套"
+    ],
+    "sentence": "我的手指会帮忙把积木摆整齐。",
+    "question": "你想用小手做什么？",
+    "shapeHint": "“手”上面是一小撇，中间的长笔画往下弯出钩。",
+    "category": "pictograph",
+    "confusables": [
+      "mao-hair",
+      "kan",
+      "mu-eye"
+    ],
+    "level": 1
+  },
+  {
+    "id": "mu-eye",
+    "char": "目",
+    "pinyin": "mù",
+    "word": "双目",
+    "meaning": "目就是眼睛。两只眼睛，叫双目。",
+    "parentTip": "和孩子照镜子找眼睛，再让目光追随一只安全移动的玩具。",
+    "emoji": "👁️",
+    "theme": "body",
+    "words": [
+      "目光",
+      "目录",
+      "题目"
+    ],
+    "sentence": "我在目录里找到了喜欢的故事。",
+    "question": "你的目光先找到了哪幅画？",
+    "shapeHint": "“目”长方框里面有两条横线，比“日”多一条。",
+    "category": "pictograph",
+    "confusables": [
+      "ri",
+      "tian-field",
+      "er"
+    ],
+    "level": 1
+  },
+  {
+    "id": "er",
+    "char": "耳",
+    "pinyin": "ěr",
+    "word": "耳朵",
+    "meaning": "用耳朵听一听，小鸟在唱歌。",
+    "parentTip": "和孩子闭眼听三种安全声音，听完指出声音来自哪一边。",
+    "emoji": "👂",
+    "theme": "body",
+    "words": [
+      "耳朵",
+      "耳环",
+      "耳边"
+    ],
+    "sentence": "风吹过耳边，带来沙沙的声音。",
+    "question": "你的耳朵听到了什么？",
+    "shapeHint": "“耳”里面有短横，右边的竖线伸得更长一些。",
+    "category": "pictograph",
+    "confusables": [
+      "mu-eye",
+      "bai",
+      "ting"
+    ],
+    "level": 1
+  },
+  {
+    "id": "zu",
+    "char": "足",
+    "pinyin": "zú",
+    "word": "双足",
+    "meaning": "足就是脚。我们用脚走路、踢球。",
+    "parentTip": "在干净纸上轻轻画出鞋底足迹，再比较大小并收好纸笔。",
+    "emoji": "🦶",
+    "theme": "body",
+    "words": [
+      "足球",
+      "足迹",
+      "双足"
+    ],
+    "sentence": "雨后地面留下了我们的足迹。",
+    "question": "你的足迹像什么形状？",
+    "shapeHint": "“足”上面有个“口”，下面的笔画向两边伸开。",
+    "category": "pictograph",
+    "confusables": [
+      "zou",
+      "jiao",
+      "lu-road"
+    ],
+    "level": 1
+  },
+  {
+    "id": "tou",
+    "char": "头",
+    "pinyin": "tóu",
+    "word": "头发",
+    "meaning": "摸摸头。头上长着头发。",
+    "parentTip": "照镜子观察头发长短，帮孩子梳理整齐，不把发饰塞进嘴里。",
+    "emoji": "🧑‍🦱",
+    "theme": "body",
+    "words": [
+      "头发",
+      "头顶",
+      "头巾"
+    ],
+    "sentence": "洗完头发后，妈妈帮我擦干。",
+    "question": "你想给头发扎什么样的造型？",
+    "shapeHint": "“头”上面有两个小点，下面的笔画向两边伸。",
+    "category": "compound",
+    "confusables": [
+      "da",
+      "fa-hair",
+      "you-friend"
+    ],
+    "level": 3
+  },
+  {
+    "id": "lian",
+    "char": "脸",
+    "pinyin": "liǎn",
+    "word": "脸蛋",
+    "meaning": "摸摸脸蛋。眼睛、鼻子和嘴巴都在脸上。",
+    "parentTip": "一起照镜子做笑脸和惊讶脸，说说眉毛、眼睛和嘴巴的变化。",
+    "emoji": "😊",
+    "theme": "body",
+    "words": [
+      "脸蛋",
+      "脸色",
+      "笑脸"
+    ],
+    "sentence": "妹妹露出笑脸，欢迎我回家。",
+    "question": "你的笑脸是什么样的？",
+    "shapeHint": "“脸”左边有“月”，右下有一条横线托着小笔画。",
+    "category": "compound",
+    "confusables": [
+      "yan",
+      "zui"
+    ],
+    "level": 3
+  },
+  {
+    "id": "ya",
+    "char": "牙",
+    "pinyin": "yá",
+    "word": "牙齿",
+    "meaning": "张开嘴，看看牙齿。吃东西时用牙齿咬。",
+    "parentTip": "陪孩子用软毛牙刷刷牙两分钟，家长在旁边帮忙检查。",
+    "emoji": "🦷",
+    "theme": "body",
+    "words": [
+      "牙齿",
+      "门牙",
+      "牙刷"
+    ],
+    "sentence": "睡前我用牙刷把牙齿刷干净。",
+    "question": "你会怎样照顾牙齿？",
+    "shapeHint": "“牙”找找中间弯出的小钩，再沿着长撇看一看。",
+    "category": "pictograph",
+    "confusables": [
+      "ya-sprout",
+      "chuan-clothes",
+      "cao"
+    ],
+    "level": 1
+  },
+  {
+    "id": "xin",
+    "char": "心",
+    "pinyin": "xīn",
+    "word": "心情",
+    "meaning": "开心时笑一笑，难过时抱一抱，都是心情。",
+    "parentTip": "睡前让孩子说一件让心情变好的小事，家长认真听完回应。",
+    "emoji": "😊",
+    "theme": "body",
+    "words": [
+      "心情",
+      "心里",
+      "爱心"
+    ],
+    "sentence": "听完故事，我的心情变得很开心。",
+    "question": "今天什么事让你心里开心？",
+    "shapeHint": "“心”弯弯的笔画旁边有三个点，像散开的小雨点。",
+    "category": "pictograph",
+    "confusables": [
+      "xiao"
+    ],
+    "level": 1
+  },
+  {
+    "id": "ba",
+    "char": "爸",
+    "pinyin": "bà",
+    "word": "爸爸",
+    "meaning": "爸爸是你的家人。叫一声：爸爸！",
+    "parentTip": "和爸爸玩拍手歌，动作轻柔，轮流说出带“爸”的词。",
+    "emoji": "👨",
+    "theme": "family",
+    "words": [
+      "爸爸",
+      "老爸"
+    ],
+    "sentence": "爸爸拍拍手，为我加油。",
+    "question": "你想和爸爸一起做什么？",
+    "shapeHint": "“爸”上面是“父”，下面是“巴”，上下叠在一起。",
+    "radicals": {
+      "parts": [
+        "父",
+        "巴"
+      ],
+      "distractor": "日",
+      "hint": "找到“父”和“巴”，拼出了“爸”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "ye",
+      "fu",
+      "pa"
+    ],
+    "level": 2
+  },
+  {
+    "id": "ma-parent",
+    "char": "妈",
+    "pinyin": "mā",
+    "word": "妈妈",
+    "meaning": "妈妈是你的家人。叫一声：妈妈！",
+    "parentTip": "请妈妈和孩子一起收三件玩具，收好后互相说声谢谢。",
+    "emoji": "👩",
+    "theme": "family",
+    "words": [
+      "妈妈",
+      "爸妈",
+      "姑妈"
+    ],
+    "sentence": "妈妈和我一起把玩具收进箱子。",
+    "question": "你想对妈妈说什么？",
+    "shapeHint": "“妈”左边是“女”，右边是“马”，像两个朋友站一起。",
+    "radicals": {
+      "parts": [
+        "女",
+        "马"
+      ],
+      "distractor": "日",
+      "hint": "找到“女”和“马”，拼出了“妈”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "ma",
+      "niao",
+      "nai"
+    ],
+    "level": 2
+  },
+  {
+    "id": "ye",
+    "char": "爷",
+    "pinyin": "yé",
+    "word": "爷爷",
+    "meaning": "爸爸的爸爸，就是爷爷。",
+    "parentTip": "给爷爷打电话，让孩子主动问候并分享今天的一件小事。",
+    "emoji": "👴",
+    "theme": "family",
+    "words": [
+      "爷爷",
+      "爷孙",
+      "爷爷家"
+    ],
+    "sentence": "爷爷给我讲了一段有趣的故事。",
+    "question": "你想和爷爷做什么？",
+    "shapeHint": "“爷”上面和“爸”一样是“父”，下面的样子不同。",
+    "radicals": {
+      "parts": [
+        "父",
+        "卩"
+      ],
+      "distractor": "日",
+      "hint": "找到“父”和“卩”，拼出了“爷”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "ba",
+      "fu"
+    ],
+    "level": 2
+  },
+  {
+    "id": "nai",
+    "char": "奶",
+    "pinyin": "nǎi",
+    "word": "奶奶",
+    "meaning": "爸爸的妈妈，就是奶奶。",
+    "parentTip": "和奶奶一起读图画书，让孩子指出画面里的熟悉物品。",
+    "emoji": "👵",
+    "theme": "family",
+    "words": [
+      "奶奶",
+      "牛奶",
+      "奶瓶"
+    ],
+    "sentence": "奶奶陪我在窗边读了一本书。",
+    "question": "你想和奶奶读哪本书？",
+    "shapeHint": "“奶”左边和“妈”一样有“女”，右边的弯钩更大。",
+    "radicals": {
+      "parts": [
+        "女",
+        "乃"
+      ],
+      "distractor": "日",
+      "hint": "找到“女”和“乃”，拼出了“奶”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "ma-parent",
+      "jie",
+      "mei"
+    ],
+    "level": 2
+  },
+  {
+    "id": "ge",
+    "char": "哥",
+    "pinyin": "gē",
+    "word": "哥哥",
+    "meaning": "家里比你大的男孩子，你叫他哥哥。",
+    "parentTip": "让兄弟姐妹轮流选择游戏，并练习说“请”和“谢谢”。",
+    "emoji": "🧑",
+    "theme": "family",
+    "words": [
+      "哥哥",
+      "大哥哥"
+    ],
+    "sentence": "哥哥把红色积木递给了我。",
+    "question": "你想和哥哥玩什么？",
+    "shapeHint": "“哥”上下都有一个“口”，找找它们旁边的小钩。",
+    "category": "compound",
+    "confusables": [
+      "di"
+    ],
+    "level": 3
+  },
+  {
+    "id": "jie",
+    "char": "姐",
+    "pinyin": "jiě",
+    "word": "姐姐",
+    "meaning": "家里比你大的女孩子，你叫她姐姐。",
+    "parentTip": "请姐姐示范一个简单手工，孩子跟着做并把纸屑收好。",
+    "emoji": "👧",
+    "theme": "family",
+    "words": [
+      "姐姐",
+      "姐妹",
+      "姐夫"
+    ],
+    "sentence": "姐姐教我把纸飞机折得平平的。",
+    "question": "你想向姐姐学什么？",
+    "shapeHint": "“姐”左边有“女”，右边的“且”里面有短横。",
+    "radicals": {
+      "parts": [
+        "女",
+        "且"
+      ],
+      "distractor": "日",
+      "hint": "找到“女”和“且”，拼出了“姐”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "ma-parent",
+      "nai",
+      "mei"
+    ],
+    "level": 2
+  },
+  {
+    "id": "di",
+    "char": "弟",
+    "pinyin": "dì",
+    "word": "弟弟",
+    "meaning": "家里比你小的男孩子，你叫他弟弟。",
+    "parentTip": "和弟弟玩滚球游戏，保持距离轮流滚，提醒不把球朝人砸。",
+    "emoji": "👦",
+    "theme": "family",
+    "words": [
+      "弟弟",
+      "兄弟",
+      "小弟弟"
+    ],
+    "sentence": "弟弟把小球滚到我的脚边。",
+    "question": "你想和弟弟怎样合作？",
+    "shapeHint": "“弟”最上面有两笔，中间弯弯折折，下面伸出一撇。",
+    "category": "compound",
+    "confusables": [
+      "ge"
+    ],
+    "level": 3
+  },
+  {
+    "id": "mei",
+    "char": "妹",
+    "pinyin": "mèi",
+    "word": "妹妹",
+    "meaning": "家里比你小的女孩子，你叫她妹妹。",
+    "parentTip": "和妹妹共用画纸轮流添画，结束后把蜡笔放回盒子。",
+    "emoji": "👶",
+    "theme": "family",
+    "words": [
+      "妹妹",
+      "姐妹",
+      "小妹妹"
+    ],
+    "sentence": "妹妹把一朵梅花画成了红色。",
+    "question": "你想和妹妹画什么？",
+    "shapeHint": "“妹”左边是“女”，右边是“未”，看看长短不同的横线。",
+    "radicals": {
+      "parts": [
+        "女",
+        "未"
+      ],
+      "distractor": "日",
+      "hint": "找到“女”和“未”，拼出了“妹”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "ma-parent",
+      "nai",
+      "jie"
+    ],
+    "level": 2
+  },
+  {
+    "id": "zi-child",
+    "char": "子",
+    "pinyin": "zǐ",
+    "word": "孩子",
+    "meaning": "小朋友也是孩子。你是家里的孩子。",
+    "parentTip": "让孩子自己选一本图画书，读完把书放回原处。",
+    "emoji": "🧒",
+    "theme": "family",
+    "words": [
+      "孩子",
+      "子女",
+      "帽子"
+    ],
+    "sentence": "孩子们在图书角安静地看书。",
+    "question": "你觉得孩子还能做什么？",
+    "shapeHint": "“子”中间有弯钩，一条横线从两边伸出来。",
+    "category": "pictograph",
+    "confusables": [
+      "hai-child",
+      "mei"
+    ],
+    "level": 1
+  },
+  {
+    "id": "nv",
+    "char": "女",
+    "pinyin": "nǚ",
+    "word": "女孩",
+    "meaning": "女孩是女孩子。女孩也是爸爸妈妈的女儿。",
+    "parentTip": "和孩子看人物图片，平等说出每个人的衣服和动作。",
+    "emoji": "👧",
+    "theme": "family",
+    "words": [
+      "女孩",
+      "女儿",
+      "女王"
+    ],
+    "sentence": "那个女孩正在给花儿浇水。",
+    "question": "你想给女孩画什么帽子？",
+    "shapeHint": "“女”有一条长横，斜斜的笔画在中间交叉。",
+    "category": "pictograph",
+    "confusables": [
+      "ma-parent",
+      "nai",
+      "jie"
+    ],
+    "level": 1
+  },
+  {
+    "id": "yi",
+    "char": "一",
+    "pinyin": "yī",
+    "word": "数字一",
+    "meaning": "数一数，有一个苹果。",
+    "parentTip": "请孩子找一个物品放在桌上，再说“一只”或“一个”。",
+    "emoji": "1️⃣",
+    "theme": "numbers",
+    "words": [
+      "一只",
+      "一起",
+      "一边"
+    ],
+    "sentence": "我们一起数一只小鸟和两朵花。",
+    "question": "你想选哪一个玩具？",
+    "shapeHint": "“一”一条平平的横线，从左边伸到右边。",
+    "category": "ideograph",
+    "confusables": [
+      "er-two",
+      "san"
+    ],
+    "level": 1
+  },
+  {
+    "id": "er-two",
+    "char": "二",
+    "pinyin": "èr",
+    "word": "数字二",
+    "meaning": "数一数，有两个苹果。",
+    "parentTip": "和孩子找两件相同物品并排放好，再一起数一数。",
+    "emoji": "2️⃣",
+    "theme": "numbers",
+    "words": [
+      "第二",
+      "二月",
+      "二十"
+    ],
+    "sentence": "我把第二本书放回书架。",
+    "question": "你能找出带“二”的词吗？",
+    "shapeHint": "“二”两条横线上下排着，下面一条更长。",
+    "category": "ideograph",
+    "confusables": [
+      "yi",
+      "san",
+      "wu"
+    ],
+    "level": 1
+  },
+  {
+    "id": "san",
+    "char": "三",
+    "pinyin": "sān",
+    "word": "数字三",
+    "meaning": "数一数，有三个苹果。",
+    "parentTip": "用三个软积木排队，数清楚后再把它们收回盒子。",
+    "emoji": "3️⃣",
+    "theme": "numbers",
+    "words": [
+      "三个",
+      "三角形",
+      "三人"
+    ],
+    "sentence": "桌上有三个红苹果和一个绿苹果。",
+    "question": "你想把三个什么排成一列？",
+    "shapeHint": "“三”三条横线上下排着，最下面一条最长。",
+    "category": "ideograph",
+    "confusables": [
+      "yi",
+      "er-two",
+      "wu"
+    ],
+    "level": 1
+  },
+  {
+    "id": "si",
+    "char": "四",
+    "pinyin": "sì",
+    "word": "数字四",
+    "meaning": "数一数，有四个苹果。",
+    "parentTip": "和孩子找四个安全物品，按颜色或大小排成一组。",
+    "emoji": "4️⃣",
+    "theme": "numbers",
+    "words": [
+      "四个",
+      "四季",
+      "四边形"
+    ],
+    "sentence": "四个小朋友围坐在地垫旁边。",
+    "question": "你能说出四季的名字吗？",
+    "shapeHint": "“四”外面有方框，里面有两笔，和“口”比一比。",
+    "category": "ideograph",
+    "confusables": [
+      "tian-field"
+    ],
+    "level": 1
+  },
+  {
+    "id": "wu",
+    "char": "五",
+    "pinyin": "wǔ",
+    "word": "数字五",
+    "meaning": "数一数，有五个苹果。",
+    "parentTip": "用五个大积木搭小塔，数数后由孩子自己拆开收好。",
+    "emoji": "5️⃣",
+    "theme": "numbers",
+    "words": [
+      "五个",
+      "五彩",
+      "五月"
+    ],
+    "sentence": "我数出五个彩色的气球。",
+    "question": "你想用五个什么来搭房子？",
+    "shapeHint": "“五”横线和竖线交错，找找中间折弯的那一笔。",
+    "category": "ideograph",
+    "confusables": [
+      "er-two",
+      "san"
+    ],
+    "level": 1
+  },
+  {
+    "id": "liu",
+    "char": "六",
+    "pinyin": "liù",
+    "word": "数字六",
+    "meaning": "数一数，有六个苹果。",
+    "parentTip": "在家中找六个不易碎物品，摆好后和孩子一起清点。",
+    "emoji": "6️⃣",
+    "theme": "numbers",
+    "words": [
+      "六个",
+      "六月",
+      "六边形"
+    ],
+    "sentence": "六月的阳光照在六个小花盆上。",
+    "question": "你能找出六个圆形吗？",
+    "shapeHint": "“六”上面一点一横，下面两笔向两边分开。",
+    "category": "ideograph",
+    "confusables": [
+      "da",
+      "ba-number",
+      "ru"
+    ],
+    "level": 1
+  },
+  {
+    "id": "qi-seven",
+    "char": "七",
+    "pinyin": "qī",
+    "word": "数字七",
+    "meaning": "数一数，有七个苹果。",
+    "parentTip": "给孩子七支可水洗彩笔，画完盖好笔帽并洗手。",
+    "emoji": "7️⃣",
+    "theme": "numbers",
+    "words": [
+      "七个",
+      "七彩",
+      "七月"
+    ],
+    "sentence": "我用七支彩笔画出一条彩虹。",
+    "question": "这七种颜色里，你最喜欢哪一种？",
+    "shapeHint": "“七”长横穿过弯钩，看看小钩朝哪边。",
+    "category": "ideograph",
+    "confusables": [
+      "shi-ten",
+      "mao-hair"
+    ],
+    "level": 1
+  },
+  {
+    "id": "ba-number",
+    "char": "八",
+    "pinyin": "bā",
+    "word": "数字八",
+    "meaning": "数一数，有八个苹果。",
+    "parentTip": "用八个空纸杯做分类游戏，结束后叠好放回收纳处。",
+    "emoji": "8️⃣",
+    "theme": "numbers",
+    "words": [
+      "八个",
+      "八月",
+      "八点"
+    ],
+    "sentence": "八个小纸杯排成了整齐的一圈。",
+    "question": "你想把八个纸杯摆成什么？",
+    "shapeHint": "“八”两笔分开站，像不像打开的小门？",
+    "category": "ideograph",
+    "confusables": [
+      "ren",
+      "ru",
+      "da"
+    ],
+    "level": 1
+  },
+  {
+    "id": "jiu",
+    "char": "九",
+    "pinyin": "jiǔ",
+    "word": "数字九",
+    "meaning": "数一数，有九个苹果。",
+    "parentTip": "和孩子数九块大拼图，数完一起放回拼图盒。",
+    "emoji": "9️⃣",
+    "theme": "numbers",
+    "words": [
+      "九个",
+      "九月",
+      "九朵"
+    ],
+    "sentence": "九月的风吹动了九朵小花。",
+    "question": "你能数到九吗？",
+    "shapeHint": "“九”左边是一撇，右边的一笔弯下去再钩起来。",
+    "category": "ideograph",
+    "confusables": [
+      "li-force"
+    ],
+    "level": 1
+  },
+  {
+    "id": "shi-ten",
+    "char": "十",
+    "pinyin": "shí",
+    "word": "数字十",
+    "meaning": "数一数，有十个苹果。",
+    "parentTip": "和孩子伸出十根手指慢慢数，再做握拳和张开的动作。",
+    "emoji": "🔟",
+    "theme": "numbers",
+    "words": [
+      "十个",
+      "十月",
+      "十字路口"
+    ],
+    "sentence": "十个小手指可以帮忙数数。",
+    "question": "你能用十个什么来数数？",
+    "shapeHint": "“十”一横一竖在中间相交，像一个小十字。",
+    "category": "ideograph",
+    "confusables": [
+      "tu-soil",
+      "shang",
+      "qi-seven"
+    ],
+    "level": 1
+  },
+  {
+    "id": "tian-sky",
+    "char": "天",
+    "pinyin": "tiān",
+    "word": "天空",
+    "meaning": "抬头看，天空在我们的头顶上。",
+    "parentTip": "在户外安全处观察天空，说出云的形状，不直视太阳。",
+    "emoji": "🌌",
+    "theme": "weather",
+    "words": [
+      "天空",
+      "天亮",
+      "天边"
+    ],
+    "sentence": "天边的云被夕阳染成了金色。",
+    "question": "你在天空里看到了什么？",
+    "shapeHint": "“天”“大”的上面多一横，像头顶上还有一片天。",
+    "radicals": {
+      "parts": [
+        "一",
+        "大"
+      ],
+      "distractor": "日",
+      "hint": "找到“一”和“大”，拼出了“天”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "da",
+      "ren",
+      "kai"
+    ],
+    "level": 4
+  },
+  {
+    "id": "di-earth",
+    "char": "地",
+    "pinyin": "dì",
+    "word": "地面",
+    "meaning": "低头看，地面在我们的脚下面。",
+    "parentTip": "和孩子检查地面是否平整，再在空地上玩走线游戏。",
+    "emoji": "🌍",
+    "theme": "weather",
+    "words": [
+      "地面",
+      "地方",
+      "地上"
+    ],
+    "sentence": "我把掉在地面的积木捡起来。",
+    "question": "你想在地面上画什么？",
+    "shapeHint": "“地”左边是“土”，右边是“也”，左右拼在一起。",
+    "radicals": {
+      "parts": [
+        "土",
+        "也"
+      ],
+      "distractor": "日",
+      "hint": "找到“土”和“也”，拼出了“地”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "chi-pond",
+      "ta-he",
+      "ni-mud"
+    ],
+    "level": 4
+  },
+  {
+    "id": "feng",
+    "char": "风",
+    "pinyin": "fēng",
+    "word": "风车",
+    "meaning": "风吹过来，树叶摇呀摇。",
+    "parentTip": "在开阔处让孩子观察风车转动，远离道路并收好细长玩具。",
+    "emoji": "🌬️",
+    "theme": "weather",
+    "words": [
+      "风车",
+      "风筝",
+      "风声"
+    ],
+    "sentence": "一阵风吹来，风车转得飞快。",
+    "question": "你想让风车怎样转？",
+    "shapeHint": "“风”外面像一个大外框，里面有两笔交叉。",
+    "category": "abstract",
+    "confusables": [
+      "yu-rain",
+      "piao",
+      "che"
+    ],
+    "level": 4
+  },
+  {
+    "id": "yu-rain",
+    "char": "雨",
+    "pinyin": "yǔ",
+    "word": "雨水",
+    "meaning": "雨点从天上落下来，滴答滴答。",
+    "parentTip": "下雨天牵好孩子的手，在屋檐下观察雨水不踩深水坑。",
+    "emoji": "🌧️",
+    "theme": "weather",
+    "words": [
+      "雨水",
+      "雨伞",
+      "下雨"
+    ],
+    "sentence": "雨水落在雨伞上，发出沙沙声。",
+    "question": "下雨时你想穿什么？",
+    "shapeHint": "“雨”外框里面有四个小点，像不像落下的小雨滴？",
+    "category": "pictograph",
+    "confusables": [
+      "feng",
+      "xue",
+      "lei"
+    ],
+    "level": 4
+  },
+  {
+    "id": "yun",
+    "char": "云",
+    "pinyin": "yún",
+    "word": "云朵",
+    "meaning": "抬头看，天上飘着一朵朵云。",
+    "parentTip": "和孩子看云朵编一个小故事，坐在干燥平坦的地方观察。",
+    "emoji": "☁️",
+    "theme": "weather",
+    "words": [
+      "云朵",
+      "白云",
+      "云彩"
+    ],
+    "sentence": "白云慢慢飘过蓝蓝的天空。",
+    "question": "你觉得云朵像什么？",
+    "shapeHint": "“云”上面有两条横线，下面的笔画弯了一下。",
+    "radicals": {
+      "parts": [
+        "二",
+        "厶"
+      ],
+      "distractor": "日",
+      "hint": "找到“二”和“厶”，拼出了“云”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "qu",
+      "qi-air"
+    ],
+    "level": 4
+  },
+  {
+    "id": "xue",
+    "char": "雪",
+    "pinyin": "xuě",
+    "word": "雪花",
+    "meaning": "雪花落下来，白白的、凉凉的。",
+    "parentTip": "看雪时戴好手套，只在安全区域堆雪，回家及时擦干双手。",
+    "emoji": "❄️",
+    "theme": "weather",
+    "words": [
+      "雪花",
+      "下雪",
+      "雪人"
+    ],
+    "sentence": "雪花落在帽子上，很快就融化了。",
+    "question": "你想用雪堆什么？",
+    "shapeHint": "“雪”上面是雨字头，下面几条横线排得很整齐。",
+    "category": "compound",
+    "confusables": [
+      "yu-rain",
+      "lei",
+      "tian-field"
+    ],
+    "level": 4
+  },
+  {
+    "id": "xing",
+    "char": "星",
+    "pinyin": "xīng",
+    "word": "星星",
+    "meaning": "晴朗的夜晚，星星在天上一闪一闪。",
+    "parentTip": "在光线安全的地方看星星，和孩子用手指找最亮的一颗。",
+    "emoji": "⭐",
+    "theme": "weather",
+    "words": [
+      "星星",
+      "星光",
+      "星空"
+    ],
+    "sentence": "夜空中的星星一闪一闪地发亮。",
+    "question": "你想给星星连成什么图案？",
+    "shapeHint": "“星”上面是“日”，下面是“生”，找一找中间的竖线。",
+    "radicals": {
+      "parts": [
+        "日",
+        "生"
+      ],
+      "distractor": "月",
+      "hint": "找到“日”和“生”，拼出了“星”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "zao",
+      "qing",
+      "ri"
+    ],
+    "level": 4
+  },
+  {
+    "id": "guang",
+    "char": "光",
+    "pinyin": "guāng",
+    "word": "光线",
+    "meaning": "打开灯，灯光照过来，我们就看得清了。",
+    "parentTip": "在室内观察灯光照出的影子，提醒孩子不触碰灯泡和电线。",
+    "emoji": "🔦",
+    "theme": "weather",
+    "words": [
+      "光线",
+      "阳光",
+      "灯光"
+    ],
+    "sentence": "窗边的阳光照亮了我的画。",
+    "question": "你发现光线从哪里来？",
+    "shapeHint": "“光”上面的小笔画分开，下面两笔像站稳的脚。",
+    "category": "abstract",
+    "confusables": [
+      "huo",
+      "deng"
+    ],
+    "level": 4
+  },
+  {
+    "id": "huo",
+    "char": "火",
+    "pinyin": "huǒ",
+    "word": "火苗",
+    "meaning": "火会发光，也很烫。只看图片，不碰火。",
+    "parentTip": "只看家长准备的安全图片认识火，孩子不靠近火源、不触碰开关。",
+    "emoji": "🔥",
+    "theme": "weather",
+    "words": [
+      "火苗",
+      "火花",
+      "火车"
+    ],
+    "sentence": "远处的火车慢慢驶过小桥。",
+    "question": "你觉得火苗会怎样跳动？",
+    "shapeHint": "“火”两边的小笔画围着中间，像不像跳动的火苗？",
+    "category": "pictograph",
+    "confusables": [
+      "shui",
+      "bing",
+      "quan"
+    ],
+    "level": 1
+  },
+  {
+    "id": "qi-air",
+    "char": "气",
+    "pinyin": "qì",
+    "word": "空气",
+    "meaning": "吸气，呼气。我们在呼吸看不见的空气。",
+    "parentTip": "和孩子做慢慢吸气、呼气的游戏，不套塑料袋也不憋气。",
+    "emoji": "💨",
+    "theme": "weather",
+    "words": [
+      "空气",
+      "天气",
+      "气球"
+    ],
+    "sentence": "新鲜空气让我们在公园里走得很舒服。",
+    "question": "你觉得空气在哪里？",
+    "shapeHint": "“气”上面的横线平平的，最下面的一笔弯出大钩。",
+    "category": "abstract",
+    "confusables": [
+      "yun"
+    ],
+    "level": 4
+  },
+  {
+    "id": "mi",
+    "char": "米",
+    "pinyin": "mǐ",
+    "word": "大米",
+    "meaning": "大米一粒一粒的，煮熟了就成米饭。",
+    "parentTip": "吃饭前让孩子观察几粒干米，完成后把米收好并洗手。",
+    "emoji": "🍚",
+    "theme": "food",
+    "words": [
+      "大米",
+      "米饭",
+      "米粒"
+    ],
+    "sentence": "碗里的米饭香喷喷的，我慢慢吃。",
+    "question": "你想用米粒拼什么图案？",
+    "shapeHint": "“米”横竖在中间相交，其余笔画向四周散开。",
+    "category": "pictograph",
+    "confusables": [
+      "mu",
+      "ben",
+      "lin"
+    ],
+    "level": 3
+  },
+  {
+    "id": "mian",
+    "char": "面",
+    "pinyin": "miàn",
+    "word": "面条",
+    "meaning": "面条长长的，煮熟了可以吃。",
+    "parentTip": "让孩子观察碗里的面条，提醒先吹凉并用适合的餐具进食。",
+    "emoji": "🍜",
+    "theme": "food",
+    "words": [
+      "面条",
+      "面包",
+      "面粉"
+    ],
+    "sentence": "长长的面条要用筷子慢慢夹。",
+    "question": "你喜欢什么样的面条？",
+    "shapeHint": "“面”大外框里还有小框，找找里面的短横。",
+    "category": "compound",
+    "confusables": [
+      "mu-eye",
+      "bai",
+      "mai"
+    ],
+    "level": 3
+  },
+  {
+    "id": "fan",
+    "char": "饭",
+    "pinyin": "fàn",
+    "word": "米饭",
+    "meaning": "米饭煮熟啦。吃饭前，先洗手。",
+    "parentTip": "和孩子一起摆好饭碗，提醒小口慢嚼、坐稳再吃。",
+    "emoji": "🍚",
+    "theme": "food",
+    "words": [
+      "米饭",
+      "吃饭",
+      "饭盒"
+    ],
+    "sentence": "吃饭时我坐在餐桌旁，不边走边吃。",
+    "question": "你吃饭时喜欢哪道菜？",
+    "shapeHint": "“饭”左边是食字旁，右边的“反”里藏着“又”。",
+    "radicals": {
+      "parts": [
+        "饣",
+        "反"
+      ],
+      "distractor": "日",
+      "hint": "食字旁常常和食物有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "bing-cookie",
+      "jiao-dumpling"
+    ],
+    "level": 2
+  },
+  {
+    "id": "cai",
+    "char": "菜",
+    "pinyin": "cài",
+    "word": "青菜",
+    "meaning": "青菜可以做成菜，吃饭时也要吃蔬菜。",
+    "parentTip": "和孩子清洗可生食蔬菜，家长负责刀具，孩子只观察和摆放。",
+    "emoji": "🥗",
+    "theme": "food",
+    "words": [
+      "青菜",
+      "菜园",
+      "菜叶"
+    ],
+    "sentence": "菜园里的青菜叶子绿油油的。",
+    "question": "你想给菜叶画什么颜色？",
+    "shapeHint": "“菜”上面是草字头，最下面藏着一个“木”。",
+    "radicals": {
+      "parts": [
+        "艹",
+        "采"
+      ],
+      "distractor": "日",
+      "hint": "草字头常常和植物有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "cha",
+      "cao",
+      "hua"
+    ],
+    "level": 2
+  },
+  {
+    "id": "guo",
+    "char": "果",
+    "pinyin": "guǒ",
+    "word": "水果",
+    "meaning": "苹果、香蕉和西瓜，都是水果。",
+    "parentTip": "和孩子一起清洗水果，家长切块，孩子负责摆进盘子。",
+    "emoji": "🍎",
+    "theme": "food",
+    "words": [
+      "水果",
+      "果树",
+      "果汁"
+    ],
+    "sentence": "我把水果洗干净后再慢慢品尝。",
+    "question": "你最喜欢哪种水果？",
+    "shapeHint": "“果”上面有“田”，下面像“木”，中间的竖线连着。",
+    "category": "compound",
+    "confusables": [
+      "mu",
+      "tian-field",
+      "gua"
+    ],
+    "level": 3
+  },
+  {
+    "id": "gua",
+    "char": "瓜",
+    "pinyin": "guā",
+    "word": "西瓜",
+    "meaning": "西瓜外面绿绿的，切开常常是红红的。",
+    "parentTip": "给孩子小块去籽西瓜，坐着慢慢吃，吃完擦净手和桌面。",
+    "emoji": "🍉",
+    "theme": "food",
+    "words": [
+      "西瓜",
+      "瓜皮",
+      "瓜子"
+    ],
+    "sentence": "夏天吃一块西瓜，汁水甜甜的。",
+    "question": "你想把瓜皮画成什么？",
+    "shapeHint": "“瓜”中间有竖直的笔画，两边长长的笔画向外伸。",
+    "category": "pictograph",
+    "confusables": [
+      "guo",
+      "hu-fox",
+      "gou"
+    ],
+    "level": 3
+  },
+  {
+    "id": "dou",
+    "char": "豆",
+    "pinyin": "dòu",
+    "word": "豆子",
+    "meaning": "豆子一颗一颗的，煮熟了可以吃。",
+    "parentTip": "用大颗豆子做分类观察，始终由家长看护，避免幼儿放入口鼻。",
+    "emoji": "🫘",
+    "theme": "food",
+    "words": [
+      "豆子",
+      "豆腐",
+      "豆浆"
+    ],
+    "sentence": "透明瓶里的豆子大小不一样。",
+    "question": "你想用豆子排出什么图案？",
+    "shapeHint": "“豆”上面一横，中间一个“口”，下面还有两笔和长横。",
+    "category": "pictograph",
+    "confusables": [
+      "duan",
+      "he-box"
+    ],
+    "level": 3
+  },
+  {
+    "id": "dan",
+    "char": "蛋",
+    "pinyin": "dàn",
+    "word": "鸡蛋",
+    "meaning": "这是鸡蛋，剥开熟鸡蛋能看到蛋白和蛋黄。",
+    "parentTip": "让孩子观察煮熟鸡蛋的颜色，家长负责剥壳并确认不烫再吃。",
+    "emoji": "🥚",
+    "theme": "food",
+    "words": [
+      "鸡蛋",
+      "蛋壳",
+      "蛋黄"
+    ],
+    "sentence": "早餐的鸡蛋切开后露出金黄的蛋黄。",
+    "question": "你想把蛋壳画成什么？",
+    "shapeHint": "“蛋”上面笔画展开，下面藏着一个“虫”。",
+    "category": "compound",
+    "confusables": [
+      "chong",
+      "niao"
+    ],
+    "level": 3
+  },
+  {
+    "id": "rou",
+    "char": "肉",
+    "pinyin": "ròu",
+    "word": "牛肉",
+    "meaning": "饭桌上有鸡肉、鱼肉，还有牛肉。",
+    "parentTip": "给孩子提供切小并煮熟的肉，提醒坐稳、小口咀嚼再吞咽。",
+    "emoji": "🍖",
+    "theme": "food",
+    "words": [
+      "牛肉",
+      "肉片",
+      "肉丸"
+    ],
+    "sentence": "晚饭的肉丸软软的，很容易咬。",
+    "question": "你喜欢哪种肉的做法？",
+    "shapeHint": "“肉”外面的框没有底，里面有两个像“人”的形状。",
+    "category": "compound",
+    "confusables": [
+      "ren"
+    ],
+    "level": 3
+  },
+  {
+    "id": "cha",
+    "char": "茶",
+    "pinyin": "chá",
+    "word": "茶水",
+    "meaning": "茶叶放进水里，可以泡成茶水。",
+    "parentTip": "和家长看看茶杯、闻闻干茶叶，再说说它们的颜色和气味。",
+    "emoji": "🍵",
+    "theme": "food",
+    "words": [
+      "茶水",
+      "茶杯",
+      "茶叶"
+    ],
+    "sentence": "茶杯里的茶水放凉后才适合端起。",
+    "question": "你闻到茶叶是什么味道？",
+    "shapeHint": "“茶”上面有草字头，中间两笔分开，下面有竖钩。",
+    "category": "compound",
+    "confusables": [
+      "cai",
+      "cao",
+      "hua"
+    ],
+    "level": 3
+  },
+  {
+    "id": "men",
+    "char": "门",
+    "pinyin": "mén",
+    "word": "大门",
+    "meaning": "打开门，可以进屋。关门时，小心手。",
+    "parentTip": "和孩子练习在门口停下等候，开门前先确认有大人在身边。",
+    "emoji": "🚪",
+    "theme": "home",
+    "words": [
+      "大门",
+      "门口",
+      "开门"
+    ],
+    "sentence": "回家前，我先在门口等家长。",
+    "question": "你想给大门画什么颜色？",
+    "shapeHint": "“门”左上有一点，长长的外框像不像一扇门？",
+    "category": "pictograph",
+    "confusables": [
+      "yue",
+      "peng",
+      "wen"
+    ],
+    "level": 1
+  },
+  {
+    "id": "chuang",
+    "char": "窗",
+    "pinyin": "chuāng",
+    "word": "窗户",
+    "meaning": "透过窗户，我们能看见外面。",
+    "parentTip": "由家长开合安全窗，孩子站在室内观察窗外，不攀爬窗台。",
+    "emoji": "🪟",
+    "theme": "home",
+    "words": [
+      "窗户",
+      "窗台",
+      "窗帘"
+    ],
+    "sentence": "打开窗户后，清凉的风吹进房间。",
+    "question": "从窗户看出去有什么？",
+    "shapeHint": "“窗”上面有宝盖和分开的两笔，下面的小框里有笔画。",
+    "category": "compound",
+    "confusables": [
+      "jia",
+      "fang"
+    ],
+    "level": 3
+  },
+  {
+    "id": "fang",
+    "char": "房",
+    "pinyin": "fáng",
+    "word": "房间",
+    "meaning": "房子里有房间，我们可以住在里面。",
+    "parentTip": "和孩子一起给房间里三样物品找固定位置，收好后再离开。",
+    "emoji": "🏠",
+    "theme": "home",
+    "words": [
+      "房间",
+      "房子",
+      "书房"
+    ],
+    "sentence": "我的房间里有一张小桌子。",
+    "question": "你想怎样布置房间？",
+    "shapeHint": "“房”外面的“户”像个屋檐，下面藏着一个“方”。",
+    "radicals": {
+      "parts": [
+        "户",
+        "方"
+      ],
+      "distractor": "日",
+      "hint": "找到“户”和“方”，拼出了“房”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "chuang",
+      "jia",
+      "men"
+    ],
+    "level": 2
+  },
+  {
+    "id": "chuang-bed",
+    "char": "床",
+    "pinyin": "chuáng",
+    "word": "小床",
+    "meaning": "困了，躺到床上睡一觉。",
+    "parentTip": "睡前和孩子一起整理床单，把玩具放到床边收纳篮。",
+    "emoji": "🛏️",
+    "theme": "home",
+    "words": [
+      "小床",
+      "床单",
+      "床边"
+    ],
+    "sentence": "睡前我把玩偶放在床边的小篮子里。",
+    "question": "你喜欢什么样的床单？",
+    "shapeHint": "“床”外面有“广”，里面藏着一个“木”。",
+    "radicals": {
+      "parts": [
+        "广",
+        "木"
+      ],
+      "distractor": "日",
+      "hint": "找到“广”和“木”，拼出了“床”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "mu",
+      "zhuo",
+      "dian-shop"
+    ],
+    "level": 2
+  },
+  {
+    "id": "deng",
+    "char": "灯",
+    "pinyin": "dēng",
+    "word": "灯光",
+    "meaning": "打开灯，屋子里就亮了。",
+    "parentTip": "由家长开关台灯，孩子观察亮暗变化，不触摸插头和电线。",
+    "emoji": "💡",
+    "theme": "home",
+    "words": [
+      "灯光",
+      "台灯",
+      "灯笼"
+    ],
+    "sentence": "台灯发出柔和的灯光，照着绘本。",
+    "question": "你想把灯笼画成什么颜色？",
+    "shapeHint": "“灯”左边是“火”，右边是“丁”，找找右下的小钩。",
+    "radicals": {
+      "parts": [
+        "火",
+        "丁"
+      ],
+      "distractor": "日",
+      "hint": "找到“火”和“丁”，拼出了“灯”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "huo",
+      "guang"
+    ],
+    "level": 2
+  },
+  {
+    "id": "zhuo",
+    "char": "桌",
+    "pinyin": "zhuō",
+    "word": "桌子",
+    "meaning": "桌子上可以放书，也可以摆饭碗。",
+    "parentTip": "和孩子把桌面分成学习区和收纳区，使用后把物品放回原位。",
+    "emoji": "🍽️",
+    "theme": "home",
+    "words": [
+      "桌子",
+      "桌面",
+      "书桌"
+    ],
+    "sentence": "我把彩笔整齐地放在桌面上。",
+    "question": "你想在桌子上摆什么？",
+    "shapeHint": "“桌”最下面有“木”，上面还藏着一个“日”。",
+    "category": "compound",
+    "confusables": [
+      "chuang-bed",
+      "mu",
+      "zao"
+    ],
+    "level": 3
+  },
+  {
+    "id": "yi-chair",
+    "char": "椅",
+    "pinyin": "yǐ",
+    "word": "椅子",
+    "meaning": "椅子是用来坐的。坐好，小脚放下来。",
+    "parentTip": "检查椅子放稳后再让孩子坐下，起身时扶好椅背。",
+    "emoji": "🪑",
+    "theme": "home",
+    "words": [
+      "椅子",
+      "椅背",
+      "座椅"
+    ],
+    "sentence": "我坐在椅子上听妈妈讲故事。",
+    "question": "你想给椅子加什么装饰？",
+    "shapeHint": "“椅”左边有“木”，右边上面是“大”，下面有个“口”。",
+    "radicals": {
+      "parts": [
+        "木",
+        "奇"
+      ],
+      "distractor": "日",
+      "hint": "木字旁常常和树木有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "shu-tree",
+      "qiao"
+    ],
+    "level": 2
+  },
+  {
+    "id": "shu",
+    "char": "书",
+    "pinyin": "shū",
+    "word": "书本",
+    "meaning": "打开书，里面有图画，也有字。",
+    "parentTip": "让孩子选一本书读完，再练习把书本封面朝外放回架上。",
+    "emoji": "📖",
+    "theme": "home",
+    "words": [
+      "书本",
+      "书包",
+      "书架"
+    ],
+    "sentence": "我把喜欢的书本放回书架。",
+    "question": "你想从书本里发现什么？",
+    "shapeHint": "“书”横折的笔画交在一起，右上方还有一点。",
+    "category": "compound",
+    "confusables": [
+      "ben",
+      "bi-pencil",
+      "zhi"
+    ],
+    "level": 3
+  },
+  {
+    "id": "che",
+    "char": "车",
+    "pinyin": "chē",
+    "word": "汽车",
+    "meaning": "汽车有轮子，可以带我们去远处。",
+    "parentTip": "过马路时牵紧孩子，观察汽车停稳后再在成人带领下通过。",
+    "emoji": "🚗",
+    "theme": "home",
+    "words": [
+      "汽车",
+      "车轮",
+      "车站"
+    ],
+    "sentence": "汽车停稳后，我们从后门下车。",
+    "question": "你最喜欢什么样的车？",
+    "shapeHint": "“车”长竖穿过横线，找找中间折弯的那一笔。",
+    "category": "pictograph",
+    "confusables": [
+      "qing-light",
+      "piao",
+      "feng"
+    ],
+    "level": 1
+  },
+  {
+    "id": "chuan",
+    "char": "船",
+    "pinyin": "chuán",
+    "word": "小船",
+    "meaning": "小船在水上走，轻轻摇呀摇。",
+    "parentTip": "只在正规区域看船或乘船，穿好救生衣并听从工作人员安排。",
+    "emoji": "🛶",
+    "theme": "home",
+    "words": [
+      "小船",
+      "船头",
+      "船票"
+    ],
+    "sentence": "小船在湖面上慢慢划过。",
+    "question": "你想坐小船去哪里？",
+    "shapeHint": "“船”左边是“舟”，右下藏着一个小“口”。",
+    "category": "compound",
+    "confusables": [
+      "qiao"
+    ],
+    "level": 3
+  },
+  {
+    "id": "zou",
+    "char": "走",
+    "pinyin": "zǒu",
+    "word": "走路",
+    "meaning": "一步，再一步，小脚慢慢往前走。",
+    "parentTip": "在平坦空地和孩子练习慢走、停下、转身，避开车辆和台阶。",
+    "emoji": "🚶",
+    "theme": "actions",
+    "words": [
+      "走路",
+      "走开",
+      "走廊"
+    ],
+    "sentence": "我们手拉手走路，不在楼梯上奔跑。",
+    "question": "你想走到哪里去？",
+    "shapeHint": "“走”上面藏着“土”，下面长长的笔画向右伸。",
+    "category": "compound",
+    "confusables": [
+      "zu",
+      "jiao",
+      "lu-road"
+    ],
+    "level": 4
+  },
+  {
+    "id": "pao",
+    "char": "跑",
+    "pinyin": "pǎo",
+    "word": "跑步",
+    "meaning": "小脚快快动起来，跑得比走路快。",
+    "parentTip": "先热身再在空旷平地慢跑，家长陪同并及时休息喝水。",
+    "emoji": "🏃",
+    "theme": "actions",
+    "words": [
+      "跑步",
+      "奔跑",
+      "跑道"
+    ],
+    "sentence": "我在操场跑道上慢慢跑步。",
+    "question": "你跑步时身体有什么感觉？",
+    "shapeHint": "“跑”左边是足字旁，右边像“包”，找找弯弯的钩。",
+    "radicals": {
+      "parts": [
+        "⻊",
+        "包"
+      ],
+      "distractor": "日",
+      "hint": "足字旁常常和脚的动作有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "tiao",
+      "ti",
+      "bao"
+    ],
+    "level": 2
+  },
+  {
+    "id": "tiao",
+    "char": "跳",
+    "pinyin": "tiào",
+    "word": "跳高",
+    "meaning": "弯弯腿，轻轻跳起来，再落到地上。",
+    "parentTip": "在无障碍地面练习小跳，保持间距，不从高处往下跳。",
+    "emoji": "🤸",
+    "theme": "actions",
+    "words": [
+      "跳高",
+      "跳绳",
+      "跳舞"
+    ],
+    "sentence": "我双脚一起跳过地上的小线。",
+    "question": "你想用什么动作跳？",
+    "shapeHint": "“跳”左边和“跑”一样，右边的笔画向两边分开。",
+    "radicals": {
+      "parts": [
+        "⻊",
+        "兆"
+      ],
+      "distractor": "日",
+      "hint": "足字旁常常和脚的动作有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "pao",
+      "ti",
+      "tao-peach"
+    ],
+    "level": 2
+  },
+  {
+    "id": "zuo",
+    "char": "坐",
+    "pinyin": "zuò",
+    "word": "坐下",
+    "meaning": "坐到椅子上，小脚放在地上。",
+    "parentTip": "给孩子放好防滑坐垫，练习听指令坐下和起身。",
+    "emoji": "🪑",
+    "theme": "actions",
+    "words": [
+      "坐下",
+      "坐垫",
+      "坐车"
+    ],
+    "sentence": "听到音乐停下，我就坐下休息。",
+    "question": "你喜欢坐在哪里？",
+    "shapeHint": "“坐”两个“人”并排，中间一竖穿过下面的横线。",
+    "radicals": {
+      "parts": [
+        "从",
+        "土"
+      ],
+      "distractor": "日",
+      "hint": "两个人坐在土地上。"
+    },
+    "category": "compound",
+    "confusables": [
+      "tu-soil",
+      "li",
+      "zuo-make"
+    ],
+    "level": 2
+  },
+  {
+    "id": "li",
+    "char": "立",
+    "pinyin": "lì",
+    "word": "站立",
+    "meaning": "双脚踩地，身体站直，就是站立。",
+    "parentTip": "和孩子练习双脚分开站立十秒，保持周围没有绊脚物。",
+    "emoji": "🧍",
+    "theme": "actions",
+    "words": [
+      "立正",
+      "站立",
+      "立体"
+    ],
+    "sentence": "我站立在队伍里，等老师发指令。",
+    "question": "你能怎样站立得稳？",
+    "shapeHint": "“立”上面一点一横，下面的长横像平平的地面。",
+    "category": "compound",
+    "confusables": [
+      "zuo"
+    ],
+    "level": 4
+  },
+  {
+    "id": "kan",
+    "char": "看",
+    "pinyin": "kàn",
+    "word": "看见",
+    "meaning": "睁开眼睛，看看眼前有什么。",
+    "parentTip": "带孩子观看绘本或窗外景物，请他先观察再说出发现。",
+    "emoji": "👀",
+    "theme": "actions",
+    "words": [
+      "看见",
+      "看书",
+      "观看"
+    ],
+    "sentence": "我看见窗外飞过一只小鸟。",
+    "question": "你看见了什么颜色？",
+    "shapeHint": "“看”上面的笔画像手，下面藏着表示眼睛的“目”。",
+    "category": "compound",
+    "confusables": [
+      "shou",
+      "mao-hair",
+      "mu-eye"
+    ],
+    "level": 3
+  },
+  {
+    "id": "ting",
+    "char": "听",
+    "pinyin": "tīng",
+    "word": "听见",
+    "meaning": "安静一下，用耳朵听听声音。",
+    "parentTip": "和孩子安静听三十秒环境声，结束后说出听见的两种声音。",
+    "emoji": "👂",
+    "theme": "actions",
+    "words": [
+      "听见",
+      "听话",
+      "听歌"
+    ],
+    "sentence": "我听见雨水落在屋檐上的声音。",
+    "question": "你听见了什么声音？",
+    "shapeHint": "“听”左边是“口”，右边是“斤”，没有耳字旁哦。",
+    "radicals": {
+      "parts": [
+        "口",
+        "斤"
+      ],
+      "distractor": "日",
+      "hint": "口字旁常常和嘴巴的动作有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "er",
+      "chi",
+      "chang"
+    ],
+    "level": 2
+  },
+  {
+    "id": "shuo",
+    "char": "说",
+    "pinyin": "shuō",
+    "word": "说话",
+    "meaning": "张开嘴，说一句：你好！",
+    "parentTip": "和孩子轮流说一天里的一件事，听完先复述再回应。",
+    "emoji": "🗣️",
+    "theme": "actions",
+    "words": [
+      "说话",
+      "说明",
+      "说笑"
+    ],
+    "sentence": "请你慢慢说话，让大家都听清楚。",
+    "question": "你想说说今天的什么事？",
+    "shapeHint": "“说”左边是言字旁，右边中间有个“口”。",
+    "radicals": {
+      "parts": [
+        "讠",
+        "兑"
+      ],
+      "distractor": "日",
+      "hint": "找到“讠”和“兑”，拼出了“说”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "du-read",
+      "shu"
+    ],
+    "level": 2
+  },
+  {
+    "id": "chi",
+    "char": "吃",
+    "pinyin": "chī",
+    "word": "吃饭",
+    "meaning": "食物放进嘴里，慢慢嚼，再咽下去。",
+    "parentTip": "吃饭时一起说说菜的味道，轮流介绍自己喜欢吃的一种食物。",
+    "emoji": "🍴",
+    "theme": "actions",
+    "words": [
+      "吃饭",
+      "好吃",
+      "吃水果"
+    ],
+    "sentence": "吃饭前我先洗手，坐好再吃。",
+    "question": "你吃饭时想先吃哪道菜？",
+    "shapeHint": "“吃”左边是“口”，右边最下面的笔画弯出一个钩。",
+    "radicals": {
+      "parts": [
+        "口",
+        "乞"
+      ],
+      "distractor": "日",
+      "hint": "口字旁常常和嘴巴的动作有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "ting",
+      "chang",
+      "he"
+    ],
+    "level": 2
+  },
+  {
+    "id": "he",
+    "char": "喝",
+    "pinyin": "hē",
+    "word": "喝水",
+    "meaning": "拿起杯子，小口小口喝水。",
+    "parentTip": "外出带孩子的水杯，提醒小口喝温开水或凉白开，不喝陌生饮料。",
+    "emoji": "🥤",
+    "theme": "actions",
+    "words": [
+      "喝水",
+      "喝茶",
+      "喝汤"
+    ],
+    "sentence": "天气热时要记得及时喝水。",
+    "question": "你想用什么杯子喝水？",
+    "shapeHint": "“喝”左边和“吃”一样有“口”，右上方藏着一个“日”。",
+    "radicals": {
+      "parts": [
+        "口",
+        "曷"
+      ],
+      "distractor": "日",
+      "hint": "口字旁常常和嘴巴的动作有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "ting",
+      "chi",
+      "chang"
+    ],
+    "level": 2
+  },
+  {
+    "id": "da",
+    "char": "大",
+    "pinyin": "dà",
+    "word": "大球",
+    "meaning": "两只球比一比，这只大，那只小。",
+    "parentTip": "和孩子找大树和小树比较高矮，只在安全距离观察，不攀爬树木。",
+    "emoji": "🐘",
+    "theme": "opposites",
+    "words": [
+      "大球",
+      "大人",
+      "大树"
+    ],
+    "sentence": "这棵大树的树荫可以遮住小椅子。",
+    "question": "你觉得什么东西很大？",
+    "shapeHint": "“大”像一个“人”张开双臂，比“人”多一横。",
+    "category": "pictograph",
+    "confusables": [
+      "ren",
+      "ba-number",
+      "ru"
+    ],
+    "level": 1
+  },
+  {
+    "id": "xiao",
+    "char": "小",
+    "pinyin": "xiǎo",
+    "word": "小球",
+    "meaning": "两只球比一比，这只小，那只大。",
+    "parentTip": "和孩子用软小球玩滚动游戏，避免朝人或玻璃方向投掷。",
+    "emoji": "🐜",
+    "theme": "opposites",
+    "words": [
+      "小球",
+      "小手",
+      "小路"
+    ],
+    "sentence": "小球滚到地毯边，我把它捡回来。",
+    "question": "你发现了什么小东西？",
+    "shapeHint": "“小”中间是一条竖钩，左右各有一个小笔画。",
+    "category": "ideograph",
+    "confusables": [
+      "xin",
+      "da",
+      "huo"
+    ],
+    "level": 1
+  },
+  {
+    "id": "shang",
+    "char": "上",
+    "pinyin": "shàng",
+    "word": "上面",
+    "meaning": "小球在桌子的上面。",
+    "parentTip": "用积木演示上面和下面，结束后把积木放回盒中。",
+    "emoji": "🔼",
+    "theme": "opposites",
+    "words": [
+      "上面",
+      "上车",
+      "上学"
+    ],
+    "sentence": "我把彩纸放在桌子上面。",
+    "question": "你想把玩具放在什么东西上面？",
+    "shapeHint": "“上”一条短横在长横上面，看看竖线怎样连着它们。",
+    "category": "ideograph",
+    "confusables": [
+      "tu-soil",
+      "shi-ten",
+      "xia"
+    ],
+    "level": 1
+  },
+  {
+    "id": "xia",
+    "char": "下",
+    "pinyin": "xià",
+    "word": "下面",
+    "meaning": "小球在桌子的下面。",
+    "parentTip": "和孩子看桌子下面是否有物品，弯腰时慢慢来，避免碰到头。",
+    "emoji": "🔽",
+    "theme": "opposites",
+    "words": [
+      "下面",
+      "下雨",
+      "下楼"
+    ],
+    "sentence": "小猫躲在桌子下面睡觉。",
+    "question": "你在下面发现了什么？",
+    "shapeHint": "“下”长横在上面，一竖和一点在它下面。",
+    "category": "ideograph",
+    "confusables": [
+      "shang",
+      "shi-ten",
+      "xia-shrimp"
+    ],
+    "level": 1
+  },
+  {
+    "id": "zuo-left",
+    "char": "左",
+    "pinyin": "zuǒ",
+    "word": "左边",
+    "meaning": "两边比一比，亮起来的是左边。",
+    "parentTip": "在桌上摆两个软玩具，让孩子指出左边的一个并收好玩具。",
+    "emoji": "◀️",
+    "theme": "opposites",
+    "words": [
+      "左边",
+      "左手",
+      "向左"
+    ],
+    "sentence": "红色的杯子在蓝色杯子的左边。",
+    "question": "你的左手在哪里？",
+    "shapeHint": "“左”下面有个“工”，和下面有“口”的“右”不同。",
+    "category": "abstract",
+    "confusables": [
+      "you",
+      "shi"
+    ],
+    "level": 4
+  },
+  {
+    "id": "you",
+    "char": "右",
+    "pinyin": "yòu",
+    "word": "右边",
+    "meaning": "两边比一比，亮起来的是右边。",
+    "parentTip": "让孩子举起右手挥一挥，再和家长面对面互相指出右边。",
+    "emoji": "▶️",
+    "theme": "opposites",
+    "words": [
+      "右边",
+      "右手",
+      "向右"
+    ],
+    "sentence": "小熊坐在我的右边听故事。",
+    "question": "你的右手能做什么？",
+    "shapeHint": "“右”下面有个“口”，和下面有“工”的“左”不同。",
+    "category": "abstract",
+    "confusables": [
+      "shi",
+      "ying",
+      "zuo-left"
+    ],
+    "level": 4
+  },
+  {
+    "id": "duo",
+    "char": "多",
+    "pinyin": "duō",
+    "word": "苹果多",
+    "meaning": "两盘苹果比一比，五个比两个多。",
+    "parentTip": "和孩子把积木按颜色分组，比较哪一组更多，完成后一起收纳。",
+    "emoji": "🔢",
+    "theme": "opposites",
+    "words": [
+      "很多",
+      "多彩",
+      "多云"
+    ],
+    "sentence": "篮子里有很多颜色不同的积木。",
+    "question": "你看到哪里东西最多？",
+    "shapeHint": "“多”两个“夕”上下排着，看看它们是不是一样。",
+    "category": "abstract",
+    "confusables": [
+      "shao"
+    ],
+    "level": 4
+  },
+  {
+    "id": "shao",
+    "char": "少",
+    "pinyin": "shǎo",
+    "word": "苹果少",
+    "meaning": "两盘苹果比一比，两个比五个少。",
+    "parentTip": "用大颗积木比较多和少，避免使用食物做抛撒游戏。",
+    "emoji": "🤏",
+    "theme": "opposites",
+    "words": [
+      "少一点",
+      "多少",
+      "少量"
+    ],
+    "sentence": "我的盘子里饼干少，你的盘子里多。",
+    "question": "你觉得还剩多少？",
+    "shapeHint": "“少”和“小”比一比，下面多了一条长撇。",
+    "category": "abstract",
+    "confusables": [
+      "xiao",
+      "shui",
+      "duo"
+    ],
+    "level": 4
+  },
+  {
+    "id": "gao",
+    "char": "高",
+    "pinyin": "gāo",
+    "word": "高高的",
+    "meaning": "两座积木塔比一比，这座高，那座低。",
+    "parentTip": "和孩子看高楼时站在安全处，不攀爬栏杆，比较高低即可。",
+    "emoji": "🗻",
+    "theme": "opposites",
+    "words": [
+      "高高的",
+      "高处",
+      "高兴"
+    ],
+    "sentence": "高高的风筝飞在蓝色天空里。",
+    "question": "你见过什么很高？",
+    "shapeHint": "“高”上面和下面各藏着一个“口”，像楼房里的小窗。",
+    "category": "abstract",
+    "confusables": [
+      "di-low",
+      "chang-long",
+      "duan"
+    ],
+    "level": 4
+  },
+  {
+    "id": "di-low",
+    "char": "低",
+    "pinyin": "dī",
+    "word": "低低的",
+    "meaning": "两座积木塔比一比，这座低，那座高。",
+    "parentTip": "练习低头找地上的软积木，提醒孩子慢慢弯腰并避开尖锐物。",
+    "emoji": "🕳️",
+    "theme": "opposites",
+    "words": [
+      "低头",
+      "低处",
+      "高低"
+    ],
+    "sentence": "我低头捡起地上的彩色纸片。",
+    "question": "什么东西在低处？",
+    "shapeHint": "“低”左边是单人旁，找找右下角的小点。",
+    "radicals": {
+      "parts": [
+        "亻",
+        "氐"
+      ],
+      "distractor": "日",
+      "hint": "单人旁像一个站着的人。"
+    },
+    "category": "compound",
+    "confusables": [
+      "gao",
+      "chang-long",
+      "duan"
+    ],
+    "level": 4
+  },
+  {
+    "id": "shu-tree",
+    "char": "树",
+    "pinyin": "shù",
+    "word": "大树",
+    "meaning": "大树有粗粗的树干，树枝向上伸展。",
+    "parentTip": "和孩子在安全距离观察一棵树，让他指一指树干、树枝和树叶。",
+    "emoji": "🌳",
+    "theme": "park",
+    "words": [
+      "大树",
+      "树叶",
+      "树枝"
+    ],
+    "sentence": "院子里的大树给我们遮太阳。",
+    "question": "你见过什么样的大树？",
+    "shapeHint": "“树”左边有“木”，中间有“又”，右边还有“寸”。",
+    "radicals": {
+      "parts": [
+        "木",
+        "对"
+      ],
+      "distractor": "日",
+      "hint": "木字旁站在左边，右边是“对”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "yi-chair",
+      "qiao",
+      "xiao-school"
+    ],
+    "level": 2
+  },
+  {
+    "id": "lin",
+    "char": "林",
+    "pinyin": "lín",
+    "word": "树林",
+    "meaning": "一棵树，两棵树。许多树长在一起，是一片树林。",
+    "parentTip": "看一张树林照片，请孩子数出三棵树并说一说它们哪里不同。",
+    "emoji": "🌲",
+    "theme": "park",
+    "words": [
+      "树林",
+      "林子"
+    ],
+    "sentence": "小鸟在树林里唱歌。",
+    "question": "你想在树林里找什么？",
+    "shapeHint": "“林”两个“木”并排站，像不像两棵小树？",
+    "radicals": {
+      "parts": [
+        "木",
+        "木"
+      ],
+      "distractor": "日",
+      "hint": "两个“木”并排，变成一片树林。"
+    },
+    "category": "compound",
+    "confusables": [
+      "mu",
+      "ben",
+      "mi"
+    ],
+    "level": 2
+  },
+  {
+    "id": "sen",
+    "char": "森",
+    "pinyin": "sēn",
+    "word": "森林",
+    "meaning": "森林里有好多树。小鸟和小动物住在这里。",
+    "parentTip": "用积木搭一片小森林，让孩子放入树和小动物，再讲一个小故事。",
+    "emoji": "🌲",
+    "theme": "park",
+    "words": [
+      "森林",
+      "森林公园"
+    ],
+    "sentence": "森林里住着许多小动物。",
+    "question": "你想给森林添上什么？",
+    "shapeHint": "“森”上面一个“木”，下面两个“木”，一共有三个。",
+    "radicals": {
+      "parts": [
+        "木",
+        "林"
+      ],
+      "distractor": "日",
+      "hint": "上面一个“木”，下面一片“林”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "lin",
+      "mu"
+    ],
+    "level": 2
+  },
+  {
+    "id": "ye-leaf",
+    "char": "叶",
+    "pinyin": "yè",
+    "word": "叶子",
+    "meaning": "叶子长在树枝上，有不同的形状和颜色。",
+    "parentTip": "捡一片干净落叶观察形状和颜色，活动后把它放回树下并洗手。",
+    "emoji": "🍃",
+    "theme": "park",
+    "words": [
+      "叶子",
+      "树叶"
+    ],
+    "sentence": "秋天的叶子变成了金黄色。",
+    "question": "你喜欢什么颜色的叶子？",
+    "shapeHint": "“叶”左边是“口”，右边是“十”，两边一眼就能分开。",
+    "radicals": {
+      "parts": [
+        "口",
+        "十"
+      ],
+      "distractor": "日",
+      "hint": "左边一个“口”，右边一个“十”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "shi-ten",
+      "kou",
+      "die"
+    ],
+    "level": 2
+  },
+  {
+    "id": "gen",
+    "char": "根",
+    "pinyin": "gēn",
+    "word": "树根",
+    "meaning": "大树的根伸进泥土里，吸水，还帮大树站稳。",
+    "parentTip": "观察盆栽露出的根，不拉扯植物，请孩子用手指比出根的方向。",
+    "emoji": "🌱",
+    "theme": "park",
+    "words": [
+      "树根",
+      "根部"
+    ],
+    "sentence": "树根牢牢抓住泥土。",
+    "question": "你猜树根藏在哪里？",
+    "shapeHint": "“根”左边是“木”，右边下方有伸开的笔画。",
+    "radicals": {
+      "parts": [
+        "木",
+        "艮"
+      ],
+      "distractor": "日",
+      "hint": "木字旁常常和树木有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "yan",
+      "mu-eye"
+    ],
+    "level": 2
+  },
+  {
+    "id": "zhi-branch",
+    "char": "枝",
+    "pinyin": "zhī",
+    "word": "树枝",
+    "meaning": "树枝从树干伸出去，上面可以长叶子。",
+    "parentTip": "只捡地上的小树枝比较长短，不折树枝，再用它摆出一条小路。",
+    "emoji": "🪵",
+    "theme": "park",
+    "words": [
+      "树枝",
+      "枝条"
+    ],
+    "sentence": "小鸟停在细细的树枝上。",
+    "question": "你发现哪根树枝最长？",
+    "shapeHint": "“枝”左边是“木”，右边的“支”上面有“十”。",
+    "radicals": {
+      "parts": [
+        "木",
+        "支"
+      ],
+      "distractor": "日",
+      "hint": "木字旁常常和树木有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "shu-tree"
+    ],
+    "level": 2
+  },
+  {
+    "id": "zhu",
+    "char": "竹",
+    "pinyin": "zhú",
+    "word": "竹子",
+    "meaning": "竹子一节一节地长，茎又直又高。",
+    "parentTip": "看竹子图片找竹节，再用手比一比竹子高矮，不触摸陌生植物。",
+    "emoji": "🎋",
+    "theme": "park",
+    "words": [
+      "竹子",
+      "竹林"
+    ],
+    "sentence": "熊猫坐在竹林边慢慢吃竹子。",
+    "question": "你想用竹子做什么？",
+    "shapeHint": "“竹”左右两部分很相像，找找右下角的小钩。",
+    "category": "pictograph",
+    "confusables": [
+      "sun",
+      "bi-pencil",
+      "mao-hair"
+    ],
+    "level": 3
+  },
+  {
+    "id": "miao",
+    "char": "苗",
+    "pinyin": "miáo",
+    "word": "禾苗",
+    "meaning": "禾苗小小的、绿绿的，还会慢慢长高。",
+    "parentTip": "用纸画一排禾苗，让孩子给每棵画太阳和水滴，练习照料的顺序。",
+    "emoji": "🌱",
+    "theme": "park",
+    "words": [
+      "禾苗",
+      "树苗"
+    ],
+    "sentence": "田里的禾苗绿油油的。",
+    "question": "你想怎样照顾禾苗？",
+    "shapeHint": "“苗”上面是草字头，下面是“田”，像田里长小苗。",
+    "radicals": {
+      "parts": [
+        "艹",
+        "田"
+      ],
+      "distractor": "日",
+      "hint": "小草从田里长出来了。"
+    },
+    "category": "compound",
+    "confusables": [
+      "hua",
+      "cao",
+      "ya-sprout"
+    ],
+    "level": 2
+  },
+  {
+    "id": "ya-sprout",
+    "char": "芽",
+    "pinyin": "yá",
+    "word": "发芽",
+    "meaning": "种子醒来啦，冒出了小小的嫩芽。",
+    "parentTip": "把豆子放在湿纸巾上每天观察，只用眼睛记录，不把豆子放入口中。",
+    "emoji": "🌱",
+    "theme": "park",
+    "words": [
+      "发芽",
+      "嫩芽"
+    ],
+    "sentence": "豆子发芽了，露出小白尖。",
+    "question": "你觉得嫩芽会长成什么？",
+    "shapeHint": "“芽”上面是草字头，下面藏着一个“牙”。",
+    "radicals": {
+      "parts": [
+        "艹",
+        "牙"
+      ],
+      "distractor": "日",
+      "hint": "草字头常常和植物有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "hua",
+      "cao",
+      "miao"
+    ],
+    "level": 2
+  },
+  {
+    "id": "yuan",
+    "char": "园",
+    "pinyin": "yuán",
+    "word": "公园",
+    "meaning": "公园里有树、花和可以散步的地方。",
+    "parentTip": "在公园步道上找两种植物，提醒孩子不攀折、不靠近水边。",
+    "emoji": "🏞️",
+    "theme": "park",
+    "words": [
+      "公园",
+      "花园"
+    ],
+    "sentence": "周末我们一起去公园散步。",
+    "question": "你在公园最喜欢哪里？",
+    "shapeHint": "“园”外面一个方框，里面藏着“元”，像围起来的小园子。",
+    "radicals": {
+      "parts": [
+        "囗",
+        "元"
+      ],
+      "distractor": "日",
+      "hint": "找到“囗”和“元”，拼出了“园”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "tian-field",
+      "dian",
+      "yuan-round"
+    ],
+    "level": 2
+  },
+  {
+    "id": "he-river",
+    "char": "河",
+    "pinyin": "hé",
+    "word": "小河",
+    "meaning": "小河里的水向前流，河岸旁常有小草。",
+    "parentTip": "看小河图片时用手比水流方向，真实河边必须牵手并远离水岸。",
+    "emoji": "🏞️",
+    "theme": "park",
+    "words": [
+      "小河",
+      "河边"
+    ],
+    "sentence": "小河里的水慢慢流向远方。",
+    "question": "你想在河边听到什么？",
+    "shapeHint": "“河”左边三点水，右边的“可”里藏着一个小“口”。",
+    "radicals": {
+      "parts": [
+        "氵",
+        "可"
+      ],
+      "distractor": "日",
+      "hint": "三点水在左边，像三滴小水珠。"
+    },
+    "category": "compound",
+    "confusables": [
+      "hu-lake",
+      "hai",
+      "chi-pond"
+    ],
+    "level": 2
+  },
+  {
+    "id": "hu-lake",
+    "char": "湖",
+    "pinyin": "hú",
+    "word": "湖水",
+    "meaning": "湖水一大片，风吹过时会出现细细的波纹。",
+    "parentTip": "观察湖面照片找倒影和波纹，外出看湖时和孩子站在安全栏杆内。",
+    "emoji": "🌊",
+    "theme": "park",
+    "words": [
+      "湖水",
+      "湖边"
+    ],
+    "sentence": "风吹湖水，水面泛起波纹。",
+    "question": "你看见湖水里有什么倒影？",
+    "shapeHint": "“湖”左边三点水，中间有“古”，右边有“月”。",
+    "radicals": {
+      "parts": [
+        "氵",
+        "胡"
+      ],
+      "distractor": "日",
+      "hint": "三点水常常和水有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "he-river",
+      "hai",
+      "chi-pond"
+    ],
+    "level": 2
+  },
+  {
+    "id": "hai",
+    "char": "海",
+    "pinyin": "hǎi",
+    "word": "大海",
+    "meaning": "大海宽宽的，海浪一下一下拍着岸边。",
+    "parentTip": "看海边图片找海浪和沙滩，若去海边要牵手并听从安全提示。",
+    "emoji": "🌊",
+    "theme": "park",
+    "words": [
+      "大海",
+      "海边"
+    ],
+    "sentence": "大海的浪花一朵接一朵。",
+    "question": "你想和大海说什么？",
+    "shapeHint": "“海”左边三点水，右边的“每”里面有两个小点。",
+    "radicals": {
+      "parts": [
+        "氵",
+        "每"
+      ],
+      "distractor": "日",
+      "hint": "三点水常常和水有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "he-river",
+      "hu-lake",
+      "chi-pond"
+    ],
+    "level": 2
+  },
+  {
+    "id": "jiang",
+    "char": "江",
+    "pinyin": "jiāng",
+    "word": "江水",
+    "meaning": "江里的水一直向前流，江面宽宽的。",
+    "parentTip": "在地图上用手指沿一条江走一小段，再说说江水经过哪里。",
+    "emoji": "🌊",
+    "theme": "park",
+    "words": [
+      "江水",
+      "江边"
+    ],
+    "sentence": "江水在阳光下闪闪发亮。",
+    "question": "你觉得江水会流到哪里？",
+    "shapeHint": "“江”左边三点水，右边是“工”，横竖很清楚。",
+    "radicals": {
+      "parts": [
+        "氵",
+        "工"
+      ],
+      "distractor": "日",
+      "hint": "三点水常常和水有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "he-river",
+      "hong-red",
+      "lv"
+    ],
+    "level": 2
+  },
+  {
+    "id": "sha",
+    "char": "沙",
+    "pinyin": "shā",
+    "word": "沙滩",
+    "meaning": "沙滩上有好多小沙粒，抓一把，沙子从手里漏下来。",
+    "parentTip": "用干净沙盒画线或图形，提醒孩子不扬沙、不把沙子放进嘴里。",
+    "emoji": "🏖️",
+    "theme": "park",
+    "words": [
+      "沙滩",
+      "沙子"
+    ],
+    "sentence": "孩子们在沙滩上画圆圈。",
+    "question": "你想用沙子画什么？",
+    "shapeHint": "“沙”左边三点水，右边是“少”，找找斜着的长撇。",
+    "radicals": {
+      "parts": [
+        "氵",
+        "少"
+      ],
+      "distractor": "日",
+      "hint": "三点水常常和水有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "shao",
+      "shui"
+    ],
+    "level": 2
+  },
+  {
+    "id": "ni-mud",
+    "char": "泥",
+    "pinyin": "ní",
+    "word": "泥土",
+    "meaning": "泥土里加一点水，变得湿湿的、软软的。",
+    "parentTip": "在花盆边比较干湿泥土，活动后用肥皂洗手，不把泥土碰到眼睛和嘴。",
+    "emoji": "🟫",
+    "theme": "park",
+    "words": [
+      "泥土",
+      "泥巴"
+    ],
+    "sentence": "雨后的泥土湿湿的。",
+    "question": "你摸过什么样的泥土？",
+    "shapeHint": "“泥”左边三点水，右边的“尼”像有个小屋檐。",
+    "radicals": {
+      "parts": [
+        "氵",
+        "尼"
+      ],
+      "distractor": "日",
+      "hint": "三点水常常和水有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "chi-pond",
+      "di-earth"
+    ],
+    "level": 2
+  },
+  {
+    "id": "chi-pond",
+    "char": "池",
+    "pinyin": "chí",
+    "word": "水池",
+    "meaning": "水池是装水的地方，里面可能有水草或小鱼。",
+    "parentTip": "看水池照片找池水和池边，外出时牵手并不伸手捞水。",
+    "emoji": "⛲",
+    "theme": "park",
+    "words": [
+      "水池",
+      "池塘"
+    ],
+    "sentence": "水池里的小鱼摆摆尾巴。",
+    "question": "你想在水池边发现什么？",
+    "shapeHint": "“池”左边三点水，右边是“也”，有弯弯的钩。",
+    "radicals": {
+      "parts": [
+        "氵",
+        "也"
+      ],
+      "distractor": "日",
+      "hint": "三点水常常和水有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "di-earth",
+      "ta-he",
+      "he-river"
+    ],
+    "level": 2
+  },
+  {
+    "id": "quan",
+    "char": "泉",
+    "pinyin": "quán",
+    "word": "泉水",
+    "meaning": "看，泉水从石缝里冒出来，流呀流。",
+    "parentTip": "看泉水视频时暂停听声音，让孩子用手指画出水流方向。",
+    "emoji": "💧",
+    "theme": "park",
+    "words": [
+      "泉水",
+      "温泉"
+    ],
+    "sentence": "山里的泉水清清凉凉。",
+    "question": "你想听泉水发出什么声音？",
+    "shapeHint": "“泉”上面是“白”，下面是“水”，上下叠在一起。",
+    "radicals": {
+      "parts": [
+        "白",
+        "水"
+      ],
+      "distractor": "日",
+      "hint": "找到“白”和“水”，拼出了“泉”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "shui",
+      "bing",
+      "huo"
+    ],
+    "level": 2
+  },
+  {
+    "id": "dao",
+    "char": "岛",
+    "pinyin": "dǎo",
+    "word": "小岛",
+    "meaning": "小岛四周有水，岛上可以有树和房子。",
+    "parentTip": "用纸和蓝色积木做海面与小岛，让孩子把玩具树放到岛上。",
+    "emoji": "🏝️",
+    "theme": "park",
+    "words": [
+      "小岛",
+      "岛上"
+    ],
+    "sentence": "小岛四周都是蓝蓝的海水。",
+    "question": "你想在小岛上放什么？",
+    "shapeHint": "“岛”上面像“鸟”的一部分，下面藏着小小的“山”。",
+    "category": "compound",
+    "confusables": [
+      "shan",
+      "chu",
+      "niao"
+    ],
+    "level": 3
+  },
+  {
+    "id": "qiao",
+    "char": "桥",
+    "pinyin": "qiáo",
+    "word": "小桥",
+    "meaning": "小桥可以跨过河沟，连接两边的路。",
+    "parentTip": "用积木搭低矮小桥，让玩具走过，成人先检查积木是否稳固。",
+    "emoji": "🌉",
+    "theme": "park",
+    "words": [
+      "小桥",
+      "桥面"
+    ],
+    "sentence": "小桥把河两边的路连起来。",
+    "question": "你想给小桥加什么？",
+    "shapeHint": "“桥”左边有“木”，右边下面的两条竖向下伸。",
+    "radicals": {
+      "parts": [
+        "木",
+        "乔"
+      ],
+      "distractor": "日",
+      "hint": "木字旁常常和树木有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "yi-chair",
+      "shu-tree",
+      "chuan"
+    ],
+    "level": 2
+  },
+  {
+    "id": "ya-duck",
+    "char": "鸭",
+    "pinyin": "yā",
+    "word": "小鸭",
+    "meaning": "小鸭有扁扁的嘴，走路摇摇摆摆。",
+    "parentTip": "看小鸭图片找嘴和脚，模仿走两步即可，不追赶真实动物。",
+    "emoji": "🦆",
+    "theme": "animals",
+    "words": [
+      "小鸭",
+      "鸭子"
+    ],
+    "sentence": "小鸭摇摇摆摆地走过草地。",
+    "question": "你觉得小鸭走路像什么？",
+    "shapeHint": "“鸭”左边是“甲”，右边是“鸟”，鸟字里有一点。",
+    "radicals": {
+      "parts": [
+        "甲",
+        "鸟"
+      ],
+      "distractor": "日",
+      "hint": "找到“甲”和“鸟”，拼出了“鸭”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "niao",
+      "ji",
+      "e"
+    ],
+    "level": 2
+  },
+  {
+    "id": "e",
+    "char": "鹅",
+    "pinyin": "é",
+    "word": "白鹅",
+    "meaning": "白鹅脖子长长的，走路时会抬起头。",
+    "parentTip": "看白鹅绘本比一比脖子长短，观看真实家禽时保持安静和距离。",
+    "emoji": "🪿",
+    "theme": "animals",
+    "words": [
+      "白鹅",
+      "鹅毛"
+    ],
+    "sentence": "白鹅伸长脖子叫了几声。",
+    "question": "你想给白鹅画什么？",
+    "shapeHint": "“鹅”左边是“我”，右边是“鸟”，左右各占一边。",
+    "radicals": {
+      "parts": [
+        "我",
+        "鸟"
+      ],
+      "distractor": "日",
+      "hint": "找到“我”和“鸟”，拼出了“鹅”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "niao",
+      "ji",
+      "ya-duck"
+    ],
+    "level": 2
+  },
+  {
+    "id": "zhu-pig",
+    "char": "猪",
+    "pinyin": "zhū",
+    "word": "小猪",
+    "meaning": "小猪有圆圆的鼻子，身上长着短短的毛。",
+    "parentTip": "用纸盒和积木搭猪圈，让孩子给小猪玩具放水和食物。",
+    "emoji": "🐖",
+    "theme": "animals",
+    "words": [
+      "小猪",
+      "猪圈"
+    ],
+    "sentence": "小猪在干净的圈里吃食物。",
+    "question": "你觉得小猪喜欢做什么？",
+    "shapeHint": "“猪”左边是反犬旁，右边下面藏着一个“日”。",
+    "radicals": {
+      "parts": [
+        "犭",
+        "者"
+      ],
+      "distractor": "日",
+      "hint": "反犬旁常常和动物有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "gou",
+      "mao",
+      "lang"
+    ],
+    "level": 2
+  },
+  {
+    "id": "hu-tiger",
+    "char": "虎",
+    "pinyin": "hǔ",
+    "word": "老虎",
+    "meaning": "老虎身上有一道道条纹，尾巴长长的。",
+    "parentTip": "看动物图册找虎纹，用纸条贴出条纹，不靠近或触摸野生动物。",
+    "emoji": "🐅",
+    "theme": "animals",
+    "words": [
+      "老虎",
+      "虎纹"
+    ],
+    "sentence": "老虎身上的虎纹一道一道。",
+    "question": "你见过什么颜色的老虎？",
+    "shapeHint": "“虎”上面的笔画盖着下面，底下有像“几”的形状。",
+    "category": "compound",
+    "confusables": [
+      "lu",
+      "shi-lion",
+      "lu-road"
+    ],
+    "level": 3
+  },
+  {
+    "id": "shi-lion",
+    "char": "狮",
+    "pinyin": "shī",
+    "word": "狮子",
+    "meaning": "狮子是大动物。有的狮子头边有一圈长毛。",
+    "parentTip": "用狮子图片找鬃毛和四条腿，模仿狮子走路时留出空地。",
+    "emoji": "🦁",
+    "theme": "animals",
+    "words": [
+      "狮子",
+      "小狮子"
+    ],
+    "sentence": "狮子抖了抖金色的鬃毛。",
+    "question": "你觉得狮子走路怎样？",
+    "shapeHint": "“狮”左边是反犬旁，右边的“师”里藏着“巾”。",
+    "radicals": {
+      "parts": [
+        "犭",
+        "师"
+      ],
+      "distractor": "日",
+      "hint": "反犬旁常常和动物有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "hu-tiger",
+      "lu",
+      "hou"
+    ],
+    "level": 2
+  },
+  {
+    "id": "xiang",
+    "char": "象",
+    "pinyin": "xiàng",
+    "word": "大象",
+    "meaning": "大象有长长的鼻子和宽大的耳朵。",
+    "parentTip": "用手臂弯成长鼻子做模仿游戏，提醒孩子不把手伸进陌生动物笼舍。",
+    "emoji": "🐘",
+    "theme": "animals",
+    "words": [
+      "大象",
+      "象鼻"
+    ],
+    "sentence": "大象用长长的象鼻喝水。",
+    "question": "你想用象鼻做什么？",
+    "shapeHint": "“象”下方有好几条斜笔画，找找长长的弯钩。",
+    "category": "compound",
+    "confusables": [
+      "tu-rabbit",
+      "ma"
+    ],
+    "level": 3
+  },
+  {
+    "id": "xiong",
+    "char": "熊",
+    "pinyin": "xióng",
+    "word": "熊猫",
+    "meaning": "熊猫黑白相间，抱着竹子吃呀吃。",
+    "parentTip": "看熊猫视频找黑白颜色，让孩子用黑白纸拼一只熊猫。",
+    "emoji": "🐼",
+    "theme": "animals",
+    "words": [
+      "熊猫",
+      "小熊"
+    ],
+    "sentence": "熊猫抱着竹子慢慢吃。",
+    "question": "你想给小熊画什么？",
+    "shapeHint": "“熊”上面是“能”，最下面的四个点排成一行。",
+    "category": "compound",
+    "confusables": [
+      "mao",
+      "hei",
+      "bai"
+    ],
+    "level": 3
+  },
+  {
+    "id": "hou",
+    "char": "猴",
+    "pinyin": "hóu",
+    "word": "小猴",
+    "meaning": "小猴伸出手，抓住树枝，爬上树。",
+    "parentTip": "在家中铺好软垫模仿小猴伸手，禁止攀爬高处或靠近野猴。",
+    "emoji": "🐒",
+    "theme": "animals",
+    "words": [
+      "小猴",
+      "猴子"
+    ],
+    "sentence": "小猴坐在树枝上吃香蕉。",
+    "question": "你觉得猴子会怎样跳？",
+    "shapeHint": "“猴”左边是反犬旁，看看右边上方短短的竖线。",
+    "category": "compound",
+    "confusables": [
+      "shi-lion",
+      "lang",
+      "gou"
+    ],
+    "level": 3
+  },
+  {
+    "id": "lu",
+    "char": "鹿",
+    "pinyin": "lù",
+    "word": "小鹿",
+    "meaning": "小鹿腿细而长，走路时轻轻地迈步。",
+    "parentTip": "用纸画鹿角和脚印，观看真实鹿时隔着围栏安静观察。",
+    "emoji": "🦌",
+    "theme": "animals",
+    "words": [
+      "小鹿",
+      "鹿角"
+    ],
+    "sentence": "小鹿在林边轻轻走过。",
+    "question": "你想给小鹿添什么朋友？",
+    "shapeHint": "“鹿”外面像个屋檐，下面藏着左右并排的“比”。",
+    "category": "compound",
+    "confusables": [
+      "hu-tiger",
+      "shi-lion",
+      "lu-road"
+    ],
+    "level": 3
+  },
+  {
+    "id": "lang",
+    "char": "狼",
+    "pinyin": "láng",
+    "word": "灰狼",
+    "meaning": "灰狼身上多是灰色毛，耳朵尖尖的。",
+    "parentTip": "读安全的狼绘本，用玩偶排成狼群，不模仿扑咬动作。",
+    "emoji": "🐺",
+    "theme": "animals",
+    "words": [
+      "灰狼",
+      "狼群"
+    ],
+    "sentence": "远处的灰狼抬头望着月亮。",
+    "question": "你觉得狼群怎样互相照顾？",
+    "shapeHint": "“狼”左边是反犬旁，右边的“良”最上面有一点。",
+    "radicals": {
+      "parts": [
+        "犭",
+        "良"
+      ],
+      "distractor": "日",
+      "hint": "反犬旁常常和动物有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "gou",
+      "mao",
+      "zhu-pig"
+    ],
+    "level": 2
+  },
+  {
+    "id": "hu-fox",
+    "char": "狐",
+    "pinyin": "hú",
+    "word": "狐狸",
+    "meaning": "狐狸有尖尖的脸和蓬松的大尾巴。",
+    "parentTip": "用橙色纸画狐狸和大尾巴，告诉孩子不要喂食野生狐狸。",
+    "emoji": "🦊",
+    "theme": "animals",
+    "words": [
+      "狐狸",
+      "狐尾"
+    ],
+    "sentence": "狐狸用蓬松的狐尾挡风。",
+    "question": "你喜欢狐狸的什么地方？",
+    "shapeHint": "“狐”左边是反犬旁，右边藏着一个“瓜”。",
+    "radicals": {
+      "parts": [
+        "犭",
+        "瓜"
+      ],
+      "distractor": "日",
+      "hint": "反犬旁常常和动物有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "lang",
+      "gou",
+      "gua"
+    ],
+    "level": 2
+  },
+  {
+    "id": "shu-rat",
+    "char": "鼠",
+    "pinyin": "shǔ",
+    "word": "老鼠",
+    "meaning": "老鼠个子小，耳朵圆圆的，喜欢在夜里活动。",
+    "parentTip": "用纸盒做鼠洞玩偶游戏，提醒孩子看到真实老鼠要告诉大人并洗手。",
+    "emoji": "🐭",
+    "theme": "animals",
+    "words": [
+      "老鼠",
+      "鼠洞"
+    ],
+    "sentence": "小老鼠从鼠洞里探出头。",
+    "question": "你想给小老鼠画什么？",
+    "shapeHint": "“鼠”上面像开口的小框，下面有长钩和几颗小点。",
+    "category": "compound",
+    "confusables": [
+      "tu-rabbit",
+      "mao"
+    ],
+    "level": 3
+  },
+  {
+    "id": "she",
+    "char": "蛇",
+    "pinyin": "shé",
+    "word": "小蛇",
+    "meaning": "小蛇没有脚，扭动身体向前爬。",
+    "parentTip": "用绳子在地面摆蛇形路线，只看图片了解蛇，不触摸陌生蛇。",
+    "emoji": "🐍",
+    "theme": "animals",
+    "words": [
+      "小蛇",
+      "蛇皮"
+    ],
+    "sentence": "小蛇在草地上弯弯地爬。",
+    "question": "你觉得小蛇怎样移动？",
+    "shapeHint": "“蛇”左边是“虫”，右边是“它”，上面有小宝盖。",
+    "radicals": {
+      "parts": [
+        "虫",
+        "它"
+      ],
+      "distractor": "日",
+      "hint": "看看左边的小虫子。"
+    },
+    "category": "compound",
+    "confusables": [
+      "chong",
+      "gui"
+    ],
+    "level": 2
+  },
+  {
+    "id": "gui",
+    "char": "龟",
+    "pinyin": "guī",
+    "word": "乌龟",
+    "meaning": "乌龟背着硬硬的壳，走路速度比较慢。",
+    "parentTip": "看乌龟的图片，找找龟壳和四条腿，用手比一比龟壳的形状。",
+    "emoji": "🐢",
+    "theme": "animals",
+    "words": [
+      "乌龟",
+      "龟壳"
+    ],
+    "sentence": "乌龟把头慢慢缩进龟壳。",
+    "question": "你想和乌龟比什么？",
+    "shapeHint": "“龟”中间有个小框，下面长长的一笔弯向右边。",
+    "category": "compound",
+    "confusables": [
+      "she",
+      "chong",
+      "dian"
+    ],
+    "level": 3
+  },
+  {
+    "id": "wa",
+    "char": "蛙",
+    "pinyin": "wā",
+    "word": "青蛙",
+    "meaning": "青蛙弯弯后腿，一下子跳起来。",
+    "parentTip": "用手指画荷叶和青蛙，模仿叫声时不追赶池边的真实青蛙。",
+    "emoji": "🐸",
+    "theme": "animals",
+    "words": [
+      "青蛙",
+      "蛙鸣"
+    ],
+    "sentence": "青蛙蹲在荷叶上呱呱叫。",
+    "question": "你会怎样学青蛙叫？",
+    "shapeHint": "“蛙”左边是“虫”，右边两个“土”上下叠在一起。",
+    "radicals": {
+      "parts": [
+        "虫",
+        "圭"
+      ],
+      "distractor": "日",
+      "hint": "看看左边的小虫子。"
+    },
+    "category": "compound",
+    "confusables": [
+      "chong",
+      "tiao"
+    ],
+    "level": 2
+  },
+  {
+    "id": "xia-shrimp",
+    "char": "虾",
+    "pinyin": "xiā",
+    "word": "小虾",
+    "meaning": "小虾身体弯弯的，有许多细细的脚。",
+    "parentTip": "看小虾图片找触须和尾巴，接触水族箱后提醒孩子洗手。",
+    "emoji": "🦐",
+    "theme": "animals",
+    "words": [
+      "小虾",
+      "虾米"
+    ],
+    "sentence": "小虾在清水里摆动触须。",
+    "question": "你注意到小虾哪里在动？",
+    "shapeHint": "“虾”左边是“虫”，右边是“下”，找找右边的小点。",
+    "radicals": {
+      "parts": [
+        "虫",
+        "下"
+      ],
+      "distractor": "日",
+      "hint": "看看左边的小虫子。"
+    },
+    "category": "compound",
+    "confusables": [
+      "yu",
+      "xia",
+      "chong"
+    ],
+    "level": 2
+  },
+  {
+    "id": "xie",
+    "char": "蟹",
+    "pinyin": "xiè",
+    "word": "螃蟹",
+    "meaning": "螃蟹有硬壳和两只大钳子，常横着走。",
+    "parentTip": "用积木摆出横着走的路线，海边见到螃蟹只观察不伸手抓。",
+    "emoji": "🦀",
+    "theme": "animals",
+    "words": [
+      "螃蟹",
+      "蟹脚"
+    ],
+    "sentence": "螃蟹横着爬过湿沙。",
+    "question": "你想数数蟹脚吗？",
+    "shapeHint": "“蟹”最下面藏着“虫”，上面还能找到“角”和“刀”。",
+    "radicals": {
+      "parts": [
+        "解",
+        "虫"
+      ],
+      "distractor": "日",
+      "hint": "找到“解”和“虫”，拼出了“蟹”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "xia-shrimp",
+      "chong"
+    ],
+    "level": 2
+  },
+  {
+    "id": "feng-bee",
+    "char": "蜂",
+    "pinyin": "fēng",
+    "word": "蜜蜂",
+    "meaning": "蜜蜂飞到花朵上，忙着采花蜜。",
+    "parentTip": "看蜜蜂图片找翅膀和花，户外不拍打蜜蜂、发现蜂巢要绕开。",
+    "emoji": "🐝",
+    "theme": "animals",
+    "words": [
+      "蜜蜂",
+      "蜂巢"
+    ],
+    "sentence": "蜜蜂在花朵旁嗡嗡飞。",
+    "question": "你发现蜜蜂在找什么？",
+    "shapeHint": "“蜂”左边是“虫”，右边下面的长竖穿过几条横线。",
+    "category": "compound",
+    "confusables": [
+      "chong",
+      "die"
+    ],
+    "level": 3
+  },
+  {
+    "id": "die",
+    "char": "蝶",
+    "pinyin": "dié",
+    "word": "蝴蝶",
+    "meaning": "蝴蝶张开翅膀，花纹真漂亮。",
+    "parentTip": "用彩纸剪对称蝶翅并贴在纸上，观察真实蝴蝶时不捕捉。",
+    "emoji": "🦋",
+    "theme": "animals",
+    "words": [
+      "蝴蝶",
+      "蝶翅"
+    ],
+    "sentence": "蝴蝶停在花瓣上展开翅膀。",
+    "question": "你喜欢什么样的蝴蝶？",
+    "shapeHint": "“蝶”左边是“虫”，右下方的笔画像一个“木”。",
+    "radicals": {
+      "parts": [
+        "虫",
+        "枼"
+      ],
+      "distractor": "日",
+      "hint": "看看左边的小虫子。"
+    },
+    "category": "compound",
+    "confusables": [
+      "feng-bee",
+      "chong",
+      "ye-leaf"
+    ],
+    "level": 2
+  },
+  {
+    "id": "yi-ant",
+    "char": "蚁",
+    "pinyin": "yǐ",
+    "word": "蚂蚁",
+    "meaning": "小蚂蚁排着队，一起搬食物。",
+    "parentTip": "在地面观察蚂蚁行走但不踩踏、不喂食，回家后洗手。",
+    "emoji": "🐜",
+    "theme": "animals",
+    "words": [
+      "蚂蚁",
+      "蚁群"
+    ],
+    "sentence": "蚂蚁排着队搬运食物。",
+    "question": "你觉得蚂蚁在商量什么？",
+    "shapeHint": "“蚁”左边是“虫”，右边是“义”，有一点和交叉的两笔。",
+    "radicals": {
+      "parts": [
+        "虫",
+        "义"
+      ],
+      "distractor": "日",
+      "hint": "看看左边的小虫子。"
+    },
+    "category": "compound",
+    "confusables": [
+      "chong"
+    ],
+    "level": 2
+  },
+  {
+    "id": "yan",
+    "char": "眼",
+    "pinyin": "yǎn",
+    "word": "眼睛",
+    "meaning": "用眼睛看看，这里有红球，还有蓝球。",
+    "parentTip": "和孩子做找颜色游戏，每次看屏幕二十分钟就抬头远眺一会儿。",
+    "emoji": "👀",
+    "theme": "body",
+    "words": [
+      "眼睛",
+      "眼神"
+    ],
+    "sentence": "我的眼睛看见一朵红花。",
+    "question": "你的眼睛现在看见什么？",
+    "shapeHint": "“眼”左边是“目”，右边和“根”的右边一样。",
+    "radicals": {
+      "parts": [
+        "目",
+        "艮"
+      ],
+      "distractor": "日",
+      "hint": "目字旁常常和眼睛有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "mu-eye",
+      "lian",
+      "zui"
+    ],
+    "level": 2
+  },
+  {
+    "id": "bi",
+    "char": "鼻",
+    "pinyin": "bí",
+    "word": "鼻子",
+    "meaning": "鼻子闻一闻，水果香香的。",
+    "parentTip": "拿安全的水果让孩子闻一闻并说名字，不把小物件塞进鼻孔。",
+    "emoji": "👃",
+    "theme": "body",
+    "words": [
+      "鼻子",
+      "鼻尖"
+    ],
+    "sentence": "冷风吹来，我的鼻子凉凉的。",
+    "question": "你的鼻子闻到了什么？",
+    "shapeHint": "“鼻”上面是“自”，中间有“田”，下面还有伸出的笔画。",
+    "category": "pictograph",
+    "confusables": [
+      "she-tongue",
+      "zui"
+    ],
+    "level": 3
+  },
+  {
+    "id": "she-tongue",
+    "char": "舌",
+    "pinyin": "shé",
+    "word": "舌头",
+    "meaning": "舌头藏在嘴巴里，能尝出酸味和甜味。",
+    "parentTip": "给孩子尝一小口熟悉食物说甜咸，确认不过敏并提醒慢慢咀嚼。",
+    "emoji": "👅",
+    "theme": "body",
+    "words": [
+      "舌头",
+      "舌尖"
+    ],
+    "sentence": "舌头尝到苹果甜甜的味道。",
+    "question": "你的舌头尝到什么味道？",
+    "shapeHint": "“舌”上面像“千”，下面是“口”，上下连在一起。",
+    "category": "pictograph",
+    "confusables": [
+      "bi",
+      "zui",
+      "kou"
+    ],
+    "level": 3
+  },
+  {
+    "id": "zui",
+    "char": "嘴",
+    "pinyin": "zuǐ",
+    "word": "嘴巴",
+    "meaning": "张开嘴巴说你好，再轻轻闭上嘴巴。",
+    "parentTip": "和孩子玩口型猜词游戏，提醒咳嗽或打喷嚏时用手肘遮住嘴巴。",
+    "emoji": "👄",
+    "theme": "body",
+    "words": [
+      "嘴巴",
+      "嘴角"
+    ],
+    "sentence": "小鸟张开嘴巴唱歌。",
+    "question": "你的嘴巴会说什么？",
+    "shapeHint": "“嘴”左边有个“口”，右边下面藏着一个“角”。",
+    "category": "compound",
+    "confusables": [
+      "lian",
+      "yan",
+      "bi"
+    ],
+    "level": 3
+  },
+  {
+    "id": "jiao",
+    "char": "脚",
+    "pinyin": "jiǎo",
+    "word": "小脚",
+    "meaning": "两只小脚踩在地上，一步一步往前走。",
+    "parentTip": "在纸上描出脚印并数一数，走动游戏前清开地面的小物件。",
+    "emoji": "🦶",
+    "theme": "body",
+    "words": [
+      "小脚",
+      "脚印"
+    ],
+    "sentence": "我的小脚踩出一串脚印。",
+    "question": "你的小脚想走去哪里？",
+    "shapeHint": "“脚”左边有“月”，中间是“去”，右边像一只小耳朵。",
+    "radicals": {
+      "parts": [
+        "月",
+        "却"
+      ],
+      "distractor": "日",
+      "hint": "这个月字旁常常和身体有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "zu",
+      "zou",
+      "lu-road"
+    ],
+    "level": 2
+  },
+  {
+    "id": "tui",
+    "char": "腿",
+    "pinyin": "tuǐ",
+    "word": "大腿",
+    "meaning": "弯弯腿，坐下来。伸直腿，站起来。",
+    "parentTip": "带孩子做轻柔抬腿和放下，先热身并在不疼的范围内活动。",
+    "emoji": "🦵",
+    "theme": "body",
+    "words": [
+      "大腿",
+      "腿脚"
+    ],
+    "sentence": "跑步后我的大腿有点酸。",
+    "question": "你的腿会做哪些动作？",
+    "shapeHint": "“腿”左边有“月”，右边的“退”有长长的走之底。",
+    "radicals": {
+      "parts": [
+        "月",
+        "退"
+      ],
+      "distractor": "日",
+      "hint": "这个月字旁常常和身体有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "jiao",
+      "du"
+    ],
+    "level": 2
+  },
+  {
+    "id": "bei",
+    "char": "背",
+    "pinyin": "bèi",
+    "word": "后背",
+    "meaning": "转过身，身体后面的这一片就是后背。",
+    "parentTip": "和孩子找找椅背，再指一指自己的后背，说说这两个“背”在哪里。",
+    "emoji": "🧍",
+    "theme": "body",
+    "words": [
+      "后背",
+      "背心",
+      "椅背"
+    ],
+    "sentence": "我穿上背心，和家人一起去散步。",
+    "question": "你见过什么颜色的背心？",
+    "shapeHint": "“背”上面是“北”，下面是“月”，上下叠起来。",
+    "radicals": {
+      "parts": [
+        "北",
+        "月"
+      ],
+      "distractor": "日",
+      "hint": "找到“北”和“月”，拼出了“背”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "shen",
+      "yue"
+    ],
+    "level": 2
+  },
+  {
+    "id": "du",
+    "char": "肚",
+    "pinyin": "dù",
+    "word": "肚子",
+    "meaning": "肚子饿了，咕噜咕噜叫。吃饱了，很舒服。",
+    "parentTip": "饭前饭后和孩子说肚子感受，吃饭坐好并慢慢咀嚼。",
+    "emoji": "🧍",
+    "theme": "body",
+    "words": [
+      "肚子",
+      "肚皮"
+    ],
+    "sentence": "吃饱后我的肚子圆滚滚。",
+    "question": "你的肚子什么时候会咕咕叫？",
+    "shapeHint": "“肚”左边有“月”，右边是一个“土”。",
+    "radicals": {
+      "parts": [
+        "月",
+        "土"
+      ],
+      "distractor": "日",
+      "hint": "这个月字旁常常和身体有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "jiao",
+      "tui",
+      "tu-soil"
+    ],
+    "level": 2
+  },
+  {
+    "id": "pi",
+    "char": "皮",
+    "pinyin": "pí",
+    "word": "皮肤",
+    "meaning": "摸摸手背，外面这一层是皮肤。",
+    "parentTip": "洗手时和孩子搓洗手心手背，擦干后观察皮肤是否干燥。",
+    "emoji": "🤲",
+    "theme": "body",
+    "words": [
+      "皮肤",
+      "果皮"
+    ],
+    "sentence": "洗完澡后皮肤软软的。",
+    "question": "你发现皮肤有什么感觉？",
+    "shapeHint": "“皮”横折的笔画下面，还能找到一个“又”的形状。",
+    "category": "pictograph",
+    "confusables": [
+      "mao-hair"
+    ],
+    "level": 3
+  },
+  {
+    "id": "mao-hair",
+    "char": "毛",
+    "pinyin": "máo",
+    "word": "猫毛",
+    "meaning": "小猫身上有细细的毛，摸起来软软的。",
+    "parentTip": "用毛线和布料做软硬触摸比较，不拉扯宠物毛并先征得照顾者同意。",
+    "emoji": "🐈",
+    "theme": "body",
+    "words": [
+      "猫毛",
+      "毛衣"
+    ],
+    "sentence": "小猫的毛摸起来软软的。",
+    "question": "你见过什么颜色的毛？",
+    "shapeHint": "“毛”上面有短撇和横线，下面长长的一笔向右弯。",
+    "category": "pictograph",
+    "confusables": [
+      "shou",
+      "kan",
+      "qi-seven"
+    ],
+    "level": 3
+  },
+  {
+    "id": "fa-hair",
+    "char": "发",
+    "pinyin": "fà",
+    "word": "头发",
+    "meaning": "头发长在头上，梳一梳，整整齐齐。",
+    "parentTip": "让孩子照镜子观察头发长短，用宽齿梳轻轻梳理，不把小夹子放入口中。",
+    "emoji": "💇",
+    "theme": "body",
+    "words": [
+      "头发",
+      "发丝",
+      "理发"
+    ],
+    "sentence": "妈妈帮我把头发梳整齐。",
+    "question": "你想把头发梳成什么样？",
+    "shapeHint": "“发”找找右上角的一点，再看看下面交叉的长笔画。",
+    "category": "compound",
+    "confusables": [
+      "you-friend",
+      "tou"
+    ],
+    "level": 3
+  },
+  {
+    "id": "zhi-finger",
+    "char": "指",
+    "pinyin": "zhǐ",
+    "word": "手指",
+    "meaning": "伸出小手，弯一弯手指，再伸直。",
+    "parentTip": "玩“指一指”游戏找颜色和形状，提醒孩子不把手指伸进插座或小孔。",
+    "emoji": "☝️",
+    "theme": "body",
+    "words": [
+      "手指",
+      "指甲",
+      "指尖"
+    ],
+    "sentence": "我用手指指向窗外的月亮。",
+    "question": "你的手指想指向哪里？",
+    "shapeHint": "“指”左边是提手旁，右下方藏着一个“日”。",
+    "radicals": {
+      "parts": [
+        "扌",
+        "旨"
+      ],
+      "distractor": "日",
+      "hint": "提手旁常常和手的动作有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "shou",
+      "pai"
+    ],
+    "level": 2
+  },
+  {
+    "id": "zhang",
+    "char": "掌",
+    "pinyin": "zhǎng",
+    "word": "手掌",
+    "meaning": "张开手，手指下面宽宽的部分是手掌。",
+    "parentTip": "让孩子张开手掌数手指，再用软球轻轻传递，不放尖锐物品在手里。",
+    "emoji": "🖐️",
+    "theme": "body",
+    "words": [
+      "手掌",
+      "掌心"
+    ],
+    "sentence": "我的手掌里放着一颗小石子。",
+    "question": "你的手掌能做什么？",
+    "shapeHint": "“掌”最下面是“手”，上面还藏着一个小“口”。",
+    "category": "compound",
+    "confusables": [
+      "shou",
+      "na"
+    ],
+    "level": 3
+  },
+  {
+    "id": "shen",
+    "char": "身",
+    "pinyin": "shēn",
+    "word": "身体",
+    "meaning": "头、手、腿和脚，都是身体的一部分。",
+    "parentTip": "和孩子做伸展、弯腰、转肩三个动作，感到不舒服就立即停下。",
+    "emoji": "🧍",
+    "theme": "body",
+    "words": [
+      "身体",
+      "身高"
+    ],
+    "sentence": "运动后身体暖和起来了。",
+    "question": "你的身体现在感觉怎样？",
+    "shapeHint": "“身”中间有几条短横，长长的一撇从右边伸下来。",
+    "category": "pictograph",
+    "confusables": [
+      "bei",
+      "yue",
+      "mu-eye"
+    ],
+    "level": 3
+  },
+  {
+    "id": "li-force",
+    "char": "力",
+    "pinyin": "lì",
+    "word": "力气",
+    "meaning": "用点力气，轻轻推，纸盒向前动了。",
+    "parentTip": "让孩子推轻纸盒或搬小毛巾，成人确认物品轻且没有夹手风险。",
+    "emoji": "💪",
+    "theme": "body",
+    "words": [
+      "力气",
+      "用力"
+    ],
+    "sentence": "我用力气把盒盖打开了。",
+    "question": "你什么时候需要力气？",
+    "shapeHint": "“力”一撇和一条弯钩，看看它和“刀”哪里不同。",
+    "category": "pictograph",
+    "confusables": [
+      "jiu",
+      "nan",
+      "tian-field"
+    ],
+    "level": 3
+  },
+  {
+    "id": "wo",
+    "char": "我",
+    "pinyin": "wǒ",
+    "word": "我们",
+    "meaning": "指指自己说：我在这里，我想和你一起玩。",
+    "parentTip": "和孩子轮流说“我想……”，再一起完成一个两分钟的小任务。",
+    "emoji": "🙋",
+    "theme": "family",
+    "words": [
+      "我们",
+      "我家"
+    ],
+    "sentence": "我们一起把玩具收回盒子。",
+    "question": "你想和我一起做什么？",
+    "shapeHint": "“我”右边的长钩很醒目，右上方还有一个小点。",
+    "category": "abstract",
+    "confusables": [
+      "zhao",
+      "shou",
+      "pai"
+    ],
+    "level": 3
+  },
+  {
+    "id": "ni",
+    "char": "你",
+    "pinyin": "nǐ",
+    "word": "你好",
+    "meaning": "看着面前的小朋友，挥挥手说：你好！",
+    "parentTip": "和孩子练习看着对方说你好、挥手，再尊重对方是否愿意回应。",
+    "emoji": "👋",
+    "theme": "family",
+    "words": [
+      "你好",
+      "你们"
+    ],
+    "sentence": "见面时我会笑着说你好。",
+    "question": "你想对谁说你好？",
+    "shapeHint": "“你”左边是单人旁，右边的“尔”下面像一个“小”。",
+    "radicals": {
+      "parts": [
+        "亻",
+        "尔"
+      ],
+      "distractor": "日",
+      "hint": "单人旁像一个站着的人。"
+    },
+    "category": "compound",
+    "confusables": [
+      "ta-he",
+      "ta-she"
+    ],
+    "level": 2
+  },
+  {
+    "id": "ta-he",
+    "char": "他",
+    "pinyin": "tā",
+    "word": "他的",
+    "meaning": "这个男孩是我的朋友，他正在看书。",
+    "parentTip": "用玩偶练习说“他的物品”，借东西前先示范询问和归还。",
+    "emoji": "🧑",
+    "theme": "family",
+    "words": [
+      "他的",
+      "他人"
+    ],
+    "sentence": "他的红帽子放在椅子上。",
+    "question": "你想借用他的什么？",
+    "shapeHint": "“他”左边是单人旁，右边是“也”。",
+    "radicals": {
+      "parts": [
+        "亻",
+        "也"
+      ],
+      "distractor": "日",
+      "hint": "单人旁像一个站着的人。"
+    },
+    "category": "compound",
+    "confusables": [
+      "di-earth",
+      "chi-pond",
+      "ni"
+    ],
+    "level": 2
+  },
+  {
+    "id": "ta-she",
+    "char": "她",
+    "pinyin": "tā",
+    "word": "她的",
+    "meaning": "这个女孩是我的朋友，她正在画画。",
+    "parentTip": "看绘本人物让孩子说“她的帽子”，同时提醒尊重每个人的称呼。",
+    "emoji": "👩",
+    "theme": "family",
+    "words": [
+      "她的",
+      "她们"
+    ],
+    "sentence": "她的画里有一座小桥。",
+    "question": "你想问她什么？",
+    "shapeHint": "“她”左边是“女”，右边和“他”一样是“也”。",
+    "radicals": {
+      "parts": [
+        "女",
+        "也"
+      ],
+      "distractor": "日",
+      "hint": "找到“女”和“也”，拼出了“她”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "nv",
+      "ma-parent",
+      "ni"
+    ],
+    "level": 2
+  },
+  {
+    "id": "jia",
+    "char": "家",
+    "pinyin": "jiā",
+    "word": "我家",
+    "meaning": "回到家，可以休息，也可以和家人一起玩。",
+    "parentTip": "请孩子画一张我家地图，说出客厅和自己的安全活动位置。",
+    "emoji": "🏠",
+    "theme": "family",
+    "words": [
+      "我家",
+      "回家",
+      "家人"
+    ],
+    "sentence": "放学后我和妈妈一起回家。",
+    "question": "你家里最喜欢哪个角落？",
+    "shapeHint": "“家”上面有宝盖，下面有弯钩和向两边伸出的笔画。",
+    "category": "compound",
+    "confusables": [
+      "chuang",
+      "fang",
+      "ai"
+    ],
+    "level": 3
+  },
+  {
+    "id": "ai",
+    "char": "爱",
+    "pinyin": "ài",
+    "word": "爱心",
+    "meaning": "我爱家人，也爱朋友。我们互相关心。",
+    "parentTip": "和孩子画爱心卡片送给家人，讨论用拥抱前要先问对方愿不愿意。",
+    "emoji": "❤️",
+    "theme": "family",
+    "words": [
+      "爱心",
+      "可爱"
+    ],
+    "sentence": "我画了一颗红色的爱心。",
+    "question": "你想把爱心送给谁？",
+    "shapeHint": "“爱”上面有几笔小笔画，下面藏着一个“友”。",
+    "category": "abstract",
+    "confusables": [
+      "jia"
+    ],
+    "level": 4
+  },
+  {
+    "id": "you-friend",
+    "char": "友",
+    "pinyin": "yǒu",
+    "word": "朋友",
+    "meaning": "朋友一起玩球，你传给我，我传给你。",
+    "parentTip": "安排一次轮流搭积木的游戏，示范先问“可以一起玩吗？”。",
+    "emoji": "🤝",
+    "theme": "family",
+    "words": [
+      "朋友",
+      "友好"
+    ],
+    "sentence": "好朋友和我一起搭积木。",
+    "question": "你想和朋友玩什么？",
+    "shapeHint": "“友”上面一横一撇，下面是“又”，仔细看交叉的笔画。",
+    "category": "abstract",
+    "confusables": [
+      "fa-hair",
+      "tou"
+    ],
+    "level": 4
+  },
+  {
+    "id": "peng",
+    "char": "朋",
+    "pinyin": "péng",
+    "word": "朋友",
+    "meaning": "我和朋友一起搭积木，搭了一座小桥。",
+    "parentTip": "让孩子给朋友画小卡片，练习说谢谢和轮流分享。",
+    "emoji": "🧑‍🤝‍🧑",
+    "theme": "family",
+    "words": [
+      "朋友",
+      "亲朋"
+    ],
+    "sentence": "我的朋友送我一张小卡片。",
+    "question": "你想对朋友说什么？",
+    "shapeHint": "“朋”两个“月”并排，左边和右边很相像。",
+    "radicals": {
+      "parts": [
+        "月",
+        "月"
+      ],
+      "distractor": "日",
+      "hint": "两个“月”肩并肩，像一对好朋友。"
+    },
+    "category": "compound",
+    "confusables": [
+      "yue",
+      "men"
+    ],
+    "level": 2
+  },
+  {
+    "id": "nan",
+    "char": "男",
+    "pinyin": "nán",
+    "word": "男孩",
+    "meaning": "这个小朋友是男孩，正在认真看图画书。",
+    "parentTip": "看人物图片让孩子描述衣服和动作，不用外表给兴趣贴标签。",
+    "emoji": "🧒",
+    "theme": "family",
+    "words": [
+      "男孩",
+      "男生"
+    ],
+    "sentence": "那个男孩正在认真画画。",
+    "question": "男孩喜欢画什么？",
+    "shapeHint": "“男”上面是“田”，下面是“力”，上下拼在一起。",
+    "radicals": {
+      "parts": [
+        "田",
+        "力"
+      ],
+      "distractor": "日",
+      "hint": "找到“田”和“力”，拼出了“男”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "tian-field",
+      "li-force",
+      "nv"
+    ],
+    "level": 2
+  },
+  {
+    "id": "hai-child",
+    "char": "孩",
+    "pinyin": "hái",
+    "word": "孩子",
+    "meaning": "我们都是孩子，一起玩，一起学本领。",
+    "parentTip": "和孩子在开阔处吹泡泡，提醒不追跑到车道边并避免把泡泡水入口。",
+    "emoji": "🧒",
+    "theme": "family",
+    "words": [
+      "孩子",
+      "小孩",
+      "孩子们"
+    ],
+    "sentence": "孩子们在草地上吹泡泡。",
+    "question": "孩子们还想玩什么？",
+    "shapeHint": "“孩”左边是“子”，右边下方的两笔向两边分开。",
+    "radicals": {
+      "parts": [
+        "子",
+        "亥"
+      ],
+      "distractor": "日",
+      "hint": "找到“子”和“亥”，拼出了“孩”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "zi-child",
+      "mei"
+    ],
+    "level": 2
+  },
+  {
+    "id": "lao",
+    "char": "老",
+    "pinyin": "lǎo",
+    "word": "老人",
+    "meaning": "图上的老人头发白白的，正在看书。",
+    "parentTip": "陪长辈慢慢散步或聊天，选择平坦路面并注意防晒和休息。",
+    "emoji": "👵",
+    "theme": "family",
+    "words": [
+      "老人",
+      "老家"
+    ],
+    "sentence": "老人坐在树下晒太阳。",
+    "question": "你想陪老人做什么？",
+    "shapeHint": "“老”上面有“土”和长撇，下面的笔画弯出一个钩。",
+    "category": "abstract",
+    "confusables": [
+      "you-young",
+      "zao"
+    ],
+    "level": 4
+  },
+  {
+    "id": "you-young",
+    "char": "幼",
+    "pinyin": "yòu",
+    "word": "幼儿",
+    "meaning": "幼儿就是年纪小的孩子，一起唱歌做游戏。",
+    "parentTip": "给幼儿读短绘本，每次只问一个问题并给足时间回答。",
+    "emoji": "🧸",
+    "theme": "family",
+    "words": [
+      "幼儿",
+      "幼小"
+    ],
+    "sentence": "幼儿在老师身边听故事。",
+    "question": "幼儿喜欢听什么故事？",
+    "shapeHint": "“幼”左边像弯折的细绳，右边是“力”。",
+    "category": "abstract",
+    "confusables": [
+      "lao",
+      "zao"
+    ],
+    "level": 4
+  },
+  {
+    "id": "fu",
+    "char": "父",
+    "pinyin": "fù",
+    "word": "父亲",
+    "meaning": "父亲就是爸爸。爸爸陪孩子看图画书。",
+    "parentTip": "请父亲和孩子共读十分钟，由孩子选择一本适龄图书。",
+    "emoji": "👨",
+    "theme": "family",
+    "words": [
+      "父亲",
+      "父母"
+    ],
+    "sentence": "父亲下班后陪我看书。",
+    "question": "你想和父亲一起做什么？",
+    "shapeHint": "“父”上面两笔分开，下面两条长笔画交叉。",
+    "category": "pictograph",
+    "confusables": [
+      "ba",
+      "ye"
+    ],
+    "level": 3
+  },
+  {
+    "id": "mu-mother",
+    "char": "母",
+    "pinyin": "mǔ",
+    "word": "母亲",
+    "meaning": "母亲就是妈妈。妈妈和孩子一起说话。",
+    "parentTip": "让孩子帮母亲摆一块餐巾，完成后一起说谢谢并注意不碰热水。",
+    "emoji": "👩",
+    "theme": "family",
+    "words": [
+      "母亲",
+      "母爱"
+    ],
+    "sentence": "母亲给我准备了温水。",
+    "question": "你想对母亲说什么？",
+    "shapeHint": "“母”弯折的框里面有两个小点，找找穿过的横线。",
+    "category": "pictograph",
+    "confusables": [
+      "ma-parent"
+    ],
+    "level": 3
+  },
+  {
+    "id": "qin",
+    "char": "亲",
+    "pinyin": "qīn",
+    "word": "亲人",
+    "meaning": "亲人就是家里亲近的人，我们互相关心。",
+    "parentTip": "让孩子给亲人打一次简短电话，先问对方是否方便聊天。",
+    "emoji": "👨‍👩‍👧‍👦",
+    "theme": "family",
+    "words": [
+      "亲人",
+      "亲手"
+    ],
+    "sentence": "亲人见面时给我一个拥抱。",
+    "question": "你想和哪位亲人聊天？",
+    "shapeHint": "“亲”上面是“立”，下面像“木”，但中间一竖带着小钩。",
+    "category": "compound",
+    "confusables": [
+      "xin-new",
+      "jia",
+      "jiu-old"
+    ],
+    "level": 4
+  },
+  {
+    "id": "chun",
+    "char": "春",
+    "pinyin": "chūn",
+    "word": "春天",
+    "meaning": "春天里天气渐暖，树枝上常会长出嫩芽。",
+    "parentTip": "和孩子观察春天的花叶，只看不采摘，并记录一种颜色变化。",
+    "emoji": "🌷",
+    "theme": "weather",
+    "words": [
+      "春天",
+      "春风"
+    ],
+    "sentence": "春天来了，小花开了。",
+    "question": "春天有什么变化？",
+    "shapeHint": "“春”上面有几条横线，下面藏着一个“日”。",
+    "category": "abstract",
+    "confusables": [
+      "xia-summer",
+      "qiu",
+      "dong"
+    ],
+    "level": 4
+  },
+  {
+    "id": "xia-summer",
+    "char": "夏",
+    "pinyin": "xià",
+    "word": "夏天",
+    "meaning": "夏天常常比较炎热，白天也会显得很长。",
+    "parentTip": "夏日外出戴帽、补水并避开正午暴晒，回家后说说身体感觉。",
+    "emoji": "☀️",
+    "theme": "weather",
+    "words": [
+      "夏天",
+      "夏日"
+    ],
+    "sentence": "夏天的太阳照得很亮。",
+    "question": "夏天你喜欢做什么？",
+    "shapeHint": "“夏”中间藏着“自”，下面的两条长笔画向两边伸。",
+    "category": "abstract",
+    "confusables": [
+      "chun",
+      "qiu",
+      "dong"
+    ],
+    "level": 4
+  },
+  {
+    "id": "qiu",
+    "char": "秋",
+    "pinyin": "qiū",
+    "word": "秋天",
+    "meaning": "秋天里天气渐凉，有些树叶会变黄或变红。",
+    "parentTip": "找安全的落叶观察颜色，捡少量后放回土边，不在路边奔跑。",
+    "emoji": "🍂",
+    "theme": "weather",
+    "words": [
+      "秋天",
+      "秋风"
+    ],
+    "sentence": "秋天的树叶一片片落下。",
+    "question": "秋天你想收集什么？",
+    "shapeHint": "“秋”左边是“禾”，右边是“火”，它们并排站着。",
+    "radicals": {
+      "parts": [
+        "禾",
+        "火"
+      ],
+      "distractor": "日",
+      "hint": "找到“禾”和“火”，拼出了“秋”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "chun",
+      "xia-summer",
+      "dong"
+    ],
+    "level": 4
+  },
+  {
+    "id": "dong",
+    "char": "冬",
+    "pinyin": "dōng",
+    "word": "冬天",
+    "meaning": "冬天常常寒冷，人们会穿上更保暖的衣服。",
+    "parentTip": "出门前和孩子一起检查帽子、外套和防滑鞋，活动后及时擦干汗水。",
+    "emoji": "❄️",
+    "theme": "weather",
+    "words": [
+      "冬天",
+      "冬日"
+    ],
+    "sentence": "冬天出门要穿暖和的外套。",
+    "question": "冬天你喜欢什么活动？",
+    "shapeHint": "“冬”上面的笔画交叉，下面有两个小点。",
+    "category": "abstract",
+    "confusables": [
+      "chun",
+      "xia-summer",
+      "qiu"
+    ],
+    "level": 4
+  },
+  {
+    "id": "qing",
+    "char": "晴",
+    "pinyin": "qíng",
+    "word": "晴天",
+    "meaning": "晴天到了，阳光照过来，天空亮亮的。",
+    "parentTip": "晴天散步找一朵云，戴好帽子并根据天气补水和防晒。",
+    "emoji": "🌤️",
+    "theme": "weather",
+    "words": [
+      "晴天",
+      "晴朗"
+    ],
+    "sentence": "晴天的天空蓝蓝的。",
+    "question": "晴天你想去哪里？",
+    "shapeHint": "“晴”左边是“日”，右边是“青”，可以分成两边看。",
+    "radicals": {
+      "parts": [
+        "日",
+        "青"
+      ],
+      "distractor": "月",
+      "hint": "找到“日”和“青”，拼出了“晴”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "xing",
+      "zao",
+      "ri"
+    ],
+    "level": 4
+  },
+  {
+    "id": "yin",
+    "char": "阴",
+    "pinyin": "yīn",
+    "word": "阴天",
+    "meaning": "云把天空遮住了，今天是阴天。",
+    "parentTip": "阴天出门带轻便雨具，和孩子看云的形状，不在湿滑处奔跑。",
+    "emoji": "☁️",
+    "theme": "weather",
+    "words": [
+      "阴天",
+      "阴凉"
+    ],
+    "sentence": "阴天的云把太阳遮住了。",
+    "question": "阴天你想观察什么？",
+    "shapeHint": "“阴”左边像小耳朵，右边是“月”。",
+    "radicals": {
+      "parts": [
+        "阝",
+        "月"
+      ],
+      "distractor": "日",
+      "hint": "找到“阝”和“月”，拼出了“阴”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "qing",
+      "ri",
+      "yue"
+    ],
+    "level": 4
+  },
+  {
+    "id": "lei",
+    "char": "雷",
+    "pinyin": "léi",
+    "word": "雷声",
+    "meaning": "轰隆隆，打雷了。我们在屋子里听雷声。",
+    "parentTip": "打雷时和孩子进入室内、远离窗边，不在户外树下躲雨。",
+    "emoji": "🌩️",
+    "theme": "weather",
+    "words": [
+      "雷声",
+      "打雷"
+    ],
+    "sentence": "听到雷声，我们赶快回屋。",
+    "question": "雷声听起来像什么？",
+    "shapeHint": "“雷”上面是雨字头，下面是“田”。",
+    "radicals": {
+      "parts": [
+        "雨",
+        "田"
+      ],
+      "distractor": "日",
+      "hint": "雨字头在上面，像一片云。"
+    },
+    "category": "compound",
+    "confusables": [
+      "yu-rain",
+      "xue",
+      "tian-field"
+    ],
+    "level": 4
+  },
+  {
+    "id": "dian",
+    "char": "电",
+    "pinyin": "diàn",
+    "word": "闪电",
+    "meaning": "闪电一闪，天空亮了一下。",
+    "parentTip": "看到闪电马上进屋，和孩子只隔窗观察，不触摸插座和电线。",
+    "emoji": "⚡",
+    "theme": "weather",
+    "words": [
+      "闪电",
+      "电灯",
+      "电池"
+    ],
+    "sentence": "闪电一亮，天空像被照亮。",
+    "question": "你见过什么样的闪电？",
+    "shapeHint": "“电”中间像“日”，长长的竖弯钩从里面穿下来。",
+    "category": "pictograph",
+    "confusables": [
+      "tian-field",
+      "yuan",
+      "gui"
+    ],
+    "level": 4
+  },
+  {
+    "id": "hong",
+    "char": "虹",
+    "pinyin": "hóng",
+    "word": "彩虹",
+    "meaning": "雨后有时能看到彩虹，弯弯的，有好多颜色。",
+    "parentTip": "雨后在安全地点找彩虹，让孩子按喜欢的颜色画一条彩虹。",
+    "emoji": "🌈",
+    "theme": "weather",
+    "words": [
+      "彩虹",
+      "虹桥"
+    ],
+    "sentence": "雨后天空出现了一道彩虹。",
+    "question": "你能说出彩虹的颜色吗？",
+    "shapeHint": "“虹”左边是“虫”，右边是“工”，别漏看左边的小点。",
+    "radicals": {
+      "parts": [
+        "虫",
+        "工"
+      ],
+      "distractor": "日",
+      "hint": "看看左边的小虫子。"
+    },
+    "category": "compound",
+    "confusables": [
+      "hong-red",
+      "chong"
+    ],
+    "level": 4
+  },
+  {
+    "id": "wu-fog",
+    "char": "雾",
+    "pinyin": "wù",
+    "word": "大雾",
+    "meaning": "起雾了，白茫茫的，远处的树看不清了。",
+    "parentTip": "大雾天外出牵紧孩子并穿显眼衣服，过马路时停看听。",
+    "emoji": "🌫️",
+    "theme": "weather",
+    "words": [
+      "大雾",
+      "雾气"
+    ],
+    "sentence": "大雾天看路要更加小心。",
+    "question": "雾气让你看见什么变化？",
+    "shapeHint": "“雾”上面是雨字头，最下面藏着一个“力”。",
+    "radicals": {
+      "parts": [
+        "雨",
+        "务"
+      ],
+      "distractor": "日",
+      "hint": "雨字头在上面，像一片云。"
+    },
+    "category": "compound",
+    "confusables": [
+      "shuang",
+      "xue"
+    ],
+    "level": 4
+  },
+  {
+    "id": "bing",
+    "char": "冰",
+    "pinyin": "bīng",
+    "word": "冰块",
+    "meaning": "冰块摸起来凉凉的，温度升高后会慢慢变成水。",
+    "parentTip": "用夹子夹大冰块观察融化，提醒孩子不含冰块并及时擦干地面。",
+    "emoji": "🧊",
+    "theme": "weather",
+    "words": [
+      "冰块",
+      "冰水"
+    ],
+    "sentence": "冰块放进杯子里会慢慢变小。",
+    "question": "冰块摸起来怎样？",
+    "shapeHint": "“冰”左边有两个点，右边是“水”，和三点水比一比。",
+    "radicals": {
+      "parts": [
+        "冫",
+        "水"
+      ],
+      "distractor": "日",
+      "hint": "找到“冫”和“水”，拼出了“冰”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "shui",
+      "quan",
+      "huo"
+    ],
+    "level": 4
+  },
+  {
+    "id": "shuang",
+    "char": "霜",
+    "pinyin": "shuāng",
+    "word": "白霜",
+    "meaning": "天很冷时，草叶上有时会结一层白霜。",
+    "parentTip": "看照片了解白霜，真实霜冻天气牵手慢走，避免踩在结冰处。",
+    "emoji": "❄️",
+    "theme": "weather",
+    "words": [
+      "白霜",
+      "霜冻"
+    ],
+    "sentence": "清晨的叶片上结了一层白霜。",
+    "question": "你觉得白霜像什么？",
+    "shapeHint": "“霜”上面是雨字头，下面的“木”和“目”并排站。",
+    "radicals": {
+      "parts": [
+        "雨",
+        "相"
+      ],
+      "distractor": "日",
+      "hint": "雨字头在上面，像一片云。"
+    },
+    "category": "compound",
+    "confusables": [
+      "wu-fog",
+      "xue",
+      "yu-rain"
+    ],
+    "level": 4
+  },
+  {
+    "id": "zao",
+    "char": "早",
+    "pinyin": "zǎo",
+    "word": "早上",
+    "meaning": "早上天亮了，起床和家人说早上好。",
+    "parentTip": "和孩子建立早上小流程：问早、洗脸、喝水，再一起整理床铺。",
+    "emoji": "🌅",
+    "theme": "weather",
+    "words": [
+      "早上",
+      "早安"
+    ],
+    "sentence": "早上我打开窗户做深呼吸。",
+    "question": "你早上最先做什么？",
+    "shapeHint": "“早”上面是“日”，下面是“十”，它们叠在一起。",
+    "radicals": {
+      "parts": [
+        "日",
+        "十"
+      ],
+      "distractor": "月",
+      "hint": "找到“日”和“十”，拼出了“早”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "xing",
+      "qing",
+      "ri"
+    ],
+    "level": 4
+  },
+  {
+    "id": "wan",
+    "char": "晚",
+    "pinyin": "wǎn",
+    "word": "晚上",
+    "meaning": "晚上天黑了，收好玩具，准备休息。",
+    "parentTip": "睡前固定读一本短故事，关低灯光并让孩子把玩具放回原处。",
+    "emoji": "🌆",
+    "theme": "weather",
+    "words": [
+      "晚上",
+      "晚安"
+    ],
+    "sentence": "晚上读完故事就要准备睡觉。",
+    "question": "你想听什么晚安故事？",
+    "shapeHint": "“晚”左边是“日”，右边像“兔”，但没有右下角的点。",
+    "radicals": {
+      "parts": [
+        "日",
+        "免"
+      ],
+      "distractor": "月",
+      "hint": "找到“日”和“免”，拼出了“晚”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "tu-rabbit",
+      "zao",
+      "ye-night"
+    ],
+    "level": 4
+  },
+  {
+    "id": "ye-night",
+    "char": "夜",
+    "pinyin": "yè",
+    "word": "夜晚",
+    "meaning": "到了夜晚，天黑了，有时能看到星星。",
+    "parentTip": "在室内窗边观察夜空，保持灯光柔和，不让孩子独自到户外。",
+    "emoji": "🌌",
+    "theme": "weather",
+    "words": [
+      "夜晚",
+      "夜空"
+    ],
+    "sentence": "夜晚的月亮挂在窗外。",
+    "question": "夜空里还有什么？",
+    "shapeHint": "“夜”上面一点一横，下面右侧的笔画里面还有一点。",
+    "category": "abstract",
+    "confusables": [
+      "wan",
+      "yue"
+    ],
+    "level": 4
+  },
+  {
+    "id": "ping-fruit",
+    "char": "苹",
+    "pinyin": "píng",
+    "word": "苹果",
+    "meaning": "苹果圆圆的，洗净切开，和家人分着吃。",
+    "parentTip": "把苹果洗净切成适合孩子的小块，边吃边说颜色、气味和口感。",
+    "emoji": "🍎",
+    "theme": "food",
+    "words": [
+      "苹果",
+      "苹果汁"
+    ],
+    "sentence": "红苹果洗干净后香甜多汁。",
+    "question": "你喜欢怎样吃苹果？",
+    "shapeHint": "“苹”上面是草字头，下面是“平”，中间一竖直直的。",
+    "radicals": {
+      "parts": [
+        "艹",
+        "平"
+      ],
+      "distractor": "日",
+      "hint": "草字头常常和植物有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "cao",
+      "guo"
+    ],
+    "level": 2
+  },
+  {
+    "id": "li-fruit",
+    "char": "梨",
+    "pinyin": "lí",
+    "word": "梨子",
+    "meaning": "梨子水分多，咬一口，有甜甜的汁水。",
+    "parentTip": "给孩子洗净去核的梨块，让他比较梨皮和果肉的触感。",
+    "emoji": "🍐",
+    "theme": "food",
+    "words": [
+      "梨子",
+      "梨树"
+    ],
+    "sentence": "梨子咬一口，汁水甜甜的。",
+    "question": "梨子摸起来怎样？",
+    "shapeHint": "“梨”上面有“禾”和立刀旁，下面藏着一个“木”。",
+    "category": "compound",
+    "confusables": [
+      "mu",
+      "tao-peach",
+      "cheng"
+    ],
+    "level": 3
+  },
+  {
+    "id": "tao-peach",
+    "char": "桃",
+    "pinyin": "táo",
+    "word": "桃子",
+    "meaning": "桃子圆圆的，有些桃子表面长着细细的毛。",
+    "parentTip": "先洗手再摸桃子外皮，切开去核后让孩子观察果肉颜色。",
+    "emoji": "🍑",
+    "theme": "food",
+    "words": [
+      "桃子",
+      "桃树"
+    ],
+    "sentence": "桃子表面有一层细细的绒毛。",
+    "question": "你觉得桃子像什么？",
+    "shapeHint": "“桃”左边是“木”，右边和“跳”的右边一样。",
+    "radicals": {
+      "parts": [
+        "木",
+        "兆"
+      ],
+      "distractor": "日",
+      "hint": "木字旁常常和树木有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "tiao",
+      "qiao",
+      "xiao-school"
+    ],
+    "level": 2
+  },
+  {
+    "id": "cheng",
+    "char": "橙",
+    "pinyin": "chéng",
+    "word": "橙子",
+    "meaning": "剥开橙子的皮，里面的果肉一瓣一瓣的。",
+    "parentTip": "把橙子剥好分成小瓣，和孩子数一数并说酸甜感受。",
+    "emoji": "🍊",
+    "theme": "food",
+    "words": [
+      "橙子",
+      "橙汁"
+    ],
+    "sentence": "橙子剥开后散出清香。",
+    "question": "橙子是什么颜色的？",
+    "shapeHint": "“橙”左边是“木”，右边最下面藏着一个“豆”。",
+    "category": "compound",
+    "confusables": [
+      "tao-peach",
+      "li-fruit"
+    ],
+    "level": 3
+  },
+  {
+    "id": "xiang-fragrant",
+    "char": "香",
+    "pinyin": "xiāng",
+    "word": "香味",
+    "meaning": "闻一闻饭菜，香香的，肚子都饿了。",
+    "parentTip": "拿一块安全食物让孩子先闻后说，不用未知物品让孩子试吃。",
+    "emoji": "🍲",
+    "theme": "food",
+    "words": [
+      "香味",
+      "香甜"
+    ],
+    "sentence": "面包的香味飘到了门口。",
+    "question": "你闻到什么香味？",
+    "shapeHint": "“香”上面是“禾”，下面是“日”，上下拼在一起。",
+    "category": "compound",
+    "confusables": [
+      "chun",
+      "zao",
+      "suan"
+    ],
+    "level": 4
+  },
+  {
+    "id": "jiao-banana",
+    "char": "蕉",
+    "pinyin": "jiāo",
+    "word": "香蕉",
+    "meaning": "香蕉弯弯的，剥开外皮，果肉软软的。",
+    "parentTip": "把香蕉剥皮切成小段，提醒孩子坐着吃并把果皮放进垃圾桶。",
+    "emoji": "🍌",
+    "theme": "food",
+    "words": [
+      "香蕉",
+      "蕉叶"
+    ],
+    "sentence": "香蕉弯弯的，剥开就能吃。",
+    "question": "香蕉像什么弯弯的东西？",
+    "shapeHint": "“蕉”上面是草字头，最下面有四个排在一起的小点。",
+    "category": "compound",
+    "confusables": [
+      "cao",
+      "huang"
+    ],
+    "level": 3
+  },
+  {
+    "id": "pu",
+    "char": "葡",
+    "pinyin": "pú",
+    "word": "葡萄",
+    "meaning": "葡萄一颗一颗，紧紧挨着，长成一串。",
+    "parentTip": "把葡萄洗净并切开去籽，和孩子按颜色分类后坐着慢慢吃。",
+    "emoji": "🍇",
+    "theme": "food",
+    "words": [
+      "葡萄",
+      "葡萄干"
+    ],
+    "sentence": "盘子里放着一串紫色的葡萄。",
+    "question": "你数到几颗葡萄？",
+    "shapeHint": "“葡”上面是草字头，下面有弯钩，里面有横线和竖线。",
+    "category": "compound",
+    "confusables": [
+      "tao-grape",
+      "cao"
+    ],
+    "level": 3
+  },
+  {
+    "id": "tao-grape",
+    "char": "萄",
+    "pinyin": "táo",
+    "word": "葡萄",
+    "meaning": "一串葡萄有好多颗，有紫色的，也有绿色的。",
+    "parentTip": "给孩子比较一颗葡萄和一粒葡萄干，确认食物适合年龄并提醒细嚼。",
+    "emoji": "🍇",
+    "theme": "food",
+    "words": [
+      "葡萄",
+      "葡萄干"
+    ],
+    "sentence": "我把葡萄干放进燕麦里。",
+    "question": "你喜欢新鲜葡萄还是葡萄干？",
+    "shapeHint": "“萄”上面是草字头，下面的大弯钩包着一个“缶”。",
+    "category": "compound",
+    "confusables": [
+      "pu",
+      "cao"
+    ],
+    "level": 3
+  },
+  {
+    "id": "zao-date",
+    "char": "枣",
+    "pinyin": "zǎo",
+    "word": "枣子",
+    "meaning": "枣子小小的，熟了会变红，里面有硬硬的核。",
+    "parentTip": "将红枣去核切小块再给孩子品尝，成人全程看护避免噎到。",
+    "emoji": "🟤",
+    "theme": "food",
+    "words": [
+      "枣子",
+      "红枣"
+    ],
+    "sentence": "红枣洗净后放进小碗里。",
+    "question": "你觉得枣子甜不甜？",
+    "shapeHint": "“枣”上面像“木”下面挂着小框，最下面还有两点。",
+    "category": "compound",
+    "confusables": [
+      "guo",
+      "mu"
+    ],
+    "level": 3
+  },
+  {
+    "id": "mei-berry",
+    "char": "莓",
+    "pinyin": "méi",
+    "word": "草莓",
+    "meaning": "草莓红红的，头上戴着绿叶小帽子。",
+    "parentTip": "洗净草莓并切成小块，让孩子用盘子摆出圆形或花朵。",
+    "emoji": "🍓",
+    "theme": "food",
+    "words": [
+      "草莓",
+      "莓果"
+    ],
+    "sentence": "草莓上有许多小小的点。",
+    "question": "你想把草莓摆成什么形状？",
+    "shapeHint": "“莓”上面是草字头，下面和“海”的右边一样是“每”。",
+    "radicals": {
+      "parts": [
+        "艹",
+        "每"
+      ],
+      "distractor": "日",
+      "hint": "草字头常常和植物有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "cao",
+      "hai"
+    ],
+    "level": 2
+  },
+  {
+    "id": "shi-persimmon",
+    "char": "柿",
+    "pinyin": "shì",
+    "word": "柿子",
+    "meaning": "柿子橙红色，头顶有一片像小帽子的蒂。",
+    "parentTip": "家长准备去皮、去核的熟柿子小块，和孩子说说它的颜色与口感。",
+    "emoji": "🟠",
+    "theme": "food",
+    "words": [
+      "柿子",
+      "柿饼"
+    ],
+    "sentence": "熟柿子软软的，颜色橙红。",
+    "question": "你喜欢软柿子还是脆柿子？",
+    "shapeHint": "“柿”左边是“木”，右边是“市”，找找下面的“巾”。",
+    "radicals": {
+      "parts": [
+        "木",
+        "市"
+      ],
+      "distractor": "日",
+      "hint": "木字旁常常和树木有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "shu-tree"
+    ],
+    "level": 2
+  },
+  {
+    "id": "tang-soup",
+    "char": "汤",
+    "pinyin": "tāng",
+    "word": "菜汤",
+    "meaning": "汤盛在碗里，里面还有几片青菜。",
+    "parentTip": "把菜汤放凉到温热再给孩子，用小勺舀一口并提醒慢慢喝。",
+    "emoji": "🥣",
+    "theme": "food",
+    "words": [
+      "菜汤",
+      "汤勺"
+    ],
+    "sentence": "晚饭的菜汤温温的很香。",
+    "question": "你想在菜汤里找什么？",
+    "shapeHint": "“汤”左边三点水，右边的弯钩里面有两条斜撇。",
+    "category": "compound",
+    "confusables": [
+      "shui",
+      "tang-sugar",
+      "zhou"
+    ],
+    "level": 3
+  },
+  {
+    "id": "zhou",
+    "char": "粥",
+    "pinyin": "zhōu",
+    "word": "白粥",
+    "meaning": "米加水煮成粥，米粒软软的，汤水稠稠的。",
+    "parentTip": "把粥放到适温后让孩子自己用小勺喝，成人先试温度防烫。",
+    "emoji": "🥣",
+    "theme": "food",
+    "words": [
+      "白粥",
+      "喝粥"
+    ],
+    "sentence": "早餐喝一碗热乎乎的白粥。",
+    "question": "你想给白粥加什么？",
+    "shapeHint": "“粥”中间是“米”，左右各有一个弯弯的“弓”。",
+    "category": "compound",
+    "confusables": [
+      "mi",
+      "tang-soup"
+    ],
+    "level": 3
+  },
+  {
+    "id": "bao",
+    "char": "包",
+    "pinyin": "bāo",
+    "word": "面包",
+    "meaning": "面包松松软软，切成小片，放在盘子里。",
+    "parentTip": "让孩子把一小块面包放进餐盒，吃前洗手并坐好慢慢咀嚼。",
+    "emoji": "🍞",
+    "theme": "food",
+    "words": [
+      "面包",
+      "书包",
+      "包子"
+    ],
+    "sentence": "我把面包放进餐盒里。",
+    "question": "你喜欢什么样的面包？",
+    "shapeHint": "“包”外面是大弯钩，里面藏着一个“巳”。",
+    "category": "compound",
+    "confusables": [
+      "bao-hug",
+      "pao",
+      "dai"
+    ],
+    "level": 3
+  },
+  {
+    "id": "bing-cookie",
+    "char": "饼",
+    "pinyin": "bǐng",
+    "word": "饼干",
+    "meaning": "饼干脆脆的，有圆的，也有方的。",
+    "parentTip": "给孩子一小块低糖饼干练习掰开分享，提醒坐着吃并喝水。",
+    "emoji": "🍪",
+    "theme": "food",
+    "words": [
+      "饼干",
+      "煎饼"
+    ],
+    "sentence": "我掰开一块饼干和家人分享。",
+    "question": "你想把饼干分给谁？",
+    "shapeHint": "“饼”左边是食字旁，右边是“并”，上面两笔分开。",
+    "radicals": {
+      "parts": [
+        "饣",
+        "并"
+      ],
+      "distractor": "日",
+      "hint": "食字旁常常和食物有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "fan",
+      "jiao-dumpling"
+    ],
+    "level": 2
+  },
+  {
+    "id": "jiao-dumpling",
+    "char": "饺",
+    "pinyin": "jiǎo",
+    "word": "饺子",
+    "meaning": "饺子弯弯的，像小月亮，里面包着馅。",
+    "parentTip": "和孩子用纸折几个小饺子，边折边说“饺子”。",
+    "emoji": "🥟",
+    "theme": "food",
+    "words": [
+      "饺子",
+      "水饺",
+      "煎饺"
+    ],
+    "sentence": "今天晚饭我们一起包饺子。",
+    "question": "你喜欢什么样的饺子？",
+    "shapeHint": "“饺”左边是食字旁，右边是“交”，下面两笔交叉。",
+    "radicals": {
+      "parts": [
+        "饣",
+        "交"
+      ],
+      "distractor": "日",
+      "hint": "食字旁常常和食物有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "fan",
+      "bing-cookie"
+    ],
+    "level": 2
+  },
+  {
+    "id": "tang-sugar",
+    "char": "糖",
+    "pinyin": "táng",
+    "word": "糖果",
+    "meaning": "糖果甜甜的，用彩色的糖纸包起来。",
+    "parentTip": "用糖果图片按颜色分类，并提醒孩子吃糖要适量。",
+    "emoji": "🍬",
+    "theme": "food",
+    "words": [
+      "糖果",
+      "白糖",
+      "糖水"
+    ],
+    "sentence": "这颗糖果用彩纸包得真漂亮。",
+    "question": "你想把糖果分给谁？",
+    "shapeHint": "“糖”左边是“米”，右边下面藏着一个“口”。",
+    "radicals": {
+      "parts": [
+        "米",
+        "唐"
+      ],
+      "distractor": "日",
+      "hint": "找到“米”和“唐”，拼出了“糖”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "tang-soup",
+      "shui",
+      "mi"
+    ],
+    "level": 2
+  },
+  {
+    "id": "yan-salt",
+    "char": "盐",
+    "pinyin": "yán",
+    "word": "食盐",
+    "meaning": "做菜时，大人放一点盐，菜就有了咸味。",
+    "parentTip": "让孩子观察封好的盐罐，说说它的颜色和形状，不要自行取食。",
+    "emoji": "🧂",
+    "theme": "food",
+    "words": [
+      "食盐",
+      "盐水",
+      "盐罐"
+    ],
+    "sentence": "妈妈往汤里放了一点盐。",
+    "question": "你在哪里见过盐？",
+    "shapeHint": "“盐”最下面是“皿”，里面几条竖线并排站着。",
+    "category": "compound",
+    "confusables": [
+      "pan",
+      "he-box"
+    ],
+    "level": 3
+  },
+  {
+    "id": "you-oil",
+    "char": "油",
+    "pinyin": "yóu",
+    "word": "花生油",
+    "meaning": "花生油装在瓶子里，大人做菜时会用到。",
+    "parentTip": "和孩子找出厨房里的油瓶，只观察外形并由大人负责拿取。",
+    "emoji": "🫗",
+    "theme": "food",
+    "words": [
+      "花生油",
+      "食用油",
+      "油瓶"
+    ],
+    "sentence": "爸爸用油炒香了青菜。",
+    "question": "你还知道什么油？",
+    "shapeHint": "“油”左边三点水，右边是“由”，中间一竖伸出框外。",
+    "radicals": {
+      "parts": [
+        "氵",
+        "由"
+      ],
+      "distractor": "日",
+      "hint": "三点水常常和水有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "tian-field",
+      "shui"
+    ],
+    "level": 2
+  },
+  {
+    "id": "qie",
+    "char": "茄",
+    "pinyin": "qié",
+    "word": "茄子",
+    "meaning": "茄子穿着紫衣服，头上还有绿色的小帽子。",
+    "parentTip": "看一看茄子的紫色外皮，让孩子画一根茄子并添上绿叶。",
+    "emoji": "🍆",
+    "theme": "food",
+    "words": [
+      "茄子",
+      "茄盒",
+      "茄汁"
+    ],
+    "sentence": "紫色的茄子躺在菜篮里。",
+    "question": "你想怎么介绍茄子？",
+    "shapeHint": "“茄”上面是草字头，下面是“加”，藏着“力”和“口”。",
+    "radicals": {
+      "parts": [
+        "艹",
+        "加"
+      ],
+      "distractor": "日",
+      "hint": "草字头常常和植物有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "cao",
+      "cai"
+    ],
+    "level": 2
+  },
+  {
+    "id": "shu-potato",
+    "char": "薯",
+    "pinyin": "shǔ",
+    "word": "红薯",
+    "meaning": "红薯的皮有些粗糙，里面的肉煮熟了软软的。",
+    "parentTip": "和孩子观察熟红薯的颜色和软硬，食用前先由大人确认温度。",
+    "emoji": "🍠",
+    "theme": "food",
+    "words": [
+      "红薯",
+      "薯片",
+      "薯泥"
+    ],
+    "sentence": "烤红薯晾凉以后，吃起来甜甜的。",
+    "question": "你吃过什么薯？",
+    "shapeHint": "“薯”上面是草字头，中间有扁扁的框，最下面有“日”。",
+    "radicals": {
+      "parts": [
+        "艹",
+        "署"
+      ],
+      "distractor": "日",
+      "hint": "草字头常常和植物有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "cai",
+      "cao"
+    ],
+    "level": 2
+  },
+  {
+    "id": "luo",
+    "char": "萝",
+    "pinyin": "luó",
+    "word": "胡萝卜",
+    "meaning": "胡萝卜有绿叶子，长长的根藏在土里。",
+    "parentTip": "看萝卜图片找叶子和根，再用蜡笔画一根萝卜。",
+    "emoji": "🥕",
+    "theme": "food",
+    "words": [
+      "胡萝卜",
+      "萝卜",
+      "萝卜叶"
+    ],
+    "sentence": "小兔子抱着一根胡萝卜。",
+    "question": "你会怎样画萝卜？",
+    "shapeHint": "“萝”上面是草字头，下面的“罗”里有扁框和“夕”。",
+    "radicals": {
+      "parts": [
+        "艹",
+        "罗"
+      ],
+      "distractor": "日",
+      "hint": "草字头常常和植物有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "cai",
+      "cao"
+    ],
+    "level": 2
+  },
+  {
+    "id": "sun",
+    "char": "笋",
+    "pinyin": "sǔn",
+    "word": "竹笋",
+    "meaning": "竹笋从土里钻出来，长大后变成竹子。",
+    "parentTip": "用纸条叠出竹笋的层层外皮，让孩子从外向里观察。",
+    "emoji": "🎍",
+    "theme": "food",
+    "words": [
+      "竹笋",
+      "春笋",
+      "笋尖"
+    ],
+    "sentence": "竹笋从泥土里悄悄冒出来。",
+    "question": "你觉得笋尖像什么？",
+    "shapeHint": "“笋”上面是竹字头，下面有几条横线和一条长撇。",
+    "radicals": {
+      "parts": [
+        "⺮",
+        "尹"
+      ],
+      "distractor": "日",
+      "hint": "竹字头看起来像两丛小竹子。"
+    },
+    "category": "compound",
+    "confusables": [
+      "zhu",
+      "bi-pencil"
+    ],
+    "level": 2
+  },
+  {
+    "id": "mai",
+    "char": "麦",
+    "pinyin": "mài",
+    "word": "麦子",
+    "meaning": "麦子长高了，麦穗上有一粒一粒的麦子。",
+    "parentTip": "观察麦穗图片，让孩子用短线画出一粒粒麦子。",
+    "emoji": "🌾",
+    "theme": "food",
+    "words": [
+      "麦子",
+      "麦穗",
+      "小麦"
+    ],
+    "sentence": "风吹过麦田，麦穗轻轻摇摆。",
+    "question": "你见过金黄的麦子吗？",
+    "shapeHint": "“麦”上面有横线和竖线，下面的两条长笔画向外伸。",
+    "category": "compound",
+    "confusables": [
+      "mi",
+      "mian"
+    ],
+    "level": 3
+  },
+  {
+    "id": "suan",
+    "char": "酸",
+    "pinyin": "suān",
+    "word": "酸奶",
+    "meaning": "酸奶喝起来有一点酸，可以小口慢慢喝。",
+    "parentTip": "让孩子看酸奶包装并说“酸奶”，饮用时由大人确认保质期。",
+    "emoji": "🥛",
+    "theme": "food",
+    "words": [
+      "酸奶",
+      "酸味",
+      "酸梅"
+    ],
+    "sentence": "酸奶喝起来凉凉的，有一点酸。",
+    "question": "你还知道哪些酸味食物？",
+    "shapeHint": "“酸”左边是“酉”，找找小框里面的一条横线。",
+    "category": "compound",
+    "confusables": [
+      "xiang-fragrant"
+    ],
+    "level": 4
+  },
+  {
+    "id": "bi-pencil",
+    "char": "笔",
+    "pinyin": "bǐ",
+    "word": "铅笔",
+    "meaning": "握住铅笔，在纸上画一条线。",
+    "parentTip": "给孩子一支钝头画笔，在纸上画线并一起说“铅笔”。",
+    "emoji": "✏️",
+    "theme": "home",
+    "words": [
+      "铅笔",
+      "毛笔",
+      "画笔"
+    ],
+    "sentence": "我用铅笔画了一朵小花。",
+    "question": "你想用笔画什么？",
+    "shapeHint": "“笔”上面是竹字头，下面藏着一个“毛”。",
+    "radicals": {
+      "parts": [
+        "⺮",
+        "毛"
+      ],
+      "distractor": "日",
+      "hint": "竹字头看起来像两丛小竹子。"
+    },
+    "category": "compound",
+    "confusables": [
+      "shu",
+      "ben",
+      "zhu"
+    ],
+    "level": 2
+  },
+  {
+    "id": "zhi",
+    "char": "纸",
+    "pinyin": "zhǐ",
+    "word": "白纸",
+    "meaning": "白纸平平的，可以画画，也可以折纸。",
+    "parentTip": "给孩子一张纸自由画画，再请他指一指纸的边缘。",
+    "emoji": "📄",
+    "theme": "home",
+    "words": [
+      "白纸",
+      "纸张",
+      "折纸"
+    ],
+    "sentence": "白纸上有一只红色小鸟。",
+    "question": "你想在纸上画什么？",
+    "shapeHint": "“纸”左边是绞丝旁，右边是“氏”，底下没有小点。",
+    "radicals": {
+      "parts": [
+        "纟",
+        "氏"
+      ],
+      "distractor": "日",
+      "hint": "看看左边弯弯的绞丝旁。"
+    },
+    "category": "compound",
+    "confusables": [
+      "shu",
+      "ben"
+    ],
+    "level": 3
+  },
+  {
+    "id": "ben",
+    "char": "本",
+    "pinyin": "běn",
+    "word": "本子",
+    "meaning": "翻开本子，一页，再一页，里面可以画图。",
+    "parentTip": "和孩子翻看本子，找出封面和里面的一页。",
+    "emoji": "📓",
+    "theme": "home",
+    "words": [
+      "本子",
+      "本来",
+      "本领"
+    ],
+    "sentence": "我的本子里画满了小房子。",
+    "question": "你的本子里有什么？",
+    "shapeHint": "“本”和“木”比一比，“本”下面多了一条短横。",
+    "category": "ideograph",
+    "confusables": [
+      "mu",
+      "mi",
+      "lin"
+    ],
+    "level": 4
+  },
+  {
+    "id": "dai",
+    "char": "袋",
+    "pinyin": "dài",
+    "word": "布袋",
+    "meaning": "布袋软软的，可以装书，也可以装玩具。",
+    "parentTip": "让孩子把软玩具放入布袋，再取出并数一数。",
+    "emoji": "👜",
+    "theme": "home",
+    "words": [
+      "布袋",
+      "袋子",
+      "口袋"
+    ],
+    "sentence": "布袋里装着两本绘本。",
+    "question": "你想把什么放进袋子里？",
+    "shapeHint": "“袋”上面是“代”，下面藏着一个“衣”。",
+    "radicals": {
+      "parts": [
+        "代",
+        "衣"
+      ],
+      "distractor": "日",
+      "hint": "找到“代”和“衣”，拼出了“袋”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "yi-clothes",
+      "bao",
+      "biao"
+    ],
+    "level": 3
+  },
+  {
+    "id": "qiu-ball",
+    "char": "球",
+    "pinyin": "qiú",
+    "word": "皮球",
+    "meaning": "皮球圆圆的，轻轻一推，滚出去啦。",
+    "parentTip": "在空地把软球轻轻滚给孩子，提醒他与人保持距离。",
+    "emoji": "⚽",
+    "theme": "home",
+    "words": [
+      "皮球",
+      "足球",
+      "球拍"
+    ],
+    "sentence": "红皮球沿着地面滚过来了。",
+    "question": "你想和球玩什么？",
+    "shapeHint": "“球”左边像“王”，右边的“求”右上方有一个小点。",
+    "radicals": {
+      "parts": [
+        "王",
+        "求"
+      ],
+      "distractor": "日",
+      "hint": "找到“王”和“求”，拼出了“球”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "wan-play",
+      "ban"
+    ],
+    "level": 3
+  },
+  {
+    "id": "wan-play",
+    "char": "玩",
+    "pinyin": "wán",
+    "word": "玩具",
+    "meaning": "拿出玩具，我们一起来玩吧。",
+    "parentTip": "请孩子选一件玩具玩五分钟，结束后一起放回原处。",
+    "emoji": "🧸",
+    "theme": "home",
+    "words": [
+      "玩具",
+      "玩耍",
+      "好玩"
+    ],
+    "sentence": "我们收好玩具再去洗手。",
+    "question": "你最喜欢玩什么？",
+    "shapeHint": "“玩”左边像“王”，右边是“元”，下面有弯钩。",
+    "radicals": {
+      "parts": [
+        "王",
+        "元"
+      ],
+      "distractor": "日",
+      "hint": "找到“王”和“元”，拼出了“玩”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "qiu-ball",
+      "ban"
+    ],
+    "level": 3
+  },
+  {
+    "id": "ju",
+    "char": "具",
+    "pinyin": "jù",
+    "word": "玩具",
+    "meaning": "积木、小车和玩偶，都是我们的玩具。",
+    "parentTip": "和孩子按类别整理玩具，整理时指认每一件玩具。",
+    "emoji": "🧸",
+    "theme": "home",
+    "words": [
+      "玩具",
+      "工具",
+      "家具"
+    ],
+    "sentence": "这些玩具整齐地放在盒子里。",
+    "question": "你想用什么玩具？",
+    "shapeHint": "“具”上面的框里有横线，最下面两笔向两边分开。",
+    "category": "compound",
+    "confusables": [
+      "mu-eye"
+    ],
+    "level": 3
+  },
+  {
+    "id": "yi-clothes",
+    "char": "衣",
+    "pinyin": "yī",
+    "word": "衣服",
+    "meaning": "穿上衣服，小手从袖子里伸出来。",
+    "parentTip": "和孩子找出衣服的领口和袖子，再练习叠放。",
+    "emoji": "👕",
+    "theme": "home",
+    "words": [
+      "衣服",
+      "上衣",
+      "衣架"
+    ],
+    "sentence": "我的衣服晒在阳台上。",
+    "question": "你的衣服是什么颜色？",
+    "shapeHint": "“衣”上面一点一横，下面的笔画像向两边展开的衣摆。",
+    "category": "pictograph",
+    "confusables": [
+      "dai",
+      "bao",
+      "biao"
+    ],
+    "level": 3
+  },
+  {
+    "id": "ku",
+    "char": "裤",
+    "pinyin": "kù",
+    "word": "裤子",
+    "meaning": "裤子有两条裤腿，一条腿伸进一边。",
+    "parentTip": "让孩子找出裤子的两条裤腿，再把裤子叠整齐。",
+    "emoji": "👖",
+    "theme": "home",
+    "words": [
+      "裤子",
+      "长裤",
+      "裤腿"
+    ],
+    "sentence": "这条裤子有两条裤腿。",
+    "question": "你喜欢什么样的裤子？",
+    "shapeHint": "“裤”左边是衣字旁，右边的“库”里面藏着“车”。",
+    "category": "compound",
+    "confusables": [
+      "qun",
+      "wa-sock"
+    ],
+    "level": 3
+  },
+  {
+    "id": "qun",
+    "char": "裙",
+    "pinyin": "qún",
+    "word": "裙子",
+    "meaning": "裙子穿在身上，下面的裙摆像一朵花。",
+    "parentTip": "观察一件裙子的裙摆，让孩子用手比出它的宽窄。",
+    "emoji": "👗",
+    "theme": "home",
+    "words": [
+      "裙子",
+      "短裙",
+      "裙摆"
+    ],
+    "sentence": "花裙子的裙摆像一朵花。",
+    "question": "你想给裙子画什么图案？",
+    "shapeHint": "“裙”左边是衣字旁，右边的“君”下面有个“口”。",
+    "category": "compound",
+    "confusables": [
+      "ku",
+      "wa-sock"
+    ],
+    "level": 3
+  },
+  {
+    "id": "mao-hat",
+    "char": "帽",
+    "pinyin": "mào",
+    "word": "帽子",
+    "meaning": "帽子戴在头上，帽檐可以挡一挡阳光。",
+    "parentTip": "给孩子戴合适的帽子，请他指一指帽顶和帽檐。",
+    "emoji": "🧢",
+    "theme": "home",
+    "words": [
+      "帽子",
+      "帽檐",
+      "草帽"
+    ],
+    "sentence": "太阳出来了，我戴上帽子。",
+    "question": "你的帽子有什么颜色？",
+    "shapeHint": "“帽”左边是“巾”，右边下面藏着一个“目”。",
+    "category": "compound",
+    "confusables": [
+      "jin"
+    ],
+    "level": 3
+  },
+  {
+    "id": "xie-shoe",
+    "char": "鞋",
+    "pinyin": "xié",
+    "word": "鞋子",
+    "meaning": "鞋子一左一右，穿在两只脚上。",
+    "parentTip": "和孩子把两只鞋配成一双，并练习鞋尖朝外摆放。",
+    "emoji": "👟",
+    "theme": "home",
+    "words": [
+      "鞋子",
+      "鞋带",
+      "皮鞋"
+    ],
+    "sentence": "我把鞋子整齐地摆在门边。",
+    "question": "你会怎样摆鞋子？",
+    "shapeHint": "“鞋”左边是“革”，右边两个“土”上下叠着。",
+    "category": "compound",
+    "confusables": [
+      "wa-sock",
+      "jiao"
+    ],
+    "level": 3
+  },
+  {
+    "id": "wa-sock",
+    "char": "袜",
+    "pinyin": "wà",
+    "word": "袜子",
+    "meaning": "穿上袜子，袜子把小脚包起来。",
+    "parentTip": "把干净袜子按颜色配对，再请孩子放进自己的抽屉。",
+    "emoji": "🧦",
+    "theme": "home",
+    "words": [
+      "袜子",
+      "袜筒",
+      "短袜"
+    ],
+    "sentence": "这双袜子把小脚包得暖暖的。",
+    "question": "你喜欢哪种袜子？",
+    "shapeHint": "“袜”左边是衣字旁，右边是“末”，上横长、下横短。",
+    "category": "compound",
+    "confusables": [
+      "ku",
+      "qun",
+      "xie-shoe"
+    ],
+    "level": 3
+  },
+  {
+    "id": "jin",
+    "char": "巾",
+    "pinyin": "jīn",
+    "word": "毛巾",
+    "meaning": "洗好手，用干净的毛巾擦一擦。",
+    "parentTip": "给孩子一条干净毛巾，让他擦手并挂回固定位置。",
+    "emoji": "🟨",
+    "theme": "home",
+    "words": [
+      "毛巾",
+      "头巾",
+      "围巾"
+    ],
+    "sentence": "洗完手要用毛巾擦干。",
+    "question": "毛巾摸起来怎么样？",
+    "shapeHint": "“巾”外框下面开着口，中间一竖伸得长长的。",
+    "category": "pictograph",
+    "confusables": [
+      "mao-hat",
+      "bang",
+      "shou"
+    ],
+    "level": 3
+  },
+  {
+    "id": "bei-cup",
+    "char": "杯",
+    "pinyin": "bēi",
+    "word": "水杯",
+    "meaning": "杯子里装着水，拿稳杯子，小口喝。",
+    "parentTip": "和孩子认出自己的水杯，喝水后请他放回固定位置。",
+    "emoji": "🥤",
+    "theme": "home",
+    "words": [
+      "水杯",
+      "杯子",
+      "杯盖"
+    ],
+    "sentence": "我的水杯放在桌子上。",
+    "question": "你的水杯是什么样的？",
+    "shapeHint": "“杯”左边是“木”，右边是“不”，找找斜着的小点。",
+    "radicals": {
+      "parts": [
+        "木",
+        "不"
+      ],
+      "distractor": "日",
+      "hint": "木字旁常常和树木有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "mu",
+      "ben",
+      "wan-bowl"
+    ],
+    "level": 3
+  },
+  {
+    "id": "wan-bowl",
+    "char": "碗",
+    "pinyin": "wǎn",
+    "word": "饭碗",
+    "meaning": "饭碗圆圆的，里面盛着香香的米饭。",
+    "parentTip": "让孩子观察空碗的碗口和碗底，进餐时提醒端稳。",
+    "emoji": "🍚",
+    "theme": "home",
+    "words": [
+      "饭碗",
+      "碗筷",
+      "碗口"
+    ],
+    "sentence": "奶奶把热饭盛进饭碗。",
+    "question": "你见过什么样的碗？",
+    "shapeHint": "“碗”左边是“石”，右边上面有个小宝盖。",
+    "radicals": {
+      "parts": [
+        "石",
+        "宛"
+      ],
+      "distractor": "日",
+      "hint": "找到“石”和“宛”，拼出了“碗”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "pan",
+      "bei-cup"
+    ],
+    "level": 3
+  },
+  {
+    "id": "pan",
+    "char": "盘",
+    "pinyin": "pán",
+    "word": "盘子",
+    "meaning": "盘子放在桌上，里面摆着切好的水果。",
+    "parentTip": "和孩子把软水果按颜色摆进盘子，摆好后一起数一数。",
+    "emoji": "🍽️",
+    "theme": "home",
+    "words": [
+      "盘子",
+      "果盘",
+      "盘边"
+    ],
+    "sentence": "水果整齐地摆在盘子里。",
+    "question": "你想在盘子里摆什么？",
+    "shapeHint": "“盘”上面是“舟”，下面是“皿”，像托住东西的底座。",
+    "radicals": {
+      "parts": [
+        "舟",
+        "皿"
+      ],
+      "distractor": "日",
+      "hint": "找到“舟”和“皿”，拼出了“盘”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "yan-salt",
+      "he-box",
+      "wan-bowl"
+    ],
+    "level": 3
+  },
+  {
+    "id": "shao-spoon",
+    "char": "勺",
+    "pinyin": "sháo",
+    "word": "小勺",
+    "meaning": "小勺一头圆，一头长，可以舀起食物。",
+    "parentTip": "给孩子使用圆头小勺吃饭，提醒他慢慢舀、放稳。",
+    "emoji": "🥄",
+    "theme": "home",
+    "words": [
+      "小勺",
+      "勺子",
+      "汤勺"
+    ],
+    "sentence": "我用小勺舀了一口汤。",
+    "question": "你会用勺子做什么？",
+    "shapeHint": "“勺”外面弯弯的，里面有一点，像不像装了水的小勺？",
+    "category": "pictograph",
+    "confusables": [
+      "bao"
+    ],
+    "level": 3
+  },
+  {
+    "id": "kuai-chopsticks",
+    "char": "筷",
+    "pinyin": "kuài",
+    "word": "筷子",
+    "meaning": "一根，两根。两根筷子是一双。",
+    "parentTip": "让孩子观察安全的儿童筷子，练习把它们平行放下。",
+    "emoji": "🥢",
+    "theme": "home",
+    "words": [
+      "筷子",
+      "筷筒",
+      "竹筷"
+    ],
+    "sentence": "两根筷子并排放在碗边。",
+    "question": "你见过什么样的筷子？",
+    "shapeHint": "“筷”上面是竹字头，下面是“快”。",
+    "radicals": {
+      "parts": [
+        "⺮",
+        "快"
+      ],
+      "distractor": "日",
+      "hint": "竹字头看起来像两丛小竹子。"
+    },
+    "category": "compound",
+    "confusables": [
+      "kuai-fast",
+      "zhu",
+      "man"
+    ],
+    "level": 3
+  },
+  {
+    "id": "san-umbrella",
+    "char": "伞",
+    "pinyin": "sǎn",
+    "word": "雨伞",
+    "meaning": "撑开雨伞，雨点落在伞上，滴答滴答。",
+    "parentTip": "在家观察收好的雨伞，让孩子指认伞面和伞柄，不自行撑开。",
+    "emoji": "☂️",
+    "theme": "home",
+    "words": [
+      "雨伞",
+      "伞面",
+      "伞柄"
+    ],
+    "sentence": "下雨时，妈妈撑开雨伞。",
+    "question": "你的雨伞像什么？",
+    "shapeHint": "“伞”上面两笔撑开，下面一竖像伞柄，旁边还有小点。",
+    "category": "compound",
+    "confusables": [
+      "ren",
+      "ba-number"
+    ],
+    "level": 3
+  },
+  {
+    "id": "zhong",
+    "char": "钟",
+    "pinyin": "zhōng",
+    "word": "时钟",
+    "meaning": "小钟滴答滴答响，指针慢慢转。",
+    "parentTip": "和孩子一起看时钟的指针，约定听到钟声就整理物品。",
+    "emoji": "⏰",
+    "theme": "home",
+    "words": [
+      "时钟",
+      "钟声",
+      "闹钟"
+    ],
+    "sentence": "墙上的时钟告诉我们该出门了。",
+    "question": "你在哪里听过钟声？",
+    "shapeHint": "“钟”左边是金字旁，右边是“中”，一竖穿过小框。",
+    "radicals": {
+      "parts": [
+        "钅",
+        "中"
+      ],
+      "distractor": "日",
+      "hint": "金字旁常常和金属有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "jing",
+      "biao",
+      "yi-clothes"
+    ],
+    "level": 3
+  },
+  {
+    "id": "biao",
+    "char": "表",
+    "pinyin": "biǎo",
+    "word": "手表",
+    "meaning": "手表戴在手腕上，有的显示数字，有的用指针。",
+    "parentTip": "让孩子观察手表的表盘和表带，不按动陌生按钮。",
+    "emoji": "⌚",
+    "theme": "home",
+    "words": [
+      "手表",
+      "钟表",
+      "表盘"
+    ],
+    "sentence": "爸爸的手表有一块圆表盘。",
+    "question": "你想给表盘画什么？",
+    "shapeHint": "“表”上面有几条横线，下面的笔画像展开的衣摆。",
+    "category": "compound",
+    "confusables": [
+      "yi-clothes",
+      "dai",
+      "zhong"
+    ],
+    "level": 3
+  },
+  {
+    "id": "ji-machine",
+    "char": "机",
+    "pinyin": "jī",
+    "word": "飞机",
+    "meaning": "飞机张着大机翼，飞到天空中。",
+    "parentTip": "和孩子看飞机图片，用手指比出机身和机翼的位置。",
+    "emoji": "✈️",
+    "theme": "home",
+    "words": [
+      "飞机",
+      "机器",
+      "手机"
+    ],
+    "sentence": "一架飞机从云朵旁飞过。",
+    "question": "你想坐飞机去哪里？",
+    "shapeHint": "“机”左边是“木”，右边是“几”，找找下面的小钩。",
+    "radicals": {
+      "parts": [
+        "木",
+        "几"
+      ],
+      "distractor": "日",
+      "hint": "木字旁常常和树木有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "mu"
+    ],
+    "level": 3
+  },
+  {
+    "id": "piao",
+    "char": "票",
+    "pinyin": "piào",
+    "word": "车票",
+    "meaning": "坐车前，看看车票，找找上面的数字。",
+    "parentTip": "用废纸做几张小票，让孩子找出上面的图案并分类。",
+    "emoji": "🎫",
+    "theme": "home",
+    "words": [
+      "车票",
+      "门票",
+      "票面"
+    ],
+    "sentence": "我们拿着车票排队上车。",
+    "question": "你见过什么票？",
+    "shapeHint": "“票”上面有扁扁的框，下面的“示”有一条竖钩。",
+    "category": "compound",
+    "confusables": [
+      "feng",
+      "che"
+    ],
+    "level": 3
+  },
+  {
+    "id": "lu-road",
+    "char": "路",
+    "pinyin": "lù",
+    "word": "马路",
+    "meaning": "马路上有车来来往往，过马路要牵好大人的手。",
+    "parentTip": "和孩子在安全位置观察路口，练习说“看灯、停下、再走”。",
+    "emoji": "🛣️",
+    "theme": "home",
+    "words": [
+      "马路",
+      "小路",
+      "路口"
+    ],
+    "sentence": "过马路要牵好家长的手。",
+    "question": "你走过哪条路？",
+    "shapeHint": "“路”左边是足字旁，右边的“各”下面有个“口”。",
+    "category": "compound",
+    "confusables": [
+      "zu",
+      "zou",
+      "jiao"
+    ],
+    "level": 3
+  },
+  {
+    "id": "dian-shop",
+    "char": "店",
+    "pinyin": "diàn",
+    "word": "商店",
+    "meaning": "商店里有好多东西，摆在货架上。",
+    "parentTip": "路过商店时让孩子观察招牌和店门，不离开家长身边。",
+    "emoji": "🏪",
+    "theme": "home",
+    "words": [
+      "商店",
+      "店门",
+      "店员"
+    ],
+    "sentence": "街角的商店门口摆着鲜花。",
+    "question": "你想去什么商店？",
+    "shapeHint": "“店”外面是“广”，里面的“占”下面有个“口”。",
+    "radicals": {
+      "parts": [
+        "广",
+        "占"
+      ],
+      "distractor": "日",
+      "hint": "找到“广”和“占”，拼出了“店”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "chuang-bed",
+      "fang"
+    ],
+    "level": 3
+  },
+  {
+    "id": "xiao-school",
+    "char": "校",
+    "pinyin": "xiào",
+    "word": "学校",
+    "meaning": "学校里有老师和小朋友，可以学习，也可以做游戏。",
+    "parentTip": "和孩子看学校照片，找一找校门、教室和操场。",
+    "emoji": "🏫",
+    "theme": "home",
+    "words": [
+      "学校",
+      "校门",
+      "校服"
+    ],
+    "sentence": "早上我们背着书包走进学校。",
+    "question": "你喜欢学校的什么地方？",
+    "shapeHint": "“校”左边是“木”，右边是“交”，下面两笔交叉。",
+    "radicals": {
+      "parts": [
+        "木",
+        "交"
+      ],
+      "distractor": "日",
+      "hint": "木字旁常常和树木有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "shu-tree",
+      "qiao",
+      "lin"
+    ],
+    "level": 3
+  },
+  {
+    "id": "ban",
+    "char": "班",
+    "pinyin": "bān",
+    "word": "班级",
+    "meaning": "我们在一个班，一起听故事，一起玩。",
+    "parentTip": "请孩子用积木排出一列小朋友，边排边说自己的班级。",
+    "emoji": "👧🏻",
+    "theme": "home",
+    "words": [
+      "班级",
+      "班主任",
+      "班会"
+    ],
+    "sentence": "我们班级里有许多好朋友。",
+    "question": "你想和班级朋友玩什么？",
+    "shapeHint": "“班”左右两边像“王”，中间藏着小小的刀形。",
+    "category": "compound",
+    "confusables": [
+      "qiu-ball",
+      "wan-play"
+    ],
+    "level": 3
+  },
+  {
+    "id": "he-box",
+    "char": "盒",
+    "pinyin": "hé",
+    "word": "盒子",
+    "meaning": "打开盒子，把玩具放进去，再盖好。",
+    "parentTip": "让孩子把软玩具放进纸盒，再盖好并放回架子。",
+    "emoji": "📦",
+    "theme": "home",
+    "words": [
+      "盒子",
+      "纸盒",
+      "盒盖"
+    ],
+    "sentence": "小车都收进了玩具盒子。",
+    "question": "盒子里还能放什么？",
+    "shapeHint": "“盒”上面是“合”，下面是“皿”，上下叠在一起。",
+    "radicals": {
+      "parts": [
+        "合",
+        "皿"
+      ],
+      "distractor": "日",
+      "hint": "找到“合”和“皿”，拼出了“盒”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "dou",
+      "duan",
+      "yan-salt"
+    ],
+    "level": 3
+  },
+  {
+    "id": "jing",
+    "char": "镜",
+    "pinyin": "jìng",
+    "word": "镜子",
+    "meaning": "对着镜子笑一笑，镜子里的我也笑了。",
+    "parentTip": "和孩子在安全的大镜子前做表情，再说出镜子里的变化。",
+    "emoji": "🪞",
+    "theme": "home",
+    "words": [
+      "镜子",
+      "镜面",
+      "眼镜"
+    ],
+    "sentence": "我在镜子里看见了自己的笑脸。",
+    "question": "镜子里的你在做什么？",
+    "shapeHint": "“镜”左边是金字旁，右边下面藏着“日”和两只小脚。",
+    "radicals": {
+      "parts": [
+        "钅",
+        "竟"
+      ],
+      "distractor": "日",
+      "hint": "金字旁常常和金属有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "zhong",
+      "biao",
+      "yan"
+    ],
+    "level": 3
+  },
+  {
+    "id": "lai",
+    "char": "来",
+    "pinyin": "lái",
+    "word": "回来",
+    "meaning": "我向你招招手，说：到这里来吧。",
+    "parentTip": "在门口和孩子玩“回来啦”问候游戏，练习说清回来的方向。",
+    "emoji": "↩️",
+    "theme": "actions",
+    "words": [
+      "回来",
+      "来回",
+      "未来"
+    ],
+    "sentence": "爸爸下班回来，给了我一个拥抱。",
+    "question": "谁回来时你会开心？",
+    "shapeHint": "“来”中间一竖穿过横线，两边有小点和伸开的长笔画。",
+    "category": "abstract",
+    "confusables": [
+      "mi",
+      "mu",
+      "qu"
+    ],
+    "level": 4
+  },
+  {
+    "id": "qu",
+    "char": "去",
+    "pinyin": "qù",
+    "word": "出去",
+    "meaning": "穿好鞋，我们一起去公园玩。",
+    "parentTip": "出门前和孩子检查鞋子和衣服，牵手走到安全的地方。",
+    "emoji": "🚪",
+    "theme": "actions",
+    "words": [
+      "出去",
+      "回去",
+      "过去"
+    ],
+    "sentence": "我们穿好鞋就一起出去散步。",
+    "question": "你想出去哪里？",
+    "shapeHint": "“去”上面是“土”，下面有弯折的笔画和一个点。",
+    "category": "abstract",
+    "confusables": [
+      "yun",
+      "lai",
+      "mi"
+    ],
+    "level": 4
+  },
+  {
+    "id": "kai",
+    "char": "开",
+    "pinyin": "kāi",
+    "word": "开门",
+    "meaning": "轻轻推开门，就能走进房间。",
+    "parentTip": "只让大人开门，孩子可在旁边观察门打开和合上的方向。",
+    "emoji": "🚪",
+    "theme": "actions",
+    "words": [
+      "开门",
+      "开花",
+      "开心"
+    ],
+    "sentence": "听到敲门声，爸爸去开门。",
+    "question": "什么事情让你开心？",
+    "shapeHint": "“开”两条横线上下排，下面一撇一竖向下伸。",
+    "category": "abstract",
+    "confusables": [
+      "guan",
+      "tian-sky"
+    ],
+    "level": 4
+  },
+  {
+    "id": "guan",
+    "char": "关",
+    "pinyin": "guān",
+    "word": "关门",
+    "meaning": "把门轻轻合上，门关好了。",
+    "parentTip": "和孩子练习轻轻关上室内门，提醒不要夹手。",
+    "emoji": "🚪",
+    "theme": "actions",
+    "words": [
+      "关门",
+      "关心",
+      "关闭"
+    ],
+    "sentence": "离开房间前要轻轻关门。",
+    "question": "你会怎样关门？",
+    "shapeHint": "“关”上面两笔分开，下面像一个“天”。",
+    "category": "abstract",
+    "confusables": [
+      "kai",
+      "tian-sky"
+    ],
+    "level": 4
+  },
+  {
+    "id": "chu",
+    "char": "出",
+    "pinyin": "chū",
+    "word": "出门",
+    "meaning": "穿好鞋，走出家门，出门玩啦。",
+    "parentTip": "出门前请孩子说出要带的物品，再由大人检查门锁。",
+    "emoji": "🚶",
+    "theme": "actions",
+    "words": [
+      "出门",
+      "出来",
+      "出发"
+    ],
+    "sentence": "我们出门前先穿好外套。",
+    "question": "你想和谁出门？",
+    "shapeHint": "“出”上下像两个小“山”，中间的竖线把它们连起来。",
+    "category": "compound",
+    "confusables": [
+      "shan",
+      "dao",
+      "ru"
+    ],
+    "level": 4
+  },
+  {
+    "id": "ru",
+    "char": "入",
+    "pinyin": "rù",
+    "word": "入口",
+    "meaning": "从入口走进去，就来到了公园里。",
+    "parentTip": "在公共场所让孩子找入口标志，始终和家长一起行动。",
+    "emoji": "🚶",
+    "theme": "actions",
+    "words": [
+      "入口",
+      "进入",
+      "入门"
+    ],
+    "sentence": "我们从入口排队走进展馆。",
+    "question": "你见过哪些入口？",
+    "shapeHint": "“入”两笔斜斜的，右边一笔从更高的地方伸下来。",
+    "category": "pictograph",
+    "confusables": [
+      "ren",
+      "ba-number",
+      "da"
+    ],
+    "level": 4
+  },
+  {
+    "id": "na",
+    "char": "拿",
+    "pinyin": "ná",
+    "word": "拿书",
+    "meaning": "伸出手，拿起一本书。",
+    "parentTip": "请孩子从低处书架拿一本书，拿稳后坐下阅读。",
+    "emoji": "📖",
+    "theme": "actions",
+    "words": [
+      "拿书",
+      "拿走",
+      "拿到"
+    ],
+    "sentence": "请你拿书坐到小桌旁。",
+    "question": "你想拿哪一本书？",
+    "shapeHint": "“拿”上面是“合”，下面是“手”，像手托着东西。",
+    "category": "compound",
+    "confusables": [
+      "zhang",
+      "shou",
+      "fang-place"
+    ],
+    "level": 4
+  },
+  {
+    "id": "fang-place",
+    "char": "放",
+    "pinyin": "fàng",
+    "word": "放好",
+    "meaning": "玩完玩具，把它放回盒子里。",
+    "parentTip": "请孩子把三件玩具放回标记的位置，再一起检查。",
+    "emoji": "📥",
+    "theme": "actions",
+    "words": [
+      "放好",
+      "放下",
+      "放学"
+    ],
+    "sentence": "我把积木放好，再去吃饭。",
+    "question": "你会把玩具放哪里？",
+    "shapeHint": "“放”左边是“方”，右边两条长笔画交叉。",
+    "category": "compound",
+    "confusables": [
+      "na",
+      "shou",
+      "shou-collect"
+    ],
+    "level": 4
+  },
+  {
+    "id": "tui-push",
+    "char": "推",
+    "pinyin": "tuī",
+    "word": "推车",
+    "meaning": "手往前推，玩具车往前走了。",
+    "parentTip": "让孩子推轻便的空玩具车，保持前方没有人和障碍物。",
+    "emoji": "🛒",
+    "theme": "actions",
+    "words": [
+      "推车",
+      "推门",
+      "推开"
+    ],
+    "sentence": "我和妈妈一起推车去买菜。",
+    "question": "你还见过谁在推什么？",
+    "shapeHint": "“推”左边是提手旁，右边有一条长竖和几条短横。",
+    "radicals": {
+      "parts": [
+        "扌",
+        "隹"
+      ],
+      "distractor": "日",
+      "hint": "提手旁常常和手的动作有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "la",
+      "pai"
+    ],
+    "level": 4
+  },
+  {
+    "id": "la",
+    "char": "拉",
+    "pinyin": "lā",
+    "word": "拉车",
+    "meaning": "拉一拉小车的绳子，小车向我靠近。",
+    "parentTip": "在大人陪同下让孩子拉开轻抽屉，提醒手指避开缝隙。",
+    "emoji": "🛒",
+    "theme": "actions",
+    "words": [
+      "拉手",
+      "拉车",
+      "拉开"
+    ],
+    "sentence": "我轻轻拉开抽屉找袜子。",
+    "question": "你会拉开什么？",
+    "shapeHint": "“拉”左边是提手旁，右边是“立”。",
+    "radicals": {
+      "parts": [
+        "扌",
+        "立"
+      ],
+      "distractor": "日",
+      "hint": "提手旁常常和手的动作有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "tui-push",
+      "pai"
+    ],
+    "level": 4
+  },
+  {
+    "id": "xi",
+    "char": "洗",
+    "pinyin": "xǐ",
+    "word": "洗手",
+    "meaning": "抹点肥皂，搓搓手，再用清水洗干净。",
+    "parentTip": "和孩子按步骤洗手：打湿、搓泡沫、冲净、擦干。",
+    "emoji": "🧼",
+    "theme": "actions",
+    "words": [
+      "洗手",
+      "洗脸",
+      "洗衣"
+    ],
+    "sentence": "饭前便后都要认真洗手。",
+    "question": "你什么时候要洗手？",
+    "shapeHint": "“洗”左边三点水，右边是“先”，底下两笔分开。",
+    "radicals": {
+      "parts": [
+        "氵",
+        "先"
+      ],
+      "distractor": "日",
+      "hint": "三点水常常和水有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "shui",
+      "ca",
+      "pai"
+    ],
+    "level": 2
+  },
+  {
+    "id": "ca",
+    "char": "擦",
+    "pinyin": "cā",
+    "word": "擦桌子",
+    "meaning": "拿一块干净的布，轻轻擦擦桌子。",
+    "parentTip": "给孩子一块干净软布擦低矮桌面，完成后把布放回原处。",
+    "emoji": "🧽",
+    "theme": "actions",
+    "words": [
+      "擦桌子",
+      "擦手",
+      "擦干"
+    ],
+    "sentence": "我用毛巾把桌子擦干净。",
+    "question": "你想擦什么地方？",
+    "shapeHint": "“擦”左边是提手旁，右边上面有小宝盖，底下有“示”。",
+    "radicals": {
+      "parts": [
+        "扌",
+        "察"
+      ],
+      "distractor": "日",
+      "hint": "提手旁常常和手的动作有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "pai",
+      "xi"
+    ],
+    "level": 3
+  },
+  {
+    "id": "chuan-clothes",
+    "char": "穿",
+    "pinyin": "chuān",
+    "word": "穿衣",
+    "meaning": "穿上衣服，整理好袖子，准备出门。",
+    "parentTip": "让孩子先自己尝试穿宽松外套，家长在旁边帮助整理。",
+    "emoji": "👕",
+    "theme": "actions",
+    "words": [
+      "穿衣",
+      "穿鞋",
+      "穿过"
+    ],
+    "sentence": "天气变凉了，要穿衣服出门。",
+    "question": "你会自己穿什么？",
+    "shapeHint": "“穿”上面是“穴”，下面是“牙”，上下叠在一起。",
+    "radicals": {
+      "parts": [
+        "穴",
+        "牙"
+      ],
+      "distractor": "日",
+      "hint": "找到“穴”和“牙”，拼出了“穿”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "ya",
+      "ya-sprout",
+      "tuo"
+    ],
+    "level": 4
+  },
+  {
+    "id": "tuo",
+    "char": "脱",
+    "pinyin": "tuō",
+    "word": "脱鞋",
+    "meaning": "回到家，坐好，把鞋子脱下来。",
+    "parentTip": "回家后请孩子坐稳脱鞋，再把鞋子摆到固定位置。",
+    "emoji": "👟",
+    "theme": "actions",
+    "words": [
+      "脱鞋",
+      "脱衣",
+      "脱下"
+    ],
+    "sentence": "进屋后我先脱鞋放整齐。",
+    "question": "你回家先脱什么？",
+    "shapeHint": "“脱”左边是“月”，右边中间有“口”，底下两笔分开。",
+    "radicals": {
+      "parts": [
+        "月",
+        "兑"
+      ],
+      "distractor": "日",
+      "hint": "这个月字旁常常和身体有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "chuan-clothes",
+      "ya"
+    ],
+    "level": 4
+  },
+  {
+    "id": "pai",
+    "char": "拍",
+    "pinyin": "pāi",
+    "word": "拍手",
+    "meaning": "两只小手碰一碰，拍拍手，真开心。",
+    "parentTip": "和孩子跟着节奏轻轻拍手，保持手掌间距离舒适。",
+    "emoji": "👏",
+    "theme": "actions",
+    "words": [
+      "拍手",
+      "拍球",
+      "拍照"
+    ],
+    "sentence": "听到音乐，我们一起拍手。",
+    "question": "你想拍手唱什么歌？",
+    "shapeHint": "“拍”左边是提手旁，右边是“白”。",
+    "radicals": {
+      "parts": [
+        "扌",
+        "白"
+      ],
+      "distractor": "日",
+      "hint": "提手旁常常和手的动作有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "zhi-finger",
+      "shou",
+      "tui-push"
+    ],
+    "level": 3
+  },
+  {
+    "id": "bao-hug",
+    "char": "抱",
+    "pinyin": "bào",
+    "word": "抱抱",
+    "meaning": "你愿意吗？我们轻轻抱一抱。",
+    "parentTip": "先征得孩子同意再拥抱，也可以用挥手表达问候。",
+    "emoji": "🤗",
+    "theme": "actions",
+    "words": [
+      "抱抱",
+      "抱住",
+      "拥抱"
+    ],
+    "sentence": "我给回家的妈妈一个抱抱。",
+    "question": "你想给谁一个抱抱？",
+    "shapeHint": "“抱”左边是提手旁，右边是“包”，有个大弯钩。",
+    "radicals": {
+      "parts": [
+        "扌",
+        "包"
+      ],
+      "distractor": "日",
+      "hint": "提手旁常常和手的动作有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "bao",
+      "pao",
+      "pai"
+    ],
+    "level": 3
+  },
+  {
+    "id": "pa",
+    "char": "爬",
+    "pinyin": "pá",
+    "word": "爬行",
+    "meaning": "小手和膝盖撑着地，慢慢往前爬。",
+    "parentTip": "在铺好软垫的地面陪孩子爬行，远离台阶和尖角。",
+    "emoji": "🐢",
+    "theme": "actions",
+    "words": [
+      "爬行",
+      "爬山",
+      "爬楼"
+    ],
+    "sentence": "小宝宝在软垫上慢慢爬行。",
+    "question": "你想爬到哪里？",
+    "shapeHint": "“爬”左边是“爪”，右边是“巴”，两个部件靠在一起。",
+    "radicals": {
+      "parts": [
+        "爪",
+        "巴"
+      ],
+      "distractor": "日",
+      "hint": "找到“爪”和“巴”，拼出了“爬”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "gua",
+      "ba"
+    ],
+    "level": 3
+  },
+  {
+    "id": "ti",
+    "char": "踢",
+    "pinyin": "tī",
+    "word": "踢球",
+    "meaning": "用脚轻轻踢一下，皮球滚出去了。",
+    "parentTip": "在空旷处让孩子踢软球，先确认前方没有人和物品。",
+    "emoji": "⚽",
+    "theme": "actions",
+    "words": [
+      "踢球",
+      "踢腿",
+      "踢开"
+    ],
+    "sentence": "我用脚轻轻踢球向前滚。",
+    "question": "你想把球踢到哪里？",
+    "shapeHint": "“踢”左边是足字旁，右边上面藏着一个“日”。",
+    "radicals": {
+      "parts": [
+        "⻊",
+        "易"
+      ],
+      "distractor": "日",
+      "hint": "足字旁常常和脚的动作有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "pao",
+      "tiao",
+      "zu"
+    ],
+    "level": 3
+  },
+  {
+    "id": "hua-draw",
+    "char": "画",
+    "pinyin": "huà",
+    "word": "画画",
+    "meaning": "拿起画笔，画个太阳，再画朵花。",
+    "parentTip": "给孩子蜡笔和大纸画画，画完一起说出画里的内容。",
+    "emoji": "🎨",
+    "theme": "actions",
+    "words": [
+      "画画",
+      "画笔",
+      "画像"
+    ],
+    "sentence": "我用画笔画了一片蓝天空。",
+    "question": "你想画什么风景？",
+    "shapeHint": "“画”上面一横，中间有“田”，下面像一个开口的框。",
+    "category": "compound",
+    "confusables": [
+      "tian-field"
+    ],
+    "level": 3
+  },
+  {
+    "id": "xie-write",
+    "char": "写",
+    "pinyin": "xiě",
+    "word": "写字",
+    "meaning": "握好笔，照着汉字，一笔一笔慢慢写。",
+    "parentTip": "让孩子用粗蜡笔描自己的名字，家长不要求笔画标准。",
+    "emoji": "✍️",
+    "theme": "actions",
+    "words": [
+      "写字",
+      "写信",
+      "写生"
+    ],
+    "sentence": "我在本子上写了自己的名字。",
+    "question": "你想写下什么？",
+    "shapeHint": "“写”上面像个小屋檐，下面的一笔往下弯出钩。",
+    "category": "compound",
+    "confusables": [
+      "du-read"
+    ],
+    "level": 3
+  },
+  {
+    "id": "du-read",
+    "char": "读",
+    "pinyin": "dú",
+    "word": "读书",
+    "meaning": "翻开书，看看图，和大人一起读故事。",
+    "parentTip": "让孩子选一本绘本，家长指着标题逐字读给他听。",
+    "emoji": "📚",
+    "theme": "actions",
+    "words": [
+      "读书",
+      "读本",
+      "读报"
+    ],
+    "sentence": "睡前妈妈陪我读书十分钟。",
+    "question": "你想读哪本书？",
+    "shapeHint": "“读”左边是言字旁，右边的“卖”上面有“十”。",
+    "radicals": {
+      "parts": [
+        "讠",
+        "卖"
+      ],
+      "distractor": "日",
+      "hint": "找到“讠”和“卖”，拼出了“读”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "shuo",
+      "xie-write",
+      "shu"
+    ],
+    "level": 3
+  },
+  {
+    "id": "chang",
+    "char": "唱",
+    "pinyin": "chàng",
+    "word": "唱歌",
+    "meaning": "张开嘴，跟着音乐唱首歌。",
+    "parentTip": "和孩子选择熟悉的短歌一起唱，音量保持舒适。",
+    "emoji": "🎵",
+    "theme": "actions",
+    "words": [
+      "唱歌",
+      "合唱",
+      "唱词"
+    ],
+    "sentence": "我们边拍手边唱歌。",
+    "question": "你想唱哪首歌？",
+    "shapeHint": "“唱”左边是“口”，右边两个“日”上下叠着。",
+    "radicals": {
+      "parts": [
+        "口",
+        "昌"
+      ],
+      "distractor": "日",
+      "hint": "唱歌要用嘴，所以左边有个口字旁。"
+    },
+    "category": "compound",
+    "confusables": [
+      "ting",
+      "chi",
+      "he"
+    ],
+    "level": 2
+  },
+  {
+    "id": "xiao-laugh",
+    "char": "笑",
+    "pinyin": "xiào",
+    "word": "大笑",
+    "meaning": "听到有趣的故事，我哈哈笑起来。",
+    "parentTip": "和孩子做几个开心表情，互相说出笑脸的变化。",
+    "emoji": "😄",
+    "theme": "actions",
+    "words": [
+      "大笑",
+      "笑脸",
+      "笑声"
+    ],
+    "sentence": "小鸟的滑稽动作逗得大家大笑。",
+    "question": "什么事情让你笑？",
+    "shapeHint": "“笑”上面是竹字头，下面像“天”，但顶上是一小撇。",
+    "radicals": {
+      "parts": [
+        "⺮",
+        "夭"
+      ],
+      "distractor": "日",
+      "hint": "竹字头看起来像两丛小竹子。"
+    },
+    "category": "compound",
+    "confusables": [
+      "ku-cry",
+      "zhu",
+      "da-answer"
+    ],
+    "level": 4
+  },
+  {
+    "id": "ku-cry",
+    "char": "哭",
+    "pinyin": "kū",
+    "word": "哭了",
+    "meaning": "难过时会哭，眼泪流下来。可以找大人抱抱。",
+    "parentTip": "孩子哭时先抱抱并倾听，再用简单的话说出可以怎样帮忙。",
+    "emoji": "😢",
+    "theme": "actions",
+    "words": [
+      "哭了",
+      "哭声",
+      "哭泣"
+    ],
+    "sentence": "弟弟找不到玩偶，忍不住哭了。",
+    "question": "哭的时候你想要什么帮助？",
+    "shapeHint": "“哭”上面两个“口”并排，下面的“大”旁边多一点。",
+    "category": "compound",
+    "confusables": [
+      "xiao-laugh",
+      "zhu",
+      "kou"
+    ],
+    "level": 4
+  },
+  {
+    "id": "shui-sleep",
+    "char": "睡",
+    "pinyin": "shuì",
+    "word": "睡觉",
+    "meaning": "困了，躺下来，闭上眼睛睡一觉。",
+    "parentTip": "和孩子一起做睡前流程：收书、洗漱、上床、关灯。",
+    "emoji": "😴",
+    "theme": "actions",
+    "words": [
+      "睡觉",
+      "午睡",
+      "睡醒"
+    ],
+    "sentence": "睡觉前我们把绘本放回书架。",
+    "question": "你睡觉前喜欢做什么？",
+    "shapeHint": "“睡”左边是“目”，右边有好几条横线排在一起。",
+    "radicals": {
+      "parts": [
+        "目",
+        "垂"
+      ],
+      "distractor": "日",
+      "hint": "目字旁常常和眼睛有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "yan",
+      "xing-awake",
+      "xing"
+    ],
+    "level": 4
+  },
+  {
+    "id": "xing-awake",
+    "char": "醒",
+    "pinyin": "xǐng",
+    "word": "醒来",
+    "meaning": "睡醒了，睁开眼睛，伸个懒腰。",
+    "parentTip": "孩子醒来后拉开窗帘，让他伸伸手脚并说“醒来”。",
+    "emoji": "🌅",
+    "theme": "actions",
+    "words": [
+      "醒来",
+      "睡醒",
+      "清醒"
+    ],
+    "sentence": "我醒来后先向妈妈说早安。",
+    "question": "你醒来后想做什么？",
+    "shapeHint": "“醒”左边是“酉”，右边藏着一个“星”。",
+    "radicals": {
+      "parts": [
+        "酉",
+        "星"
+      ],
+      "distractor": "日",
+      "hint": "找到“酉”和“星”，拼出了“醒”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "shui-sleep",
+      "yan",
+      "xing"
+    ],
+    "level": 4
+  },
+  {
+    "id": "qi",
+    "char": "起",
+    "pinyin": "qǐ",
+    "word": "起床",
+    "meaning": "醒来坐起身，穿好衣服，起床啦。",
+    "parentTip": "用轻柔音乐提醒孩子起床，让他自己坐起再穿衣。",
+    "emoji": "🛏️",
+    "theme": "actions",
+    "words": [
+      "起床",
+      "起身",
+      "起风"
+    ],
+    "sentence": "闹钟响了，我起床穿衣服。",
+    "question": "你早上怎样起床？",
+    "shapeHint": "“起”左边是“走”，右边是“己”，被长长的笔画托着。",
+    "radicals": {
+      "parts": [
+        "走",
+        "己"
+      ],
+      "distractor": "日",
+      "hint": "找到“走”和“己”，拼出了“起”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "zou",
+      "zu"
+    ],
+    "level": 4
+  },
+  {
+    "id": "zhao",
+    "char": "找",
+    "pinyin": "zhǎo",
+    "word": "找一找",
+    "meaning": "玩具藏到哪里了？我们一起找一找。",
+    "parentTip": "和孩子玩安全的找物游戏，只在低矮、整洁的地方寻找。",
+    "emoji": "🔍",
+    "theme": "actions",
+    "words": [
+      "找一找",
+      "寻找",
+      "找回"
+    ],
+    "sentence": "我在书架上找到了红色绘本。",
+    "question": "你想找一找什么？",
+    "shapeHint": "“找”左边是提手旁，右边的斜钩很长，右上还有一点。",
+    "radicals": {
+      "parts": [
+        "扌",
+        "戈"
+      ],
+      "distractor": "日",
+      "hint": "提手旁常常和手的动作有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "wo",
+      "shou",
+      "pai"
+    ],
+    "level": 4
+  },
+  {
+    "id": "wen",
+    "char": "问",
+    "pinyin": "wèn",
+    "word": "问一问",
+    "meaning": "指着图画问：这是什么呀？",
+    "parentTip": "看绘本时停下来问孩子一个问题，耐心听完他的回答。",
+    "emoji": "❓",
+    "theme": "actions",
+    "words": [
+      "问一问",
+      "问题",
+      "问好"
+    ],
+    "sentence": "遇到不明白的地方可以问一问。",
+    "question": "你今天想问什么？",
+    "shapeHint": "“问”外面是“门”，里面藏着一个“口”。",
+    "radicals": {
+      "parts": [
+        "门",
+        "口"
+      ],
+      "distractor": "田",
+      "hint": "找到“门”和“口”，拼出了“问”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "men",
+      "da-answer"
+    ],
+    "level": 4
+  },
+  {
+    "id": "da-answer",
+    "char": "答",
+    "pinyin": "dá",
+    "word": "回答",
+    "meaning": "你问这是什么，我回答：这是一只小猫。",
+    "parentTip": "和孩子玩问答游戏，接受点头、手势或短句等不同回答。",
+    "emoji": "💬",
+    "theme": "actions",
+    "words": [
+      "回答",
+      "答案",
+      "答应"
+    ],
+    "sentence": "我认真回答了老师的问题。",
+    "question": "你想怎样回答？",
+    "shapeHint": "“答”上面是竹字头，下面是“合”，最下方有个“口”。",
+    "radicals": {
+      "parts": [
+        "⺮",
+        "合"
+      ],
+      "distractor": "日",
+      "hint": "竹字头看起来像两丛小竹子。"
+    },
+    "category": "compound",
+    "confusables": [
+      "wen",
+      "men",
+      "xiao-laugh"
+    ],
+    "level": 4
+  },
+  {
+    "id": "gei",
+    "char": "给",
+    "pinyin": "gěi",
+    "word": "给你",
+    "meaning": "把玩具递过去，说：给你玩。",
+    "parentTip": "让孩子选择一张贴纸给家人，并说清“给谁什么”。",
+    "emoji": "🤲",
+    "theme": "actions",
+    "words": [
+      "给你",
+      "给出",
+      "给花浇水"
+    ],
+    "sentence": "我给你一张漂亮的贴纸。",
+    "question": "你想给谁什么？",
+    "shapeHint": "“给”左边是绞丝旁，右边是“合”。",
+    "radicals": {
+      "parts": [
+        "纟",
+        "合"
+      ],
+      "distractor": "日",
+      "hint": "看看左边弯弯的绞丝旁。"
+    },
+    "category": "compound",
+    "confusables": [
+      "hong-red",
+      "lv"
+    ],
+    "level": 4
+  },
+  {
+    "id": "bang",
+    "char": "帮",
+    "pinyin": "bāng",
+    "word": "帮忙",
+    "meaning": "你拿书，我帮忙拿本子，我们一起做。",
+    "parentTip": "请孩子帮忙收三本书，完成后具体说出感谢。",
+    "emoji": "🤝",
+    "theme": "actions",
+    "words": [
+      "帮忙",
+      "帮助",
+      "帮手"
+    ],
+    "sentence": "我来帮忙把书放回书架。",
+    "question": "你想帮谁做什么？",
+    "shapeHint": "“帮”上面是“邦”，下面藏着一个“巾”。",
+    "radicals": {
+      "parts": [
+        "邦",
+        "巾"
+      ],
+      "distractor": "日",
+      "hint": "找到“邦”和“巾”，拼出了“帮”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "jin",
+      "shou"
+    ],
+    "level": 4
+  },
+  {
+    "id": "zuo-make",
+    "char": "做",
+    "pinyin": "zuò",
+    "word": "做手工",
+    "meaning": "折一折，贴一贴，做一条小纸鱼。",
+    "parentTip": "和孩子用纸和彩笔做简单手工，剪切步骤由大人完成。",
+    "emoji": "🧩",
+    "theme": "actions",
+    "words": [
+      "做手工",
+      "做饭",
+      "做好"
+    ],
+    "sentence": "我们用纸做一只小船。",
+    "question": "你想做什么手工？",
+    "shapeHint": "“做”左边是单人旁，中间藏着“古”，右边长笔画交叉。",
+    "radicals": {
+      "parts": [
+        "亻",
+        "故"
+      ],
+      "distractor": "日",
+      "hint": "单人旁像一个站着的人。"
+    },
+    "category": "compound",
+    "confusables": [
+      "zuo"
+    ],
+    "level": 4
+  },
+  {
+    "id": "sao",
+    "char": "扫",
+    "pinyin": "sǎo",
+    "word": "扫地",
+    "meaning": "拿起小扫把，把纸屑扫到一起。",
+    "parentTip": "给孩子一把小软扫把清扫无障碍地面，家长在旁看护。",
+    "emoji": "🧹",
+    "theme": "actions",
+    "words": [
+      "扫地",
+      "打扫",
+      "扫干净"
+    ],
+    "sentence": "爸爸正在打扫地上的落叶。",
+    "question": "你想扫哪里？",
+    "shapeHint": "“扫”左边是提手旁，右边几条横线连在一条竖线上。",
+    "category": "compound",
+    "confusables": [
+      "zhao",
+      "shou-collect",
+      "fang-place"
+    ],
+    "level": 4
+  },
+  {
+    "id": "shou-collect",
+    "char": "收",
+    "pinyin": "shōu",
+    "word": "收拾",
+    "meaning": "玩好了，收起玩具，放回原来的地方。",
+    "parentTip": "和孩子设定收拾口令，把玩具按类别放回收纳盒。",
+    "emoji": "🧺",
+    "theme": "actions",
+    "words": [
+      "收拾",
+      "收好",
+      "收集"
+    ],
+    "sentence": "玩完积木要收拾整齐。",
+    "question": "你想先收什么？",
+    "shapeHint": "“收”左边有弯折的笔画和竖线，右边两条长笔画交叉。",
+    "category": "compound",
+    "confusables": [
+      "sao",
+      "zhao",
+      "fang-place"
+    ],
+    "level": 4
+  },
+  {
+    "id": "chang-long",
+    "char": "长",
+    "pinyin": "cháng",
+    "word": "长彩带",
+    "meaning": "两条彩带，一头对齐。这条长，那条短。",
+    "parentTip": "和孩子比较两条安全彩带的长短，收好后避免绊倒。",
+    "emoji": "🎀",
+    "theme": "opposites",
+    "words": [
+      "长彩带",
+      "长短",
+      "长发"
+    ],
+    "sentence": "这条长彩带拖到了地面。",
+    "question": "你见过什么很长？",
+    "shapeHint": "“长”上面有短撇和横线，下面一笔向右长长地伸出。",
+    "category": "abstract",
+    "confusables": [
+      "gao",
+      "di-low",
+      "duan"
+    ],
+    "level": 4
+  },
+  {
+    "id": "duan",
+    "char": "短",
+    "pinyin": "duǎn",
+    "word": "短彩带",
+    "meaning": "两条彩带，一头对齐。这条短，那条长。",
+    "parentTip": "拿两根无尖头彩带比长短，比较后放回盒子。",
+    "emoji": "🎀",
+    "theme": "opposites",
+    "words": [
+      "短彩带",
+      "短裤",
+      "短发"
+    ],
+    "sentence": "这根短彩带刚好放进盒子。",
+    "question": "你能找到什么很短？",
+    "shapeHint": "“短”左边是“矢”，右边是“豆”，找找小小的“口”。",
+    "radicals": {
+      "parts": [
+        "矢",
+        "豆"
+      ],
+      "distractor": "日",
+      "hint": "找到“矢”和“豆”，拼出了“短”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "dou",
+      "he-box",
+      "gao"
+    ],
+    "level": 4
+  },
+  {
+    "id": "kuai-fast",
+    "char": "快",
+    "pinyin": "kuài",
+    "word": "快车",
+    "meaning": "两辆玩具车一起出发，这辆先到了，开得快。",
+    "parentTip": "和孩子玩快慢口令游戏，只做原地走和停，避免奔跑碰撞。",
+    "emoji": "🚗",
+    "theme": "opposites",
+    "words": [
+      "快车",
+      "快跑",
+      "快点"
+    ],
+    "sentence": "小火车快快地开过小桥。",
+    "question": "什么东西跑得快？",
+    "shapeHint": "“快”左边是竖心旁，右边下面两条长笔画分开。",
+    "radicals": {
+      "parts": [
+        "忄",
+        "夬"
+      ],
+      "distractor": "日",
+      "hint": "找到“忄”和“夬”，拼出了“快”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "kuai-chopsticks",
+      "zhu",
+      "man"
+    ],
+    "level": 4
+  },
+  {
+    "id": "man",
+    "char": "慢",
+    "pinyin": "màn",
+    "word": "慢车",
+    "meaning": "两辆玩具车一起出发，这辆后到，开得慢。",
+    "parentTip": "和孩子练习慢慢走到指定位置，提醒看脚下并不推挤。",
+    "emoji": "🚙",
+    "theme": "opposites",
+    "words": [
+      "慢车",
+      "慢慢走",
+      "慢动作"
+    ],
+    "sentence": "我们慢慢走，仔细看路。",
+    "question": "什么时候要慢一点？",
+    "shapeHint": "“慢”左边是竖心旁，右边最下面藏着一个“又”。",
+    "radicals": {
+      "parts": [
+        "忄",
+        "曼"
+      ],
+      "distractor": "日",
+      "hint": "找到“忄”和“曼”，拼出了“慢”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "kuai-fast",
+      "kuai-chopsticks"
+    ],
+    "level": 4
+  },
+  {
+    "id": "leng",
+    "char": "冷",
+    "pinyin": "lěng",
+    "word": "冷风",
+    "meaning": "冷风吹过来，身体觉得冷，穿件外套吧。",
+    "parentTip": "出门前让孩子摸摸衣料厚薄，由大人决定是否添衣。",
+    "emoji": "🥶",
+    "theme": "opposites",
+    "words": [
+      "冷风",
+      "冷水",
+      "冷天"
+    ],
+    "sentence": "冷风吹来，我赶紧穿上外套。",
+    "question": "天气冷时你会做什么？",
+    "shapeHint": "“冷”左边是两点水，右边的“令”上面像个小屋顶。",
+    "category": "abstract",
+    "confusables": [
+      "bing",
+      "shui",
+      "re"
+    ],
+    "level": 4
+  },
+  {
+    "id": "re",
+    "char": "热",
+    "pinyin": "rè",
+    "word": "热天",
+    "meaning": "太阳晒得我有点热，到树荫下歇一歇。",
+    "parentTip": "天气热时和孩子在阴凉处休息，由大人准备温度合适的饮水。",
+    "emoji": "🌞",
+    "theme": "opposites",
+    "words": [
+      "热天",
+      "热水",
+      "热气"
+    ],
+    "sentence": "热天出门要戴帽子并喝水。",
+    "question": "天气热时你想做什么？",
+    "shapeHint": "“热”最下面有四个小点，和“熊”的下面一样。",
+    "category": "abstract",
+    "confusables": [
+      "leng",
+      "bing"
+    ],
+    "level": 4
+  },
+  {
+    "id": "yuan-far",
+    "char": "远",
+    "pinyin": "yuǎn",
+    "word": "远处",
+    "meaning": "两棵一样高的树，那棵离我远，看起来小。",
+    "parentTip": "和孩子站在安全地点看远处景物，用手指指出近处和远处。",
+    "emoji": "🌳",
+    "theme": "opposites",
+    "words": [
+      "远处",
+      "远方",
+      "远近"
+    ],
+    "sentence": "远处的山在云朵后面。",
+    "question": "远处有什么？",
+    "shapeHint": "“远”里面是“元”，外面的走之底长长地伸向右边。",
+    "radicals": {
+      "parts": [
+        "辶",
+        "元"
+      ],
+      "distractor": "日",
+      "hint": "找到“辶”和“元”，拼出了“远”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "jin-near",
+      "yuan-round"
+    ],
+    "level": 4
+  },
+  {
+    "id": "jin-near",
+    "char": "近",
+    "pinyin": "jìn",
+    "word": "近处",
+    "meaning": "两棵一样高的树，这棵离我近，看起来大。",
+    "parentTip": "在房间里让孩子找一个近处物品，再找一个稍远物品。",
+    "emoji": "🌲",
+    "theme": "opposites",
+    "words": [
+      "近处",
+      "近旁",
+      "亲近"
+    ],
+    "sentence": "小猫在离我很近的地方晒太阳。",
+    "question": "近处有什么东西？",
+    "shapeHint": "“近”里面是“斤”，外面和“远”一样有走之底。",
+    "radicals": {
+      "parts": [
+        "辶",
+        "斤"
+      ],
+      "distractor": "日",
+      "hint": "找到“辶”和“斤”，拼出了“近”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "yuan-far",
+      "yuan-round"
+    ],
+    "level": 4
+  },
+  {
+    "id": "qian",
+    "char": "前",
+    "pinyin": "qián",
+    "word": "前面",
+    "meaning": "小朋友排成队，排在头一个的小朋友在前面。",
+    "parentTip": "排队时让孩子说出自己前面的人，保持一臂距离。",
+    "emoji": "➡️",
+    "theme": "opposites",
+    "words": [
+      "前面",
+      "前进",
+      "前方"
+    ],
+    "sentence": "请站在队伍前面等一等。",
+    "question": "你前面有什么？",
+    "shapeHint": "“前”上面两笔分开，右下方有长长的立刀旁。",
+    "category": "abstract",
+    "confusables": [
+      "hou-behind",
+      "mian"
+    ],
+    "level": 4
+  },
+  {
+    "id": "hou-behind",
+    "char": "后",
+    "pinyin": "hòu",
+    "word": "后面",
+    "meaning": "小朋友排成队，排在最后的小朋友在后面。",
+    "parentTip": "在安全场地玩前后辨认游戏，走动时由家长牵着手。",
+    "emoji": "⬅️",
+    "theme": "opposites",
+    "words": [
+      "后面",
+      "后来",
+      "后方"
+    ],
+    "sentence": "小狗跟在我的后面散步。",
+    "question": "你后面有什么？",
+    "shapeHint": "“后”左上长撇向下伸，里面有一横和一个“口”。",
+    "category": "abstract",
+    "confusables": [
+      "hou",
+      "gou",
+      "qian"
+    ],
+    "level": 4
+  },
+  {
+    "id": "li-inside",
+    "char": "里",
+    "pinyin": "lǐ",
+    "word": "里面",
+    "meaning": "小球放进盒子了，它在盒子里面。",
+    "parentTip": "把软玩具放进透明盒子，请孩子指着盒内说“里面”。",
+    "emoji": "📦",
+    "theme": "opposites",
+    "words": [
+      "里面",
+      "里边",
+      "心里"
+    ],
+    "sentence": "盒子里面藏着一只小熊。",
+    "question": "盒子里面有什么？",
+    "shapeHint": "“里”上面像“田”，中间一竖穿下来，下面还有长横。",
+    "category": "abstract",
+    "confusables": [
+      "wai",
+      "tian-field"
+    ],
+    "level": 4
+  },
+  {
+    "id": "wai",
+    "char": "外",
+    "pinyin": "wài",
+    "word": "外面",
+    "meaning": "小球拿出盒子了，它在盒子外面。",
+    "parentTip": "站在窗内观察外面的天气，不让孩子独自走到户外。",
+    "emoji": "🌳",
+    "theme": "opposites",
+    "words": [
+      "外面",
+      "户外",
+      "外国"
+    ],
+    "sentence": "外面下雨了，我们先留在屋里。",
+    "question": "外面有什么声音？",
+    "shapeHint": "“外”左边是“夕”，右边是“卜”，找找两个小点。",
+    "radicals": {
+      "parts": [
+        "夕",
+        "卜"
+      ],
+      "distractor": "日",
+      "hint": "找到“夕”和“卜”，拼出了“外”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "li-inside",
+      "tian-field"
+    ],
+    "level": 4
+  },
+  {
+    "id": "bai",
+    "char": "白",
+    "pinyin": "bái",
+    "word": "白色",
+    "meaning": "白纸是白色的，白白的云朵也是白色。",
+    "parentTip": "和孩子在家找三样白色物品，找完放回原处。",
+    "emoji": "⚪",
+    "theme": "opposites",
+    "words": [
+      "白色",
+      "白云",
+      "白纸"
+    ],
+    "sentence": "白云像一只小绵羊。",
+    "question": "你还见过什么白色？",
+    "shapeHint": "“白”“日”的左上方多一小撇，就变成了“白”。",
+    "category": "pictograph",
+    "confusables": [
+      "mu-eye",
+      "er",
+      "mian"
+    ],
+    "level": 4
+  },
+  {
+    "id": "hei",
+    "char": "黑",
+    "pinyin": "hēi",
+    "word": "黑色",
+    "meaning": "黑猫的毛黑黑的，像黑色的圆点。",
+    "parentTip": "用黑色蜡笔画小猫，提醒孩子只在纸上涂画。",
+    "emoji": "⚫",
+    "theme": "opposites",
+    "words": [
+      "黑色",
+      "黑板",
+      "黑夜"
+    ],
+    "sentence": "黑色的小猫躲在椅子后面。",
+    "question": "你在哪里见过黑色？",
+    "shapeHint": "“黑”上面是框和横线，最下面有四个小点。",
+    "category": "compound",
+    "confusables": [
+      "xiong",
+      "mao",
+      "bai"
+    ],
+    "level": 4
+  },
+  {
+    "id": "hong-red",
+    "char": "红",
+    "pinyin": "hóng",
+    "word": "红色",
+    "meaning": "红灯笼是红色的，红苹果也是红色。",
+    "parentTip": "和孩子找出家中三样红色物品，并说出它们的名称。",
+    "emoji": "🔴",
+    "theme": "opposites",
+    "words": [
+      "红色",
+      "红花",
+      "红灯"
+    ],
+    "sentence": "红色的花开在窗边。",
+    "question": "你喜欢什么红色物品？",
+    "shapeHint": "“红”左边是绞丝旁，右边是“工”。",
+    "radicals": {
+      "parts": [
+        "纟",
+        "工"
+      ],
+      "distractor": "日",
+      "hint": "看看左边弯弯的绞丝旁。"
+    },
+    "category": "compound",
+    "confusables": [
+      "jiang",
+      "he-river",
+      "hong"
+    ],
+    "level": 4
+  },
+  {
+    "id": "huang",
+    "char": "黄",
+    "pinyin": "huáng",
+    "word": "黄色",
+    "meaning": "香蕉黄黄的，像黄色的圆点。",
+    "parentTip": "用黄色积木和蜡笔做颜色配对游戏，结束后一起收好。",
+    "emoji": "🟡",
+    "theme": "opposites",
+    "words": [
+      "黄色",
+      "黄花",
+      "黄瓜"
+    ],
+    "sentence": "黄色的小鸭在水边走。",
+    "question": "你想画什么黄色的东西？",
+    "shapeHint": "“黄”中间有个带竖线的小框，最下面两笔分开。",
+    "category": "compound",
+    "confusables": [
+      "jiao-banana",
+      "cao",
+      "lan"
+    ],
+    "level": 4
+  },
+  {
+    "id": "lan",
+    "char": "蓝",
+    "pinyin": "lán",
+    "word": "蓝色",
+    "meaning": "晴天的天空蓝蓝的，像蓝色的圆点。",
+    "parentTip": "和孩子用蓝色蜡笔画天空，再添几朵白云。",
+    "emoji": "🔵",
+    "theme": "opposites",
+    "words": [
+      "蓝色",
+      "蓝天",
+      "蓝花"
+    ],
+    "sentence": "蓝色的天空飘着白云。",
+    "question": "蓝天像什么？",
+    "shapeHint": "“蓝”上面是草字头，最下面藏着一个“皿”。",
+    "radicals": {
+      "parts": [
+        "艹",
+        "监"
+      ],
+      "distractor": "日",
+      "hint": "草字头常常和植物有关。"
+    },
+    "category": "compound",
+    "confusables": [
+      "huang",
+      "cao"
+    ],
+    "level": 4
+  },
+  {
+    "id": "lv",
+    "char": "绿",
+    "pinyin": "lǜ",
+    "word": "绿色",
+    "meaning": "小草绿绿的，树叶也有绿色的。",
+    "parentTip": "找一片安全落下的绿叶观察颜色和纹理，不采摘公共植物。",
+    "emoji": "🟢",
+    "theme": "opposites",
+    "words": [
+      "绿色",
+      "绿叶",
+      "绿灯"
+    ],
+    "sentence": "绿色的叶子在风中摇摆。",
+    "question": "你还知道什么绿色？",
+    "shapeHint": "“绿”左边是绞丝旁，右边下面的笔画像向两边流开的水。",
+    "radicals": {
+      "parts": [
+        "纟",
+        "录"
+      ],
+      "distractor": "日",
+      "hint": "看看左边弯弯的绞丝旁。"
+    },
+    "category": "compound",
+    "confusables": [
+      "gei",
+      "hong-red",
+      "jiang"
+    ],
+    "level": 4
+  },
+  {
+    "id": "xin-new",
+    "char": "新",
+    "pinyin": "xīn",
+    "word": "新书",
+    "meaning": "刚买回来的这本书，是一本新书。",
+    "parentTip": "和孩子比较新旧两本书的封面，轻轻翻阅并爱护书页。",
+    "emoji": "📗",
+    "theme": "opposites",
+    "words": [
+      "新书",
+      "新衣",
+      "新家"
+    ],
+    "sentence": "我翻开新书，闻到淡淡的纸香。",
+    "question": "你想把什么换成新的？",
+    "shapeHint": "“新”左边是“亲”，右边是“斤”，左右挨在一起。",
+    "radicals": {
+      "parts": [
+        "亲",
+        "斤"
+      ],
+      "distractor": "日",
+      "hint": "找到“亲”和“斤”，拼出了“新”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "qin",
+      "jia",
+      "jiu-old"
+    ],
+    "level": 4
+  },
+  {
+    "id": "jiu-old",
+    "char": "旧",
+    "pinyin": "jiù",
+    "word": "旧书",
+    "meaning": "这本书已经读过好多次，是一本旧书。",
+    "parentTip": "和孩子检查旧绘本是否需要修补，再决定继续阅读或收纳。",
+    "emoji": "📕",
+    "theme": "opposites",
+    "words": [
+      "旧书",
+      "旧衣",
+      "旧物"
+    ],
+    "sentence": "这本旧书的封面有些褪色。",
+    "question": "旧书还能怎样用？",
+    "shapeHint": "“旧”左边只有一竖，右边是“日”，和“阳”比一比。",
+    "radicals": {
+      "parts": [
+        "丨",
+        "日"
+      ],
+      "distractor": "田",
+      "hint": "找到“丨”和“日”，拼出了“旧”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "xin-new",
+      "qin",
+      "ri"
+    ],
+    "level": 4
+  },
+  {
+    "id": "qing-light",
+    "char": "轻",
+    "pinyin": "qīng",
+    "word": "轻轻的",
+    "meaning": "两个一样的杯子，空杯子轻，装了积木的杯子重。",
+    "parentTip": "让孩子比较空纸盒和装软球纸盒的重量，只提轻物品。",
+    "emoji": "🥤",
+    "theme": "opposites",
+    "words": [
+      "轻轻的",
+      "轻声说",
+      "轻快"
+    ],
+    "sentence": "小鸟轻轻地落在树枝上。",
+    "question": "什么东西摸起来很轻？",
+    "shapeHint": "“轻”左边是“车”，右边最下面藏着一个“工”。",
+    "category": "abstract",
+    "confusables": [
+      "che",
+      "zhong-heavy"
+    ],
+    "level": 4
+  },
+  {
+    "id": "zhong-heavy",
+    "char": "重",
+    "pinyin": "zhòng",
+    "word": "重一点",
+    "meaning": "两个一样的杯子，装了积木的杯子重，空杯子轻。",
+    "parentTip": "让孩子用手感受空盒和装软玩具盒的差别，重物由大人搬。",
+    "emoji": "🧱",
+    "theme": "opposites",
+    "words": [
+      "重一点",
+      "重量",
+      "重物"
+    ],
+    "sentence": "这个箱子重一点，请大人来搬。",
+    "question": "哪些东西比较重？",
+    "shapeHint": "“重”上面一撇一横，下面像“里”，中间的竖线长长的。",
+    "category": "abstract",
+    "confusables": [
+      "qing-light",
+      "che"
+    ],
+    "level": 4
+  },
+  {
+    "id": "ruan",
+    "char": "软",
+    "pinyin": "ruǎn",
+    "word": "软毛巾",
+    "meaning": "轻轻捏毛巾，软软的，可以弯过来。",
+    "parentTip": "让孩子摸摸软毛巾和硬积木，说出不同感觉，不放入口中。",
+    "emoji": "🧻",
+    "theme": "opposites",
+    "words": [
+      "软毛巾",
+      "柔软",
+      "软糖"
+    ],
+    "sentence": "这条软毛巾摸起来很舒服。",
+    "question": "什么东西是软的？",
+    "shapeHint": "“软”左边是“车”，右边的“欠”下面两笔分开。",
+    "radicals": {
+      "parts": [
+        "车",
+        "欠"
+      ],
+      "distractor": "日",
+      "hint": "找到“车”和“欠”，拼出了“软”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "ying",
+      "che"
+    ],
+    "level": 4
+  },
+  {
+    "id": "ying",
+    "char": "硬",
+    "pinyin": "yìng",
+    "word": "硬积木",
+    "meaning": "摸摸木积木，硬硬的，不容易弯。",
+    "parentTip": "和孩子轻摸硬积木的表面，用它搭高塔并提醒不投掷。",
+    "emoji": "🧱",
+    "theme": "opposites",
+    "words": [
+      "硬积木",
+      "坚硬",
+      "硬纸板"
+    ],
+    "sentence": "木积木硬硬的，不能用力敲人。",
+    "question": "你还摸过什么硬东西？",
+    "shapeHint": "“硬”左边是“石”，右边是“更”，两条长笔画交叉。",
+    "radicals": {
+      "parts": [
+        "石",
+        "更"
+      ],
+      "distractor": "日",
+      "hint": "找到“石”和“更”，拼出了“硬”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "shi",
+      "you",
+      "ruan"
+    ],
+    "level": 4
+  },
+  {
+    "id": "yuan-round",
+    "char": "圆",
+    "pinyin": "yuán",
+    "word": "圆形",
+    "meaning": "圆形没有尖角，沿着边画，可以画一圈。",
+    "parentTip": "和孩子在家找圆形物品，用手指沿着边缘慢慢画一圈。",
+    "emoji": "⭕",
+    "theme": "opposites",
+    "words": [
+      "圆形",
+      "圆球",
+      "圆桌"
+    ],
+    "sentence": "圆圆的月亮挂在夜空中。",
+    "question": "你能找到哪些圆形？",
+    "shapeHint": "“圆”外面是大方框，里面藏着“员”，不是画一个圆圈哦。",
+    "radicals": {
+      "parts": [
+        "囗",
+        "员"
+      ],
+      "distractor": "日",
+      "hint": "找到“囗”和“员”，拼出了“圆”。"
+    },
+    "category": "compound",
+    "confusables": [
+      "yuan",
+      "tian-field",
+      "yuan-far"
+    ],
+    "level": 4
+  }
+]

@@ -1,0 +1,83 @@
+[
+  {
+    "id": "field",
+    "tiles": [
+      "can",
+      "log",
+      "water",
+      "flower",
+      "wood",
+      "yu",
+      "mao",
+      "gou",
+      "rou",
+      "cao",
+      "yang",
+      "ma",
+      "luo",
+      "shui",
+      "niu",
+      "chong"
+    ],
+    "prompt": "A perfectly SQUARE production illustration atlas PNG with transparent background (actual alpha). Exactly 16 individual watercolor cutouts arranged in a precise 4 column by 4 row grid of identical invisible square cells. Each is centered within its own cell, its entire silhouette fully contained well away from the edges with 12% clear padding on EVERY side. No contact, no overlap, no frame or white stroke, no ground or drop shadow, no background, no labels, no letters or numbers. Beautiful hand painted picture book style for ages 4-6, creamy highlights, soft pigment granulation, rich saturated warm coral, golden sunshine, honey and leafy green and teal blue, delicate colored pencil details, adorable friendly forms. Render objects solid opaque with clear edges so they stand out on a busy meadow. Follow this exact list in reading order:\nRow 1 left to right: mint-green metal watering can with golden daisy and spout; short horizontal log with bark and growth rings; winding turquoise river bend with pebbles; flowerbed with pink tulips and white daisies.\nRow 2 left to right: one arrow-shaped wooden garden sign on a post, blank; one smiling orange goldfish facing right in profile; sitting ginger kitten; sitting golden puppy.\nRow 3 left to right: one meaty bone with white ends, roast meat on bone; fresh green grass tuft tied with straw; white fluffy lamb; chestnut pony.\nRow 4 left to right: one orange carrot with leaves; splash of sparkling clear blue water; baby black and white dairy cow; small friendly green caterpillar."
+  },
+  {
+    "id": "house",
+    "tiles": [
+      "wan-bowl",
+      "mi",
+      "mian",
+      "kuai-chopsticks",
+      "pan",
+      "guo",
+      "gua",
+      "shao-spoon",
+      "bei-cup",
+      "tang-soup",
+      "xie-shoe",
+      "men",
+      "chuang",
+      "hua",
+      "guang",
+      "deng"
+    ],
+    "prompt": "A perfectly SQUARE production illustration atlas PNG with transparent background (actual alpha). Exactly 16 individual watercolor cutouts arranged in a precise 4 column by 4 row grid of identical invisible square cells. Each is centered within its own cell, its entire silhouette fully contained well away from the edges with 12% clear padding on EVERY side. No contact, no overlap, no frame or white stroke, no ground or drop shadow, no background, no labels, no letters or numbers. Beautiful hand painted picture book style for ages 4-6, creamy highlights, soft pigment granulation, rich saturated warm coral, golden sunshine, honey and leafy green and teal blue, delicate colored pencil details, adorable friendly forms. Render objects solid opaque with clear edges so they stand out on a busy meadow. Follow this exact list in reading order:\nRow 1 left to right: empty small porcelain blue floral rice bowl; a little mound of pearly white rice on a bamboo tray; bowl of golden noodles with noodles hanging down from chopsticks; pair of red chopsticks diagonal parallel with golden tips.\nRow 2 left to right: one empty round shallow white plate with blue trim viewed from above; small woven fruit basket piled with red apple pear and grapes; a slice of watermelon with black seeds green rind; single ivory Chinese porcelain soup spoon diagonal.\nRow 3 left to right: single clear glass cup with handle; a small clay pot of steaming pumpkin soup; small pair of little red shoes; closed red wooden arched door and round brass knob.\nRow 4 left to right: square wood casement window with open pale blue curtains; a single big open pink blossom on a green stem with two leaves; warm glowing golden sunbeam starburst sparkle; cute warm lit table lamp with golden shade."
+  },
+  {
+    "id": "year",
+    "tiles": [
+      "zhuo",
+      "tu-rabbit",
+      "yi-chair",
+      "shu",
+      "bi-pencil",
+      "ya-sprout",
+      "chun",
+      "xia-summer",
+      "ye-leaf",
+      "qiu",
+      "dong",
+      "bing",
+      "yun",
+      "feng",
+      "yu-rain",
+      "san-umbrella"
+    ],
+    "prompt": "A perfectly SQUARE production illustration atlas PNG with transparent background (actual alpha). Exactly 16 individual watercolor cutouts arranged in a precise 4 column by 4 row grid of identical invisible square cells. Each is centered within its own cell, its entire silhouette fully contained well away from the edges with 12% clear padding on EVERY side. No contact, no overlap, no frame or white stroke, no ground or drop shadow, no background, no labels, no letters or numbers. Beautiful hand painted picture book style for ages 4-6, creamy highlights, soft pigment granulation, rich saturated warm coral, golden sunshine, honey and leafy green and teal blue, delicate colored pencil details, adorable friendly forms. Render objects solid opaque with clear edges so they stand out on a busy meadow. Follow this exact list in reading order:\nRow 1 left to right: brown wooden table with four legs; smiling tiny cream white bunny child with long ears pink cheeks wearing moss green overalls; wooden chair with back; open illustrated picture book without lettering.\nRow 2 left to right: one artist paintbrush with blue tip and red handle; seedling with two leaves in tiny mound of dirt; spring pink blossoming cherry tree; summer big bright smiling sun above two sunflower blooms.\nRow 3 left to right: one golden yellow maple leaf; autumn tree with red and orange foliage; winter snowman with red scarf and snow at its feet; icy blue translucent ice cube.\nRow 4 left to right: one fluffy white cloud with pale blue edges; pale turquoise curling wind gust blowing three little green leaves; four blue raindrops as a tight cluster; one open bright yellow umbrella curved handle."
+  },
+  {
+    "id": "voice",
+    "tiles": [
+      "xue",
+      "bud",
+      "leaf",
+      "bird",
+      "fire",
+      "drop",
+      "ripple",
+      "full-can",
+      "bloom"
+    ],
+    "prompt": "A perfectly SQUARE production illustration atlas PNG with transparent background (actual alpha). Exactly 9 individual watercolor cutouts arranged in a precise 3 column by 3 row grid of identical invisible square cells. Each is centered within its own cell, its entire silhouette fully contained well away from the edges with 12% clear padding on EVERY side. No contact, no overlap, no frame or white stroke, no ground or drop shadow, no background, no labels, no letters or numbers. Beautiful hand painted picture book style for ages 4-6, creamy highlights, soft pigment granulation, rich saturated warm coral, golden sunshine, honey and leafy green and teal blue, delicate colored pencil details, adorable friendly forms. Render objects solid opaque with clear edges so they stand out on a busy meadow. Follow this exact list in reading order:\nRow 1 left to right: one big intricately patterned ice-blue snowflake; one pink closed tulip bud on stem with green leaves; single fresh green leaf.\nRow 2 left to right: small cute bluebird FULL BODY orange beak and chest, flying to right with wings outspread, profile; single cozy golden orange campfire flame without logs; single bright blue clear water droplet.\nRow 3 left to right: horizontal oval rings of rippling blue water, seen obliquely, isolated, no splash; mint green watering can with golden daisy, full of light blue water splashing out of top; one tall pink tulip in full bloom, clearly open, on green stem with two leaves."
+  }
+]

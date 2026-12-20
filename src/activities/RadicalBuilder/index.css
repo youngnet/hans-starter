@@ -1,0 +1,220 @@
+.radical-builder {
+  width: min(100%, 760px);
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+
+.radical-builder h1 {
+  margin: 0;
+}
+
+.radical-builder-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.radical-builder-tools button,
+.radical-builder-help {
+  min-height: 44px;
+  border: 1px solid #dfdfcf;
+  border-radius: 18px;
+  background: #fffdf8;
+  color: #294e3d;
+  padding: 8px 14px;
+  font-size: 16px;
+}
+
+.radical-builder-tools button:disabled {
+  opacity: 0.58;
+}
+
+.radical-builder-stage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(80px, 1fr));
+  align-items: center;
+  gap: 12px;
+  width: min(100%, 520px);
+}
+
+.radical-builder-stage[data-layout="上下"] {
+  grid-template-columns: minmax(160px, 1fr);
+  width: min(100%, 280px);
+}
+
+.radical-builder-stage[data-layout="包围"] {
+  grid-template-columns: minmax(90px, 1fr) minmax(90px, 1fr);
+  border: 3px solid #d8e1c7;
+  border-radius: 26px;
+  padding: 12px;
+  width: min(100%, 520px);
+}
+
+.radical-builder-slot {
+  min-height: clamp(82px, 13vw, 138px);
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  background: #fffef9;
+  box-shadow: 0 6px 0 #d3d9bd;
+  font:
+    500 clamp(40px, 8vw, 84px)/1.2 "Kaiti SC",
+    KaiTi,
+    "STKaiti",
+    serif;
+}
+
+.radical-builder-slot.is-empty {
+  border: 3px dashed #b68232;
+  background: #fbefcf;
+  box-shadow: none;
+  color: #a57831;
+}
+
+.radical-builder-slot.is-filled {
+  background: #e0ebd4;
+}
+
+.radical-builder-target {
+  grid-column: 1/-1;
+  text-align: center;
+  font:
+    600 clamp(52px, 11vw, 110px)/1 "Kaiti SC",
+    KaiTi,
+    "STKaiti",
+    serif;
+  color: #294e3d;
+  animation: radical-builder-reveal 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.radical-builder-target-hint {
+  color: #b9b29f;
+  opacity: 0.48;
+  animation: none;
+  text-shadow: 0 0 12px #fff;
+}
+
+.radical-builder-answer {
+  min-height: 48px;
+  margin: 0;
+  color: #6c8068;
+  text-align: center;
+}
+
+.radical-builder-answer.is-retry {
+  color: #a35623;
+}
+
+.radical-builder-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(10px, 2.5vw, 26px);
+}
+
+.radical-builder-options .journey-tile {
+  animation: radical-builder-pop 260ms ease both;
+}
+
+@keyframes radical-builder-reveal {
+  from {
+    opacity: 0;
+    transform: scale(0.7) rotate(-5deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes radical-builder-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radical-builder-target,
+  .radical-builder-options .journey-tile {
+    animation: none;
+  }
+}
+
+@media (max-width: 430px) {
+  .radical-builder-stage {
+    gap: 7px;
+  }
+  .radical-builder-slot {
+    border-radius: 17px;
+  }
+  .radical-builder-tools button {
+    font-size: 14px;
+    padding-inline: 10px;
+  }
+}
+
+.radical-builder-tools button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.radical-builder-tools .concept-picture {
+  width: 54px;
+  height: 54px;
+}
+.radical-builder-stage[data-layout="上下"] .radical-builder-slot {
+  min-height: 68px;
+  font-size: clamp(41px, 7vw, 55px);
+}
+.radical-builder-stage[data-layout="包围"] {
+  grid-template-columns: 1fr;
+  justify-items: center;
+  position: relative;
+}
+.radical-builder-stage[data-layout="包围"] .radical-builder-slot:first-child {
+  min-height: 158px;
+  width: 100%;
+  justify-items: start;
+  padding-left: 8%;
+}
+.radical-builder-stage[data-layout="包围"] .radical-builder-slot:nth-child(2) {
+  position: absolute;
+  top: 50px;
+  left: 47%;
+  width: 42%;
+  min-height: 84px;
+}
+.radical-builder-options .journey-tile {
+  max-width: min(24vw, 110px);
+  max-height: 100px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .assembled .radical-builder-slot {
+    animation: snap-together 0.44s ease-out;
+  }
+  .assembled[data-layout="左右"] .radical-builder-slot:first-child {
+    --snap-x: 20%;
+  }
+  .assembled[data-layout="左右"] .radical-builder-slot:nth-child(2) {
+    --snap-x: -20%;
+  }
+  .assembled[data-layout="上下"] .radical-builder-slot:first-child {
+    --snap-y: 26%;
+  }
+  .assembled[data-layout="上下"] .radical-builder-slot:nth-child(2) {
+    --snap-y: -26%;
+  }
+  @keyframes snap-together {
+    50% {
+      transform: translate(var(--snap-x, 0), var(--snap-y, 0)) scale(0.88);
+      background: #ffe4a5;
+    }
+  }
+}

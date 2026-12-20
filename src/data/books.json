@@ -1,0 +1,2552 @@
+[
+  {
+    "id": "sun",
+    "title": "月亮下水了",
+    "threshold": 9,
+    "level": 1,
+    "pages": [
+      {
+        "text": "大山上，日出啦！",
+        "image": "/assets/books/sun-0.webp",
+        "alt": "小兔看太阳从山顶升起",
+        "spots": [
+          {
+            "x": 46,
+            "y": 16,
+            "label": "点一点日出",
+            "effect": "sparkle"
+          },
+          {
+            "x": 84,
+            "y": 62,
+            "label": "点一点小兔",
+            "effect": "heart"
+          }
+        ]
+      },
+      {
+        "text": "大山下，日落啦！",
+        "image": "/assets/books/sun-1.webp",
+        "alt": "小兔向夕阳挥手",
+        "spots": [
+          {
+            "x": 71,
+            "y": 41,
+            "label": "点一点夕阳",
+            "effect": "sparkle"
+          },
+          {
+            "x": 71,
+            "y": 73,
+            "label": "点一点波光",
+            "effect": "splash"
+          }
+        ]
+      },
+      {
+        "text": "月上小山，山上月。",
+        "image": "/assets/books/sun-2.webp",
+        "alt": "圆月升起，萤火虫围着小兔飞舞",
+        "spots": [
+          {
+            "x": 47,
+            "y": 27,
+            "label": "点一点明月",
+            "effect": "sparkle"
+          },
+          {
+            "x": 18,
+            "y": 68,
+            "label": "点一点萤火",
+            "effect": "sparkle"
+          }
+        ]
+      },
+      {
+        "text": "月下水，水中月！",
+        "image": "/assets/books/sun-3.webp",
+        "alt": "小兔俯身看水里金色的月亮",
+        "spots": [
+          {
+            "x": 31,
+            "y": 45,
+            "label": "点一点小兔",
+            "effect": "heart"
+          },
+          {
+            "x": 68,
+            "y": 72,
+            "label": "点一点倒影",
+            "effect": "splash"
+          }
+        ]
+      }
+    ],
+    "focus": "日水花山下大上月小"
+  },
+  {
+    "id": "pond",
+    "title": "水边数一数",
+    "threshold": 17,
+    "level": 1,
+    "pages": [
+      {
+        "text": "山上，山上，几只小鸟？",
+        "image": "/assets/books/pond-0.webp",
+        "alt": "小兔指着山边树枝上的三只小鸟",
+        "spots": [
+          {
+            "x": 71,
+            "y": 15,
+            "label": "点一点小鸟",
+            "effect": "note"
+          },
+          {
+            "x": 23,
+            "y": 58,
+            "label": "点一点小兔",
+            "effect": "heart"
+          }
+        ]
+      },
+      {
+        "text": "水下，水下，几条小鱼？",
+        "image": "/assets/books/pond-1.webp",
+        "alt": "小兔看着池塘里三条金鱼",
+        "spots": [
+          {
+            "x": 72,
+            "y": 54,
+            "label": "点一点小鱼",
+            "effect": "splash"
+          },
+          {
+            "x": 29,
+            "y": 35,
+            "label": "点一点小兔",
+            "effect": "heart"
+          }
+        ]
+      },
+      {
+        "text": "一、二、三，三只小鸟！",
+        "image": "/assets/books/pond-2.webp",
+        "alt": "三只小鸟在花枝上唱歌",
+        "spots": [
+          {
+            "x": 35,
+            "y": 43,
+            "label": "点一点小鸟",
+            "effect": "note"
+          },
+          {
+            "x": 82,
+            "y": 78,
+            "label": "点一点花儿",
+            "effect": "leaf"
+          }
+        ]
+      },
+      {
+        "text": "一、二、三，三条小鱼！",
+        "image": "/assets/books/pond-3.webp",
+        "alt": "三条小鱼在水草间吐泡泡",
+        "spots": [
+          {
+            "x": 33,
+            "y": 30,
+            "label": "点一点气泡",
+            "effect": "splash"
+          },
+          {
+            "x": 74,
+            "y": 43,
+            "label": "点一点小鱼",
+            "effect": "splash"
+          }
+        ]
+      }
+    ],
+    "focus": "三鸟鱼一二马车石"
+  },
+  {
+    "id": "cart",
+    "title": "大车上山",
+    "threshold": 25,
+    "level": 1,
+    "pages": [
+      {
+        "text": "小马小马，拉大车。",
+        "image": "/assets/books/cart-0.webp",
+        "alt": "小马拉着石车爬山坡",
+        "spots": [
+          {
+            "x": 74,
+            "y": 39,
+            "label": "点一点小马",
+            "effect": "heart"
+          },
+          {
+            "x": 34,
+            "y": 61,
+            "label": "点一点小兔",
+            "effect": "heart"
+          }
+        ]
+      },
+      {
+        "text": "大车大车，一车石头。",
+        "image": "/assets/books/cart-1.webp",
+        "alt": "装满大石头的木车卡住了",
+        "spots": [
+          {
+            "x": 37,
+            "y": 64,
+            "label": "点一点车轮",
+            "effect": "note"
+          },
+          {
+            "x": 68,
+            "y": 43,
+            "label": "点一点小兔",
+            "effect": "heart"
+          }
+        ]
+      },
+      {
+        "text": "小牛小羊，一起拉！",
+        "image": "/assets/books/cart-2.webp",
+        "alt": "小牛和小羊来帮小马拉车",
+        "spots": [
+          {
+            "x": 34,
+            "y": 56,
+            "label": "点一点小牛",
+            "effect": "heart"
+          },
+          {
+            "x": 55,
+            "y": 56,
+            "label": "点一点小羊",
+            "effect": "heart"
+          }
+        ]
+      },
+      {
+        "text": "一、二、三，大车上山啦！",
+        "image": "/assets/books/cart-3.webp",
+        "alt": "小伙伴们终于来到山顶",
+        "spots": [
+          {
+            "x": 69,
+            "y": 52,
+            "label": "点一点小兔",
+            "effect": "heart"
+          },
+          {
+            "x": 88,
+            "y": 15,
+            "label": "点一点日出",
+            "effect": "sparkle"
+          }
+        ]
+      }
+    ],
+    "focus": "牛羊手土足四五六"
+  },
+  {
+    "id": "prints",
+    "title": "谁的脚印",
+    "threshold": 33,
+    "level": 1,
+    "pages": [
+      {
+        "text": "一、二、三，小手按下。",
+        "image": "/assets/books/prints-0.webp",
+        "alt": "女孩在泥土上按下手印",
+        "spots": [
+          {
+            "x": 45,
+            "y": 28,
+            "label": "点一点女孩",
+            "effect": "heart"
+          },
+          {
+            "x": 73,
+            "y": 49,
+            "label": "点一点小兔",
+            "effect": "heart"
+          }
+        ]
+      },
+      {
+        "text": "大手小手，土上留印。",
+        "image": "/assets/books/prints-1.webp",
+        "alt": "泥土里留下了大手印和小手印",
+        "spots": [
+          {
+            "x": 33,
+            "y": 45,
+            "label": "点一点大手",
+            "effect": "sparkle"
+          },
+          {
+            "x": 72,
+            "y": 56,
+            "label": "点一点小手",
+            "effect": "sparkle"
+          }
+        ]
+      },
+      {
+        "text": "一、二、三，谁的足印？",
+        "image": "/assets/books/prints-2.webp",
+        "alt": "小兔沿着泥地上的一串小脚印向前走",
+        "spots": [
+          {
+            "x": 36,
+            "y": 38,
+            "label": "点一点小兔",
+            "effect": "heart"
+          },
+          {
+            "x": 64,
+            "y": 64,
+            "label": "点一点脚印",
+            "effect": "sparkle"
+          }
+        ]
+      },
+      {
+        "text": "四、五、六、七，小鸟，小鸟！",
+        "image": "/assets/books/prints-3.webp",
+        "alt": "小黄鸟在小兔面前留下了脚印",
+        "spots": [
+          {
+            "x": 30,
+            "y": 52,
+            "label": "点一点小鸟",
+            "effect": "note"
+          },
+          {
+            "x": 71,
+            "y": 39,
+            "label": "点一点小兔",
+            "effect": "heart"
+          }
+        ]
+      }
+    ],
+    "focus": "七田八九十门子目"
+  },
+  {
+    "id": "farm",
+    "title": "牧场的大门",
+    "threshold": 40,
+    "level": 1,
+    "pages": [
+      {
+        "text": "小牛在田里，小马在山下。",
+        "image": "/assets/books/farm-0.webp",
+        "alt": "山脚下的牧场里有小牛和小马",
+        "spots": [
+          {
+            "x": 43,
+            "y": 52,
+            "label": "点一点小牛",
+            "effect": "heart"
+          },
+          {
+            "x": 82,
+            "y": 39,
+            "label": "点一点小马",
+            "effect": "heart"
+          }
+        ]
+      },
+      {
+        "text": "小羊下山，小鸟也下山。",
+        "image": "/assets/books/farm-1.webp",
+        "alt": "小羊站在栅栏旁，小鸟在旁边唱歌",
+        "spots": [
+          {
+            "x": 42,
+            "y": 50,
+            "label": "点一点小羊",
+            "effect": "heart"
+          },
+          {
+            "x": 79,
+            "y": 12,
+            "label": "点一点小鸟",
+            "effect": "note"
+          }
+        ]
+      },
+      {
+        "text": "八、九、十，大门开！",
+        "image": "/assets/books/farm-2.webp",
+        "alt": "小兔打开木门迎接羊群",
+        "spots": [
+          {
+            "x": 34,
+            "y": 48,
+            "label": "点一点小兔",
+            "effect": "heart"
+          },
+          {
+            "x": 67,
+            "y": 52,
+            "label": "点一点小羊",
+            "effect": "heart"
+          }
+        ]
+      },
+      {
+        "text": "一、二、三，小羊进大门！",
+        "image": "/assets/books/farm-3.webp",
+        "alt": "羊群排队穿过木门",
+        "spots": [
+          {
+            "x": 37,
+            "y": 52,
+            "label": "点一点小羊",
+            "effect": "heart"
+          },
+          {
+            "x": 77,
+            "y": 45,
+            "label": "点一点小兔",
+            "effect": "heart"
+          }
+        ]
+      }
+    ],
+    "focus": "木火人心口牙耳"
+  },
+  {
+    "id": "seed",
+    "title": "小芽醒了",
+    "threshold": 49,
+    "level": 2,
+    "pages": [
+      {
+        "text": "小手种下小树苗。",
+        "image": "/assets/books/seed-0.webp",
+        "alt": "小兔在地里种下一棵小树苗",
+        "spots": [
+          {
+            "x": 56,
+            "y": 65,
+            "label": "点一点树苗",
+            "effect": "leaf"
+          },
+          {
+            "x": 18,
+            "y": 69,
+            "label": "点一点花儿",
+            "effect": "leaf"
+          }
+        ]
+      },
+      {
+        "text": "小苗喝泉水，发小芽。",
+        "image": "/assets/books/seed-1.webp",
+        "alt": "小兔用蓝水壶给树苗浇水",
+        "spots": [
+          {
+            "x": 54,
+            "y": 67,
+            "label": "点一点水花",
+            "effect": "splash"
+          },
+          {
+            "x": 78,
+            "y": 57,
+            "label": "点一点小河",
+            "effect": "splash"
+          }
+        ]
+      },
+      {
+        "text": "根在泥土下，叶在上。",
+        "image": "/assets/books/seed-2.webp",
+        "alt": "绿叶长在泥土上，树根伸到土里",
+        "spots": [
+          {
+            "x": 49,
+            "y": 23,
+            "label": "点一点绿叶",
+            "effect": "leaf"
+          },
+          {
+            "x": 52,
+            "y": 69,
+            "label": "点一点树根",
+            "effect": "leaf"
+          }
+        ]
+      },
+      {
+        "text": "小苗小苗，变大树！",
+        "image": "/assets/books/seed-3.webp",
+        "alt": "小兔坐在树荫下，身边有个秋千",
+        "spots": [
+          {
+            "x": 36,
+            "y": 63,
+            "label": "点一点小兔",
+            "effect": "heart"
+          },
+          {
+            "x": 70,
+            "y": 44,
+            "label": "点一点秋千",
+            "effect": "heart"
+          }
+        ]
+      }
+    ],
+    "focus": "苗树喝泉芽根泥叶枝"
+  },
+  {
+    "id": "nest",
+    "title": "树上的家",
+    "threshold": 58,
+    "level": 2,
+    "pages": [
+      {
+        "text": "田边一棵大树。",
+        "image": "/assets/books/nest-0.webp",
+        "alt": "小兔抬头看着高大的树杈",
+        "spots": [
+          {
+            "x": 34,
+            "y": 55,
+            "label": "点一点小兔",
+            "effect": "heart"
+          },
+          {
+            "x": 66,
+            "y": 22,
+            "label": "点一点绿叶",
+            "effect": "leaf"
+          }
+        ]
+      },
+      {
+        "text": "树枝上，小鸟盖房子。",
+        "image": "/assets/books/nest-1.webp",
+        "alt": "小兔在树枝间发现鸟窝",
+        "spots": [
+          {
+            "x": 55,
+            "y": 62,
+            "label": "点一点鸟窝",
+            "effect": "leaf"
+          },
+          {
+            "x": 27,
+            "y": 34,
+            "label": "点一点小兔",
+            "effect": "heart"
+          }
+        ]
+      },
+      {
+        "text": "小鸟爸爸找小草。",
+        "image": "/assets/books/nest-2.webp",
+        "alt": "小鸟衔着青草飞过田野",
+        "spots": [
+          {
+            "x": 52,
+            "y": 38,
+            "label": "点一点小鸟",
+            "effect": "note"
+          },
+          {
+            "x": 80,
+            "y": 68,
+            "label": "点一点青草",
+            "effect": "leaf"
+          }
+        ]
+      },
+      {
+        "text": "小鸟妈妈闭目，小鸟睡。",
+        "image": "/assets/books/nest-3.webp",
+        "alt": "鸟妈妈和宝宝依偎在鸟窝里",
+        "spots": [
+          {
+            "x": 40,
+            "y": 55,
+            "label": "点一点小鸟",
+            "effect": "note"
+          },
+          {
+            "x": 76,
+            "y": 21,
+            "label": "点一点鸟爸爸",
+            "effect": "note"
+          }
+        ]
+      }
+    ],
+    "focus": "爸妈房草河桥猫脚跑"
+  },
+  {
+    "id": "bridge",
+    "title": "小桥响了",
+    "threshold": 67,
+    "level": 2,
+    "pages": [
+      {
+        "text": "小河上，一座小木桥。",
+        "image": "/assets/books/bridge-0.webp",
+        "alt": "小兔沿着小路来到河边的木桥",
+        "spots": [
+          {
+            "x": 28,
+            "y": 52,
+            "label": "点一点小兔",
+            "effect": "heart"
+          },
+          {
+            "x": 76,
+            "y": 67,
+            "label": "点一点小河",
+            "effect": "splash"
+          }
+        ]
+      },
+      {
+        "text": "小猫抬脚，跑上小木桥。",
+        "image": "/assets/books/bridge-1.webp",
+        "alt": "小猫在桥面上飞快地跑过",
+        "spots": [
+          {
+            "x": 64,
+            "y": 40,
+            "label": "点一点小猫",
+            "effect": "note"
+          },
+          {
+            "x": 30,
+            "y": 46,
+            "label": "点一点小兔",
+            "effect": "heart"
+          }
+        ]
+      },
+      {
+        "text": "小鸡跳上小木桥。",
+        "image": "/assets/books/bridge-2.webp",
+        "alt": "小黄鸡跟着小猫跳上了桥",
+        "spots": [
+          {
+            "x": 32,
+            "y": 48,
+            "label": "点一点小鸡",
+            "effect": "note"
+          },
+          {
+            "x": 70,
+            "y": 35,
+            "label": "点一点小猫",
+            "effect": "note"
+          }
+        ]
+      },
+      {
+        "text": "小鸭唱歌，叫小鹅。",
+        "image": "/assets/books/bridge-3.webp",
+        "alt": "小鸭子在桥下张开嘴巴唱歌",
+        "spots": [
+          {
+            "x": 60,
+            "y": 67,
+            "label": "点一点小鸭",
+            "effect": "note"
+          },
+          {
+            "x": 76,
+            "y": 20,
+            "label": "点一点小猫",
+            "effect": "note"
+          }
+        ]
+      }
+    ],
+    "focus": "鸡跳鸭唱鹅爷洗菜奶"
+  },
+  {
+    "id": "supper",
+    "title": "晚饭好香",
+    "threshold": 76,
+    "level": 2,
+    "pages": [
+      {
+        "text": "爷爷洗菜，奶奶洗手。",
+        "image": "/assets/books/supper-0.webp",
+        "alt": "爷爷奶奶在水池边洗菜洗手",
+        "spots": [
+          {
+            "x": 29,
+            "y": 71,
+            "label": "点一点水花",
+            "effect": "splash"
+          },
+          {
+            "x": 76,
+            "y": 28,
+            "label": "点一点奶奶",
+            "effect": "heart"
+          }
+        ]
+      },
+      {
+        "text": "爸爸生火，妈妈炒茄子。",
+        "image": "/assets/books/supper-1.webp",
+        "alt": "爸爸盛饭，妈妈在灶台前炒菜",
+        "spots": [
+          {
+            "x": 34,
+            "y": 63,
+            "label": "点一点米饭",
+            "effect": "sparkle"
+          },
+          {
+            "x": 80,
+            "y": 69,
+            "label": "点一点炒锅",
+            "effect": "heart"
+          }
+        ]
+      },
+      {
+        "text": "姐姐搬椅子，妹妹坐下。",
+        "image": "/assets/books/supper-2.webp",
+        "alt": "姐姐拉开一把椅子，妹妹站在旁边",
+        "spots": [
+          {
+            "x": 50,
+            "y": 62,
+            "label": "点一点椅子",
+            "effect": "heart"
+          },
+          {
+            "x": 23,
+            "y": 59,
+            "label": "点一点小兔",
+            "effect": "heart"
+          }
+        ]
+      },
+      {
+        "text": "一家人吃饭，饭后吃苹果！",
+        "image": "/assets/books/supper-3.webp",
+        "alt": "一家人围着摆满饭菜的桌子",
+        "spots": [
+          {
+            "x": 46,
+            "y": 51,
+            "label": "点一点饭菜",
+            "effect": "sparkle"
+          },
+          {
+            "x": 16,
+            "y": 69,
+            "label": "点一点小兔",
+            "effect": "heart"
+          }
+        ]
+      }
+    ],
+    "focus": "姐妹吃饭茄椅坐苹池"
+  },
+  {
+    "id": "rafts",
+    "title": "小小树叶船",
+    "threshold": 84,
+    "level": 2,
+    "pages": [
+      {
+        "text": "小池连大湖，树叶落水中。",
+        "image": "/assets/books/rafts-0.webp",
+        "alt": "树叶飘落，水面泛起涟漪",
+        "spots": [
+          {
+            "x": 66,
+            "y": 49,
+            "label": "点一点绿叶",
+            "effect": "leaf"
+          },
+          {
+            "x": 52,
+            "y": 76,
+            "label": "点一点波光",
+            "effect": "splash"
+          }
+        ]
+      },
+      {
+        "text": "小蚂蚁，坐上树叶船。",
+        "image": "/assets/books/rafts-1.webp",
+        "alt": "小蚂蚁乘着树叶小船",
+        "spots": [
+          {
+            "x": 56,
+            "y": 45,
+            "label": "点一点蚂蚁",
+            "effect": "heart"
+          },
+          {
+            "x": 75,
+            "y": 74,
+            "label": "点一点波光",
+            "effect": "splash"
+          }
+        ]
+      },
+      {
+        "text": "小蛙一跳，水花大。",
+        "image": "/assets/books/rafts-2.webp",
+        "alt": "青蛙跳起，水花溅到树叶旁",
+        "spots": [
+          {
+            "x": 38,
+            "y": 27,
+            "label": "点一点小蛙",
+            "effect": "note"
+          },
+          {
+            "x": 18,
+            "y": 65,
+            "label": "点一点水花",
+            "effect": "splash"
+          }
+        ]
+      },
+      {
+        "text": "小虾推树叶，小蚁小心！",
+        "image": "/assets/books/rafts-3.webp",
+        "alt": "小虾推着树叶，把蚂蚁送到岸边",
+        "spots": [
+          {
+            "x": 19,
+            "y": 65,
+            "label": "点一点小虾",
+            "effect": "splash"
+          },
+          {
+            "x": 73,
+            "y": 36,
+            "label": "点一点小兔",
+            "effect": "heart"
+          }
+        ]
+      }
+    ],
+    "focus": "蚁湖蛙虾灯男孩床"
+  },
+  {
+    "id": "night",
+    "title": "小灯还亮着",
+    "threshold": 92,
+    "level": 2,
+    "pages": [
+      {
+        "text": "月亮爬上小山坡。",
+        "image": "/assets/books/night-0.webp",
+        "alt": "月亮升上山坡，小屋亮起了灯",
+        "spots": [
+          {
+            "x": 23,
+            "y": 18,
+            "label": "点一点明月",
+            "effect": "sparkle"
+          },
+          {
+            "x": 71,
+            "y": 54,
+            "label": "点一点灯光",
+            "effect": "sparkle"
+          }
+        ]
+      },
+      {
+        "text": "小房子里，一盏小灯。",
+        "image": "/assets/books/night-1.webp",
+        "alt": "床头的灯照亮了玩具小兔",
+        "spots": [
+          {
+            "x": 29,
+            "y": 48,
+            "label": "点一点灯光",
+            "effect": "sparkle"
+          },
+          {
+            "x": 75,
+            "y": 63,
+            "label": "点一点小兔",
+            "effect": "heart"
+          }
+        ]
+      },
+      {
+        "text": "小男孩坐上小床。",
+        "image": "/assets/books/night-2.webp",
+        "alt": "男孩抱着小兔坐在床上看着妈妈",
+        "spots": [
+          {
+            "x": 45,
+            "y": 63,
+            "label": "点一点小兔",
+            "effect": "heart"
+          },
+          {
+            "x": 77,
+            "y": 35,
+            "label": "点一点妈妈",
+            "effect": "note"
+          }
+        ]
+      },
+      {
+        "text": "妈妈唱，孩子闭上眼。",
+        "image": "/assets/books/night-3.webp",
+        "alt": "男孩伴着妈妈的歌声睡着了",
+        "spots": [
+          {
+            "x": 72,
+            "y": 31,
+            "label": "点一点妈妈",
+            "effect": "note"
+          },
+          {
+            "x": 32,
+            "y": 14,
+            "label": "点一点明月",
+            "effect": "sparkle"
+          }
+        ]
+      }
+    ],
+    "focus": "眼园柿桃猪背莓朋"
+  },
+  {
+    "id": "orchard",
+    "title": "果园里的礼物",
+    "threshold": 100,
+    "level": 2,
+    "pages": [
+      {
+        "text": "果园里，柿子甜，桃子甜。",
+        "image": "/assets/books/orchard-0.webp",
+        "alt": "小兔伸手摘树上的大桃子",
+        "spots": [
+          {
+            "x": 67,
+            "y": 20,
+            "label": "点一点桃子",
+            "effect": "sparkle"
+          },
+          {
+            "x": 45,
+            "y": 44,
+            "label": "点一点小兔",
+            "effect": "heart"
+          }
+        ]
+      },
+      {
+        "text": "小猪背上大桃子。",
+        "image": "/assets/books/orchard-1.webp",
+        "alt": "小猪背着一筐新鲜的桃子",
+        "spots": [
+          {
+            "x": 35,
+            "y": 45,
+            "label": "点一点小猪",
+            "effect": "heart"
+          },
+          {
+            "x": 65,
+            "y": 24,
+            "label": "点一点桃子",
+            "effect": "sparkle"
+          }
+        ]
+      },
+      {
+        "text": "小猫手上，大草莓。",
+        "image": "/assets/books/orchard-2.webp",
+        "alt": "小猫捧着两颗大草莓",
+        "spots": [
+          {
+            "x": 58,
+            "y": 63,
+            "label": "点一点草莓",
+            "effect": "sparkle"
+          },
+          {
+            "x": 33,
+            "y": 28,
+            "label": "点一点小猫",
+            "effect": "note"
+          }
+        ]
+      },
+      {
+        "text": "小朋友，你一口，他一口。",
+        "image": "/assets/books/orchard-3.webp",
+        "alt": "小兔小猫和小猪在花园里分享水果",
+        "spots": [
+          {
+            "x": 48,
+            "y": 45,
+            "label": "点一点小猫",
+            "effect": "note"
+          },
+          {
+            "x": 79,
+            "y": 70,
+            "label": "点一点桃子",
+            "effect": "sparkle"
+          }
+        ]
+      }
+    ],
+    "focus": "你他油饼笋饺萝薯"
+  },
+  {
+    "id": "feast",
+    "title": "一口接一口",
+    "threshold": 108,
+    "level": 2,
+    "pages": [
+      {
+        "text": "小手拿油饼，小牙咬一口。",
+        "image": "/assets/books/feast-0.webp",
+        "alt": "小兔两手捧着一张圆圆的油饼",
+        "spots": [
+          {
+            "x": 64,
+            "y": 59,
+            "label": "点一点油饼",
+            "effect": "sparkle"
+          },
+          {
+            "x": 17,
+            "y": 67,
+            "label": "点一点蒸汽",
+            "effect": "sparkle"
+          }
+        ]
+      },
+      {
+        "text": "大油饼上，加笋，加小菜。",
+        "image": "/assets/books/feast-1.webp",
+        "alt": "油饼上放着竹笋和青菜",
+        "spots": [
+          {
+            "x": 46,
+            "y": 54,
+            "label": "点一点竹笋",
+            "effect": "leaf"
+          },
+          {
+            "x": 21,
+            "y": 20,
+            "label": "点一点青菜",
+            "effect": "leaf"
+          }
+        ]
+      },
+      {
+        "text": "一口饼，一口饺子。",
+        "image": "/assets/books/feast-2.webp",
+        "alt": "小兔在吃卷饼，桌上有一盘饺子",
+        "spots": [
+          {
+            "x": 35,
+            "y": 78,
+            "label": "点一点饺子",
+            "effect": "sparkle"
+          },
+          {
+            "x": 64,
+            "y": 44,
+            "label": "点一点小兔",
+            "effect": "heart"
+          }
+        ]
+      },
+      {
+        "text": "萝卜、红薯、糖？肚子说不！",
+        "image": "/assets/books/feast-3.webp",
+        "alt": "小兔摸着吃饱的肚子，盘子已经空了",
+        "spots": [
+          {
+            "x": 62,
+            "y": 59,
+            "label": "点一点小兔",
+            "effect": "heart"
+          },
+          {
+            "x": 19,
+            "y": 66,
+            "label": "点一点茶杯",
+            "effect": "splash"
+          }
+        ]
+      }
+    ],
+    "focus": "糖肚说听森林狼狐"
+  },
+  {
+    "id": "voices",
+    "title": "林子里的歌",
+    "threshold": 114,
+    "level": 2,
+    "pages": [
+      {
+        "text": "小耳朵，听森林唱歌。",
+        "image": "/assets/books/voices-0.webp",
+        "alt": "小兔在树林里听见了歌声",
+        "spots": [
+          {
+            "x": 40,
+            "y": 36,
+            "label": "点一点小兔",
+            "effect": "heart"
+          },
+          {
+            "x": 79,
+            "y": 48,
+            "label": "点一点小河",
+            "effect": "splash"
+          }
+        ]
+      },
+      {
+        "text": "小狼唱，狐狸听。",
+        "image": "/assets/books/voices-1.webp",
+        "alt": "小狼站在树桩上唱歌，小狐狸在听",
+        "spots": [
+          {
+            "x": 37,
+            "y": 31,
+            "label": "点一点小狼",
+            "effect": "note"
+          },
+          {
+            "x": 78,
+            "y": 48,
+            "label": "点一点狐狸",
+            "effect": "heart"
+          }
+        ]
+      },
+      {
+        "text": "小蛇唱，狮子听。",
+        "image": "/assets/books/voices-2.webp",
+        "alt": "小蛇在树枝上唱歌，小狮子听得入神",
+        "spots": [
+          {
+            "x": 33,
+            "y": 21,
+            "label": "点一点小蛇",
+            "effect": "note"
+          },
+          {
+            "x": 75,
+            "y": 53,
+            "label": "点一点狮子",
+            "effect": "note"
+          }
+        ]
+      },
+      {
+        "text": "大森林，小小歌唱家！",
+        "image": "/assets/books/voices-3.webp",
+        "alt": "森林里的小动物们围在一起唱歌",
+        "spots": [
+          {
+            "x": 35,
+            "y": 41,
+            "label": "点一点小狼",
+            "effect": "note"
+          },
+          {
+            "x": 77,
+            "y": 52,
+            "label": "点一点狮子",
+            "effect": "note"
+          }
+        ]
+      }
+    ],
+    "focus": "蛇狮江她海指"
+  },
+  {
+    "id": "map",
+    "title": "小小画笔",
+    "threshold": 120,
+    "level": 2,
+    "pages": [
+      {
+        "text": "他画大江，她画大海。",
+        "image": "/assets/books/map-0.webp",
+        "alt": "男孩和女孩一起画江河与大海",
+        "spots": [
+          {
+            "x": 35,
+            "y": 75,
+            "label": "点一点小河",
+            "effect": "splash"
+          },
+          {
+            "x": 58,
+            "y": 48,
+            "label": "点一点小兔",
+            "effect": "heart"
+          }
+        ]
+      },
+      {
+        "text": "手指一指，沙上小蟹八条腿。",
+        "image": "/assets/books/map-1.webp",
+        "alt": "画笔在沙滩上画出一只橙色小蟹",
+        "spots": [
+          {
+            "x": 41,
+            "y": 53,
+            "label": "点一点小蟹",
+            "effect": "heart"
+          },
+          {
+            "x": 76,
+            "y": 27,
+            "label": "点一点画笔",
+            "effect": "note"
+          }
+        ]
+      },
+      {
+        "text": "小蝶飞上小花。",
+        "image": "/assets/books/map-2.webp",
+        "alt": "画纸上的花丛中飞起了一只蝴蝶",
+        "spots": [
+          {
+            "x": 61,
+            "y": 27,
+            "label": "点一点蝴蝶",
+            "effect": "leaf"
+          },
+          {
+            "x": 34,
+            "y": 54,
+            "label": "点一点花儿",
+            "effect": "leaf"
+          }
+        ]
+      },
+      {
+        "text": "男孩女孩，画笔开花！",
+        "image": "/assets/books/map-3.webp",
+        "alt": "孩子和小兔一起展示完成的画",
+        "spots": [
+          {
+            "x": 51,
+            "y": 28,
+            "label": "点一点小兔",
+            "effect": "heart"
+          },
+          {
+            "x": 70,
+            "y": 71,
+            "label": "点一点小蟹",
+            "effect": "heart"
+          }
+        ]
+      }
+    ],
+    "focus": "沙蟹腿蝶女笔"
+  },
+  {
+    "id": "mirror",
+    "title": "镜子里的朋友",
+    "threshold": 133,
+    "level": 3,
+    "pages": [
+      {
+        "text": "我看镜子，小兔也看我。",
+        "image": "/assets/books/mirror-0.webp",
+        "alt": "小兔对着圆镜里的自己笑",
+        "spots": [
+          {
+            "x": 64,
+            "y": 41,
+            "label": "点一点笑脸",
+            "effect": "heart"
+          },
+          {
+            "x": 25,
+            "y": 81,
+            "label": "点一点小书包",
+            "effect": "sparkle"
+          }
+        ]
+      },
+      {
+        "text": "我擦脸，小兔也擦脸。",
+        "image": "/assets/books/mirror-1.webp",
+        "alt": "小兔用黄毛巾擦脸，镜子里也有一块黄毛巾",
+        "spots": [
+          {
+            "x": 45,
+            "y": 60,
+            "label": "点一点黄毛巾",
+            "effect": "splash"
+          },
+          {
+            "x": 65,
+            "y": 40,
+            "label": "点一点镜中小兔",
+            "effect": "heart"
+          }
+        ]
+      },
+      {
+        "text": "小狗吐舌头，鼻子碰小嘴。",
+        "image": "/assets/books/mirror-2.webp",
+        "alt": "小狗伸出舌头舔小兔的脸",
+        "spots": [
+          {
+            "x": 34,
+            "y": 43,
+            "label": "点一点小狗",
+            "effect": "heart"
+          },
+          {
+            "x": 65,
+            "y": 58,
+            "label": "点一点小嘴",
+            "effect": "note"
+          }
+        ]
+      },
+      {
+        "text": "小兔一头毛发？小狗在身后！",
+        "image": "/assets/books/mirror-3.webp",
+        "alt": "小狗趴在小兔头上，金毛成了小兔的头发",
+        "spots": [
+          {
+            "x": 50,
+            "y": 20,
+            "label": "点一点小狗",
+            "effect": "heart"
+          },
+          {
+            "x": 34,
+            "y": 45,
+            "label": "点一点金发",
+            "effect": "sparkle"
+          }
+        ]
+      }
+    ],
+    "focus": "兔狗头脸鼻舌嘴毛发镜擦我看"
+  },
+  {
+    "id": "island",
+    "title": "竹岛捉迷藏",
+    "threshold": 146,
+    "level": 3,
+    "pages": [
+      {
+        "text": "小船上竹岛，小猴爬大树。",
+        "image": "/assets/books/island-0.webp",
+        "alt": "小船停靠竹岛，小猴向树上爬",
+        "spots": [
+          {
+            "x": 15,
+            "y": 61,
+            "label": "点一点小船",
+            "effect": "splash"
+          },
+          {
+            "x": 82,
+            "y": 22,
+            "label": "点一点小猴",
+            "effect": "leaf"
+          }
+        ]
+      },
+      {
+        "text": "小鹿藏草里，老虎藏树下。",
+        "image": "/assets/books/island-1.webp",
+        "alt": "小鹿躲进草丛，小老虎藏在树荫下",
+        "spots": [
+          {
+            "x": 20,
+            "y": 57,
+            "label": "点一点小鹿",
+            "effect": "leaf"
+          },
+          {
+            "x": 78,
+            "y": 52,
+            "label": "点一点小老虎",
+            "effect": "heart"
+          }
+        ]
+      },
+      {
+        "text": "小熊背小鼠，小龟看小虫。",
+        "image": "/assets/books/island-2.webp",
+        "alt": "小熊背着小鼠，小龟在看瓢虫",
+        "spots": [
+          {
+            "x": 20,
+            "y": 24,
+            "label": "点一点小鼠",
+            "effect": "note"
+          },
+          {
+            "x": 77,
+            "y": 65,
+            "label": "点一点小龟",
+            "effect": "heart"
+          }
+        ]
+      },
+      {
+        "text": "蜜蜂指一指，大树后有大象！",
+        "image": "/assets/books/island-3.webp",
+        "alt": "蜜蜂指向探出头的大象",
+        "spots": [
+          {
+            "x": 17,
+            "y": 57,
+            "label": "点一点蜜蜂",
+            "effect": "note"
+          },
+          {
+            "x": 79,
+            "y": 32,
+            "label": "点一点大象",
+            "effect": "heart"
+          }
+        ]
+      }
+    ],
+    "focus": "竹岛虎象熊猴鹿鼠龟蜂虫船爬"
+  },
+  {
+    "id": "porridge",
+    "title": "一家人的早餐",
+    "threshold": 161,
+    "level": 3,
+    "pages": [
+      {
+        "text": "父亲吃麦香面包，母亲喝米粥。",
+        "image": "/assets/books/porridge-0.webp",
+        "alt": "爸爸吃面包，妈妈用勺子喝米粥",
+        "spots": [
+          {
+            "x": 38,
+            "y": 35,
+            "label": "点一点面包",
+            "effect": "sparkle"
+          },
+          {
+            "x": 73,
+            "y": 58,
+            "label": "点一点粥碗",
+            "effect": "splash"
+          }
+        ]
+      },
+      {
+        "text": "哥哥吃鸡蛋，弟弟喝豆汤。",
+        "image": "/assets/books/porridge-1.webp",
+        "alt": "哥哥手里拿着鸡蛋，弟弟端起豆汤",
+        "spots": [
+          {
+            "x": 30,
+            "y": 50,
+            "label": "点一点鸡蛋",
+            "effect": "sparkle"
+          },
+          {
+            "x": 68,
+            "y": 64,
+            "label": "点一点豆汤",
+            "effect": "splash"
+          }
+        ]
+      },
+      {
+        "text": "我家小猫吃什么？",
+        "image": "/assets/books/porridge-2.webp",
+        "alt": "橘色小猫从兄弟俩中间探出头",
+        "spots": [
+          {
+            "x": 51,
+            "y": 60,
+            "label": "点一点小猫",
+            "effect": "heart"
+          },
+          {
+            "x": 23,
+            "y": 37,
+            "label": "点一点小勺",
+            "effect": "note"
+          }
+        ]
+      },
+      {
+        "text": "一小口鱼肉，不加盐！",
+        "image": "/assets/books/porridge-3.webp",
+        "alt": "弟弟把一小碟鱼肉端给小猫",
+        "spots": [
+          {
+            "x": 30,
+            "y": 53,
+            "label": "点一点小猫",
+            "effect": "heart"
+          },
+          {
+            "x": 51,
+            "y": 64,
+            "label": "点一点小鱼",
+            "effect": "sparkle"
+          }
+        ]
+      }
+    ],
+    "focus": "哥弟米面豆蛋肉粥汤盐麦包父母家"
+  },
+  {
+    "id": "basket",
+    "title": "一袋水果",
+    "threshold": 173,
+    "level": 3,
+    "pages": [
+      {
+        "text": "小兔水果店，小车一辆辆。",
+        "image": "/assets/books/basket-0.webp",
+        "alt": "小兔招呼客人，水果店旁排着一列小车",
+        "spots": [
+          {
+            "x": 44,
+            "y": 38,
+            "label": "点一点小兔",
+            "effect": "heart"
+          },
+          {
+            "x": 77,
+            "y": 67,
+            "label": "点一点小车",
+            "effect": "note"
+          }
+        ]
+      },
+      {
+        "text": "小猪一车苹果、梨、橙子。",
+        "image": "/assets/books/basket-1.webp",
+        "alt": "小猪拉着装满苹果、梨和橙子的小车",
+        "spots": [
+          {
+            "x": 31,
+            "y": 39,
+            "label": "点一点小猪",
+            "effect": "heart"
+          },
+          {
+            "x": 65,
+            "y": 32,
+            "label": "点一点苹果",
+            "effect": "leaf"
+          }
+        ]
+      },
+      {
+        "text": "小熊抱西瓜，小猴抱香蕉。",
+        "image": "/assets/books/basket-2.webp",
+        "alt": "小熊抱着西瓜，小猴抱着一串香蕉",
+        "spots": [
+          {
+            "x": 41,
+            "y": 64,
+            "label": "点一点西瓜",
+            "effect": "splash"
+          },
+          {
+            "x": 69,
+            "y": 63,
+            "label": "点一点香蕉",
+            "effect": "sparkle"
+          }
+        ]
+      },
+      {
+        "text": "小鼠呢？一袋葡萄、红枣和茶！",
+        "image": "/assets/books/basket-3.webp",
+        "alt": "小鼠从装着葡萄、红枣和茶的布袋中探头",
+        "spots": [
+          {
+            "x": 51,
+            "y": 30,
+            "label": "点一点小鼠",
+            "effect": "heart"
+          },
+          {
+            "x": 31,
+            "y": 54,
+            "label": "点一点葡萄",
+            "effect": "sparkle"
+          }
+        ]
+      }
+    ],
+    "focus": "果瓜梨橙蕉葡萄枣茶袋店抱"
+  },
+  {
+    "id": "socks",
+    "title": "小袜子去哪了",
+    "threshold": 184,
+    "level": 3,
+    "pages": [
+      {
+        "text": "钟表叫，小兔穿衣裤。",
+        "image": "/assets/books/socks-0.webp",
+        "alt": "红闹钟响了，小兔穿上绿色背带裤",
+        "spots": [
+          {
+            "x": 27,
+            "y": 41,
+            "label": "点一点闹钟",
+            "effect": "note"
+          },
+          {
+            "x": 60,
+            "y": 70,
+            "label": "点一点背带裤",
+            "effect": "sparkle"
+          }
+        ]
+      },
+      {
+        "text": "床上小裙子，窗下小帽子。",
+        "image": "/assets/books/socks-1.webp",
+        "alt": "小红裙在床上，黄草帽在窗台上",
+        "spots": [
+          {
+            "x": 24,
+            "y": 64,
+            "label": "点一点裙子",
+            "effect": "heart"
+          },
+          {
+            "x": 77,
+            "y": 41,
+            "label": "点一点草帽",
+            "effect": "leaf"
+          }
+        ]
+      },
+      {
+        "text": "小鞋子，见到小袜子了吗？",
+        "image": "/assets/books/socks-2.webp",
+        "alt": "小兔弯腰问地上的红鞋子",
+        "spots": [
+          {
+            "x": 43,
+            "y": 39,
+            "label": "点一点小兔",
+            "effect": "heart"
+          },
+          {
+            "x": 67,
+            "y": 75,
+            "label": "点一点小鞋子",
+            "effect": "note"
+          }
+        ]
+      },
+      {
+        "text": "小伞一开，小袜子抱着小毛巾！",
+        "image": "/assets/books/socks-3.webp",
+        "alt": "打开蓝雨伞，条纹袜子躺在黄毛巾上",
+        "spots": [
+          {
+            "x": 76,
+            "y": 45,
+            "label": "点一点蓝雨伞",
+            "effect": "splash"
+          },
+          {
+            "x": 61,
+            "y": 69,
+            "label": "点一点小袜子",
+            "effect": "heart"
+          }
+        ]
+      }
+    ],
+    "focus": "衣裤裙帽鞋袜巾伞窗钟表"
+  },
+  {
+    "id": "table",
+    "title": "餐桌音乐会",
+    "threshold": 193,
+    "level": 3,
+    "pages": [
+      {
+        "text": "小勺子，拍拍小纸盒。",
+        "image": "/assets/books/table-0.webp",
+        "alt": "小兔拿着银勺敲小纸盒",
+        "spots": [
+          {
+            "x": 62,
+            "y": 50,
+            "label": "点一点勺子",
+            "effect": "note"
+          },
+          {
+            "x": 60,
+            "y": 81,
+            "label": "点一点小纸盒",
+            "effect": "sparkle"
+          }
+        ]
+      },
+      {
+        "text": "小筷子，敲敲小饭碗。",
+        "image": "/assets/books/table-1.webp",
+        "alt": "小松鼠用筷子敲蓝花碗",
+        "spots": [
+          {
+            "x": 39,
+            "y": 57,
+            "label": "点一点筷子",
+            "effect": "note"
+          },
+          {
+            "x": 50,
+            "y": 82,
+            "label": "点一点小饭碗",
+            "effect": "note"
+          }
+        ]
+      },
+      {
+        "text": "小杯子，小盘子，听我唱。",
+        "image": "/assets/books/table-2.webp",
+        "alt": "小兔张开双手给黄杯子和蓝盘子唱歌",
+        "spots": [
+          {
+            "x": 41,
+            "y": 82,
+            "label": "点一点杯子",
+            "effect": "note"
+          },
+          {
+            "x": 68,
+            "y": 80,
+            "label": "点一点盘子",
+            "effect": "sparkle"
+          }
+        ]
+      },
+      {
+        "text": "饭桌上，大家一起拍手唱！",
+        "image": "/assets/books/table-3.webp",
+        "alt": "小兔、小熊和松鼠围着饭桌拍手唱歌",
+        "spots": [
+          {
+            "x": 23,
+            "y": 54,
+            "label": "点一点小兔",
+            "effect": "note"
+          },
+          {
+            "x": 55,
+            "y": 49,
+            "label": "点一点熊掌",
+            "effect": "heart"
+          }
+        ]
+      }
+    ],
+    "focus": "桌杯碗盘勺筷盒纸拍"
+  },
+  {
+    "id": "ball",
+    "title": "小球回家",
+    "threshold": 201,
+    "level": 3,
+    "pages": [
+      {
+        "text": "小熊用力踢皮球。",
+        "image": "/assets/books/ball-0.webp",
+        "alt": "小熊抬脚踢出红皮球",
+        "spots": [
+          {
+            "x": 47,
+            "y": 66,
+            "label": "点一点熊脚",
+            "effect": "note"
+          },
+          {
+            "x": 78,
+            "y": 66,
+            "label": "点一点皮球",
+            "effect": "sparkle"
+          }
+        ]
+      },
+      {
+        "text": "小兔伸手掌，拍皮球。",
+        "image": "/assets/books/ball-1.webp",
+        "alt": "小兔伸出手掌拍弹起来的皮球",
+        "spots": [
+          {
+            "x": 51,
+            "y": 50,
+            "label": "点一点手掌",
+            "effect": "heart"
+          },
+          {
+            "x": 62,
+            "y": 69,
+            "label": "点一点皮球",
+            "effect": "note"
+          }
+        ]
+      },
+      {
+        "text": "皮球一转身，跳上小床。",
+        "image": "/assets/books/ball-2.webp",
+        "alt": "皮球蹦上床，旁边坐着一只玩具熊",
+        "spots": [
+          {
+            "x": 50,
+            "y": 47,
+            "label": "点一点皮球",
+            "effect": "note"
+          },
+          {
+            "x": 83,
+            "y": 40,
+            "label": "点一点玩具熊",
+            "effect": "heart"
+          }
+        ]
+      },
+      {
+        "text": "我抱起皮球，放进玩具盒！",
+        "image": "/assets/books/ball-3.webp",
+        "alt": "小兔把球放进装着积木的玩具箱",
+        "spots": [
+          {
+            "x": 54,
+            "y": 65,
+            "label": "点一点皮球",
+            "effect": "sparkle"
+          },
+          {
+            "x": 79,
+            "y": 66,
+            "label": "点一点积木",
+            "effect": "note"
+          }
+        ]
+      }
+    ],
+    "focus": "掌身力球玩具踢皮"
+  },
+  {
+    "id": "ticket",
+    "title": "小小车票",
+    "threshold": 210,
+    "level": 3,
+    "pages": [
+      {
+        "text": "学校门口，一张小车票。",
+        "image": "/assets/books/ticket-0.webp",
+        "alt": "小兔在学校门口看一张黄色车票",
+        "spots": [
+          {
+            "x": 31,
+            "y": 65,
+            "label": "点一点小兔",
+            "effect": "heart"
+          },
+          {
+            "x": 62,
+            "y": 49,
+            "label": "点一点小车票",
+            "effect": "sparkle"
+          }
+        ]
+      },
+      {
+        "text": "班上小画家，画上飞机。",
+        "image": "/assets/books/ticket-1.webp",
+        "alt": "小画家用蓝色蜡笔在车票上画飞机",
+        "spots": [
+          {
+            "x": 42,
+            "y": 63,
+            "label": "点一点蜡笔",
+            "effect": "note"
+          },
+          {
+            "x": 56,
+            "y": 84,
+            "label": "点一点飞机",
+            "effect": "sparkle"
+          }
+        ]
+      },
+      {
+        "text": "我写上山、水、小路。",
+        "image": "/assets/books/ticket-2.webp",
+        "alt": "小车票上多了高山、小河和一条小路",
+        "spots": [
+          {
+            "x": 67,
+            "y": 35,
+            "label": "点一点高山",
+            "effect": "leaf"
+          },
+          {
+            "x": 36,
+            "y": 68,
+            "label": "点一点小河",
+            "effect": "splash"
+          }
+        ]
+      },
+      {
+        "text": "车票变书签，陪我读书。",
+        "image": "/assets/books/ticket-3.webp",
+        "alt": "女孩把小车票夹在故事书里",
+        "spots": [
+          {
+            "x": 71,
+            "y": 49,
+            "label": "点一点小书签",
+            "effect": "sparkle"
+          },
+          {
+            "x": 43,
+            "y": 77,
+            "label": "点一点故事书",
+            "effect": "leaf"
+          }
+        ]
+      }
+    ],
+    "focus": "书机票路校班画写读"
+  },
+  {
+    "id": "seasons-path",
+    "title": "风走过四季",
+    "threshold": 222,
+    "level": 4,
+    "pages": [
+      {
+        "text": "春风跑过田，小草发新芽。",
+        "image": "/assets/books/seasons-path-0.webp",
+        "alt": "春风吹过稻田，小兔仰头看燕子",
+        "spots": [
+          {
+            "x": 21,
+            "y": 17,
+            "label": "点一点春花",
+            "effect": "leaf"
+          },
+          {
+            "x": 72,
+            "y": 12,
+            "label": "点一点燕子",
+            "effect": "note"
+          }
+        ]
+      },
+      {
+        "text": "夏天云上山，晴天变阴天。",
+        "image": "/assets/books/seasons-path-1.webp",
+        "alt": "山上一半阳光一半乌云，小兔坐在向日葵旁",
+        "spots": [
+          {
+            "x": 13,
+            "y": 49,
+            "label": "点一点向日葵",
+            "effect": "sparkle"
+          },
+          {
+            "x": 76,
+            "y": 23,
+            "label": "点一点乌云",
+            "effect": "splash"
+          }
+        ]
+      },
+      {
+        "text": "秋雨洗树叶，大树穿花衣。",
+        "image": "/assets/books/seasons-path-2.webp",
+        "alt": "雨滴穿过红黄的树叶，落在小兔脚边",
+        "spots": [
+          {
+            "x": 37,
+            "y": 14,
+            "label": "点一点红叶",
+            "effect": "leaf"
+          },
+          {
+            "x": 69,
+            "y": 63,
+            "label": "点一点雨滴",
+            "effect": "splash"
+          }
+        ]
+      },
+      {
+        "text": "冬天大地白，雪人等春风。",
+        "image": "/assets/books/seasons-path-3.webp",
+        "alt": "小兔和雪人一起看雪地里的新芽",
+        "spots": [
+          {
+            "x": 70,
+            "y": 39,
+            "label": "点一点雪人",
+            "effect": "heart"
+          },
+          {
+            "x": 51,
+            "y": 77,
+            "label": "点一点新芽",
+            "effect": "leaf"
+          }
+        ]
+      }
+    ],
+    "focus": "春夏秋冬天地风雨云雪晴阴"
+  },
+  {
+    "id": "sky",
+    "title": "天空的画笔",
+    "threshold": 234,
+    "level": 4,
+    "pages": [
+      {
+        "text": "早上大雾，窗上冰霜。",
+        "image": "/assets/books/sky-0.webp",
+        "alt": "冰霜铺满窗角，小鸟停在窗前",
+        "spots": [
+          {
+            "x": 61,
+            "y": 67,
+            "label": "点一点冰花",
+            "effect": "sparkle"
+          },
+          {
+            "x": 77,
+            "y": 61,
+            "label": "点一点小鸟",
+            "effect": "note"
+          }
+        ]
+      },
+      {
+        "text": "天气一变，雷电跑过山头。",
+        "image": "/assets/books/sky-1.webp",
+        "alt": "闪电划过黑云，雨落在山间小屋旁",
+        "spots": [
+          {
+            "x": 72,
+            "y": 23,
+            "label": "点一点闪电",
+            "effect": "sparkle"
+          },
+          {
+            "x": 81,
+            "y": 69,
+            "label": "点一点雨水",
+            "effect": "splash"
+          }
+        ]
+      },
+      {
+        "text": "雨后日光画下大彩虹。",
+        "image": "/assets/books/sky-2.webp",
+        "alt": "阳光穿过彩虹，在水面投下倒影",
+        "spots": [
+          {
+            "x": 39,
+            "y": 11,
+            "label": "点一点彩虹",
+            "effect": "sparkle"
+          },
+          {
+            "x": 66,
+            "y": 76,
+            "label": "点一点水面",
+            "effect": "splash"
+          }
+        ]
+      },
+      {
+        "text": "夜晚，天上星星也画画。",
+        "image": "/assets/books/sky-3.webp",
+        "alt": "金色星星在弯月旁画出一条条曲线",
+        "spots": [
+          {
+            "x": 49,
+            "y": 19,
+            "label": "点一点星星",
+            "effect": "sparkle"
+          },
+          {
+            "x": 79,
+            "y": 12,
+            "label": "点一点月亮",
+            "effect": "note"
+          }
+        ]
+      }
+    ],
+    "focus": "星光气雷电虹雾冰霜早晚夜"
+  },
+  {
+    "id": "shadows",
+    "title": "一串脚印",
+    "threshold": 248,
+    "level": 4,
+    "pages": [
+      {
+        "text": "小兔快快跑，小龟慢慢走。",
+        "image": "/assets/books/shadows-0.webp",
+        "alt": "小兔迈开大步，小龟在后面慢慢走",
+        "spots": [
+          {
+            "x": 47,
+            "y": 48,
+            "label": "点一点小兔",
+            "effect": "heart"
+          },
+          {
+            "x": 75,
+            "y": 56,
+            "label": "点一点小龟",
+            "effect": "note"
+          }
+        ]
+      },
+      {
+        "text": "小兔跑远了，小龟走近了。",
+        "image": "/assets/books/shadows-1.webp",
+        "alt": "小龟走到眼前，远处山坡上有小兔",
+        "spots": [
+          {
+            "x": 30,
+            "y": 49,
+            "label": "点一点龟壳",
+            "effect": "sparkle"
+          },
+          {
+            "x": 87,
+            "y": 18,
+            "label": "点一点远处的小兔",
+            "effect": "heart"
+          }
+        ]
+      },
+      {
+        "text": "左有高山，右有低树。",
+        "image": "/assets/books/shadows-2.webp",
+        "alt": "小路左边是高山，右边是一棵矮树",
+        "spots": [
+          {
+            "x": 28,
+            "y": 19,
+            "label": "点一点山顶",
+            "effect": "sparkle"
+          },
+          {
+            "x": 81,
+            "y": 61,
+            "label": "点一点小树",
+            "effect": "leaf"
+          }
+        ]
+      },
+      {
+        "text": "立在山下，长短脚印有多少？",
+        "image": "/assets/books/shadows-3.webp",
+        "alt": "小兔和小龟低头看沙地上的长短脚印",
+        "spots": [
+          {
+            "x": 35,
+            "y": 83,
+            "label": "点一点长脚印",
+            "effect": "sparkle"
+          },
+          {
+            "x": 61,
+            "y": 86,
+            "label": "点一点短脚印",
+            "effect": "note"
+          }
+        ]
+      }
+    ],
+    "focus": "走立左右多少高低长短快慢远近"
+  },
+  {
+    "id": "hug",
+    "title": "一个拥抱",
+    "threshold": 262,
+    "level": 4,
+    "pages": [
+      {
+        "text": "幼儿园里，弟弟睡醒就哭。",
+        "image": "/assets/books/hug-0.webp",
+        "alt": "弟弟在午睡床上揉眼睛，小兔陪在床边",
+        "spots": [
+          {
+            "x": 46,
+            "y": 70,
+            "label": "点一点玩具熊",
+            "effect": "heart"
+          },
+          {
+            "x": 72,
+            "y": 57,
+            "label": "点一点小兔",
+            "effect": "heart"
+          }
+        ]
+      },
+      {
+        "text": "老师问，谁来帮帮他？",
+        "image": "/assets/books/hug-1.webp",
+        "alt": "老师弯下腰，轻声问小朋友",
+        "spots": [
+          {
+            "x": 25,
+            "y": 53,
+            "label": "点一点小花",
+            "effect": "leaf"
+          },
+          {
+            "x": 78,
+            "y": 39,
+            "label": "点一点蝴蝶结",
+            "effect": "sparkle"
+          }
+        ]
+      },
+      {
+        "text": "小朋友答，我给弟弟一个抱抱！",
+        "image": "/assets/books/hug-2.webp",
+        "alt": "姐姐张开双臂，弟弟也伸出手",
+        "spots": [
+          {
+            "x": 51,
+            "y": 53,
+            "label": "点一点小手",
+            "effect": "heart"
+          },
+          {
+            "x": 85,
+            "y": 66,
+            "label": "点一点小兔",
+            "effect": "note"
+          }
+        ]
+      },
+      {
+        "text": "弟弟笑起来，亲亲我，说爱你。",
+        "image": "/assets/books/hug-3.webp",
+        "alt": "弟弟搂住姐姐，笑着亲亲她的脸",
+        "spots": [
+          {
+            "x": 43,
+            "y": 35,
+            "label": "点一点亲亲",
+            "effect": "heart"
+          },
+          {
+            "x": 81,
+            "y": 70,
+            "label": "点一点小兔",
+            "effect": "heart"
+          }
+        ]
+      }
+    ],
+    "focus": "爱友老幼亲笑哭睡醒起问答给帮"
+  },
+  {
+    "id": "picnic",
+    "title": "彩色野餐",
+    "threshold": 275,
+    "level": 4,
+    "pages": [
+      {
+        "text": "蓝天，绿草，黄花，野餐啦！",
+        "image": "/assets/books/picnic-0.webp",
+        "alt": "蓝天下，小兔把野餐篮放在开满花的草地上",
+        "spots": [
+          {
+            "x": 12,
+            "y": 46,
+            "label": "点一点黄花",
+            "effect": "leaf"
+          },
+          {
+            "x": 66,
+            "y": 72,
+            "label": "点一点野餐篮",
+            "effect": "sparkle"
+          }
+        ]
+      },
+      {
+        "text": "白米饭软，黑豆硬。",
+        "image": "/assets/books/picnic-1.webp",
+        "alt": "一碗白米饭和一碟黑豆放在红格布上",
+        "spots": [
+          {
+            "x": 30,
+            "y": 40,
+            "label": "点一点米饭",
+            "effect": "sparkle"
+          },
+          {
+            "x": 75,
+            "y": 53,
+            "label": "点一点黑豆",
+            "effect": "note"
+          }
+        ]
+      },
+      {
+        "text": "红苹果香，圆橙子酸。",
+        "image": "/assets/books/picnic-2.webp",
+        "alt": "红苹果带着露珠，切开的橙子又圆又亮",
+        "spots": [
+          {
+            "x": 28,
+            "y": 49,
+            "label": "点一点红苹果",
+            "effect": "leaf"
+          },
+          {
+            "x": 72,
+            "y": 52,
+            "label": "点一点橙子",
+            "effect": "splash"
+          }
+        ]
+      },
+      {
+        "text": "我喝热汤，小熊吃冷面。",
+        "image": "/assets/books/picnic-3.webp",
+        "alt": "小兔喝着热汤，小熊大口吃面条",
+        "spots": [
+          {
+            "x": 34,
+            "y": 54,
+            "label": "点一点热汤",
+            "effect": "splash"
+          },
+          {
+            "x": 71,
+            "y": 67,
+            "label": "点一点面条",
+            "effect": "note"
+          }
+        ]
+      }
+    ],
+    "focus": "香酸冷热软硬圆白黑红黄蓝绿"
+  },
+  {
+    "id": "library",
+    "title": "书里的小门",
+    "threshold": 287,
+    "level": 4,
+    "pages": [
+      {
+        "text": "我拿出一本书，找一扇门。",
+        "image": "/assets/books/library-0.webp",
+        "alt": "小兔从书架上拿出封面有小红门的书",
+        "spots": [
+          {
+            "x": 45,
+            "y": 47,
+            "label": "点一点小兔",
+            "effect": "heart"
+          },
+          {
+            "x": 74,
+            "y": 45,
+            "label": "点一点小红门",
+            "effect": "sparkle"
+          }
+        ]
+      },
+      {
+        "text": "轻轻推开，走入大森林。",
+        "image": "/assets/books/library-1.webp",
+        "alt": "小兔推开书里的门，阳光照进大森林",
+        "spots": [
+          {
+            "x": 51,
+            "y": 53,
+            "label": "点一点金把手",
+            "effect": "sparkle"
+          },
+          {
+            "x": 75,
+            "y": 42,
+            "label": "点一点小瀑布",
+            "effect": "splash"
+          }
+        ]
+      },
+      {
+        "text": "小鹿跑来，小鸟飞去。",
+        "image": "/assets/books/library-2.webp",
+        "alt": "小鹿跑过溪边，蓝色小鸟飞向空中",
+        "spots": [
+          {
+            "x": 41,
+            "y": 42,
+            "label": "点一点小鹿",
+            "effect": "leaf"
+          },
+          {
+            "x": 84,
+            "y": 19,
+            "label": "点一点小鸟",
+            "effect": "note"
+          }
+        ]
+      },
+      {
+        "text": "拉上门，关上书，放回书架。",
+        "image": "/assets/books/library-3.webp",
+        "alt": "小兔把合上的绿色故事书放回书架",
+        "spots": [
+          {
+            "x": 39,
+            "y": 45,
+            "label": "点一点小兔",
+            "effect": "heart"
+          },
+          {
+            "x": 72,
+            "y": 43,
+            "label": "点一点小红门",
+            "effect": "sparkle"
+          }
+        ]
+      }
+    ],
+    "focus": "本来去开关出入拿放推拉找"
+  },
+  {
+    "id": "parade",
+    "title": "彩虹桥上见",
+    "threshold": 300,
+    "level": 4,
+    "pages": [
+      {
+        "text": "扫扫屋里屋外，收好旧玩具。",
+        "image": "/assets/books/parade-0.webp",
+        "alt": "小兔在门口扫落花，旧玩具收在木箱里",
+        "spots": [
+          {
+            "x": 46,
+            "y": 81,
+            "label": "点一点扫帚",
+            "effect": "leaf"
+          },
+          {
+            "x": 79,
+            "y": 44,
+            "label": "点一点风车",
+            "effect": "note"
+          }
+        ]
+      },
+      {
+        "text": "脱下旧衣，穿上新衣。",
+        "image": "/assets/books/parade-1.webp",
+        "alt": "小兔穿上红色新衣，旧背带裤搭在凳子上",
+        "spots": [
+          {
+            "x": 38,
+            "y": 60,
+            "label": "点一点新衣",
+            "effect": "heart"
+          },
+          {
+            "x": 71,
+            "y": 60,
+            "label": "点一点背带裤",
+            "effect": "sparkle"
+          }
+        ]
+      },
+      {
+        "text": "我做花灯，轻的给你，重的给我。",
+        "image": "/assets/books/parade-2.webp",
+        "alt": "小兔在红花灯上画花，小熊举着一盏小灯",
+        "spots": [
+          {
+            "x": 49,
+            "y": 65,
+            "label": "点一点大花灯",
+            "effect": "sparkle"
+          },
+          {
+            "x": 69,
+            "y": 65,
+            "label": "点一点小花灯",
+            "effect": "note"
+          }
+        ]
+      },
+      {
+        "text": "你在前，我在后，走上彩虹桥！",
+        "image": "/assets/books/parade-3.webp",
+        "alt": "小熊和小兔提着花灯，手拉手走过彩虹桥",
+        "spots": [
+          {
+            "x": 19,
+            "y": 33,
+            "label": "点一点红花灯",
+            "effect": "sparkle"
+          },
+          {
+            "x": 57,
+            "y": 81,
+            "label": "点一点彩虹桥",
+            "effect": "heart"
+          }
+        ]
+      }
+    ],
+    "focus": "穿脱做扫收前后里外新旧轻重"
+  }
+]

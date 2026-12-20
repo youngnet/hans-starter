@@ -1,0 +1,1095 @@
+{
+  "park": {
+    "background": "/assets/game/park-world.jpg",
+    "objects": {
+      "can": {
+        "x": 430,
+        "y": 450,
+        "radius": 68
+      },
+      "wood": {
+        "x": 614,
+        "y": 446,
+        "radius": 78
+      }
+    },
+    "targets": {
+      "water": {
+        "x": 180,
+        "y": 384,
+        "radius": 68
+      },
+      "flower": {
+        "x": 760,
+        "y": 366,
+        "radius": 70
+      },
+      "wood": {
+        "x": 856,
+        "y": 482,
+        "radius": 72
+      }
+    },
+    "width": 960,
+    "height": 600,
+    "backgroundAlt": "小花园背景",
+    "actor": {
+      "position": {
+        "x": 455,
+        "y": 255
+      },
+      "size": {
+        "width": 144,
+        "height": 180
+      }
+    },
+    "interactions": {
+      "water": {
+        "source": "can",
+        "target": "water",
+        "action": "fill-water",
+        "sourceLabel": "水壶",
+        "targetLabel": "小河",
+        "completion": "清清的水，装进水壶里。",
+        "selectedFeedback": "把水壶拖到小河，也可以点一点小河。",
+        "actingFeedback": "咕嘟咕嘟，接一点水…",
+        "dropFeedback": "物件放回原处啦，把水壶送到小河试试。",
+        "cancelFeedback": "物件放回原处啦，可以再拿起来。",
+        "duration": 620,
+        "reducedDuration": 20,
+        "actorMood": "walk",
+        "actorPosition": {
+          "x": 300,
+          "y": 255
+        },
+        "characterId": "shui",
+        "title": "给水壶接点水",
+        "instruction": "拿起水壶，放到小河边。",
+        "guide": "park-water",
+        "art": "can",
+        "icon": "drop",
+        "effect": "fill"
+      },
+      "flower": {
+        "source": "can",
+        "target": "flower",
+        "action": "water-flower",
+        "sourceLabel": "水壶",
+        "targetLabel": "花坛",
+        "completion": "小花喝到水，慢慢开放了。",
+        "selectedFeedback": "把水壶拖到花坛，也可以点一点花坛。",
+        "actingFeedback": "沙沙沙，小花喝水啦…",
+        "dropFeedback": "物件放回原处啦，把水壶送到花坛试试。",
+        "cancelFeedback": "物件放回原处啦，可以再拿起来。",
+        "duration": 620,
+        "reducedDuration": 20,
+        "actorMood": "pour",
+        "actorPosition": {
+          "x": 650,
+          "y": 240
+        },
+        "characterId": "hua",
+        "title": "让小花喝点水",
+        "instruction": "拿起水壶，给花浇浇水。",
+        "guide": "park-flower",
+        "art": "full-can",
+        "icon": "bloom",
+        "effect": "rain"
+      },
+      "wood": {
+        "source": "wood",
+        "target": "wood",
+        "action": "place-wood",
+        "sourceLabel": "木头",
+        "targetLabel": "木牌",
+        "completion": "一块木头，做成花园的小牌子。",
+        "selectedFeedback": "把木头拖到木牌，也可以点一点木牌。",
+        "actingFeedback": "把小木牌放好…",
+        "dropFeedback": "物件放回原处啦，把木头送到木牌试试。",
+        "cancelFeedback": "物件放回原处啦，可以再拿起来。",
+        "duration": 620,
+        "reducedDuration": 20,
+        "actorMood": "walk",
+        "actorPosition": {
+          "x": 700,
+          "y": 250
+        },
+        "characterId": "mu",
+        "title": "一起布置小花园",
+        "instruction": "拿起木头，放到花园的小牌子旁。",
+        "guide": "park-wood",
+        "art": "log",
+        "icon": "sign",
+        "effect": "place"
+      }
+    },
+    "name": "公园探险",
+    "label": "小花园互动场景",
+    "entry": "帮小兔照顾一座花园",
+    "description": "接水、浇花、做木牌，认识三个汉字朋友。",
+    "introGuide": "park-intro",
+    "intro": "和小兔一起，种一朵花吧。",
+    "summary": "接点水，浇浇花，再做一个小木牌。",
+    "kicker": "小花园里，多了一点美好",
+    "reward": "这朵小花，送给你。",
+    "ending": "接了水，浇了花，做好了小木牌。谢谢你和小兔一起照顾花园。",
+    "claim": "把小花种进花园",
+    "complete": "今天，一起发现了三个字。",
+    "again": "再去公园走走",
+    "startLabel": "去公园种花",
+    "resumeLabel": "继续公园探险",
+    "visitLabel": "看看公园的小花"
+  },
+  "farm": {
+    "name": "动物农场",
+    "label": "动物农场互动场景",
+    "entry": "给小动物送午餐",
+    "description": "猫 · 狗 · 羊 · 马 · 牛 · 鱼",
+    "introGuide": "farm-intro",
+    "intro": "给小动物送午餐",
+    "summary": "小动物们饿啦，帮小兔把午餐送到它们面前吧。",
+    "kicker": "动物农场 · 一起发现",
+    "reward": "农场的朋友们吃饱啦！",
+    "ending": "和小兔一起，读读今天遇见的字吧。",
+    "claim": "收下小兔的礼物",
+    "complete": "今天的探险完成啦！",
+    "again": "再去动物农场走走",
+    "startLabel": "去动物农场",
+    "resumeLabel": "继续动物农场",
+    "visitLabel": "回到动物农场",
+    "background": "/assets/game/farm.webp",
+    "backgroundAlt": "动物农场背景",
+    "width": 960,
+    "height": 600,
+    "actor": {
+      "position": {
+        "x": 480,
+        "y": 205
+      },
+      "size": {
+        "width": 144,
+        "height": 180
+      }
+    },
+    "objects": {
+      "yu": {
+        "x": 480,
+        "y": 410,
+        "radius": 84
+      },
+      "rou": {
+        "x": 480,
+        "y": 410,
+        "radius": 84
+      },
+      "cao": {
+        "x": 480,
+        "y": 410,
+        "radius": 84
+      },
+      "luo": {
+        "x": 480,
+        "y": 410,
+        "radius": 84
+      },
+      "shui": {
+        "x": 480,
+        "y": 410,
+        "radius": 84
+      },
+      "chong": {
+        "x": 480,
+        "y": 410,
+        "radius": 84
+      }
+    },
+    "targets": {
+      "mao": {
+        "x": 758,
+        "y": 352,
+        "radius": 82,
+        "label": "小猫"
+      },
+      "gou": {
+        "x": 202,
+        "y": 352,
+        "radius": 82,
+        "label": "小狗"
+      },
+      "yang": {
+        "x": 758,
+        "y": 352,
+        "radius": 82,
+        "label": "小羊"
+      },
+      "ma": {
+        "x": 202,
+        "y": 352,
+        "radius": 82,
+        "label": "小马"
+      },
+      "niu": {
+        "x": 758,
+        "y": 352,
+        "radius": 82,
+        "label": "小牛"
+      },
+      "yu": {
+        "x": 202,
+        "y": 352,
+        "radius": 82,
+        "label": "小鱼"
+      }
+    },
+    "interactions": {
+      "mao": {
+        "source": "yu",
+        "target": "mao",
+        "characterId": "mao",
+        "sourceLabel": "小鱼",
+        "targetLabel": "小猫",
+        "action": "farm-mao",
+        "title": "小猫爱吃鱼",
+        "instruction": "把小鱼送到小猫那里。",
+        "completion": "小猫爱吃鱼。",
+        "guide": "farm-mao",
+        "art": "picture",
+        "icon": "picture",
+        "effect": "arrive",
+        "alternative": "gou",
+        "actorMood": "walk",
+        "actorPosition": {
+          "x": 600,
+          "y": 225
+        }
+      },
+      "gou": {
+        "source": "rou",
+        "target": "gou",
+        "characterId": "gou",
+        "sourceLabel": "肉骨头",
+        "targetLabel": "小狗",
+        "action": "farm-gou",
+        "title": "小狗闻到香味啦",
+        "instruction": "把肉骨头送到小狗那里。",
+        "completion": "小狗闻到香味啦。",
+        "guide": "farm-gou",
+        "art": "picture",
+        "icon": "picture",
+        "effect": "arrive",
+        "alternative": "mao",
+        "actorMood": "walk",
+        "actorPosition": {
+          "x": 360,
+          "y": 225
+        }
+      },
+      "yang": {
+        "source": "cao",
+        "target": "yang",
+        "characterId": "yang",
+        "sourceLabel": "青草",
+        "targetLabel": "小羊",
+        "action": "farm-yang",
+        "title": "小羊嚼着嫩草",
+        "instruction": "把青草送到小羊那里。",
+        "completion": "小羊嚼着嫩草。",
+        "guide": "farm-yang",
+        "art": "picture",
+        "icon": "picture",
+        "effect": "arrive",
+        "alternative": "ma",
+        "actorMood": "walk",
+        "actorPosition": {
+          "x": 600,
+          "y": 225
+        }
+      },
+      "ma": {
+        "source": "luo",
+        "target": "ma",
+        "characterId": "ma",
+        "sourceLabel": "胡萝卜",
+        "targetLabel": "小马",
+        "action": "farm-ma",
+        "title": "小马咔嚓咔嚓吃萝卜",
+        "instruction": "把胡萝卜送到小马那里。",
+        "completion": "小马咔嚓咔嚓吃萝卜。",
+        "guide": "farm-ma",
+        "art": "picture",
+        "icon": "picture",
+        "effect": "arrive",
+        "alternative": "yang",
+        "actorMood": "walk",
+        "actorPosition": {
+          "x": 360,
+          "y": 225
+        }
+      },
+      "niu": {
+        "source": "shui",
+        "target": "niu",
+        "characterId": "niu",
+        "sourceLabel": "清水",
+        "targetLabel": "小牛",
+        "action": "farm-niu",
+        "title": "小牛喝饱了水",
+        "instruction": "把清水送到小牛那里。",
+        "completion": "小牛喝饱了水。",
+        "guide": "farm-niu",
+        "art": "picture",
+        "icon": "picture",
+        "effect": "arrive",
+        "alternative": "yu",
+        "actorMood": "walk",
+        "actorPosition": {
+          "x": 600,
+          "y": 225
+        }
+      },
+      "yu": {
+        "source": "chong",
+        "target": "yu",
+        "characterId": "yu",
+        "sourceLabel": "小虫",
+        "targetLabel": "小鱼",
+        "action": "farm-yu",
+        "title": "小鱼吐出一串泡泡",
+        "instruction": "把小虫送到小鱼那里。",
+        "completion": "小鱼吐出一串泡泡。",
+        "guide": "farm-yu",
+        "art": "picture",
+        "icon": "picture",
+        "effect": "arrive",
+        "alternative": "niu",
+        "actorMood": "walk",
+        "actorPosition": {
+          "x": 360,
+          "y": 225
+        }
+      }
+    }
+  },
+  "kitchen": {
+    "name": "餐桌厨房",
+    "label": "餐桌厨房互动场景",
+    "entry": "帮小兔摆好午饭",
+    "description": "米 · 面 · 果 · 瓜 · 杯 · 勺",
+    "introGuide": "kitchen-intro",
+    "intro": "帮小兔摆好午饭",
+    "summary": "饭菜做好啦，找一找，什么东西要放在哪里呢？",
+    "kicker": "餐桌厨房 · 一起发现",
+    "reward": "香喷喷的午饭摆好啦！",
+    "ending": "和小兔一起，读读今天遇见的字吧。",
+    "claim": "收下小兔的礼物",
+    "complete": "今天的探险完成啦！",
+    "again": "再去餐桌厨房走走",
+    "startLabel": "去餐桌厨房",
+    "resumeLabel": "继续餐桌厨房",
+    "visitLabel": "回到餐桌厨房",
+    "background": "/assets/game/kitchen.webp",
+    "backgroundAlt": "餐桌厨房背景",
+    "width": 960,
+    "height": 600,
+    "actor": {
+      "position": {
+        "x": 480,
+        "y": 205
+      },
+      "size": {
+        "width": 144,
+        "height": 180
+      }
+    },
+    "objects": {
+      "wan-bowl": {
+        "x": 480,
+        "y": 410,
+        "radius": 84
+      },
+      "kuai-chopsticks": {
+        "x": 480,
+        "y": 410,
+        "radius": 84
+      },
+      "pan": {
+        "x": 480,
+        "y": 410,
+        "radius": 84
+      },
+      "shao-spoon": {
+        "x": 480,
+        "y": 410,
+        "radius": 84
+      },
+      "shui": {
+        "x": 480,
+        "y": 410,
+        "radius": 84
+      },
+      "tang-soup": {
+        "x": 480,
+        "y": 410,
+        "radius": 84
+      }
+    },
+    "targets": {
+      "mi": {
+        "x": 758,
+        "y": 352,
+        "radius": 82,
+        "label": "大米"
+      },
+      "mian": {
+        "x": 202,
+        "y": 352,
+        "radius": 82,
+        "label": "面条"
+      },
+      "guo": {
+        "x": 758,
+        "y": 352,
+        "radius": 82,
+        "label": "水果"
+      },
+      "gua": {
+        "x": 202,
+        "y": 352,
+        "radius": 82,
+        "label": "西瓜"
+      },
+      "bei-cup": {
+        "x": 758,
+        "y": 352,
+        "radius": 82,
+        "label": "杯子"
+      },
+      "shao-spoon": {
+        "x": 202,
+        "y": 352,
+        "radius": 82,
+        "label": "汤勺"
+      }
+    },
+    "interactions": {
+      "mi": {
+        "source": "wan-bowl",
+        "target": "mi",
+        "characterId": "mi",
+        "sourceLabel": "小碗",
+        "targetLabel": "大米",
+        "action": "kitchen-mi",
+        "title": "小碗盛满了米",
+        "instruction": "把小碗送到大米那里。",
+        "completion": "小碗盛满了米。",
+        "guide": "kitchen-mi",
+        "art": "picture",
+        "icon": "picture",
+        "effect": "arrive",
+        "alternative": "mian",
+        "actorMood": "walk",
+        "actorPosition": {
+          "x": 600,
+          "y": 225
+        }
+      },
+      "mian": {
+        "source": "kuai-chopsticks",
+        "target": "mian",
+        "characterId": "mian",
+        "sourceLabel": "筷子",
+        "targetLabel": "面条",
+        "action": "kitchen-mian",
+        "title": "筷子夹起长长的面条",
+        "instruction": "把筷子送到面条那里。",
+        "completion": "筷子夹起长长的面条。",
+        "guide": "kitchen-mian",
+        "art": "picture",
+        "icon": "picture",
+        "effect": "arrive",
+        "alternative": "mi",
+        "actorMood": "walk",
+        "actorPosition": {
+          "x": 360,
+          "y": 225
+        }
+      },
+      "guo": {
+        "source": "pan",
+        "target": "guo",
+        "characterId": "guo",
+        "sourceLabel": "盘子",
+        "targetLabel": "水果",
+        "action": "kitchen-guo",
+        "title": "盘里摆满了水果",
+        "instruction": "把盘子送到水果那里。",
+        "completion": "盘里摆满了水果。",
+        "guide": "kitchen-guo",
+        "art": "picture",
+        "icon": "picture",
+        "effect": "arrive",
+        "alternative": "gua",
+        "actorMood": "walk",
+        "actorPosition": {
+          "x": 600,
+          "y": 225
+        }
+      },
+      "gua": {
+        "source": "shao-spoon",
+        "target": "gua",
+        "characterId": "gua",
+        "sourceLabel": "小勺",
+        "targetLabel": "西瓜",
+        "action": "kitchen-gua",
+        "title": "挖出甜甜的西瓜",
+        "instruction": "把小勺送到西瓜那里。",
+        "completion": "挖出甜甜的西瓜。",
+        "guide": "kitchen-gua",
+        "art": "picture",
+        "icon": "picture",
+        "effect": "arrive",
+        "alternative": "guo",
+        "actorMood": "walk",
+        "actorPosition": {
+          "x": 360,
+          "y": 225
+        }
+      },
+      "bei-cup": {
+        "source": "shui",
+        "target": "bei-cup",
+        "characterId": "bei-cup",
+        "sourceLabel": "清水",
+        "targetLabel": "杯子",
+        "action": "kitchen-bei-cup",
+        "title": "杯子里装好了水",
+        "instruction": "把清水送到杯子那里。",
+        "completion": "杯子里装好了水。",
+        "guide": "kitchen-bei-cup",
+        "art": "picture",
+        "icon": "picture",
+        "effect": "arrive",
+        "alternative": "shao-spoon",
+        "actorMood": "walk",
+        "actorPosition": {
+          "x": 600,
+          "y": 225
+        }
+      },
+      "shao-spoon": {
+        "source": "tang-soup",
+        "target": "shao-spoon",
+        "characterId": "shao-spoon",
+        "sourceLabel": "热汤",
+        "targetLabel": "汤勺",
+        "action": "kitchen-shao-spoon",
+        "title": "小勺舀起一口汤",
+        "instruction": "把热汤送到汤勺那里。",
+        "completion": "小勺舀起一口汤。",
+        "guide": "kitchen-shao-spoon",
+        "art": "picture",
+        "icon": "picture",
+        "effect": "arrive",
+        "alternative": "bei-cup",
+        "actorMood": "walk",
+        "actorPosition": {
+          "x": 360,
+          "y": 225
+        }
+      }
+    }
+  },
+  "living": {
+    "name": "温馨客厅",
+    "label": "温馨客厅互动场景",
+    "entry": "布置小兔的家",
+    "description": "门 · 窗 · 灯 · 桌 · 椅 · 书",
+    "introGuide": "living-intro",
+    "intro": "布置小兔的家",
+    "summary": "把东西送到合适的地方，让客厅变得又整齐又漂亮吧。",
+    "kicker": "温馨客厅 · 一起发现",
+    "reward": "小兔的家真温暖！",
+    "ending": "和小兔一起，读读今天遇见的字吧。",
+    "claim": "收下小兔的礼物",
+    "complete": "今天的探险完成啦！",
+    "again": "再去温馨客厅走走",
+    "startLabel": "去温馨客厅",
+    "resumeLabel": "继续温馨客厅",
+    "visitLabel": "回到温馨客厅",
+    "background": "/assets/game/living.webp",
+    "backgroundAlt": "温馨客厅背景",
+    "width": 960,
+    "height": 600,
+    "actor": {
+      "position": {
+        "x": 480,
+        "y": 205
+      },
+      "size": {
+        "width": 144,
+        "height": 180
+      }
+    },
+    "objects": {
+      "xie-shoe": {
+        "x": 480,
+        "y": 410,
+        "radius": 84
+      },
+      "hua": {
+        "x": 480,
+        "y": 410,
+        "radius": 84
+      },
+      "guang": {
+        "x": 480,
+        "y": 410,
+        "radius": 84
+      },
+      "bei-cup": {
+        "x": 480,
+        "y": 410,
+        "radius": 84
+      },
+      "tu-rabbit": {
+        "x": 480,
+        "y": 410,
+        "radius": 84
+      },
+      "bi-pencil": {
+        "x": 480,
+        "y": 410,
+        "radius": 84
+      }
+    },
+    "targets": {
+      "men": {
+        "x": 758,
+        "y": 352,
+        "radius": 82,
+        "label": "大门"
+      },
+      "chuang": {
+        "x": 202,
+        "y": 352,
+        "radius": 82,
+        "label": "窗户"
+      },
+      "deng": {
+        "x": 758,
+        "y": 352,
+        "radius": 82,
+        "label": "台灯"
+      },
+      "zhuo": {
+        "x": 202,
+        "y": 352,
+        "radius": 82,
+        "label": "桌子"
+      },
+      "yi-chair": {
+        "x": 758,
+        "y": 352,
+        "radius": 82,
+        "label": "椅子"
+      },
+      "shu": {
+        "x": 202,
+        "y": 352,
+        "radius": 82,
+        "label": "图画书"
+      }
+    },
+    "interactions": {
+      "men": {
+        "source": "xie-shoe",
+        "target": "men",
+        "characterId": "men",
+        "sourceLabel": "鞋子",
+        "targetLabel": "大门",
+        "action": "living-men",
+        "title": "进门换上小拖鞋",
+        "instruction": "把鞋子送到大门那里。",
+        "completion": "进门换上小拖鞋。",
+        "guide": "living-men",
+        "art": "picture",
+        "icon": "picture",
+        "effect": "arrive",
+        "alternative": "chuang",
+        "actorMood": "walk",
+        "actorPosition": {
+          "x": 600,
+          "y": 225
+        }
+      },
+      "chuang": {
+        "source": "hua",
+        "target": "chuang",
+        "characterId": "chuang",
+        "sourceLabel": "小花",
+        "targetLabel": "窗户",
+        "action": "living-chuang",
+        "title": "花儿在窗边晒太阳",
+        "instruction": "把小花送到窗户那里。",
+        "completion": "花儿在窗边晒太阳。",
+        "guide": "living-chuang",
+        "art": "picture",
+        "icon": "picture",
+        "effect": "arrive",
+        "alternative": "men",
+        "actorMood": "walk",
+        "actorPosition": {
+          "x": 360,
+          "y": 225
+        }
+      },
+      "deng": {
+        "source": "guang",
+        "target": "deng",
+        "characterId": "deng",
+        "sourceLabel": "亮光",
+        "targetLabel": "台灯",
+        "action": "living-deng",
+        "title": "小灯亮起来了",
+        "instruction": "把亮光送到台灯那里。",
+        "completion": "小灯亮起来了。",
+        "guide": "living-deng",
+        "art": "picture",
+        "icon": "picture",
+        "effect": "arrive",
+        "alternative": "zhuo",
+        "actorMood": "walk",
+        "actorPosition": {
+          "x": 600,
+          "y": 225
+        }
+      },
+      "zhuo": {
+        "source": "bei-cup",
+        "target": "zhuo",
+        "characterId": "zhuo",
+        "sourceLabel": "杯子",
+        "targetLabel": "桌子",
+        "action": "living-zhuo",
+        "title": "杯子稳稳放在桌上",
+        "instruction": "把杯子送到桌子那里。",
+        "completion": "杯子稳稳放在桌上。",
+        "guide": "living-zhuo",
+        "art": "picture",
+        "icon": "picture",
+        "effect": "arrive",
+        "alternative": "deng",
+        "actorMood": "walk",
+        "actorPosition": {
+          "x": 360,
+          "y": 225
+        }
+      },
+      "yi-chair": {
+        "source": "tu-rabbit",
+        "target": "yi-chair",
+        "characterId": "yi-chair",
+        "sourceLabel": "小兔",
+        "targetLabel": "椅子",
+        "action": "living-yi-chair",
+        "title": "小兔坐好啦",
+        "instruction": "把小兔送到椅子那里。",
+        "completion": "小兔坐好啦。",
+        "guide": "living-yi-chair",
+        "art": "picture",
+        "icon": "picture",
+        "effect": "arrive",
+        "alternative": "shu",
+        "actorMood": "walk",
+        "actorPosition": {
+          "x": 600,
+          "y": 225
+        }
+      },
+      "shu": {
+        "source": "bi-pencil",
+        "target": "shu",
+        "characterId": "shu",
+        "sourceLabel": "画笔",
+        "targetLabel": "图画书",
+        "action": "living-shu",
+        "title": "画笔在书上画了一颗星",
+        "instruction": "把画笔送到图画书那里。",
+        "completion": "画笔在书上画了一颗星。",
+        "guide": "living-shu",
+        "art": "picture",
+        "icon": "picture",
+        "effect": "arrive",
+        "alternative": "yi-chair",
+        "actorMood": "walk",
+        "actorPosition": {
+          "x": 360,
+          "y": 225
+        }
+      }
+    }
+  },
+  "seasons": {
+    "name": "四季窗台",
+    "label": "四季窗台互动场景",
+    "entry": "窗外的四季",
+    "description": "春 · 夏 · 秋 · 冬 · 风 · 雨 · 雪",
+    "introGuide": "seasons-intro",
+    "intro": "窗外的四季",
+    "summary": "站在小窗前，帮小兔找一找，风景里藏着哪个季节呢？",
+    "kicker": "四季窗台 · 一起发现",
+    "reward": "窗外的四季都来做客啦！",
+    "ending": "和小兔一起，读读今天遇见的字吧。",
+    "claim": "收下小兔的礼物",
+    "complete": "今天的探险完成啦！",
+    "again": "再去四季窗台走走",
+    "startLabel": "去四季窗台",
+    "resumeLabel": "继续四季窗台",
+    "visitLabel": "回到四季窗台",
+    "background": "/assets/game/seasons.webp",
+    "backgroundAlt": "四季窗台背景",
+    "width": 960,
+    "height": 600,
+    "actor": {
+      "position": {
+        "x": 480,
+        "y": 205
+      },
+      "size": {
+        "width": 144,
+        "height": 180
+      }
+    },
+    "objects": {
+      "ya-sprout": {
+        "x": 480,
+        "y": 410,
+        "radius": 84
+      },
+      "gua": {
+        "x": 480,
+        "y": 410,
+        "radius": 84
+      },
+      "ye-leaf": {
+        "x": 480,
+        "y": 410,
+        "radius": 84
+      },
+      "bing": {
+        "x": 480,
+        "y": 410,
+        "radius": 84
+      },
+      "yun": {
+        "x": 480,
+        "y": 410,
+        "radius": 84
+      },
+      "san-umbrella": {
+        "x": 480,
+        "y": 410,
+        "radius": 84
+      },
+      "dong": {
+        "x": 480,
+        "y": 410,
+        "radius": 84
+      }
+    },
+    "targets": {
+      "chun": {
+        "x": 758,
+        "y": 352,
+        "radius": 82,
+        "label": "春天"
+      },
+      "xia-summer": {
+        "x": 202,
+        "y": 352,
+        "radius": 82,
+        "label": "夏天"
+      },
+      "qiu": {
+        "x": 758,
+        "y": 352,
+        "radius": 82,
+        "label": "秋天"
+      },
+      "dong": {
+        "x": 202,
+        "y": 352,
+        "radius": 82,
+        "label": "冬天"
+      },
+      "feng": {
+        "x": 758,
+        "y": 352,
+        "radius": 82,
+        "label": "大风"
+      },
+      "yu-rain": {
+        "x": 202,
+        "y": 352,
+        "radius": 82,
+        "label": "雨点"
+      },
+      "xue": {
+        "x": 758,
+        "y": 352,
+        "radius": 82,
+        "label": "雪花"
+      }
+    },
+    "interactions": {
+      "chun": {
+        "source": "ya-sprout",
+        "target": "chun",
+        "characterId": "chun",
+        "sourceLabel": "嫩芽",
+        "targetLabel": "春天",
+        "action": "seasons-chun",
+        "title": "春天来了，小芽冒头了",
+        "instruction": "把嫩芽送到春天那里。",
+        "completion": "春天来了，小芽冒头了。",
+        "guide": "seasons-chun",
+        "art": "picture",
+        "icon": "picture",
+        "effect": "arrive",
+        "alternative": "xia-summer",
+        "actorMood": "walk",
+        "actorPosition": {
+          "x": 600,
+          "y": 225
+        }
+      },
+      "xia-summer": {
+        "source": "gua",
+        "target": "xia-summer",
+        "characterId": "xia-summer",
+        "sourceLabel": "西瓜",
+        "targetLabel": "夏天",
+        "action": "seasons-xia-summer",
+        "title": "夏天吃西瓜真凉快",
+        "instruction": "把西瓜送到夏天那里。",
+        "completion": "夏天吃西瓜真凉快。",
+        "guide": "seasons-xia-summer",
+        "art": "picture",
+        "icon": "picture",
+        "effect": "arrive",
+        "alternative": "chun",
+        "actorMood": "walk",
+        "actorPosition": {
+          "x": 360,
+          "y": 225
+        }
+      },
+      "qiu": {
+        "source": "ye-leaf",
+        "target": "qiu",
+        "characterId": "qiu",
+        "sourceLabel": "黄叶",
+        "targetLabel": "秋天",
+        "action": "seasons-qiu",
+        "title": "秋天的树叶变黄了",
+        "instruction": "把黄叶送到秋天那里。",
+        "completion": "秋天的树叶变黄了。",
+        "guide": "seasons-qiu",
+        "art": "picture",
+        "icon": "picture",
+        "effect": "arrive",
+        "alternative": "dong",
+        "actorMood": "walk",
+        "actorPosition": {
+          "x": 600,
+          "y": 225
+        }
+      },
+      "dong": {
+        "source": "bing",
+        "target": "dong",
+        "characterId": "dong",
+        "sourceLabel": "冰块",
+        "targetLabel": "冬天",
+        "action": "seasons-dong",
+        "title": "冬天的小河结冰啦",
+        "instruction": "把冰块送到冬天那里。",
+        "completion": "冬天的小河结冰啦。",
+        "guide": "seasons-dong",
+        "art": "picture",
+        "icon": "picture",
+        "effect": "arrive",
+        "alternative": "qiu",
+        "actorMood": "walk",
+        "actorPosition": {
+          "x": 360,
+          "y": 225
+        }
+      },
+      "feng": {
+        "source": "yun",
+        "target": "feng",
+        "characterId": "feng",
+        "sourceLabel": "白云",
+        "targetLabel": "大风",
+        "action": "seasons-feng",
+        "title": "风儿吹着白云跑",
+        "instruction": "把白云送到大风那里。",
+        "completion": "风儿吹着白云跑。",
+        "guide": "seasons-feng",
+        "art": "picture",
+        "icon": "picture",
+        "effect": "arrive",
+        "alternative": "yu-rain",
+        "actorMood": "walk",
+        "actorPosition": {
+          "x": 600,
+          "y": 225
+        }
+      },
+      "yu-rain": {
+        "source": "san-umbrella",
+        "target": "yu-rain",
+        "characterId": "yu-rain",
+        "sourceLabel": "小伞",
+        "targetLabel": "雨点",
+        "action": "seasons-yu-rain",
+        "title": "下雨了，撑开小伞",
+        "instruction": "把小伞送到雨点那里。",
+        "completion": "下雨了，撑开小伞。",
+        "guide": "seasons-yu-rain",
+        "art": "picture",
+        "icon": "picture",
+        "effect": "arrive",
+        "alternative": "feng",
+        "actorMood": "walk",
+        "actorPosition": {
+          "x": 360,
+          "y": 225
+        }
+      },
+      "xue": {
+        "source": "dong",
+        "target": "xue",
+        "characterId": "xue",
+        "sourceLabel": "冬天",
+        "targetLabel": "雪花",
+        "action": "seasons-xue",
+        "title": "雪花飘下来啦",
+        "instruction": "把冬天送到雪花那里。",
+        "completion": "雪花飘下来啦。",
+        "guide": "seasons-xue",
+        "art": "picture",
+        "icon": "picture",
+        "effect": "arrive",
+        "alternative": "yu-rain",
+        "actorMood": "walk",
+        "actorPosition": {
+          "x": 600,
+          "y": 225
+        }
+      }
+    }
+  }
+}

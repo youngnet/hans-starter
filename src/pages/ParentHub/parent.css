@@ -1,0 +1,270 @@
+.dialog.parent-hub {
+  width: min(710px, calc(100% - 22px));
+  font-variant-numeric: tabular-nums;
+}
+.parent-tabs,
+.parent-batch,
+.parent-stages,
+.parent-switches,
+.parent-filters {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 12px 0;
+}
+.parent-tabs {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+.parent-tabs button,
+.parent-batch button {
+  font-size: 15px;
+  min-height: 48px;
+  font-weight: 600;
+}
+.parent-tabs button[aria-pressed="true"] {
+  color: var(--green);
+  border-bottom: 3px solid var(--green);
+}
+.parent-stages {
+  grid-template-columns: repeat(4, 1fr);
+}
+.parent-stages button {
+  font-size: 14px;
+  padding: 10px 0;
+  border-radius: 16px;
+}
+.parent-stages b {
+  font-size: 26px;
+  display: block;
+}
+.parent-hub .seed {
+  background: #eeebe2;
+}
+.parent-hub .sprout {
+  background: #e1eed7;
+}
+.parent-hub .bud {
+  background: #f8e8bf;
+}
+.parent-hub .bloom {
+  background: #f8dacc;
+}
+.parent-switches {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 30px;
+}
+.parent-switches .setting-row {
+  padding: 5px 0;
+  gap: 4px;
+}
+.parent-hub .duration-setting {
+  margin: 16px 0;
+  min-width: 0;
+}
+.parent-hub .duration-setting > div {
+  margin-top: 6px;
+}
+.parent-hub .duration-setting button {
+  white-space: nowrap;
+  gap: 4px;
+  padding: 4px;
+}
+.parent-filters {
+  grid-template-columns: 1.4fr 1fr 1fr;
+}
+.parent-filters :is(input, select) {
+  min-width: 0;
+  width: 100%;
+  border: 1px solid #d4ddc8;
+  border-radius: 12px;
+  background: #fffdf8;
+  padding: 10px;
+  font: inherit;
+  color: inherit;
+}
+.parent-batch {
+  column-gap: 6px;
+}
+.parent-batch button {
+  background: #e8ecdc;
+  border-radius: 12px;
+}
+.parent-batch button:nth-child(2) {
+  color: white;
+  background: var(--green);
+}
+.parent-letters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+  gap: 8px;
+  max-height: 36vh;
+  max-height: 36dvh;
+  overflow: auto;
+  margin: 12px 0;
+  padding: 6px;
+}
+.parent-letters button {
+  position: relative;
+  border-radius: 11px;
+  font-size: 23px;
+  min-height: 50px;
+}
+.parent-letters button svg {
+  position: absolute;
+  top: 4px;
+  right: 3px;
+}
+.parent-letters button[aria-pressed="true"] {
+  background: #39664c;
+  color: white;
+}
+.parent-backup p {
+  margin: 14px 0;
+  font-size: 15px;
+}
+.parent-backup label {
+  position: relative;
+  margin: 8px;
+  cursor: pointer;
+}
+.parent-backup label:focus-within {
+  outline: 3px solid #bd8832;
+}
+.parent-backup input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  cursor: pointer;
+}
+.parent-confusions,
+.restore-preview {
+  background: #f9edce;
+  border-radius: 15px;
+  padding: 16px;
+  margin: 16px 0;
+  font-size: 15px;
+}
+@media (max-width: 540px) {
+  .parent-stages,
+  .parent-tabs {
+    gap: 5px;
+  }
+  .parent-stages button,
+  .parent-tabs button,
+  .parent-batch button {
+    font-size: 13px;
+  }
+  .parent-hub .dialog-inner {
+    padding: 18px 14px;
+  }
+  .parent-switches {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .parent-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+  .parent-filters input {
+    grid-column: 1/-1;
+  }
+  .parent-hub .duration-setting > div {
+    gap: 4px;
+  }
+  .parent-hub .duration-setting svg {
+    display: none;
+  }
+  .parent-backup .button {
+    width: 100%;
+    margin: 6px 0;
+  }
+}
+
+.parent-backup textarea {
+  display: block;
+  width: 100%;
+  margin-block: 8px;
+  font: 14px/1.4 monospace;
+}
+@media (min-width: 701px) {
+  .parent-filters {
+    grid-template-columns: 1.45fr 0.9fr 1fr 1fr;
+  }
+}
+.parent-print {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.parent-print .button {
+  font-size: 15px;
+  padding: 9px 15px;
+  min-height: 44px;
+}
+.letter-history {
+  background: #ecf2e6;
+  padding: 14px;
+  border-radius: 14px;
+  margin: 12px 0;
+}
+.letter-history ol {
+  max-height: 145px;
+  overflow: auto;
+  font-size: 14px;
+  line-height: 2;
+}
+.letter-history summary {
+  cursor: pointer;
+}
+.print-sheets {
+  display: none;
+}
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+  body:has(.print-sheets) #root,
+  body:has(.print-sheets) dialog {
+    display: none !important;
+  }
+  body:has(.print-sheets) dialog::backdrop {
+    background: transparent !important;
+  }
+  body:has(.print-sheets) {
+    overflow: visible !important;
+    background: white;
+  }
+  .print-sheets {
+    display: block;
+    color: #213e2e;
+  }
+  .print-sheets section {
+    break-inside: avoid;
+    margin: 6mm 0;
+    line-height: 1.8;
+  }
+  .print-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .print-cards div {
+    break-inside: avoid;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    border: 1px dashed #aaa;
+    height: 65mm;
+  }
+  .print-cards b {
+    font:
+      84pt/1.2 KaiTi,
+      "Kaiti SC",
+      serif;
+  }
+  .print-cards span {
+    font-size: 16pt;
+  }
+}

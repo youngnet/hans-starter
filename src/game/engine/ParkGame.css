@@ -1,0 +1,501 @@
+.park-game {
+  width: 100%;
+  color: #4d583c;
+  font-family: "Nunito", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.park-stage {
+  position: relative;
+  width: min(100%, 960px, calc(max(180px, calc(100vh - 320px)) * 1.6));
+  width: min(100%, 960px, calc(max(180px, calc(100dvh - 320px)) * 1.6));
+  max-width: 960px;
+  height: auto;
+  margin: 0 auto;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border: 0;
+  border-radius: 28px;
+  background: #f7f0db;
+  box-shadow: none;
+  isolation: isolate;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.park-world {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  background: #c9dca9;
+}
+
+.park-world-image {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+
+.park-actor,
+.park-rabbit {
+  position: absolute;
+  z-index: 2;
+  width: 15%;
+  aspect-ratio: 4 / 5;
+  filter: drop-shadow(0 3px 2px #67431826);
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+
+.park-actor > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.park-rabbit-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.park-rabbit-celebrating {
+  animation: park-rabbit-celebrate 0.52s ease-in-out 2;
+}
+.park-rabbit.park-reduced-motion,
+.park-rabbit.park-reduced-motion.park-rabbit-celebrating {
+  animation: none;
+}
+
+.park-control-row {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+}
+
+.park-control-row button {
+  position: absolute;
+  display: grid;
+  min-width: 64px;
+  min-height: 64px;
+  padding: 0;
+  place-items: center;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: #4d583c;
+  font: inherit;
+  font-size: clamp(12px, 1.5vw, 15px);
+  font-weight: 700;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: none;
+  transition:
+    background 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.park-control-row button:focus-visible:not(:disabled) {
+  outline: 3px solid #416f64;
+  outline-offset: 5px;
+}
+
+.park-control-row .park-object {
+  z-index: 2;
+  width: 15%;
+  min-width: 86px;
+  max-width: 140px;
+  min-height: 0;
+  aspect-ratio: 14 / 11;
+  border: 0;
+  cursor: grab;
+  background: transparent;
+}
+
+.park-is-dragging,
+.park-is-dragging .park-object {
+  cursor: grabbing;
+}
+
+.park-is-dragging .park-object {
+  pointer-events: none;
+}
+
+.park-control-row .park-target {
+  width: 12%;
+  min-width: 56px;
+  min-height: 56px;
+  aspect-ratio: 1;
+  border: 0;
+  color: #466c58;
+}
+
+.park-control-row button:disabled {
+  cursor: default;
+  opacity: 0.8;
+}
+
+.park-is-acting .park-object:disabled {
+  opacity: 1;
+}
+.park-action-fill .park-object-art {
+  animation: park-fill 620ms ease-in-out both;
+}
+.park-full-can {
+  scale: -1 1;
+}
+.park-action-rain .park-object-art {
+  transform: rotate(-24deg);
+}
+.park-action-place .park-object-art {
+  animation: park-place 500ms ease-out both;
+}
+
+.park-water-drops {
+  position: absolute;
+  z-index: 1;
+  width: 48px;
+  height: 60px;
+  pointer-events: none;
+}
+
+.park-water-drops i {
+  position: absolute;
+  left: 12px;
+  top: -26px;
+  width: 5px;
+  height: 12px;
+  border-radius: 50%;
+  background: #62a7bf;
+  animation: park-drop 520ms linear infinite;
+}
+.park-water-drops i:nth-child(2) {
+  left: 22px;
+  animation-delay: -130ms;
+}
+.park-water-drops i:nth-child(3) {
+  left: 32px;
+  animation-delay: -260ms;
+}
+.park-water-drops i:nth-child(4) {
+  left: 18px;
+  animation-delay: -390ms;
+}
+
+@keyframes park-fill {
+  45% {
+    transform: translateY(15px) rotate(-15deg);
+  }
+}
+@keyframes park-place {
+  from {
+    transform: translateY(-18px) rotate(-8deg);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes park-rabbit-hop {
+  50% {
+    transform: translateY(-5px) rotate(-1deg);
+  }
+}
+@keyframes park-rabbit-celebrate {
+  50% {
+    transform: translateY(-14px) rotate(5deg);
+  }
+}
+@keyframes park-drop {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(42px);
+    opacity: 0;
+  }
+}
+
+.park-engine-note,
+.park-status {
+  margin: 8px auto 0;
+  text-align: center;
+}
+
+.park-engine-note {
+  position: absolute;
+  z-index: 4;
+  right: 12px;
+  bottom: 10px;
+  left: 12px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: rgba(255, 250, 234, 0.92);
+  color: #6c654f;
+  font-size: 12px;
+}
+
+.park-status {
+  min-height: 36px;
+  padding: 2px 12px 9px;
+  color: #4d583c;
+  font-size: clamp(14px, 1.6vw, 17px);
+  line-height: 1.6;
+  font-weight: 700;
+}
+
+@media (hover: hover) {
+  .park-object:hover:not(:disabled) .park-object-art {
+    filter: drop-shadow(0 0 4px #fff7cd) drop-shadow(0 7px 3px #345c4940);
+  }
+}
+
+@media (max-width: 600px) {
+  .park-stage {
+    border-radius: 16px;
+  }
+  .park-status {
+    margin-top: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .park-control-row * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.world-phase-reward .park-actor,
+.world-phase-complete .park-actor {
+  visibility: hidden;
+}
+
+/* 带图示的物件和目标共用触摸布局。 */
+.scene-stage {
+  position: relative;
+  width: min(100%, 960px, calc(max(180px, calc(100vh - 320px)) * 1.6));
+  width: min(100%, 960px, calc(max(180px, calc(100dvh - 320px)) * 1.6));
+  max-width: 960px;
+  height: auto;
+  margin: 0 auto;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border: 0;
+  border-radius: 28px;
+  background: #f7f0db;
+  isolation: isolate;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.scene-world {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  background: #d8e4ca;
+}
+.scene-world-image {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+.scene-actor {
+  position: absolute;
+  z-index: 2;
+  width: 15%;
+  aspect-ratio: 4 / 5;
+  filter: drop-shadow(0 3px 2px #67431826);
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+.scene-actor > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.scene-control-row {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+}
+.scene-control-row button {
+  position: absolute;
+  display: grid;
+  min-width: 64px;
+  min-height: 64px;
+  padding: 0;
+  place-items: center;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: #4d583c;
+  font: inherit;
+  font-size: clamp(12px, 1.5vw, 15px);
+  font-weight: 700;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: none;
+  transition:
+    background 140ms ease,
+    box-shadow 140ms ease;
+}
+.scene-control-row button:focus-visible:not(:disabled) {
+  outline: 3px solid #416f64;
+  outline-offset: 5px;
+}
+.scene-control-row .scene-object {
+  z-index: 2;
+  width: 15%;
+  min-width: 86px;
+  max-width: 140px;
+  min-height: 0;
+  aspect-ratio: 14 / 11;
+  border: 0;
+  cursor: grab;
+  background: transparent;
+}
+.scene-control-row .scene-target {
+  width: 15%;
+  min-width: 62px;
+  min-height: 56px;
+  aspect-ratio: 1;
+  border: 0;
+  color: #466c58;
+}
+.scene-is-dragging,
+.scene-is-dragging .scene-object {
+  cursor: grabbing;
+}
+.scene-is-dragging .scene-object {
+  pointer-events: none;
+}
+.scene-control-row button:disabled {
+  cursor: default;
+  opacity: 0.8;
+}
+.scene-status {
+  min-height: 36px;
+  margin: 8px auto 0;
+  padding: 2px 12px 9px;
+  color: #4d583c;
+  font-size: clamp(14px, 1.6vw, 17px);
+  line-height: 1.6;
+  font-weight: 700;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .scene-stage {
+    border-radius: 16px;
+  }
+  .scene-status {
+    margin-top: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-control-row * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.scene-action-arrive .scene-object .scene-piece {
+  animation: scene-arrival 0.55s both;
+}
+@keyframes scene-arrival {
+  55% {
+    transform: translateY(-12%) scale(1.12);
+  }
+  100% {
+    transform: translateY(22%) scale(0.5);
+    opacity: 0.2;
+  }
+}
+@media (max-width: 600px) {
+  .scene-stage {
+    aspect-ratio: 1.17;
+  }
+  .scene-control-row .scene-target {
+    width: 21%;
+  }
+  .scene-control-row .scene-object {
+    width: 26%;
+  }
+  .scene-actor {
+    min-width: 72px;
+  }
+}
+
+/* 按钮保留整块命中区域，物件自身透明，光圈只提示当前可投放的位置。 */
+.scene-piece {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 2px #462d184f);
+  transition:
+    transform 0.16s,
+    filter 0.16s;
+}
+:is(.scene-object, .park-object) .scene-piece {
+  filter: drop-shadow(0 0 4px #fff5a1) drop-shadow(0 7px 3px #462d185e);
+}
+:is(.scene-object-selected, .park-object-selected) .scene-piece {
+  transform: translateY(-6%) rotate(-5deg) scale(1.08);
+  filter: drop-shadow(0 0 6px #ffe98d) drop-shadow(0 9px 3px #462d1857);
+}
+:is(.scene-target-active, .park-target-active)::before {
+  content: "";
+  position: absolute;
+  inset: 3%;
+  background: radial-gradient(
+    circle,
+    #fffbadbc,
+    #ffda5270 50%,
+    transparent 70%
+  );
+  box-shadow:
+    0 0 14px 5px #ffe379cc,
+    inset 0 0 6px 2px #fff4a8;
+  border-radius: 50%;
+  animation: park-target-breathe 1.35s ease-in-out infinite;
+  pointer-events: none;
+}
+:is(.scene-target-ready, .park-target-ready)::before {
+  background: #ffe37cb3;
+  transform: scale(1.12);
+  animation: none;
+}
+@keyframes park-target-breathe {
+  50% {
+    transform: scale(1.15);
+    opacity: 0.65;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.scene-target-active, .park-target-active)::before {
+    animation: none;
+  }
+}

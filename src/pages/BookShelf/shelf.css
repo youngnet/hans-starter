@@ -1,0 +1,176 @@
+.book-shelf {
+  color: #38593e;
+  margin: clamp(24px, 4vw, 58px) auto 60px;
+}
+.book-shelf header,
+.book-shelf h2,
+.book-shelf header button,
+.story-cover > span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.book-shelf header {
+  justify-content: space-between;
+}
+.book-shelf header p,
+.mail-note {
+  font-weight: 700;
+  color: #9f5925;
+}
+.book-shelf h1 {
+  font:
+    700 clamp(33px, 4.5vw, 54px)/1.3 "Kaiti SC",
+    KaiTi,
+    serif;
+  margin: 6px 0;
+}
+.book-shelf header button {
+  background: #e2efd9;
+  padding: 0 16px;
+  border-radius: 32px;
+  font-weight: 650;
+  min-height: 56px;
+}
+.book-shelf h2 {
+  font-size: clamp(19px, 2vw, 25px);
+  margin: 32px 0 21px;
+}
+.shelf-jumps {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+.shelf-jumps button {
+  flex: 1;
+  max-width: 110px;
+  min-height: 46px;
+  border-radius: 12px 12px 16px 16px;
+  background: #e3efd9;
+  box-shadow: 0 3px #b7cdac;
+  font-weight: 700;
+}
+.shelf-jumps button:nth-child(even) {
+  background: #ffedc4;
+  box-shadow: 0 3px #e2c790;
+}
+.book-shelf > section {
+  scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 84px);
+}
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 32px 20px;
+}
+.story-cover {
+  text-align: left;
+  background: #fffaf0;
+  border-radius: 6px 17px 17px 6px;
+  overflow: hidden;
+  position: relative;
+  box-shadow:
+    0 2px #f4e4be,
+    0 4px #fff9df,
+    0 5px #bfab84,
+    0 9px 14px #7e4c201e;
+  transition: transform 0.2s;
+}
+.story-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 12px;
+  background: linear-gradient(90deg, #82602833, transparent 70%, #5b482418);
+  pointer-events: none;
+}
+.cover-art {
+  position: relative;
+}
+.cover-art img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.32;
+  object-fit: cover;
+}
+.cover-art span {
+  position: absolute;
+  right: 10px;
+  top: 0;
+  padding: 7px 8px;
+  background: #b4442a;
+  color: white;
+  border-radius: 0 0 10px 10px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.story-cover strong {
+  display: block;
+  margin: 13px 8px 8px 16px;
+  font-size: clamp(16px, 1.55vw, 22px);
+  color: #603f27;
+}
+.story-cover > span {
+  margin: 0 12px 13px 16px;
+  font-weight: 600;
+  font-size: 15px;
+  gap: 6px;
+  color: #746247;
+}
+.story-cover.open > span {
+  color: #2c713f;
+}
+.story-cover > span svg:last-of-type {
+  margin-left: auto;
+}
+@media (hover: hover) {
+  .story-cover:hover {
+    transform: translateY(-5px);
+  }
+}
+@media (max-width: 950px) {
+  .story-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .story-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 13px;
+  }
+  .story-cover strong {
+    margin-left: 12px;
+    font-size: 16px;
+  }
+  .story-cover > span {
+    margin-left: 12px;
+    font-size: 14px;
+  }
+  .book-shelf header button {
+    font-size: 14px;
+    padding: 0 12px;
+  }
+}
+
+.book-stamp-notice {
+  position: fixed;
+  inset: auto 12px max(30px, env(safe-area-inset-bottom));
+  z-index: 5;
+  text-align: center;
+  pointer-events: none;
+}
+.book-stamp-notice > span {
+  display: inline-block;
+  padding: 13px 16px;
+  color: #963e2b;
+  font-weight: 700;
+  background: #fffaea;
+  border-radius: 14px;
+  border: 4px double currentColor;
+  box-shadow: 0 5px 18px #4b2d1640;
+  transform: rotate(-3deg);
+}
+@media (max-width: 850px) {
+  .book-stamp-notice {
+    bottom: calc(98px + env(safe-area-inset-bottom));
+  }
+}
