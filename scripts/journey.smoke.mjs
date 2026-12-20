@@ -1,3 +1,4 @@
+import { answerParentQuestion, waitForSave } from "./smoke-helpers.mjs";
 import assert from "node:assert/strict";
 import { mkdir, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -110,15 +111,25 @@ async function test(width, height) {
         0,
     );
     await shot("home");
+    const resources = await page.evaluate(() =>
+      performance
+        .getEntriesByType("resource")
+        .map((a) => [a.name, a.decodedBodySize]),
+    );
+    const scripts = resources.filter(([name]) => name.endsWith(".js"));
     console.log(
       "首页 JS",
-      await page.evaluate(() =>
-        performance
-          .getEntriesByType("resource")
-          .filter((a) => a.name.endsWith(".js"))
-          .map((a) => [a.name.split("/").at(-1), a.decodedBodySize]),
-      ),
+      scripts.map(([url, size]) => [url.split("/").at(-1), size]),
     );
+    for (const [name] of resources) {
+      const { pathname, searchParams } = new URL(name);
+      if (pathname.endsWith("/characters.json"))
+        assert(searchParams.has("catalog"), "首页提前下载了完整字库");
+      assert(
+        !/\/assets\/(content|vendor-motion|vendor-activity-icons)-/.test(pathname),
+        name,
+      );
+    }
     await play("听怎么玩", "guides/home");
     await page.locator('.garden-bunny [data-mood="wave"] img').waitFor();
     await click("和小兔一起玩");
@@ -205,6 +216,7 @@ async function test(width, height) {
     const done = await btn("玩好了").boundingBox();
     assert.ok(done.y + done.height <= height, "结算按钮未出现在首屏");
     await click("玩好了");
+    await waitForSave(page, "learning.sessions", 1);
     const saved = await state();
     assert.equal(saved.learning.sessions, 1);
     assert.ok(saved.learning.progress[order[0]].dueAt <= Date.now());
@@ -218,7 +230,7 @@ async function test(width, height) {
       );
     await page.reload();
     await click("家长专区");
-    await page.locator("#parent-code").fill("286");
+    await answerParentQuestion(page);
     await click("进入家长专区");
     await shot("parent");
     await click("本机备份");
@@ -230,6 +242,7 @@ async function test(width, height) {
     await click("选择日");
     await click("选择水");
     await click("标为已认识");
+    await waitForSave(page, "learning.parentKnown.length", 2);
     assert.equal((await state()).learning.parentKnown.includes("shui"), true);
     await click("学习与设置");
     await page.getByRole("switch", { name: "互动音效" }).click();
@@ -241,6 +254,7 @@ async function test(width, height) {
       buffer: Buffer.from("{}"),
     });
     await page.getByText(/无法读取这份备份/).waitFor();
+    await waitForSave(page, "settings.enableSfx", false);
     assert.equal((await state()).settings.enableSfx, false);
     await input.setInputFiles(backup);
     await btn("确认替换并恢复").waitFor();

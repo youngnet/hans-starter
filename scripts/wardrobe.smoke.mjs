@@ -1,3 +1,4 @@
+import { waitForSave } from "./smoke-helpers.mjs";
 // 仅在独立浏览器上下文里构造首批 v3 备份，覆盖真机已有胸针和全进度两种情形。
 import assert from "node:assert/strict";
 import { mkdir, readFile } from "node:fs/promises";
@@ -156,6 +157,7 @@ async function check(width, height) {
     await tap("积木木");
     await button("再搭一次").waitFor();
     await shot("success");
+    await waitForSave(p, "magicDiscoveries.length", 1);
     assert.deepEqual((await state()).magicDiscoveries, ["林"]);
     await tap("再搭一次");
     await tap("积木月");

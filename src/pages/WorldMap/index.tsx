@@ -11,6 +11,7 @@ import {
 } from "@phosphor-icons/react";
 import type { CharacterData, LearningState, ThemeData } from "../../types";
 import {
+  byId,
   chapters,
   stations,
   trailProgress,
@@ -23,6 +24,7 @@ import { type Book } from "../../domain/books";
 import type { AppSnapshot } from "../../domain/storage";
 import { scenes, type SceneId } from "../../game/contracts";
 import RabbitCompanion from "../../media/RabbitCompanion";
+import { ThemeDialog } from "../../app/ThemeDialog";
 import { ThemeCards } from "../PageParts";
 import "./map.css";
 
@@ -37,7 +39,6 @@ const x = [26, 58, 72, 42, 26];
 export default function WorldMap({
   state,
   start,
-  onChoose,
   games,
   startPark,
   shelf,
@@ -46,8 +47,7 @@ export default function WorldMap({
   read,
 }: {
   state: LearningState;
-  start: (items: CharacterData[]) => void;
-  onChoose: (theme: ThemeData) => void;
+  start: (items: Pick<CharacterData, "id">[]) => void;
   games: () => void;
   startPark: (id: SceneId) => void;
   shelf: AppSnapshot["books"];
@@ -55,6 +55,7 @@ export default function WorldMap({
   onStamp: (position: number) => void;
   read: (book: Book) => void;
 }) {
+  const [theme, setTheme] = useState<ThemeData | null>(null);
   const { completed, current, remaining } = trailProgress(state);
   const here = current ?? stations[stations.length - 1];
   const [level, setLevel] = useState<number>(here.level);
@@ -63,6 +64,10 @@ export default function WorldMap({
   const chapter = route.filter((s) => s.level === level);
   const stops = chapter.slice(part * perPage, part * perPage + perPage);
   const end = chapterEnds[level - 1];
+  const rootItems =
+    level === 2
+      ? chapter.flatMap((s) => s.items.map((c) => byId.get(c.id)!))
+      : [];
   const points = stops.map((_, i) => [x[i], 64 + 96 * i]);
   const line = points
     .map(([px, py], i) =>
@@ -252,14 +257,12 @@ export default function WorldMap({
               "饣",
               "其他",
             ].map((root) => {
-              const group = chapter
-                .flatMap((s) => s.items)
-                .filter((c) => {
-                  const first = c.radicals!.parts[0];
-                  return root === "其他"
-                    ? !"木氵艹口扌犭虫目⻊饣".includes(first)
-                    : first === root;
-                });
+              const group = rootItems.filter((c) => {
+                const first = c.radicals!.parts[0];
+                return root === "其他"
+                  ? !"木氵艹口扌犭虫目⻊饣".includes(first)
+                  : first === root;
+              });
               return (
                 <div key={root}>
                   <b>{root}</b>
@@ -279,7 +282,15 @@ export default function WorldMap({
         )}
       </section>
       <h2>选个喜欢的主题</h2>
-      <ThemeCards onChoose={onChoose} state={state} />
+      <ThemeCards onChoose={setTheme} state={state} />
+      {theme && (
+        <ThemeDialog
+          theme={theme}
+          state={state}
+          start={start}
+          onClose={() => setTheme(null)}
+        />
+      )}
     </>
   );
 }

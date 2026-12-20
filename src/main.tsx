@@ -12,8 +12,6 @@ async function start() {
         import("react-dom/client"),
         import("./App"),
         import("./domain/store"),
-        // 字库供存档校验和所有页面共用，独立预加载以便更新故事时复用缓存。
-        import("./data/content"),
       ]);
     root ??= createRoot(container);
     await hydrateNativeSnapshot();

@@ -1,3 +1,4 @@
+import { waitForSave } from "./smoke-helpers.mjs";
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -27,6 +28,7 @@ async function enter(page) {
   await page.getByRole("button", { name: "去公园种花", exact: true }).click();
   await page.getByRole("button", { name: "一起出发", exact: true }).click();
   await ready(page);
+  await waitForSave(page, "scenes.park.phase", "explore");
 }
 
 async function layout(page, name) {
@@ -72,6 +74,7 @@ async function visibleObject(page, name) {
 
 async function drag(page, touch, kind, destination, label) {
   await ready(page);
+  await waitForSave(page, "scenes.park.phase", "explore");
   const from = center(await source(page, kind).boundingBox());
   const targetBox = await target(page, destination).boundingBox();
   const to = center(targetBox);

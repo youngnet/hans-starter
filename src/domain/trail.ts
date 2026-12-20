@@ -1,6 +1,6 @@
 import { accessories, type AccessoryId } from "./garden";
-import { books } from "./books";
-import { chapters, stations, trailProgress } from "./curriculum";
+import { books } from "./bookProgress";
+import { chapters, stations, trailProgress } from "./catalog";
 import { scenes, type SceneId } from "../game/contracts";
 import type { AppSnapshot } from "./storage";
 

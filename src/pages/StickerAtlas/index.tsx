@@ -49,7 +49,7 @@ export default function StickerAtlas({
   state: LearningState;
   stamps: Record<string, number>;
   onStamp: (position: number) => void;
-  due: CharacterData[];
+  due: Pick<CharacterData, "id">[];
   pinyin: boolean;
   sound: boolean;
   page: number;
@@ -57,7 +57,7 @@ export default function StickerAtlas({
   gardenTheme: ThemeId;
   setGardenTheme: (theme: ThemeId) => void;
   onTurnOn: () => void;
-  start: (items: CharacterData[], mode?: "listen") => void;
+  start: (items: Pick<CharacterData, "id">[], mode?: "listen") => void;
 }) {
   const now = new Date();
   const dates = Array.from(

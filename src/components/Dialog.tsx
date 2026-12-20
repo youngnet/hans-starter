@@ -19,7 +19,9 @@ export function Dialog({
     dialog?.showModal();
     return () => {
       dialog?.close();
-      before?.focus();
+      if (before?.isConnected) before.focus();
+      if (!before?.isConnected || document.activeElement === document.body)
+        document.getElementById("main-content")?.focus();
     };
   }, []);
   return (

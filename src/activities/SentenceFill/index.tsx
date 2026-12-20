@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { quizOptions } from "../../domain/scheduler";
+import { quizOptions } from "../../domain/questions";
 import {
   useQuestion,
   Sentence,

@@ -239,7 +239,7 @@ it("每个点读词都能找到对应的独立切片、原声和当前版本", (
     });
 });
 it("全部例句的词边界与本批源文件一致，时间单调并在音频范围内", () => {
-  const data = JSON.parse(readFileSync("src/data/audio-timings.json", "utf8"));
+  const data = JSON.parse(readFileSync("assets/source/audio-timings.json", "utf8"));
   const source = JSON.parse(
     readFileSync("assets/source/audio/manifest.json", "utf8"),
   );
@@ -292,7 +292,7 @@ it("全部例句的词边界与本批源文件一致，时间单调并在音频�
 });
 
 it("L1 数数和短句间留出停顿，重复的字各有对应的录音位置", () => {
-  const timings = JSON.parse(readFileSync("src/data/audio-timings.json", "utf8"));
+  const timings = JSON.parse(readFileSync("assets/source/audio-timings.json", "utf8"));
   for (const { book, page, index } of bookPages) {
     if (book.level !== 1) continue;
     const id = `books/${book.id}-${index}`;
@@ -311,7 +311,7 @@ it("L1 数数和短句间留出停顿，重复的字各有对应的录音位置"
 });
 
 it("每个主题和每本绘本的时间轴都能单独读取且与完整记录一致", () => {
-  const full = JSON.parse(readFileSync("src/data/audio-timings.json", "utf8"));
+  const full = JSON.parse(readFileSync("assets/source/audio-timings.json", "utf8"));
   const result = {};
   for (const theme of new Set(characters.map((c) => c.theme))) {
     const part = JSON.parse(

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Image } from "@phosphor-icons/react";
 import { CharacterPicture } from "../../components/CharacterPicture";
 import { speakCharacter } from "../../media/audioEngine";
-import { quizOptions } from "../../domain/scheduler";
+import { quizOptions } from "../../domain/questions";
 import { useQuestion, Listen, Tile, type ActivityStepProps } from "../shared";
 import type { MasteryStage } from "../../types";
 

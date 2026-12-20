@@ -63,6 +63,41 @@ describe("应用快照存储", () => {
       JSON.parse(localStorage.getItem(APP_STORAGE_KEY + ":backup")!),
     ).toEqual(a);
   });
+  it("原生恢复后复用已验证的主记录并依次备份成功写入的版本", async () => {
+    native.isNativePlatform.mockReturnValue(true);
+    const a = createSnapshot();
+    const b = makeSnapshot();
+    preferences.get.mockResolvedValue({ value: JSON.stringify(a) });
+    await hydrateNativeSnapshot();
+    preferences.get.mockClear();
+    await persistAppSnapshot(b);
+    await persistAppSnapshot(b);
+    await persistAppSnapshot(a);
+    expect(preferences.get).not.toHaveBeenCalled();
+    expect(preferences.set.mock.calls).toEqual([
+      [{ key: APP_STORAGE_KEY + ":backup", value: JSON.stringify(a) }],
+      [{ key: APP_STORAGE_KEY, value: JSON.stringify(b) }],
+      [{ key: APP_STORAGE_KEY + ":backup", value: JSON.stringify(b) }],
+      [{ key: APP_STORAGE_KEY, value: JSON.stringify(a) }],
+    ]);
+  });
+
+  it("Web 连续写入跳过上次快照的解析，外部替换后重新校验", async () => {
+    const a = createSnapshot();
+    const b = makeSnapshot();
+    await persistAppSnapshot(a);
+    const parse = vi.spyOn(JSON, "parse");
+    await persistAppSnapshot(b);
+    expect(parse).not.toHaveBeenCalled();
+    const other = JSON.stringify({
+      ...a,
+      settings: { ...a.settings, sound: false },
+    });
+    localStorage.setItem(APP_STORAGE_KEY, other);
+    await persistAppSnapshot(b);
+    expect(localStorage.getItem(APP_STORAGE_KEY + ":backup")).toBe(other);
+  });
+
   it("同步存储失败直接抛出，且不会继续调用 Preferences", () => {
     native.isNativePlatform.mockReturnValue(true);
     vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
@@ -78,6 +113,7 @@ describe("应用快照存储", () => {
 
   it("native 写入串行，首个失败后后续写入仍可继续", async () => {
     native.isNativePlatform.mockReturnValue(true);
+    await hydrateNativeSnapshot();
     const calls: string[] = [];
     let releaseFirst!: () => void;
     preferences.set.mockImplementation(async (...args: unknown[]) => {
@@ -104,6 +140,26 @@ describe("应用快照存储", () => {
     expect(
       calls.filter((call) => call.startsWith(APP_STORAGE_KEY)),
     ).toHaveLength(2);
+  });
+
+  it("原生主记录写入失败，下次仍备份上一次成功的主记录", async () => {
+    native.isNativePlatform.mockReturnValue(true);
+    const initial = JSON.stringify(createSnapshot());
+    preferences.get.mockResolvedValueOnce({ value: initial });
+    await hydrateNativeSnapshot();
+    preferences.set
+      .mockResolvedValueOnce(undefined)
+      .mockRejectedValueOnce(new Error("主记录写入失败"));
+    await expect(persistAppSnapshot(makeSnapshot())).rejects.toThrow(
+      "主记录写入失败",
+    );
+    const latest = makeSnapshot();
+    latest.learning.sessions = 5;
+    await persistAppSnapshot(latest);
+    expect(preferences.set.mock.calls.slice(-2)).toEqual([
+      [{ key: APP_STORAGE_KEY + ":backup", value: initial }],
+      [{ key: APP_STORAGE_KEY, value: JSON.stringify(latest) }],
+    ]);
   });
 
   it("native 有记录时以主记录恢复，不受旧 WebView cache 覆盖", async () => {
@@ -154,7 +210,6 @@ describe("应用快照存储", () => {
     expect(readAppSnapshot().learning.sessions).toBe(4);
 
     preferences.set.mockClear();
-    preferences.get.mockResolvedValueOnce({ value: JSON.stringify(corrupted) });
     await persistAppSnapshot({
       ...snapshot,
       learning: { ...snapshot.learning, sessions: 6 },

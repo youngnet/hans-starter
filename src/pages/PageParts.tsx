@@ -49,7 +49,7 @@ export function ThemeCards({
           >
             <ThemeVisual theme={theme} />
             <div className="theme-card-content">
-              <span className="theme-icon">
+              <span className="theme-icon" style={{ color: theme.color }}>
                 <Icon size={22} />
               </span>
               <div>

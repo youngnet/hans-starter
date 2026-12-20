@@ -1,0 +1,79 @@
+import { lazy, useCallback } from "react";
+import type { Book } from "../domain/books";
+import type { AppSnapshot } from "../domain/storage";
+import type { ParkEvent } from "../game/contracts";
+import { createParkSession } from "../game/session";
+import type { SnapshotActions } from "./useAppSnapshot";
+import type { Overlay } from "./useHashRoute";
+
+const Reader = lazy(() => import("../activities/MiniBookReader"));
+const Session = lazy(() => import("./Session"));
+const WorldActivity = lazy(() =>
+  import("../game/WorldActivity").then((m) => ({ default: m.WorldActivity })),
+);
+
+export function ActivityOverlay({
+  overlay,
+  snapshot,
+  actions,
+  read,
+  exit,
+}: {
+  overlay: NonNullable<Overlay>;
+  snapshot: AppSnapshot;
+  actions: SnapshotActions;
+  read: (book: Book) => void;
+  exit: (stamped?: boolean) => void;
+}) {
+  const savePage = useCallback(
+    (page: number) => {
+      if (overlay.kind === "reader") actions.read(overlay.book.id, page);
+    },
+    [actions, overlay],
+  );
+  const complete = useCallback(() => {
+    if (overlay.kind === "reader") actions.read(overlay.book.id, 0, true);
+  }, [actions, overlay]);
+  const parkEvent = useCallback(
+    (event: ParkEvent) => {
+      if (overlay.kind === "park") actions.park(overlay.sceneId, event);
+    },
+    [actions, overlay],
+  );
+
+  switch (overlay.kind) {
+    case "reader":
+      return (
+        <Reader
+          book={overlay.book}
+          settings={snapshot.settings}
+          startPage={snapshot.books[overlay.book.id]?.page ?? 0}
+          onPage={savePage}
+          onComplete={complete}
+          onExit={exit}
+          onToggleSound={actions.toggleSound}
+        />
+      );
+    case "park":
+      return (
+        <WorldActivity
+          sceneId={overlay.sceneId}
+          session={snapshot.scenes[overlay.sceneId] ?? createParkSession()}
+          settings={snapshot.settings}
+          onEvent={parkEvent}
+          onToggleSound={actions.toggleSound}
+          onExit={exit}
+        />
+      );
+    case "session":
+      return (
+        <Session
+          session={overlay}
+          snapshot={snapshot}
+          actions={actions}
+          read={read}
+          exit={exit}
+        />
+      );
+  }
+}

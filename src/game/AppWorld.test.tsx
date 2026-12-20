@@ -1,4 +1,10 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import App from "../App";
 import { createSnapshot } from "../domain/storage";
@@ -43,6 +49,11 @@ it("首页进入公园，纯物件操作不计认字答对，刷新后保留显�
     "button",
     { name: "认一认这个字" },
     { timeout: 2000 },
+  );
+  await waitFor(() =>
+    expect(
+      JSON.parse(localStorage.getItem(APP_STORAGE_KEY)!).scenes.park.phase,
+    ).toBe("card"),
   );
   let stored = JSON.parse(localStorage.getItem(APP_STORAGE_KEY)!);
   expect(stored.learning.progress.shui).toMatchObject({
@@ -96,9 +107,11 @@ it("第三题完成和奖励领取只增加一轮，退出回小游戏，其他�
   fireEvent.click(screen.getByRole("button", { name: "把小花种进花园" }));
   expect(feedback).toHaveBeenCalledWith("stamp", true);
   expect(feedback).toHaveBeenCalledOnce();
-  expect(
-    JSON.parse(localStorage.getItem(APP_STORAGE_KEY)!).learning.sessions,
-  ).toBe(3);
+  await waitFor(() =>
+    expect(
+      JSON.parse(localStorage.getItem(APP_STORAGE_KEY)!).learning.sessions,
+    ).toBe(3),
+  );
   fireEvent.click(screen.getByRole("button", { name: "玩好了" }));
   expect(window.location.hash).toBe("#games");
   view.unmount();

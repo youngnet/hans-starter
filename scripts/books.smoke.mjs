@@ -1,3 +1,4 @@
+import { waitForSave } from "./smoke-helpers.mjs";
 import assert from "node:assert/strict";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -9,9 +10,10 @@ const out = resolve(process.env.SMOKE_OUT || "output/books-v3");
 await mkdir(out, { recursive: true });
 const json = async (key) =>
   JSON.parse(await readFile("src/data/" + key + ".json", "utf8"));
-const [books, characters, timings, scenes] = await Promise.all(
-  ["books", "characters", "audio-timings", "scenes"].map(json),
+const [books, characters, scenes] = await Promise.all(
+  ["books", "characters", "scenes"].map(json),
 );
+const timings = JSON.parse(await readFile("assets/source/audio-timings.json", "utf8"));
 const browser = await chromium.launch({
   headless: true,
   executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE,
@@ -189,6 +191,7 @@ async function measure() {
     }
     await tap("读完啦");
     await p.getByRole("heading", { name: "绘本小书屋" }).waitFor();
+    await waitForSave(p, "books." + book.id + ".readCount", 1);
     assert.equal((await state()).books[book.id].readCount, 1);
     console.log(book.id, "recorded", measurements.length);
   }
@@ -266,6 +269,7 @@ async function checkLibrary() {
   await p
     .getByRole("button", { name: /第 101 站 · 四季观星台.*点我盖章/ })
     .tap();
+  await waitForSave(p, "stamps.station-101");
   const firstStamp = (await state()).stamps["station-101"];
   assert(firstStamp);
   await p.locator(".chapter-seal.fresh-imprint").waitFor();
@@ -275,6 +279,7 @@ async function checkLibrary() {
   await shot("parade");
   await tap("读完啦");
   await btn("彩虹桥上见，再读一次").waitFor();
+  await waitForSave(p, "stamps.book-parade");
   assert((await state()).stamps["book-parade"]);
   await p.goto(base + "#garden");
   await p.locator(".passport-book").waitFor();
@@ -284,6 +289,7 @@ async function checkLibrary() {
     assert.equal(await fresh.count(), 1);
     assert((await fresh.innerText()).includes(name));
   }
+  await waitForSave(p, "stamps.station-71");
   assert.equal(await p.locator(".passport-imprint").count(), 5);
   assert.equal((await state()).stamps["station-101"], firstStamp);
   const save = await state();
@@ -352,6 +358,7 @@ async function check(width, height) {
   await tap("下一页");
   await tap("读完啦");
   await btn("月亮下水了，再读一次").waitFor();
+  await waitForSave(p, "books.sun.readCount", 1);
   assert.equal((await state()).books.sun.readCount, 1);
   await p.goto(base + "#home");
   await tap("和小兔一起玩");
@@ -413,6 +420,7 @@ async function check(width, height) {
       await tap(scene.claim);
       await tap("玩好了");
       await btn(scene.visitLabel).waitFor();
+      await waitForSave(p, "scenes." + id + ".phase", "complete");
       assert.equal((await state()).scenes[id].phase, "complete");
       console.log(id, "OK");
     }

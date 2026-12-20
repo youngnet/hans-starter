@@ -28,7 +28,7 @@ import {
   type SceneId,
 } from "./contracts";
 import type { Settings } from "../types";
-import { characters } from "../data/content";
+import { byId } from "../domain/curriculum";
 import { CharacterPicture } from "../components/CharacterPicture";
 import { Dialog } from "../components/Dialog";
 import {
@@ -62,9 +62,7 @@ export function WorldActivity({
   const scene = scenes[sceneId];
   const tasks = useMemo(() => sceneTasks(sceneId), [sceneId]);
   const task = tasks[session.taskIndex];
-  const item = characters.find(
-    (character) => character.id === task.characterId,
-  )!;
+  const item = byId.get(task.characterId)!;
   const [paused, setPaused] = useState(false);
   const [pressed, setPressed] = useState(false);
   const [breakDue, setBreakDue] = useState(false);
@@ -84,9 +82,7 @@ export function WorldActivity({
     const alternative =
       task.alternative ??
       tasks[(session.taskIndex + 1) % tasks.length]?.characterId;
-    const distractor = characters.find(
-      (character) => character.id === alternative,
-    );
+    const distractor = byId.get(alternative);
     const choices =
       distractor && distractor.id !== item.id ? [item, distractor] : [item];
     return Math.random() < 0.5 ? choices : choices.reverse();
@@ -508,9 +504,7 @@ export function WorldActivity({
             <div className="world-keepsakes" aria-label="今天遇见的汉字">
               {tasks.map((entry, index) => (
                 <span key={entry.id}>
-                  {characters.find(
-                    (character) => character.id === entry.characterId,
-                  )?.char ?? entry.characterId}
+                  {byId.get(entry.characterId)?.char ?? entry.characterId}
                   {index < tasks.length - 1 ? " · " : ""}
                 </span>
               ))}

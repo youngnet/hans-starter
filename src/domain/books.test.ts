@@ -10,7 +10,8 @@ import {
 import { course } from "./curriculum";
 import { route } from "./trail";
 import { createSnapshot, parseBackup } from "./storage";
-import { markKnown, record, nextTwins, reviewTwins } from "./scheduler";
+import { markKnown, record, reviewTwins } from "./scheduler";
+import { nextTwins } from "./questions";
 import { existsSync } from "node:fs";
 it("L1 每页分成两到三个跟读短句，数数的顿号不拆开节拍", () => {
   for (const book of books.filter((b) => b.level === 1)) {

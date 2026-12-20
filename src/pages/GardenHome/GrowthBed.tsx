@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { characters } from "../../data/content";
+import { characters } from "../../domain/catalog";
 import { speakCharacter } from "../../media/audioEngine";
 import type { CharacterData, LearningState } from "../../types";
 

@@ -1,3 +1,4 @@
+import { answerParentQuestion } from "./smoke-helpers.mjs";
 // 使用 Chromium 虚拟音频设备和本地合成波形，不接触宿主机麦克风。
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
@@ -220,7 +221,7 @@ async function check(width, height) {
   await readAloud("bubbles", ".voice-bubble");
   async function openParents() {
     await tap("家长专区");
-    await p.getByLabel("请输入数字 286").fill("286");
+    await answerParentQuestion(p);
     await tap("进入家长专区");
   }
   if (width === 390) {

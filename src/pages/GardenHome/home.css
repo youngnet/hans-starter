@@ -17,7 +17,7 @@
   padding: 0 14px;
   box-shadow: 0 3px 12px #7341190c;
 }
-.home-header nav button.active::after {
+.home-header nav button[aria-current="page"]::after {
   display: none;
 }
 .home-header .header-actions > * {

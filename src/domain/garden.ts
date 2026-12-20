@@ -1,6 +1,6 @@
 import type { AppSnapshot } from "./storage";
-import { learnedCount } from "./books";
-import { trailProgress } from "./curriculum";
+import { learnedCount } from "./bookProgress";
+import { trailProgress } from "./catalog";
 import type { Cue } from "../media/audioEngine";
 
 export const slots = { head: "头饰", neck: "颈饰", held: "手持" } as const;

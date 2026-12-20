@@ -1,4 +1,4 @@
-import { shuffled } from "./shuffle";
+import type { TwinPair } from "./questions";
 import type {
   BadgeId,
   CharacterData,
@@ -6,9 +6,8 @@ import type {
   LearningState,
   LearningOutcome,
   MasteryStage,
-  AppSettings,
 } from "../types";
-import { byId, course } from "./curriculum";
+import { catalogById, course, type CatalogItem } from "./catalog";
 
 const DAY = 86_400_000;
 export const intervals = [1, 2, 4, 7, 15, 30, 60, 90, 180];
@@ -39,7 +38,9 @@ export function finishSession(
     ...state.days,
     [key]: {
       sessions: today.sessions + 1,
-      ids: [...new Set([...today.ids, ...ids.filter((id) => byId.has(id))])],
+      ids: [
+        ...new Set([...today.ids, ...ids.filter((id) => catalogById.has(id))]),
+      ],
     },
   };
   const dated = Object.keys(days);
@@ -55,9 +56,9 @@ export function recordBadge(
   return { ...state, badges: { ...state.badges, [id]: { earnedAt: now } } };
 }
 // 家长标记只影响课程推荐。以下奖励全部以真实完成过的字计数。
-function awardProgress(state: LearningState, item: CharacterData, now: number) {
+function awardProgress(state: LearningState, item: CatalogItem, now: number) {
   const badges = { ...state.badges };
-  const done = (c: CharacterData) =>
+  const done = (c: CatalogItem) =>
     state.progress[c.id]?.completedAt !== undefined;
   const grant = (key: BadgeId, tier?: 1 | 2 | 3) => {
     const prev = badges[key];
@@ -86,7 +87,7 @@ export function markKnown(
 ): LearningState {
   const selected = new Set(state.parentKnown);
   for (const id of ids)
-    if (byId.has(id)) {
+    if (catalogById.has(id)) {
       if (known) selected.add(id);
       else selected.delete(id);
     }
@@ -122,7 +123,10 @@ export function record(
   now = Date.now(),
   evidence: Evidence = {},
 ): LearningState {
-  if (!byId.has(id) || (result === "build" && !byId.get(id)?.radicals))
+  if (
+    !catalogById.has(id) ||
+    (result === "build" && !catalogById.get(id)?.buildable)
+  )
     return state;
   const prev = state.progress[id] ?? seed(now);
   now = Math.max(now, prev.lastSeenAt);
@@ -130,7 +134,7 @@ export function record(
     result === "incorrect" &&
     evidence.chosenId &&
     evidence.chosenId !== id &&
-    byId.has(evidence.chosenId)
+    catalogById.has(evidence.chosenId)
       ? evidence.chosenId
       : undefined;
   const item: CharacterProgress = {
@@ -219,17 +223,17 @@ export function record(
   if (result === "stroke") return recordBadge(next, "writer", now);
   if (result === "build") return recordBadge(next, "builder", now);
   return prev.completedAt === undefined && item.completedAt !== undefined
-    ? awardProgress(next, byId.get(id)!, now)
+    ? awardProgress(next, catalogById.get(id)!, now)
     : next;
 }
-export function dueItems(
-  items: CharacterData[],
+export function dueItems<T extends { id: string }>(
+  items: T[],
   state: LearningState,
   now = Date.now(),
 ) {
   const known = new Set(state.parentKnown);
   // 当日新错题优先，随后按最久未复习排序，避免固定几个字反复占位。
-  const priority = (c: CharacterData) => {
+  const priority = (c: T) => {
     const p = state.progress[c.id];
     return Number(p.lastResult === "incorrect" && now - p.dueAt < DAY);
   };
@@ -241,8 +245,8 @@ export function dueItems(
         state.progress[a.id].dueAt - state.progress[b.id].dueAt,
     );
 }
-export function dailyJourney(
-  items: CharacterData[],
+export function dailyJourney<T extends { id: string }>(
+  items: T[],
   state: LearningState,
   limit: number,
   now = Date.now(),
@@ -289,28 +293,6 @@ export function dailyJourney(
   ].slice(0, 3);
 }
 
-export function quizOptions(
-  target: CharacterData,
-  stage: MasteryStage,
-  setting: AppSettings["quizChoices"],
-) {
-  const n =
-    setting === "auto"
-      ? stage === "bloom"
-        ? 4
-        : stage === "bud"
-          ? 3
-          : 2
-      : setting;
-  const similar =
-    n > 2 ? shuffled(target.confusables.map((id) => byId.get(id)!)) : [];
-  const pool = shuffled(
-    course.filter((c) => c.theme === target.theme && c.id !== target.id),
-  );
-  const options = [target, ...new Set([...similar, ...pool])];
-  return shuffled(options.slice(0, n));
-}
-
 // 手动选字不受首页推荐上限限制，也会记入当天接触过的字。
 export function practiceItems(items: CharacterData[], state: LearningState) {
   const eligible = items.filter((c) => !state.parentKnown.includes(c.id));
@@ -321,24 +303,6 @@ export function practiceItems(items: CharacterData[], state: LearningState) {
   ].slice(0, 3);
 }
 
-// 家长报告保留每个方向的累计次数，找不同把两个方向合在一起。
-export type TwinPair = { left: CharacterData; right: CharacterData };
-export function nextTwins(state: LearningState): TwinPair | undefined {
-  let best: TwinPair | undefined;
-  let max = 1;
-  const pending = (a: string, b: string) =>
-    (state.confusions[a]?.[b] ?? 0) - (state.reviewedConfusions?.[a]?.[b] ?? 0);
-  for (const [id, row] of Object.entries(state.confusions)) {
-    for (const other of Object.keys(row)) {
-      const count = pending(id, other) + pending(other, id);
-      if (count > max) {
-        best = { left: byId.get(id)!, right: byId.get(other)! };
-        max = count;
-      }
-    }
-  }
-  return best;
-}
 export function reviewTwins(
   state: LearningState,
   pair: TwinPair,

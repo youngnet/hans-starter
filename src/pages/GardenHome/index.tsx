@@ -15,25 +15,27 @@ import { WardrobeDialog } from "./Wardrobe";
 import { Meadow } from "./Meadow";
 import { GardenArt } from "../../media/GardenArt";
 import { landmarks, type AccessoryId } from "../../domain/garden";
-import { learnedCount } from "../../domain/books";
+import { learnedCount } from "../../domain/bookProgress";
 import { upcoming } from "../../domain/trail";
 import type { AppSnapshot } from "../../domain/storage";
-import { trailProgress } from "../../domain/curriculum";
+import { trailProgress } from "../../domain/catalog";
 import { GrowthBed } from "./GrowthBed";
 import type { CharacterData, LearningState } from "../../types";
 import "./home.css";
 
+type HomeLetter = Pick<CharacterData, "id" | "char">;
+
 type Props = {
   state: LearningState;
-  daily: CharacterData[];
+  daily: HomeLetter[];
   shelf: AppSnapshot["books"];
-  due: CharacterData[];
+  due: HomeLetter[];
   wardrobe: AppSnapshot["wardrobe"];
   gardenDecor: AppSnapshot["gardenDecor"];
   onWear: (id: AccessoryId) => void;
   enableSfx: boolean;
   sound: boolean;
-  start: (items: CharacterData[], mode?: "apple") => void;
+  start: (items: HomeLetter[], mode?: "apple") => void;
   explore: () => void;
   parkLabel: string;
   unread?: number;
@@ -67,8 +69,27 @@ export default function GardenHome({
   const [waving, setWaving] = useState(false);
   const [dusk, setDusk] = useState(isEvening);
   useEffect(() => {
-    const timer = window.setInterval(() => setDusk(isEvening()), 60000);
-    return () => window.clearInterval(timer);
+    let timer: number;
+    function refresh() {
+      window.clearTimeout(timer);
+      if (document.visibilityState === "hidden") return;
+      const now = new Date();
+      const hour = now.getHours();
+      setDusk(isEvening());
+      const next = new Date(now).setHours(
+        hour < 7 ? 7 : hour < 18 ? 18 : 31,
+        0,
+        0,
+        0,
+      );
+      timer = window.setTimeout(refresh, next - now.getTime());
+    }
+    refresh();
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
   }, []);
   useEffect(() => {
     if (!waving) return;

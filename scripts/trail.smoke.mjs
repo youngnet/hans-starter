@@ -1,3 +1,4 @@
+import { answerParentQuestion, waitForSave } from "./smoke-helpers.mjs";
 // 全新浏览器上下文。仅固定日期，不预填、替换或修改应用存档。
 import assert from "node:assert/strict";
 import { mkdir, readFile } from "node:fs/promises";
@@ -125,6 +126,7 @@ async function check(width, height) {
       for (let k = 0; k < 3; k++) seen.push(await question());
       assert.deepEqual(new Set(seen), new Set(letters));
       await question(true);
+      await waitForSave(page, "learning.sessions", i + 1);
       assert.equal((await state()).learning.sessions, i + 1);
       if (i === 0) {
         await shot("badge-box");
@@ -144,6 +146,7 @@ async function check(width, height) {
         await settled(".accessory-prize");
         await shot("prize");
         await tap("戴上小花胸针");
+        await waitForSave(page, "wardrobe.equipped.neck", "flower");
         assert.equal((await state()).wardrobe.equipped.neck, "flower");
         await checkMotion("bunny-twirl");
         await settled(".finish-bunny");
@@ -182,6 +185,7 @@ async function check(width, height) {
           "落印不能被底部导航挡住",
         );
         await shot("book-stamp");
+        await waitForSave(page, "books.sun.readCount", 1);
         assert.equal((await state()).books.sun.readCount, 1);
         assert.ok((await state()).stamps["book-sun"]);
       } else {
@@ -232,6 +236,7 @@ async function check(width, height) {
     for (let i = 0; i < 3; i++) await question();
     await tap("开心收下");
     await tap("玩好了");
+    await waitForSave(page, "learning.sessions", 4);
     const final = await state();
     assert.equal(Object.keys(final.learning.progress).length, 9);
     assert.equal(final.learning.sessions, 4);
@@ -244,6 +249,7 @@ async function check(width, height) {
     await tap("帮小兔摘苹果");
     for (let i = 0; i < 3; i++) await question();
     await shot("seeds");
+    await waitForSave(page, "learning.sessions", 5);
     const beforeWater = await state();
     await tap("浇浇水");
     await checkMotion("seed-drop", "sprout-rise");
@@ -263,7 +269,7 @@ async function check(width, height) {
     await tap("看好啦");
     if (width === 1024) {
       await tap("家长专区");
-      await page.locator("#parent-code").fill("286");
+      await answerParentQuestion(page);
       await tap("进入家长专区");
       await tap("管理汉字");
       await page.getByLabel("课程级别").selectOption("1");

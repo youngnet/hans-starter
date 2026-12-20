@@ -40,15 +40,15 @@ python3 -B scripts/compress-audio.py
 
 可通过 `--voice`、`--rate`、`--rabbit-voice`、`--rabbit-rate` 分别指定角色配置。负数语速使用 `--rate=-10%` 的写法。只有要重新合成全部源录音时才需要 `--force`。
 
-生成程序先校验完整源批次，再替换源目录和清单。旧版指纹只有在文本、音色、语速和源哈希一致时才复用。压缩程序从词语 WAV 的停顿切分每个单词，检查哈希、容器、实际解码帧和时长。主音频、独立切片、分组时间轴、`src/data/audio-revision.json` 和 `src/data/audio-timings.json` 共用发布事务。发布中断后，下次运行压缩程序会依据事务日志恢复上一批。更新资源后应重新构建前端。
+生成程序先校验完整源批次，再替换源目录和清单。旧版指纹只有在文本、音色、语速和源哈希一致时才复用。压缩程序从词语 WAV 的停顿切分每个单词，检查哈希、容器、实际解码帧和时长。主音频、独立切片、分组时间轴、`src/data/audio-revision.json` 和 `assets/source/audio-timings.json` 共用发布事务。发布中断后，下次运行压缩程序会依据事务日志恢复上一批。更新资源后应重新构建前端。
 
-`public/audio/manifest.json` 记录主音频指纹、哈希、格式、时长和批次。`word-slices-manifest.json` 单独记录切片及对应主批次。前端播放地址带版本号，完整清单不会进入首页脚本。
+`public/audio/manifest.json` 记录主音频指纹、哈希、格式、时长和批次。`word-slices-manifest.json` 单独记录切片及对应主批次。前端播放地址带版本号，这两份清单供离线脚本校验，构建时排除在 `dist/` 之外。
 
 ## 播放和高亮
 
 `src/media/audioEngine.ts` 统一管理读音和逐字高亮，互动采样由 `src/media/effects.ts` 播放。播放新片段、关闭声音、暂停或退出会停止旧音频。教学发音失败时可由家长陪读，提示或静音完成的题目按辅助记录。
 
-播放例句时按主题读取 `public/audio/timings/sentences/{theme}.json`，播放绘本时按书读取 `public/audio/timings/books/{id}.json`。共 40 份，同一组复用请求，失败后下次点读重试。完整的 `src/data/audio-timings.json` 保留给发布校验和浏览器测试，不进入应用脚本。
+播放例句时按主题读取 `public/audio/timings/sentences/{theme}.json`，播放绘本时按书读取 `public/audio/timings/books/{id}.json`。共 40 份，同一组复用请求，失败后下次点读重试。完整的 `assets/source/audio-timings.json` 保留给发布校验和浏览器测试，不进入应用脚本。
 
 300 条例句和 120 页绘本录制时捕获 Edge-TTS 的 `WordBoundary`，保存每个词的文本、开始和结束毫秒。前端用播放器当前时间定位词，再在词内按字均分时间。无边界的旧录音只按实际时长估算。可用下方脚本实播绘本，按播放器时间记录 DOM 高亮变化，和词内插值时间对比，最大偏差要求小于 120 毫秒。这个测试不测量同一词内每个字的实际发音起点。绘本的单字点读与词中读音可能不同，尤其是多音字、变调和轻声。
 

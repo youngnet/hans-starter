@@ -11,11 +11,11 @@ import {
 } from "../game/session";
 import { sceneIds, type SceneId, type ParkSession } from "../game/contracts";
 import { intervals, stages } from "./scheduler";
-import { books } from "./books";
+import { books } from "./bookProgress";
 import { chapterEnds } from "./trail";
 import { accessories, landmarks, type Wardrobe, type Landmark } from "./garden";
 import { discoveryChars } from "../activities/MagicWorkbench/recipes";
-import { byId } from "./curriculum";
+import { catalogById } from "./catalog";
 
 export type AppSnapshot = {
   version: 3;
@@ -70,7 +70,7 @@ const count = (value: unknown): value is number =>
 const timestamp = (value: unknown) => count(value) && value <= 8.64e15;
 const ids = (value: unknown) =>
   Array.isArray(value) &&
-  value.every((id) => byId.has(id)) &&
+  value.every((id) => catalogById.has(id)) &&
   new Set(value).size === value.length;
 function validSettings(value: unknown) {
   return (
@@ -119,7 +119,7 @@ function validHistory(p: CharacterProgress) {
   );
 }
 function validProgress(id: string, raw: unknown) {
-  if (!byId.has(id) || !isRecord(raw)) return false;
+  if (!catalogById.has(id) || !isRecord(raw)) return false;
   const p = raw as CharacterProgress;
   const answered = p.independentCount + p.assistedCount;
   const attempted = answered + p.incorrectCount > 0;
@@ -138,7 +138,7 @@ function validProgress(id: string, raw: unknown) {
     ].every(count) &&
     p.spacedStreak <= p.independentCount &&
     count(p.buildCount) &&
-    (!p.buildCount || !!byId.get(id)?.radicals) &&
+    (!p.buildCount || !!catalogById.get(id)?.buildable) &&
     typeof p.strokeCompleted === "boolean" &&
     (p.stage !== "seed" || !attempted) &&
     (!(p.stage === "bud" || p.stage === "bloom") || p.independentCount >= 2) &&
@@ -174,7 +174,7 @@ function validProgress(id: string, raw: unknown) {
         (e.chosenId === undefined ||
           (e.outcome === "incorrect" &&
             e.chosenId !== id &&
-            byId.has(e.chosenId))),
+            catalogById.has(e.chosenId))),
     )
   );
 }
@@ -183,12 +183,12 @@ function validPairs(raw: unknown, totals?: LearningState["confusions"]) {
     isRecord(raw) &&
     Object.entries(raw).every(
       ([id, row]) =>
-        byId.has(id) &&
+        catalogById.has(id) &&
         isRecord(row) &&
         Object.entries(row).every(
           ([other, n]) =>
             other !== id &&
-            byId.has(other) &&
+            catalogById.has(other) &&
             count(n) &&
             n > 0 &&
             (!totals || n <= (totals[id]?.[other] ?? 0)),
@@ -260,7 +260,7 @@ function isSnapshot(
           ? [1, 2, 3].includes(b.tier as number)
           : b.tier === undefined) &&
         (b.upgradedAt === undefined || timestamp(b.upgradedAt)) &&
-        (b.featuredId === undefined || byId.has(b.featuredId as string)),
+        (b.featuredId === undefined || catalogById.has(b.featuredId as string)),
     ) &&
     validPairs(l.confusions) &&
     validPairs(

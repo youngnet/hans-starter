@@ -5,10 +5,11 @@ import {
   render,
   screen,
   within,
+  waitFor,
 } from "@testing-library/react";
 import App from "./App";
 import { APP_STORAGE_KEY } from "./domain/store";
-import { createSnapshot } from "./domain/storage";
+import { createSnapshot, type AppSnapshot } from "./domain/storage";
 import { markKnown, record } from "./domain/scheduler";
 import { characters } from "./data/content";
 
@@ -36,6 +37,10 @@ beforeEach(() => {
   };
 });
 afterEach(() => cleanup());
+
+function stored(): AppSnapshot {
+  return JSON.parse(localStorage.getItem(APP_STORAGE_KEY)!);
+}
 
 it.each(["home", "explore", "games", "garden"])(
   "从%s进入后休息会返回来源页",
@@ -111,25 +116,25 @@ it("从首页完成一字学习后回首页，错误与辅助完成记录刷新�
   fireEvent.click(screen.getByRole("button", { name: "开心收下" }));
   fireEvent.click(screen.getByRole("button", { name: "玩好了" }));
   expect(screen.getByRole("button", { name: "和小兔一起玩" })).toBeTruthy();
-  expect(
-    JSON.parse(localStorage.getItem(APP_STORAGE_KEY)!).learning.progress.ri,
-  ).toMatchObject({ incorrectCount: 1, assistedCount: 2, independentCount: 0 });
+  await waitFor(() =>
+    expect(stored().learning.progress.ri).toMatchObject({
+      incorrectCount: 1,
+      assistedCount: 2,
+      independentCount: 0,
+    }),
+  );
   const saved = localStorage.getItem(APP_STORAGE_KEY);
   app.unmount();
   render(<App />);
-  expect(JSON.parse(localStorage.getItem(APP_STORAGE_KEY)!)).toEqual(
-    JSON.parse(saved!),
-  );
+  expect(stored()).toEqual(JSON.parse(saved!));
 });
 
-it("家长设置即时保存，重新挂载后仍有效", async () => {
+it("家长设置自动保存，重新挂载后仍有效", async () => {
   const app = render(<App />);
   fireEvent.click(screen.getByRole("button", { name: "家长专区" }));
   const enter = screen.getByRole("button", { name: "进入家长专区" });
   expect((enter as HTMLButtonElement).disabled).toBe(true);
-  fireEvent.change(screen.getByLabelText("请输入数字 286"), {
-    target: { value: "286" },
-  });
+  answerParentQuestion();
   fireEvent.click(enter);
   fireEvent.click(
     await screen.findByRole("switch", { name: "播放普通话读音" }),
@@ -137,13 +142,13 @@ it("家长设置即时保存，重新挂载后仍有效", async () => {
   fireEvent.click(screen.getByRole("switch", { name: "显示拼音" }));
   fireEvent.click(screen.getByRole("button", { name: "8 分钟" }));
   fireEvent.click(screen.getByRole("button", { name: "设置好了，继续陪伴" }));
-  expect(
-    JSON.parse(localStorage.getItem(APP_STORAGE_KEY)!).settings,
-  ).toMatchObject({
-    sound: false,
-    pinyin: true,
-    sessionMinutes: 8,
-  });
+  await waitFor(() =>
+    expect(stored().settings).toMatchObject({
+      sound: false,
+      pinyin: true,
+      sessionMinutes: 8,
+    }),
+  );
   app.unmount();
   render(<App />);
   expect(screen.getByRole("button", { name: "开启声音" })).toBeTruthy();
@@ -166,8 +171,10 @@ it("首次徽章入册，刷新后能查看获得原因且同一轮不误算重�
   fireEvent.click(screen.getByRole("button", { name: "填入日" }));
   fireEvent.click(screen.getByRole("button", { name: "继续" }));
   expect(screen.getByRole("dialog", { name: "送你一枚小徽章" })).toBeTruthy();
-  const saved = JSON.parse(localStorage.getItem(APP_STORAGE_KEY)!).learning;
-  expect(Object.keys(saved.badges)).toEqual(["learn"]);
+  await waitFor(() =>
+    expect(Object.keys(stored().learning.badges)).toEqual(["learn"]),
+  );
+  const saved = stored().learning;
   expect(saved.sessions).toBe(1);
   fireEvent.click(screen.getByRole("button", { name: "开心收下" }));
   fireEvent.click(screen.getByRole("button", { name: "玩好了" }));
@@ -187,9 +194,7 @@ it("首次徽章入册，刷新后能查看获得原因且同一轮不误算重�
   ).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: "看好啦" }));
   expect(document.activeElement).toBe(badge);
-  expect(
-    JSON.parse(localStorage.getItem(APP_STORAGE_KEY)!).learning.badges,
-  ).toEqual(saved.badges);
+  expect(stored().learning.badges).toEqual(saved.badges);
 });
 
 it("已收藏的玩法再次完成不自动弹窗，首次日期保持不变", async () => {
@@ -215,9 +220,8 @@ it("已收藏的玩法再次完成不自动弹窗，首次日期保持不变", a
   fireEvent.click(screen.getByRole("button", { name: "继续" }));
   expect(screen.queryByRole("dialog")).toBeNull();
   expect(screen.getByText("又完成一次小探索")).toBeTruthy();
-  expect(
-    JSON.parse(localStorage.getItem(APP_STORAGE_KEY)!).learning.badges,
-  ).toEqual(state.learning.badges);
+  await waitFor(() => expect(stored().learning.sessions).toBe(1));
+  expect(stored().learning.badges).toEqual(state.learning.badges);
 });
 
 it("尝试徽章在中途休息后也保留，不要求完成或答对", async () => {
@@ -248,9 +252,10 @@ it("尝试徽章在中途休息后也保留，不要求完成或答对", async (
       { timeout: 3000 },
     ),
   ).toBeTruthy();
-  const saved = JSON.parse(localStorage.getItem(APP_STORAGE_KEY)!).learning;
-  expect(Object.keys(saved.badges)).toEqual(["trying"]);
-  expect(saved.sessions).toBe(0);
+  await waitFor(() =>
+    expect(Object.keys(stored().learning.badges)).toEqual(["trying"]),
+  );
+  expect(stored().learning.sessions).toBe(0);
 });
 
 it("搜索不匹配时提供恢复入口", async () => {
@@ -325,7 +330,7 @@ it("旧键保留原样，首页只使用 v3 推荐", () => {
   expect(
     screen.getAllByRole("button", { name: /^认识.$/ }).map((b) => b.ariaLabel),
   ).toEqual(["认识日", "认识水", "认识山"]);
-  expect(JSON.parse(localStorage.getItem(APP_STORAGE_KEY)!).version).toBe(3);
+  expect(stored().version).toBe(3);
   expect(localStorage.getItem(old)).toBe("old data");
 });
 
@@ -390,11 +395,40 @@ it("新增数字主题可玩听音，抽象主题不强行参与图片配对", a
   expect(screen.getByRole("button", { name: "答案一" })).toBeTruthy();
 });
 
+function answerParentQuestion() {
+  const input = screen.getByRole("textbox", { name: /请计算/ });
+  const [, a, op, b] = document
+    .querySelector('label[for="parent-code"]')!
+    .textContent!.match(/(\d{2})\s*([+−])\s*(\d{2})/)!;
+  fireEvent.change(input, {
+    target: {
+      value: String(op === "+" ? Number(a) + Number(b) : Number(a) - Number(b)),
+    },
+  });
+}
+
+it("家长门不展示答案，旧口令不能进入，答错后清空并换题", async () => {
+  render(<App />);
+  fireEvent.click(screen.getByRole("button", { name: "家长专区" }));
+  const dialog = screen.getByRole("dialog");
+  expect(dialog.textContent).not.toContain("286");
+  const question = dialog.querySelector("label")!.textContent;
+  const input = screen.getByRole("textbox") as HTMLInputElement;
+  fireEvent.change(input, { target: { value: "286" } });
+  fireEvent.click(screen.getByRole("button", { name: "进入家长专区" }));
+  expect(screen.getByRole("alert")).toBeTruthy();
+  expect(input.value).toBe("");
+  expect(dialog.querySelector("label")!.textContent).not.toEqual(question);
+  answerParentQuestion();
+  fireEvent.click(screen.getByRole("button", { name: "进入家长专区" }));
+  expect(
+    await screen.findByRole("dialog", { name: "家长工作台" }),
+  ).toBeTruthy();
+});
+
 function openParents() {
   fireEvent.click(screen.getByRole("button", { name: "家长专区" }));
-  fireEvent.change(screen.getByLabelText("请输入数字 286"), {
-    target: { value: "286" },
-  });
+  answerParentQuestion();
   fireEvent.click(screen.getByRole("button", { name: "进入家长专区" }));
 }
 
@@ -408,19 +442,19 @@ it("在家长工作台按主题批量跳过与恢复，导入损坏备份不会�
   });
   fireEvent.click(screen.getByRole("button", { name: /全选当前/ }));
   fireEvent.click(screen.getByRole("button", { name: "标为已认识" }));
-  const data = () => JSON.parse(localStorage.getItem(APP_STORAGE_KEY)!);
-  expect(data().learning.parentKnown).toHaveLength(10);
-  expect(data().learning.progress).toEqual({});
+  await waitFor(() => expect(stored().learning.parentKnown).toHaveLength(10));
+  expect(stored().learning.progress).toEqual({});
   fireEvent.click(screen.getByRole("button", { name: "选择一" }));
   fireEvent.click(screen.getByRole("button", { name: "恢复推荐" }));
-  expect(data().learning.progress.yi).toBeUndefined();
+  await waitFor(() => expect(stored().learning.parentKnown).toHaveLength(9));
+  expect(stored().learning.progress.yi).toBeUndefined();
   fireEvent.click(screen.getByRole("button", { name: "本机备份" }));
   const file = new File(["{}"], "invalid.json", { type: "application/json" });
   fireEvent.change(screen.getByLabelText("选择备份文件"), {
     target: { files: [file] },
   });
   expect(await screen.findByText(/无法读取这份备份/)).toBeTruthy();
-  expect(data().learning.parentKnown).toHaveLength(9);
+  expect(stored().learning.parentKnown).toHaveLength(9);
 });
 it("家长限制今日新字、关闭描红与音效并调整题目选项后立即生效", async () => {
   render(<App />);
@@ -432,14 +466,14 @@ it("家长限制今日新字、关闭描红与音效并调整题目选项后立�
   fireEvent.click(screen.getByRole("button", { name: "4 选 1" }));
   fireEvent.click(screen.getByRole("button", { name: "设置好了，继续陪伴" }));
   expect(screen.getAllByRole("button", { name: /^认识.$/ })).toHaveLength(1);
-  expect(
-    JSON.parse(localStorage.getItem(APP_STORAGE_KEY)!).settings,
-  ).toMatchObject({
-    quizChoices: 4,
-    dailyNewLimit: 1,
-    enableSfx: false,
-    enableStroke: false,
-  });
+  await waitFor(() =>
+    expect(stored().settings).toMatchObject({
+      quizChoices: 4,
+      dailyNewLimit: 1,
+      enableSfx: false,
+      enableStroke: false,
+    }),
+  );
 });
 
 it("图鉴以主题贴纸翻页，点开日字后可以听字形故事", async () => {
@@ -488,12 +522,13 @@ it("配对通过统一学习页，图示重试只记一次错误、成功记作�
   fireEvent.click(wrong);
   fireEvent.click(wrong);
   fireEvent.click(screen.getByRole("button", { name: "配对图片日出" }));
-  const state = JSON.parse(localStorage.getItem(APP_STORAGE_KEY)!);
-  expect(state.learning.progress.ri).toMatchObject({
-    incorrectCount: 1,
-    assistedCount: 1,
-    independentCount: 0,
-  });
+  await waitFor(() =>
+    expect(stored().learning.progress.ri).toMatchObject({
+      incorrectCount: 1,
+      assistedCount: 1,
+      independentCount: 0,
+    }),
+  );
   expect(screen.getByRole("progressbar").getAttribute("aria-valuenow")).toBe(
     "2",
   );
@@ -600,9 +635,7 @@ it("未解锁的衣服可试穿，关闭后回到原样", () => {
   expect(screen.getByText(/再走 5 站/)).toBeTruthy();
   tap("关闭");
   expect(document.querySelector("[data-accessory=straw]")).toBeNull();
-  expect(
-    JSON.parse(localStorage.getItem(APP_STORAGE_KEY)!).wardrobe.equipped,
-  ).toEqual({});
+  expect(stored().wardrobe.equipped).toEqual({});
 });
 
 it("读完绘本立即入册并显示盖章反馈，直接退出和重载不重放", async () => {
@@ -616,16 +649,19 @@ it("读完绘本立即入册并显示盖章反馈，直接退出和重载不重�
     fireEvent.click(await screen.findByRole("button", { name }));
   await tap("月亮下水了，接着读");
   await tap("退出绘本");
-  expect(await screen.findByRole("heading", { name: "绘本小书屋" })).toBeTruthy();
+  expect(
+    await screen.findByRole("heading", { name: "绘本小书屋" }),
+  ).toBeTruthy();
   expect(screen.queryByText(/已盖进探险护照/)).toBeNull();
   await tap("月亮下水了，接着读");
   await tap("读完啦");
   expect(await screen.findByText(/月亮下水了.*已盖进探险护照/)).toBeTruthy();
-  const saved = JSON.parse(localStorage.getItem(APP_STORAGE_KEY)!);
-  expect(saved.stamps["book-sun"]).toBeGreaterThan(0);
-  expect(saved.books.sun.readCount).toBe(1);
+  await waitFor(() => expect(stored().stamps["book-sun"]).toBeGreaterThan(0));
+  expect(stored().books.sun.readCount).toBe(1);
   view.unmount();
   render(<App />);
-  expect(await screen.findByRole("button", { name: "月亮下水了，再读一次" })).toBeTruthy();
+  expect(
+    await screen.findByRole("button", { name: "月亮下水了，再读一次" }),
+  ).toBeTruthy();
   expect(screen.queryByText(/已盖进探险护照/)).toBeNull();
 });

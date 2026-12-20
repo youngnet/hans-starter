@@ -69,7 +69,8 @@ class GenerationTests(unittest.IsolatedAsyncioTestCase):
                 generator._COMPRESS.content_clips(self.root)
 
     async def test_failed_publish_keeps_previous_timings_during_encoding(self):
-        timing_path = self.root / "src/data/audio-timings.json"
+        timing_path = self.root / "assets/source/audio-timings.json"
+        timing_path.parent.mkdir(parents=True, exist_ok=True)
         timing_path.write_text("old timings")
 
         def fail(root):
@@ -123,7 +124,7 @@ class GenerationTests(unittest.IsolatedAsyncioTestCase):
 
         with patch.object(generator, "synthesize", synthesize_with_boundaries), patch.object(generator, "publish_audio", self.publish_fixture):
             await generator.generate(self.root)
-        timings = json.loads((self.root / "src/data/audio-timings.json").read_text())
+        timings = json.loads((self.root / "assets/source/audio-timings.json").read_text())
         chunk = json.loads((self.root / "public/audio/timings/books/sun.json").read_text())
         self.assertEqual(chunk["books/sun-0"], timings["books/sun-0"])
         self.assertEqual(timings["books/sun-0"], [{"text": "日出", "startMs": 120, "endMs": 640}])
@@ -138,7 +139,7 @@ class GenerationTests(unittest.IsolatedAsyncioTestCase):
             self.items[0]["question"] = "看到了吗？"
             (self.root / "src/data/characters.json").write_text(json.dumps(self.items, ensure_ascii=False))
             await generator.generate(self.root)
-        timings = json.loads((self.root / "src/data/audio-timings.json").read_text())
+        timings = json.loads((self.root / "assets/source/audio-timings.json").read_text())
         self.assertEqual(timings, {"sentences/ri": [{"text": "日出", "startMs": 120, "endMs": 640}]})
 
     async def test_polyphonic_characters_use_word_context_without_an_isolated_reading(self):
@@ -258,7 +259,7 @@ class GenerationTests(unittest.IsolatedAsyncioTestCase):
         with patch.object(generator, "synthesize", with_timing), patch.object(generator, "publish_audio", self.publish_fixture):
             await generator.generate(self.root)
 
-        timings = json.loads((self.root / "src/data/audio-timings.json").read_text())
+        timings = json.loads((self.root / "assets/source/audio-timings.json").read_text())
         self.assertNotIn("sentences/ri", timings)
 
     async def test_fill_missing_timings_only_regenerates_the_sentence(self):

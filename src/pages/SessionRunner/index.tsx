@@ -1,5 +1,5 @@
 import type { Accessory } from "../../domain/garden";
-import { nextTwins, type TwinPair } from "../../domain/scheduler";
+import { nextTwins, type TwinPair } from "../../domain/questions";
 import TwinCard from "../../activities/TwinCard";
 import SpeakAlong from "../../activities/SpeakAlong";
 import { useCallback, useContext, useEffect, useRef, useState } from "react";

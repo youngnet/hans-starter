@@ -1,0 +1,267 @@
+import { StrictMode } from "react";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
+import App from "./App";
+import { APP_STORAGE_KEY } from "./domain/store";
+import { createSnapshot } from "./domain/storage";
+import { record } from "./domain/scheduler";
+import { Dialog } from "./components/Dialog";
+
+const native = vi.hoisted(() => ({
+  listeners: new Map<string, (event: { canGoBack: boolean }) => void>(),
+  minimizeApp: vi.fn(async () => {}),
+}));
+vi.mock("@capacitor/core", () => ({
+  Capacitor: { getPlatform: () => "android", isNativePlatform: () => true },
+}));
+vi.mock("@capacitor/app", () => ({
+  App: {
+    minimizeApp: native.minimizeApp,
+    addListener: async (name: string, handle: () => void) => {
+      native.listeners.set(name, handle);
+      return {
+        remove: async () => {
+          if (native.listeners.get(name) === handle)
+            native.listeners.delete(name);
+        },
+      };
+    },
+  },
+}));
+vi.mock("@capacitor/preferences", () => ({
+  Preferences: { get: async () => ({ value: null }), set: async () => {} },
+}));
+
+const saved = () => JSON.parse(localStorage.getItem(APP_STORAGE_KEY)!);
+const tap = (name: string) =>
+  fireEvent.click(screen.getByRole("button", { name }));
+const back = (canGoBack = true) =>
+  act(() => native.listeners.get("backButton")?.({ canGoBack }));
+
+beforeEach(() => {
+  localStorage.clear();
+  window.history.replaceState(null, "", "/");
+  vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+  HTMLDialogElement.prototype.showModal = function () {
+    this.setAttribute("open", "");
+  };
+  HTMLDialogElement.prototype.close = function () {
+    this.removeAttribute("open");
+  };
+});
+afterEach(async () => {
+  cleanup();
+  await Promise.resolve();
+  vi.useRealTimers();
+});
+
+it("短时间多次修改只写最后一份快照，上一份保留为备份", async () => {
+  vi.useFakeTimers();
+  render(<App />);
+  const initial = localStorage.getItem(APP_STORAGE_KEY);
+  const write = vi.spyOn(Storage.prototype, "setItem");
+  tap("关闭声音");
+  act(() => vi.advanceTimersByTime(250));
+  tap("开启声音");
+  tap("关闭声音");
+  act(() => vi.advanceTimersByTime(250));
+  expect(write).not.toHaveBeenCalled();
+  await act(() => vi.advanceTimersByTimeAsync(250));
+  expect(saved().settings.sound).toBe(false);
+  expect(localStorage.getItem(APP_STORAGE_KEY + ":backup")).toBe(initial);
+  expect(
+    write.mock.calls.filter(([key]) => key === APP_STORAGE_KEY),
+  ).toHaveLength(1);
+});
+
+it.each(["pause", "hidden", "pagehide", "unmount"])(
+  "%s 在防抖期内立即保存",
+  (event) => {
+    const view = render(<App />);
+    tap("关闭声音");
+    expect(saved().settings.sound).toBe(true);
+    if (event === "pause")
+      act(() => native.listeners.get("pause")?.({ canGoBack: false }));
+    if (event === "hidden") {
+      vi.spyOn(document, "visibilityState", "get").mockReturnValue("hidden");
+      fireEvent(document, new Event("visibilitychange"));
+    }
+    if (event === "pagehide") fireEvent(window, new Event("pagehide"));
+    if (event === "unmount") view.unmount();
+    expect(saved().settings.sound).toBe(false);
+  },
+);
+
+it("Android 返回依次处理局部弹窗、家长门、学习页和历史，根页退入后台", async () => {
+  const historyBack = vi.spyOn(history, "back").mockImplementation(() => {});
+  const app = render(<App />);
+  tap("小兔衣橱");
+  back();
+  expect(screen.queryByRole("dialog")).toBeNull();
+  tap("家长专区");
+  back();
+  expect(screen.queryByRole("dialog")).toBeNull();
+  tap("认识日");
+  await screen.findByRole("button", { name: "先休息" }, { timeout: 3000 });
+  back();
+  expect(screen.getByRole("button", { name: "认识日" })).toBeTruthy();
+  expect(window.location.hash).toBe("");
+  expect(historyBack).not.toHaveBeenCalled();
+  back(false);
+  expect(native.minimizeApp).toHaveBeenCalledOnce();
+  fireEvent.click(
+    within(screen.getByRole("navigation", { name: "主导航" })).getByText(
+      "绘本屋",
+    ),
+  );
+  back();
+  expect(historyBack).toHaveBeenCalledOnce();
+  app.unmount();
+  await Promise.resolve();
+  expect(native.listeners.has("backButton")).toBe(false);
+  expect(native.listeners.has("pause")).toBe(false);
+});
+
+it("绘本返回书架时保留当前页，不跳过书架", async () => {
+  const snap = createSnapshot();
+  snap.settings.sound = false;
+  snap.books.sun = { readCount: 0, unlockedAt: 1 };
+  localStorage.setItem(APP_STORAGE_KEY, JSON.stringify(snap));
+  window.history.replaceState(null, "", "/#books");
+  render(<App />);
+  fireEvent.click(
+    await screen.findByRole("button", { name: "月亮下水了，读故事" }),
+  );
+  fireEvent.click(await screen.findByRole("button", { name: "下一页" }));
+  back();
+  expect(
+    await screen.findByRole("button", { name: "月亮下水了，接着读" }),
+  ).toBeTruthy();
+  expect(window.location.hash).toBe("#books");
+});
+
+it("打开弹窗的元素随页面卸载时，焦点回到主要内容", () => {
+  const view = render(
+    <>
+      <div id="main-content" tabIndex={-1} />
+      <button>打开</button>
+    </>,
+  );
+  screen.getByText("打开").focus();
+  view.rerender(
+    <>
+      <div id="main-content" tabIndex={-1} />
+      <button>打开</button>
+      <Dialog title="提示" onClose={() => {}}>
+        内容
+      </Dialog>
+    </>,
+  );
+  view.rerender(
+    <>
+      <div id="main-content" tabIndex={-1} />
+    </>,
+  );
+  expect(document.activeElement?.id).toBe("main-content");
+});
+
+it("到达复习时间就展示苹果，无需等到次日或下次整分钟", () => {
+  vi.useFakeTimers();
+  const now = new Date(2026, 5, 3, 10).getTime();
+  vi.setSystemTime(now);
+  const snap = createSnapshot();
+  snap.learning = record(
+    snap.learning,
+    "ri",
+    "independent",
+    now - 86400000 + 5000,
+  );
+  localStorage.setItem(APP_STORAGE_KEY, JSON.stringify(snap));
+  render(<App />);
+  expect(screen.queryByRole("button", { name: "帮小兔摘苹果" })).toBeNull();
+  act(() => vi.advanceTimersByTime(5000));
+  expect(screen.getByRole("button", { name: "帮小兔摘苹果" })).toBeTruthy();
+});
+
+it("StrictMode 重放挂载不会留下延迟写入覆盖其他页面刚保存的进度", async () => {
+  vi.useFakeTimers();
+  render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  );
+  const other = createSnapshot();
+  other.settings.pinyin = true;
+  localStorage.setItem(APP_STORAGE_KEY, JSON.stringify(other));
+  await act(() => vi.advanceTimersByTimeAsync(500));
+  expect(saved().settings.pinyin).toBe(true);
+});
+
+it.each(["midnight", "visible"])("%s 刷新当天的新字名额", (mode) => {
+  vi.useFakeTimers();
+  const now = new Date(2026, 5, 3, 23, 59, 59).getTime();
+  vi.setSystemTime(now);
+  const snap = createSnapshot();
+  snap.settings.dailyNewLimit = 1;
+  snap.learning = record(snap.learning, "ri", "independent", now);
+  localStorage.setItem(APP_STORAGE_KEY, JSON.stringify(snap));
+  render(<App />);
+  expect(screen.queryByRole("button", { name: "认识水" })).toBeNull();
+  if (mode === "midnight") act(() => vi.advanceTimersByTime(1000));
+  else {
+    const visibility = vi
+      .spyOn(document, "visibilityState", "get")
+      .mockReturnValue("hidden");
+    fireEvent(document, new Event("visibilitychange"));
+    vi.setSystemTime(now + 2000);
+    visibility.mockReturnValue("visible");
+    fireEvent(document, new Event("visibilitychange"));
+  }
+  expect(screen.getByRole("button", { name: "认识水" })).toBeTruthy();
+});
+
+it("Android 返回先退出暂停层，再离开场景，深链无历史时回到首页", async () => {
+  vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
+  window.history.replaceState(null, "", "/#games");
+  render(<App />);
+  fireEvent.click(await screen.findByRole("button", { name: "去公园种花" }));
+  fireEvent.click(await screen.findByRole("button", { name: "暂停" }));
+  back(false);
+  expect(screen.queryByRole("dialog")).toBeNull();
+  expect(screen.getByRole("button", { name: "一起出发" })).toBeTruthy();
+  back(false);
+  expect(
+    await screen.findByRole("button", { name: "去公园种花" }),
+  ).toBeTruthy();
+  expect(window.location.hash).toBe("#games");
+  back(false);
+  expect(window.location.hash).toBe("#home");
+  expect(screen.getByRole("button", { name: "认识日" })).toBeTruthy();
+});
+
+it("切后台保存失败后返回前台，会重试最新进度并撤销告警", async () => {
+  render(<App />);
+  tap("关闭声音");
+  vi.spyOn(Storage.prototype, "setItem").mockImplementationOnce(() => {
+    throw new Error("storage blocked");
+  });
+  const visibility = vi
+    .spyOn(document, "visibilityState", "get")
+    .mockReturnValue("hidden");
+  fireEvent(document, new Event("visibilitychange"));
+  expect(screen.getByText(/浏览器暂时无法保存进度/)).toBeTruthy();
+  expect(saved().settings.sound).toBe(true);
+  visibility.mockReturnValue("visible");
+  await act(async () => {
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  expect(saved().settings.sound).toBe(false);
+  expect(screen.queryByText(/浏览器暂时无法保存进度/)).toBeNull();
+});

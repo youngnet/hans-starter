@@ -170,7 +170,7 @@ class CompressionTests(unittest.TestCase):
         staging = self.root / "staging"
         staging.mkdir()
         revision = self.root / "src/data/audio-revision.json"
-        timings = revision.with_name("audio-timings.json")
+        timings = self.root / "assets/source/audio-timings.json"
         revision.write_text("old revision")
         timings.write_text("old timings")
         write = compressor._write_revision

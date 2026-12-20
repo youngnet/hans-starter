@@ -343,6 +343,11 @@ def _write_revision(path: Path, data: str) -> None:
         raise
 
 
+def _timing_path(output: Path) -> Path:
+    # 仅主音频发布事务包含完整时间轴，output 为 <root>/public/audio。
+    return output.parents[1] / "assets/source/audio-timings.json"
+
+
 def recover_directory_transaction(output: Path, revision_path: Path) -> None:
     """Recover an interrupted replacement before reading or publishing a batch."""
     backup = output.parent / f".{output.name}.previous"
@@ -372,10 +377,11 @@ def recover_directory_transaction(output: Path, revision_path: Path) -> None:
         revision_path.parent.mkdir(parents=True, exist_ok=True)
         revision_path.write_text(data["previousRevision"])
     if "previousTimings" in data:
-        timing_path = revision_path.with_name("audio-timings.json")
+        timing_path = _timing_path(output)
         if data["previousTimings"] is None:
             timing_path.unlink(missing_ok=True)
         else:
+            timing_path.parent.mkdir(parents=True, exist_ok=True)
             timing_path.write_text(data["previousTimings"])
     journal.unlink()
 
@@ -394,7 +400,7 @@ def _replace_directory_with_revision(
         "hadOutput": output.exists(),
         "previousRevision": revision_path.read_text() if revision_path.exists() else None,
     }
-    timing_path = revision_path.with_name("audio-timings.json")
+    timing_path = _timing_path(output)
     if timing_data is not None:
         previous["previousTimings"] = timing_path.read_text() if timing_path.exists() else None
     temporary_journal.write_text(json.dumps(previous))

@@ -2,13 +2,8 @@ import { describe, expect, it } from "vitest";
 import { characters } from "../data/content";
 
 import { createSnapshot, parseBackup } from "./storage";
-import {
-  record,
-  markKnown,
-  dailyJourney,
-  dueItems,
-  quizOptions,
-} from "./scheduler";
+import { record, markKnown, dailyJourney, dueItems } from "./scheduler";
+import { quizOptions } from "./questions";
 import { planSession } from "./session";
 import { course, byId } from "./curriculum";
 

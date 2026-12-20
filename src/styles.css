@@ -14,6 +14,14 @@
   --butter: #f6edcf;
   --peach: #f7e7d9;
   --radius: 22px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 22px;
+  --field: #fffdf7;
+  --warning: #974321;
+  --theme-green: #4f8f71;
+  --theme-gold: #ad8b47;
+  --theme-clay: #a78065;
 }
 * {
   box-sizing: border-box;
@@ -184,11 +192,11 @@ svg {
   color: #757c70;
   font-weight: 500;
 }
-.site-header nav button.active {
+.site-header nav button[aria-current="page"] {
   color: var(--deep);
   font-weight: 700;
 }
-.site-header nav button.active:after {
+.site-header nav button[aria-current="page"]:after {
   content: "";
   height: 3px;
   background: #7b9970;
@@ -659,16 +667,13 @@ svg {
   place-items: center;
   background: #edf1e6;
   border-radius: 10px;
-  color: #73865d;
   flex-shrink: 0;
 }
 .theme-animals .theme-icon {
   background: #f7efd7;
-  color: #b18a39;
 }
 .theme-body .theme-icon {
   background: #f6e8de;
-  color: #b8876d;
 }
 .theme-card h3 {
   font-size: 17px;
@@ -1053,65 +1058,6 @@ svg {
   height: 100%;
   object-fit: cover;
 }
-.theme-letter-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 18px 0;
-}
-.theme-letter-list button {
-  width: 65px;
-  height: 69px;
-  background: #f1f3e7;
-  border: 1px solid #e1e5d3;
-  border-radius: 11px;
-  font-family: "Noto Serif SC", serif;
-  font-size: 32px;
-  position: relative;
-}
-.theme-letter-list button:hover {
-  background: #e1ead3;
-}
-.theme-letter-list button svg {
-  position: absolute;
-  right: 4px;
-  top: 4px;
-  color: #7f9d62;
-}
-.theme-dialog .full-width {
-  margin-top: 15px;
-}
-.gate-icon {
-  display: grid;
-  place-items: center;
-  background: #e8eedc;
-  border-radius: 50%;
-  width: 84px;
-  height: 84px;
-  margin: 22px auto;
-  color: #79905f;
-}
-.input-label {
-  display: block;
-  font-size: 14px;
-  margin: 22px 0 10px;
-}
-.input-label strong {
-  font-size: 21px;
-  letter-spacing: 5px;
-  margin-left: 9px;
-}
-.gate-input {
-  width: 100%;
-  border: 1px solid #cbd5bc;
-  background: #fffdf7;
-  border-radius: 12px;
-  padding: 12px 15px;
-  font-size: 24px;
-  letter-spacing: 10px;
-  color: var(--green);
-  margin-bottom: 22px;
-}
 .setting-row {
   display: flex;
   align-items: center;
@@ -1212,22 +1158,6 @@ svg {
 .duration-setting button.selected {
   border-color: #728f5b;
   background: #eaf0df;
-}
-.privacy-note {
-  display: flex;
-  gap: 12px;
-  background: #f0f1e7;
-  border-radius: 13px;
-  padding: 15px;
-  margin: 20px 0;
-  color: #7c886c;
-}
-.privacy-note p {
-  font-size: 11px;
-  line-height: 1.85;
-}
-.privacy-note svg {
-  margin-top: 2px;
 }
 .storage-alert {
   padding: 12px 20px;
@@ -1919,7 +1849,7 @@ svg {
     padding: 4px 10px;
     min-width: 65px;
   }
-  .mobile-nav > button.active {
+  .mobile-nav > button[aria-current="page"] {
     color: var(--green);
   }
   .page-heading {
@@ -2457,14 +2387,6 @@ svg {
   }
   .dialog-inner > p {
     font-size: 13px;
-  }
-  .theme-letter-list {
-    gap: 8px;
-  }
-  .theme-letter-list button {
-    width: 58px;
-    height: 62px;
-    font-size: 29px;
   }
   .setting-row p {
     font-size: 10px;
