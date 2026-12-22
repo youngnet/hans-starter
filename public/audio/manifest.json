@@ -1331,12 +1331,26 @@
       "sha256": "dd139d1a30c4330362f1bba6c211994f37701b65b27d42e60ede3aab315066df",
       "sourceSha256": "77ab0d8858136c109834d47a193ef0592c680d8342eca56f5b89029baf23e7a1"
     },
+    "guides/apple.m4a": {
+      "duration": 3.12,
+      "fingerprint": "6208e6a35bd0e160c8ce96d2fc5d940f29b3332ba4d0599f22d89f2cc5b750c8",
+      "role": "rabbit",
+      "sha256": "cd2be53c5addb140f09349ebba8b563a1e088d093b2923d25fac5f42c3989555",
+      "sourceSha256": "143d18b58d00ad68c53809e39d5f5e64b345aa9814987b33a8b680d85e4ada87"
+    },
     "guides/book-mail.m4a": {
       "duration": 5.016,
       "fingerprint": "37c4aac65bfec290101bebec1f37113ba4ede63d323946fc31e2d8150145a474",
       "role": "rabbit",
       "sha256": "0c062ec000cd89dda49df55885831be8ae8691dfcf1e67013d6eb5e6ab0f4cc8",
       "sourceSha256": "eb16ba2e7985be1ce9e9260e4a2159570944a1397f3bb89b535038cebbb7cd20"
+    },
+    "guides/book-prize.m4a": {
+      "duration": 2.496,
+      "fingerprint": "593f3bd09e02f2ac786df605ccee2a83883e057e6756b8b73643eabdf2e59b2c",
+      "role": "rabbit",
+      "sha256": "93e13a868616456e1ebb3502762e7af1da64b217b37c5ecb02f5ddc71c7b883a",
+      "sourceSha256": "0f7d3851d6bf0568816231ab1a02d2cf5fa87ed442267b0e6810321998431cae"
     },
     "guides/book-shelf.m4a": {
       "duration": 6.624,
@@ -1430,11 +1444,11 @@
       "sourceSha256": "9aba5795b640d1d680c5e120d9838ab5d41cdcfc9cb9a59159f82260770616b7"
     },
     "guides/correct.m4a": {
-      "duration": 3.984,
-      "fingerprint": "1c956924cb1ca2d5118583b729b8074655644e6e3cb6a24dfe26f85e4f58c23c",
+      "duration": 1.872,
+      "fingerprint": "5ffc58e1b1b2b680ada1a96bdd4fbc965c4da4bf9168751d0e2a96b13b84f0b5",
       "role": "rabbit",
-      "sha256": "f233fcd6287341fd64ea9843f1c95bae193811c5fe42088b48324fe433609fda",
-      "sourceSha256": "2b59650037ef33d81e3900f6e84a6667ca31523ec129a37dc7cfeac5d170f5c4"
+      "sha256": "77ab5e2608dcfbc8a37b38573eb7c8773ecf3865b8a2a97066d8b5290db1308f",
+      "sourceSha256": "2195f902ba76835fc85e9bc28122c0abd018f6b91b1300f882921b5e5af0ff73"
     },
     "guides/done.m4a": {
       "duration": 7.08,
@@ -1499,12 +1513,369 @@
       "sha256": "ea0e3f7893c9e3002ca862c4cca3ef4ae07f6004b9b683636c0e75d01588ac1a",
       "sourceSha256": "a2a63847a9f3c174af722821240aa7d8de67fbf0145e25ad70f97b1232fb5ff1"
     },
+    "guides/gift-bag.m4a": {
+      "duration": 2.256,
+      "fingerprint": "5218b4be2e0d0a4e5414a1aede911e4555251bb6fbaa4e12b6d5ed2265bd4734",
+      "role": "rabbit",
+      "sha256": "acdcd734a1024946945725bf5cb134892ddd01f229f459b7e3942aa433f1b5e4",
+      "sourceSha256": "6a47c903ec72d767519b98e6ce02dc978d8e22222e93b0cf109571efc87cfcda"
+    },
+    "guides/gift-beret.m4a": {
+      "duration": 2.544,
+      "fingerprint": "f0662547d2d7ab04edfba4ee4c72b9fc64ea5889e8f4d9c9fec10d9489bb064b",
+      "role": "rabbit",
+      "sha256": "1c21b35f3c2e9aca743db5b759aecd63f923988c8cdaef8ed0e1797442b0fcd6",
+      "sourceSha256": "1d5a23068491d5409635499611ed2278ba5668d806c1e6bec28ae90df4017f2a"
+    },
+    "guides/gift-book-ball.m4a": {
+      "duration": 2.808,
+      "fingerprint": "281dfd737692ae0f5af8500f25885fe218c9d244c15cc0c06511525127715e88",
+      "role": "rabbit",
+      "sha256": "a105f36470df8bde3456aba289c5637f404e43d31dff51455359fd02d31d3089",
+      "sourceSha256": "153188891165efc73617b72aa9d63f887d10440f3f44fd8f1c6c03019da87ec5"
+    },
+    "guides/gift-book-basket.m4a": {
+      "duration": 2.712,
+      "fingerprint": "d0353d6fdf4359a79485d79ece42bba20758da6ca3014ba9d25ff51bf9b15355",
+      "role": "rabbit",
+      "sha256": "d37e6144909078f2eee0bdc3c1a2498b933503d6f05e0379bffa57614437b109",
+      "sourceSha256": "7ef86ab711e8b29c9e6e72579bb1e59395495ba93429113e20b8f9ae9ce3ed9a"
+    },
+    "guides/gift-book-bridge.m4a": {
+      "duration": 2.736,
+      "fingerprint": "73d298d41a35f71f9ebbf36674a205ee8142ee731d25d212c75f1a124d4cb2d6",
+      "role": "rabbit",
+      "sha256": "4d51c37086979aceb68f09143f758800cc95236be5e0f7beb08eade9104f3ec8",
+      "sourceSha256": "e381ded71e03697a419081a0c1e762aac3352c49cf6a6836ad7d7b49678e8cf4"
+    },
+    "guides/gift-book-cart.m4a": {
+      "duration": 2.76,
+      "fingerprint": "14bc649554f66edf247720c05a43155cd7cc6fb4bd8e787926ea88ca7e543e47",
+      "role": "rabbit",
+      "sha256": "a13593e43a53b6bfbf0430dd5c8a32ceed05441a553c665667fe1b85d55157c9",
+      "sourceSha256": "f442d7fa91ac4b2ece77f8c85ab22bcb31d2bd4956e13dd429cc58e87a3d0daf"
+    },
+    "guides/gift-book-farm.m4a": {
+      "duration": 2.832,
+      "fingerprint": "9590cbf305af7c4f0d9490f2cc509ebff7e71c12b1ca9c00c188750bd0a814ae",
+      "role": "rabbit",
+      "sha256": "48878b63de521a3213a33d172c9bb4e36e6e0e186cc7e3b126f4ae99e1ba4180",
+      "sourceSha256": "bfec1443e3137baec5bfad37b34efdff3a5fde447189aff371866b31a74055da"
+    },
+    "guides/gift-book-feast.m4a": {
+      "duration": 2.904,
+      "fingerprint": "67fec5e643acaf9328100191bfa9a5d1f42807625dd88f19a830a14787ab9884",
+      "role": "rabbit",
+      "sha256": "bc2fd93219e4f3e232bc4404b989f05d7473f525d7791bf8e6241a66aa24da94",
+      "sourceSha256": "fbbe5254092677168f872339214be3a6261201cea985ae9ebe55e55e599a5e81"
+    },
+    "guides/gift-book-hug.m4a": {
+      "duration": 2.688,
+      "fingerprint": "4fc4e9d364db415e590d9cf0c9dda05f7e8b069c860883a290ebb8a005c0bd58",
+      "role": "rabbit",
+      "sha256": "a6ebeee2694c456a75d2871fce8ca6490e56a9ae36882b1957d16b31200fde25",
+      "sourceSha256": "8e332e7e0b151fee6967e4cd78e5b7896d249119a55f25f541bd61a863198e0c"
+    },
+    "guides/gift-book-island.m4a": {
+      "duration": 3.096,
+      "fingerprint": "60b7920e53612856e5cc1a504480e74d0a440822c811bd51cac250715c057da1",
+      "role": "rabbit",
+      "sha256": "b87302c4b6836d965cf2d140a3dd6b578dd0ab28d1d5f6df7b1c15858ad074cc",
+      "sourceSha256": "47cf2a0f1cd15e02a0ecc764c1182188a40f5da7cb8837f1a795e98b4c3079cf"
+    },
+    "guides/gift-book-library.m4a": {
+      "duration": 2.832,
+      "fingerprint": "8c6ff7c434ce2f66bf2b99b3630969b6be79825df0652e61ccc9c8dfb59d25ba",
+      "role": "rabbit",
+      "sha256": "15294f4cc84e829ffe280626f15afc06a587f28134b232ff5c0ecacd85c880e3",
+      "sourceSha256": "83ca85a381c597b1f230b956f462a9ec115ba265709a533ad4e4a8a33e44d58c"
+    },
+    "guides/gift-book-map.m4a": {
+      "duration": 2.832,
+      "fingerprint": "d096be4556fed68a80c4b37d4359ea43cc83eb2e36678bd2c1ef138aad0d9dbe",
+      "role": "rabbit",
+      "sha256": "66c144c4f9a7cebd713b3b70c0a3b7f01b3591eae440f6b6c712732e567d1e87",
+      "sourceSha256": "543f55cc00beb21525d1b286a497a6bedf12fda98d0aacc7bf355724c27835ab"
+    },
+    "guides/gift-book-mirror.m4a": {
+      "duration": 2.976,
+      "fingerprint": "d42ba90eceb5b62a73fa8a431db496eb58f43705ff3722070e63168afe4bdbd7",
+      "role": "rabbit",
+      "sha256": "d1614c2d98f4b7b1759f04f4e8e0faf4c90494723d577d4353d13084e168f6c0",
+      "sourceSha256": "508274a283980e98177b0cf3f82ec7a6827c593fe782916fe18320d38d2e5991"
+    },
+    "guides/gift-book-nest.m4a": {
+      "duration": 2.64,
+      "fingerprint": "ac0dbe3d41d35487944700289d6c91d33066c7d653f968c7232aa0f99db650f0",
+      "role": "rabbit",
+      "sha256": "a4cc6ef98f39025de4603136b4d1d3f31ec01744105f2103cb7bda4924369bd6",
+      "sourceSha256": "6aa5a04119dbcc4d1f5a2dcc119722e988256e1ce6d360c5bc03a971d35efc99"
+    },
+    "guides/gift-book-night.m4a": {
+      "duration": 2.88,
+      "fingerprint": "5224c552f61496f83ac6a85acdf0e31dc85838484c3f9732523fc1d4d716f2dd",
+      "role": "rabbit",
+      "sha256": "afea156478221d3a5dfb9a1e0c394ecbb2a0c7eece7679756a2bfb0d207cf984",
+      "sourceSha256": "e95c340a00c11690aa97a43853bd276afbdec10631fd5aa8a1fd06484fd98cb6"
+    },
+    "guides/gift-book-orchard.m4a": {
+      "duration": 3.0,
+      "fingerprint": "aa012f1bb581ba5d47974e3d50d11493884c5ac49aee9c86f6ba0ad4c090c566",
+      "role": "rabbit",
+      "sha256": "fa3ad76e35af0062cd1028ea60ea18f5111450e8d5cdd85920938f1d8b884801",
+      "sourceSha256": "6b11a12d8613c6cb253604652fca90f19e57ca21086124b2ef4480af18852e85"
+    },
+    "guides/gift-book-parade.m4a": {
+      "duration": 3.096,
+      "fingerprint": "0cf63d3be9c466092a3af4069a3eaf427b3883eb75473244c97239af876ec16d",
+      "role": "rabbit",
+      "sha256": "a829bdefb2522e5eb3d2bbeb3f3d8dadefc9fe62b1930a797608704b0f1315a6",
+      "sourceSha256": "e7019178de1f1a15efeb820d71680bfdb903c730f96db714b354cc49c4039776"
+    },
+    "guides/gift-book-picnic.m4a": {
+      "duration": 2.952,
+      "fingerprint": "e46d301489be2959fe676f2b9cda3e93db299517748e2eebf64eedadbc9c180a",
+      "role": "rabbit",
+      "sha256": "cba1aa206060090e8edf8e98d713e71b75edffa3eb5491d15a8c1d450605737b",
+      "sourceSha256": "7c012e9537cef93af22217be7e206b4d6d79a5cc510ed7b5dcc4d017538784d6"
+    },
+    "guides/gift-book-pond.m4a": {
+      "duration": 3.072,
+      "fingerprint": "1841831471344a96d64cca8c30911eaecca6f1a4ad35dd183ce19361fe94e339",
+      "role": "rabbit",
+      "sha256": "0492f6d04252f91157ed149ec2bd2a547b6ab41bd66ba06a030dbb00bbd26094",
+      "sourceSha256": "65915efd66e0b436f7e5d0b6ab688092c1036fe5f6ff80fb6777642352b89213"
+    },
+    "guides/gift-book-porridge.m4a": {
+      "duration": 3.144,
+      "fingerprint": "3aaa007e0ee9cc0bff2ce5676933e84f5927b43046c6848dcab68e9c4897c276",
+      "role": "rabbit",
+      "sha256": "1846e2ae0feb95c7e718008a69992066137aff2d58c0edd765f15b242e90e2b6",
+      "sourceSha256": "822a1ce446519bc2b2076ed5d2a647ac77bef1fe4b7b43346af2030298b88bb1"
+    },
+    "guides/gift-book-prints.m4a": {
+      "duration": 2.736,
+      "fingerprint": "30cd8322db666f6e2c6ccd22aae79ae56b8353a44d91968879eb731ddb881563",
+      "role": "rabbit",
+      "sha256": "77c86295c0df3bcb0059d5b21ba24dde815da85ddc0f9390c0af63328de998df",
+      "sourceSha256": "5e6739f3f30a2eb4ac78c216d081302d61c95e93b078baf712b03962faa9206b"
+    },
+    "guides/gift-book-rafts.m4a": {
+      "duration": 3.0,
+      "fingerprint": "63b3f53e6ec8c6b85cdf35f293b86d2a9809991fcb22406e8e35148552b4eae0",
+      "role": "rabbit",
+      "sha256": "da8bc2d59a20ac16575a2dc38e5566b1e84deb87d4efc265a3de4b21f8ad00cd",
+      "sourceSha256": "4236201f25466e08fba04744952948ef1577203e31cce95eac806dcfc2cf1415"
+    },
+    "guides/gift-book-seasons-path.m4a": {
+      "duration": 2.976,
+      "fingerprint": "d1181c498b5a956d52776a7e1fac974d0c933b6a2770d6a9d4b485557e9d558e",
+      "role": "rabbit",
+      "sha256": "74928e06d47eb070edaa8140f8168958d8dc049448eb75d8507df4716e157ede",
+      "sourceSha256": "38af575cf6b22aa1aaa4d5a9080495b2240f63d67afcd55a5799b479b090ca7d"
+    },
+    "guides/gift-book-seed.m4a": {
+      "duration": 2.736,
+      "fingerprint": "60ff0004e09d9fd7a1fcbf19632baf5951595d2c8ba90fa283a5e2d2239bafea",
+      "role": "rabbit",
+      "sha256": "788fed50effcfb7999fa1e2b47ecccac77ec822b2ee4ee7a390065d8433e431a",
+      "sourceSha256": "024b16106e53f1890be0376136d4550a10b109617b67cc540cc745f4faeacacb"
+    },
+    "guides/gift-book-shadows.m4a": {
+      "duration": 2.856,
+      "fingerprint": "a987c613f7ed82df3ffda6b48f98d7f0f625dfc731108568b12aaa90f67a4fb9",
+      "role": "rabbit",
+      "sha256": "c347405803529d08159261ba37ca3aa2e4b3bbae537637d2723a0196d6f214bd",
+      "sourceSha256": "18845492d31f30b04cdf9d09aafdd9ba410251aa2145a91a972fab758f9d828d"
+    },
+    "guides/gift-book-sky.m4a": {
+      "duration": 2.952,
+      "fingerprint": "46570f0dfeba1e5ff3fc5f05e6dd91c2489468eee3ae6d796c331b655e6f5852",
+      "role": "rabbit",
+      "sha256": "ef4d4df458e0ff7d0d29b9922fcf47cc3aedd60a1d1bebf40230c8bab5f06eba",
+      "sourceSha256": "22813e517107524b86889755075e95b054f1fec933d50c83ee614a3441464571"
+    },
+    "guides/gift-book-socks.m4a": {
+      "duration": 2.976,
+      "fingerprint": "961323d4cc1221bf6402fc6e8e2bae2ffdc4cadb78254cce223efca11f110da8",
+      "role": "rabbit",
+      "sha256": "8068b2fe608df85f980500535772964f39ad7d4f3711ec34b9b0461c7a358b88",
+      "sourceSha256": "c0674d927ac6a1df600f41d18f32304ebf47ecfc737231d333f349a0afcd92f4"
+    },
+    "guides/gift-book-sun.m4a": {
+      "duration": 2.808,
+      "fingerprint": "c572e785f6a473418b7889e3a4069648856acb9ade94cdec49404986c05cb719",
+      "role": "rabbit",
+      "sha256": "e9b7a00f6c615ebb8984d7c6b30c3cc61a530c9dd1f9741bfad6eba9039f217b",
+      "sourceSha256": "82fc9ef819d037ba79f9e9232a6ec656a30a487bd1093d01e823870d6d204eed"
+    },
+    "guides/gift-book-supper.m4a": {
+      "duration": 2.856,
+      "fingerprint": "c428d8f3012b66fd1607ae79712daf7b163e303148b73c479c48978c544f2b67",
+      "role": "rabbit",
+      "sha256": "5f8e502094c6ca217fae46100635634f350054fea1ea2cc5588a01691373d95a",
+      "sourceSha256": "f1c5e7819fe298d279471f9988b5bfc377452a82e006a6f21299faecd76372c5"
+    },
+    "guides/gift-book-table.m4a": {
+      "duration": 3.072,
+      "fingerprint": "add167370625b61e8d36bfbd11da01e7cbea1fdb83b1eb1c2fc28a2ee53a53b3",
+      "role": "rabbit",
+      "sha256": "dce21006536006ea107ec3f55ba113df34fd843f14e58b43ae1beb6d8101ab3d",
+      "sourceSha256": "f100d5b48e02c52eb52b861d2a24f28dcd92648beac16650410ad19939987656"
+    },
+    "guides/gift-book-ticket.m4a": {
+      "duration": 2.736,
+      "fingerprint": "a96dae8ea0ef09f4689dfc1ee7fba0b833d430e2322b606af2f682b5b5ccc8f0",
+      "role": "rabbit",
+      "sha256": "3aaf76aac12b378c54001514d330395faa64d3912e065e1b6c9a7da460f40d02",
+      "sourceSha256": "e6b7e079a1e3d10a4d866c3543179704bb3aefd804d3dea514f135777cd5cf73"
+    },
+    "guides/gift-book-voices.m4a": {
+      "duration": 2.808,
+      "fingerprint": "3c0d458245c07d39be9f9b5d2631e5879905b18759533f070a405d9f4d8356e1",
+      "role": "rabbit",
+      "sha256": "407f022a6cfca605f6eb7ff6246f84bc97d5e5da1ebeacf220806ece0d0b776a",
+      "sourceSha256": "f46fe89481677bd68455e7c0a3e5facedaa7ad866b7bd2c60b43c8bca21b6a84"
+    },
+    "guides/gift-bow.m4a": {
+      "duration": 2.16,
+      "fingerprint": "c41a4f720419ac4824cffa82a2f3a03fbaa8dd90214af73657ca6a0ae9e9be97",
+      "role": "rabbit",
+      "sha256": "ecef49a43500b717d66cc49582bb7ff1398728904d056de19da08f044f46cacd",
+      "sourceSha256": "080873d078c98b0d99d89abd507cc7713475df86b5e00434ea535c3b036ca536"
+    },
+    "guides/gift-cape.m4a": {
+      "duration": 2.304,
+      "fingerprint": "c29d2e4a2085b3c512a05cc8de1d9f9df6e2fc7103d133bddd971cee0c2be0ce",
+      "role": "rabbit",
+      "sha256": "b22510324e9a069b132761d156f8040bd66dd0643298a5c58ac932ddfc60d5e4",
+      "sourceSha256": "a0b48a51f397dd6389f7de3826e6b8196a2dedd11173292745ccd56247801728"
+    },
+    "guides/gift-chef.m4a": {
+      "duration": 2.136,
+      "fingerprint": "f0d9aa747cc20a899a7e75535877e90ab81251b412612ba75a9ff00578dc9069",
+      "role": "rabbit",
+      "sha256": "f60a72e7cb2b6c9a0d424844e4d8fa04de25b6c4b38674d1b5828b503ad55ea9",
+      "sourceSha256": "f02782b489ed5441caa7b3b1f90131f6907b3c5307a06ca3a4233e5724e7ca37"
+    },
+    "guides/gift-crown.m4a": {
+      "duration": 2.088,
+      "fingerprint": "9b7514e0c66219b79889d63e27db0daf127c6d04ba9339ddf2e074e88c407146",
+      "role": "rabbit",
+      "sha256": "fa143c090f43696df35d8166dfce7d27e05b9d6b9fbccd2919ceb956c53dc70b",
+      "sourceSha256": "4de384d35e1bbc83eacd6f23e8a1097ff7f7e41e4d0f0233c31a08741baec850"
+    },
+    "guides/gift-flower.m4a": {
+      "duration": 2.376,
+      "fingerprint": "f171b351d70d8fa8a267a3c9e273cd6a03cc484f79dade62e6bcf9112886ffc1",
+      "role": "rabbit",
+      "sha256": "964c596e8ab7deeffbcb82386ef895bba32c0824eca7e0e63fdd23fef8623390",
+      "sourceSha256": "c6a263fa49ef0f53b58b7c035c79ee447055a767cf28037497cb028d70b9359a"
+    },
+    "guides/gift-lens.m4a": {
+      "duration": 2.328,
+      "fingerprint": "8a8eeaf70d5418cbc8eaa9977b2ecdfa2f55ff2fa358dc3d52335bfd06f4f413",
+      "role": "rabbit",
+      "sha256": "94b9821bb764f381648c4ffcbbba08d75cc6c4dbb05098883b607046416bc723",
+      "sourceSha256": "e2d34d76a8c2da63527879f9687661499a3f699868dd3b09eba66285c0f30a3a"
+    },
+    "guides/gift-pinwheel.m4a": {
+      "duration": 2.136,
+      "fingerprint": "b07f841f98d309a8822896a734d85290d045c62499f958321e39f72e68213eb6",
+      "role": "rabbit",
+      "sha256": "28f93efabd91ea93cdeed872ea589353e85c87e02b0e3d8e9424e0603e30ece5",
+      "sourceSha256": "f6e854cff88efac761561dd4f3fd8649f1bae61412042aaa2a8e77af8711f27c"
+    },
+    "guides/gift-scarf.m4a": {
+      "duration": 2.304,
+      "fingerprint": "01f2e6ebdce357d290e3931dcfddd46b86eb3b819ae2e184353f2d151498287b",
+      "role": "rabbit",
+      "sha256": "d40460580e3203630de009f2acd37466b1b09561a560721e48e9c849b028ef34",
+      "sourceSha256": "a8504bdbaa7c41cfa21447a6458d62ff7350eee72baf76b341c304b28d291315"
+    },
+    "guides/gift-straw.m4a": {
+      "duration": 2.136,
+      "fingerprint": "bc68c8a8a2c489899c7d16710466e17b5a3e7b3d16cd66be2a6d88d66432213f",
+      "role": "rabbit",
+      "sha256": "b26c67285f002b85b35886cffd12ff0a364517cb243d1b6b89e7fc067e5d4d4d",
+      "sourceSha256": "49e979801c9018a05205b2855c5440270f449fcdd329b6fddcf0169a4db259f1"
+    },
+    "guides/gift-umbrella.m4a": {
+      "duration": 2.28,
+      "fingerprint": "472c3ade11a4359355697f933eb303f0106ff08a2e83bc3fae27f352caac26a5",
+      "role": "rabbit",
+      "sha256": "2eca043bb908263433679bcae0dd362d6ec21beb5c9e7209d18e6e23030b0ba1",
+      "sourceSha256": "4007f37046b6ceeac4237995199d969ed5429852b9deb56dbef7269d12d4f88b"
+    },
+    "guides/gift-wand.m4a": {
+      "duration": 2.064,
+      "fingerprint": "5eb9a48602cddaa7975e49a56353e96f75165ee0d4bcef9fba740913c128eb72",
+      "role": "rabbit",
+      "sha256": "840482ac0822e678ddf742c75253c635112ae6185dfbe4cd0dbd42fbe64bbd16",
+      "sourceSha256": "ab0ca30e742cb16a73e3cae39b631bf2cd1d13797c90ec44f03a1c2a4b84ad23"
+    },
+    "guides/gift-wreath.m4a": {
+      "duration": 2.136,
+      "fingerprint": "d3c2db95b12973abc3d563817df3f6dcf4c9d45f35454c456244b17ea471cdbf",
+      "role": "rabbit",
+      "sha256": "8b4ba75f84a7fbf1eb5664ddaa2814d831b0d30c2dd5fa0575f83e07e4aeca90",
+      "sourceSha256": "238449783b684e5dce9d3365b67f71e85ffad7226bbd681631be245820aee4b8"
+    },
+    "guides/goodnight.m4a": {
+      "duration": 4.464,
+      "fingerprint": "a4b6015979ef45c84e7fc3d121ffc6f9e82a61c709979791ddeab6445391a0e0",
+      "role": "rabbit",
+      "sha256": "f6d6598483815ce33772cad563ff25a9e07ef40b2f7432e3d5633634b77434e4",
+      "sourceSha256": "b095ef22484aaa8285141f858242a013223a348fdd65fe33c6f0853028089372"
+    },
     "guides/home.m4a": {
       "duration": 9.216,
       "fingerprint": "7d0cee93964dbdc3fe9d0e8ac9f55529cf537b9c152c4532155cabc797f2e8ba",
       "role": "rabbit",
       "sha256": "207fb94dd0978713a6bb195e5c4a2e19bdbd6a44a7e0b6025bdc8d7f5d396b6c",
       "sourceSha256": "c9c581895a5b7dd9639564a7c36e9dec467e57aa8bdf47331ca98f6064898edc"
+    },
+    "guides/hunt-mi.m4a": {
+      "duration": 7.224,
+      "fingerprint": "31c08513cc66bcce1631d73fd5f9ae77a47d40b9b450b6401eb20cab68f7daf6",
+      "role": "rabbit",
+      "sha256": "032a84e5f56c94ab8b6e8ce69e13e70d26301d979b8e7e5f35f1276cd77ad0ae",
+      "sourceSha256": "d180f728aba46982fd8db4e7cf3bf6e496c89e8f8f56e2d0cddf7e6f5e59232f"
+    },
+    "guides/hunt-mian.m4a": {
+      "duration": 6.096,
+      "fingerprint": "a51f2b628af7c82728615670bb7ee37849cd16b53102cd7fdd9e500edba8a5b4",
+      "role": "rabbit",
+      "sha256": "85a2bce7f917912e4908b74f1936a35baecdf33efcf742f6bb433cfeca232759",
+      "sourceSha256": "a222068265b217b1c2651fcf2cbbf148c0af06352727892ffb60f49cf7899006"
+    },
+    "guides/hunt-ri.m4a": {
+      "duration": 4.896,
+      "fingerprint": "fdb8a180f0360614a59e87db88fec1821fcbe03789185994226ef59d11e93d12",
+      "role": "rabbit",
+      "sha256": "b7bdde23abae5863f80a9fdf523dbd3f4cb96e8f19720f5c56ac02060fca3aa8",
+      "sourceSha256": "cd29611bb1e94371b6839f382be2a07cb548dc3e54ebf2d6d8da1ddc03f2b9e4"
+    },
+    "guides/hunt-shan.m4a": {
+      "duration": 5.16,
+      "fingerprint": "9f55635f39dd47793e5c04ea82ae3c3c0be793036aa225eb7ef5691626f02627",
+      "role": "rabbit",
+      "sha256": "faaf5aba69b58d1032986e69ae1b86db711c14e530b1b3e2c3ed3e63059a4b13",
+      "sourceSha256": "4cffa48c074f5dd53b87c2a09a93b7c877ed93fa4def2c79f6e9a22570afaca7"
+    },
+    "guides/hunt-shui.m4a": {
+      "duration": 5.952,
+      "fingerprint": "59991c929d04fb3cf5f14ce5b69bd4e47a55bd86a1947d62bfb0849e967f406d",
+      "role": "rabbit",
+      "sha256": "d90d00a1f8adf73c5454f9a246d5e62f81252db295d65588a4577e180c25a844",
+      "sourceSha256": "7548119d2fa5efd278e592e228fdb2c4171d9362add80efcb12fdfecc86d1b0b"
+    },
+    "guides/hunt.m4a": {
+      "duration": 7.248,
+      "fingerprint": "d88a86e34eb02742d84ce132a0be730c511045371392afcddc404c36dae09f19",
+      "role": "rabbit",
+      "sha256": "007d7c7d9769bedc7d7866af5501d945685c78a1ec54219a8148dfc7cf659577",
+      "sourceSha256": "ee2996262df21d0431ff0627327d72172d599303edfc6e22f6d462bb915b0e4d"
     },
     "guides/kitchen-bei-cup.m4a": {
       "duration": 6.744,
@@ -1562,12 +1933,19 @@
       "sha256": "0c34df565a2ebfda539ef669d2eb71b703de368ff0dd695e39f611879cba9735",
       "sourceSha256": "0da935977ef04d831de9ff6fd8ebd748fa7e9a7dd586cf86184336d3ec34abda"
     },
-    "guides/listen.m4a": {
-      "duration": 10.032,
-      "fingerprint": "3517620e3ab71c184709a1bbb53f3af2be9100231551f54ebba0dbc9ba93685a",
+    "guides/light.m4a": {
+      "duration": 4.392,
+      "fingerprint": "bf9e08189bda189752cd0927de4ab7b54d24c8f1691c7ee91d9a8fc358cc57aa",
       "role": "rabbit",
-      "sha256": "a1edd2f026ed096a51a4d30a951b7b36285c9f30459fd77a1b5ebe8d42390bbb",
-      "sourceSha256": "344f9aeef92cb7ce7606c917365a7face0177e98c376fb49397df7ade54d7349"
+      "sha256": "4ecb5d8b0bf0743cbc5a18859cfd898c7f3499f793f023609df8dd00687ebaaf",
+      "sourceSha256": "1d66f77cbc0293d984b3f2b0b91f758cff08919ac3b1ca9835c113692946d1e2"
+    },
+    "guides/listen.m4a": {
+      "duration": 3.84,
+      "fingerprint": "96f414ea646a8be0ca5969ae476195a4b2500b7c762d8666ffd51186249700c5",
+      "role": "rabbit",
+      "sha256": "78da06cc82777a79cc96d3fda75ab438e31ad28c922d0d003f8a10ccbfc090cd",
+      "sourceSha256": "43072acf535617e19bdf0f52747e649f0a78b8b45d6c73721aabdfc256149d7d"
     },
     "guides/living-chuang.m4a": {
       "duration": 6.912,
@@ -1617,6 +1995,20 @@
       "role": "rabbit",
       "sha256": "87e18e4dd286373f3241c8350788301874fb1c4f7a48323dc858d88a6766402f",
       "sourceSha256": "7963a2846da5b88c029d8484708e6ecaa12a7f80d5c7628d0861e3861f5e6344"
+    },
+    "guides/magic.m4a": {
+      "duration": 3.624,
+      "fingerprint": "7b75946cf6f965e6e18fc0ec3eaafd4c2f27a9cd6c8e5cd3708be881fb444152",
+      "role": "rabbit",
+      "sha256": "57c99ed1bacd61e64a4a634d4af8e8ff7b9c9c4df78ff755916437f868c9546d",
+      "sourceSha256": "5cb943d63b685b025294e2357717c496ccb8157045884ed2b5ea21c61e99b2ef"
+    },
+    "guides/meadow.m4a": {
+      "duration": 4.992,
+      "fingerprint": "addf73fb851d6d61db133612b8669503bcf6152db56199e8fb43358f85760d1a",
+      "role": "rabbit",
+      "sha256": "f85c1f5f15538213b76f9faf6045fb8201ea303946e8d99ce5e02e86457192e6",
+      "sourceSha256": "697b09ca383e19d9f81e8311fd79e4fcd39eaa980a6f9ff15a070531737b8767"
     },
     "guides/morph-ba-number.m4a": {
       "duration": 4.8,
@@ -1898,6 +2290,13 @@
       "sha256": "fecf10c9219d8b05b0ce82388dfe7a4dc65e187134c7747e6d177e0a1b758873",
       "sourceSha256": "ec543e81af1fbd91e861d3ed38b1949cc1facabb7f77dc489a8c2db1d3ec83a3"
     },
+    "guides/night.m4a": {
+      "duration": 5.064,
+      "fingerprint": "aa91c791be3700671ea457ff547f1d796bb7876e85bd7247dcf7ce14617eda05",
+      "role": "rabbit",
+      "sha256": "5d948512f55b66c7e674fb32e1b3a8ed9f7670ce1a885d7b2a772b4c506f5baf",
+      "sourceSha256": "1c39b31d037296ae19030ab5cd66c5b6ef18176d294db41c0a5ca5c842096d96"
+    },
     "guides/pair-correct.m4a": {
       "duration": 3.432,
       "fingerprint": "dfbf12d8c4737b278b3171cccfe49b7175adfe89a946d6c09e0aedcae9f9e126",
@@ -1947,6 +2346,20 @@
       "sha256": "7022344752fa91e804c71106861785b75dc34c3bff7b3ea4f881dfd681cf67c4",
       "sourceSha256": "e2e8118086c54ca71f0e4146c89e96e48473d84a43f577948f8907b4b8d0e3d6"
     },
+    "guides/path-prize.m4a": {
+      "duration": 2.112,
+      "fingerprint": "75616f7889d155e785ed4ebe7b0684f4c145226a91727b99731bf993bd103bb7",
+      "role": "rabbit",
+      "sha256": "a9a058eec88254c438b0d33284b82d982d135c9833d7639bb2df7c0414c9d638",
+      "sourceSha256": "44b9a37335dd0aec575bfe8416908b3e031f46048bea15f65c7be3ecbad10afa"
+    },
+    "guides/pause.m4a": {
+      "duration": 2.448,
+      "fingerprint": "bf90a28f629e6c5c0cf049f48f7e6402f54fc24c5be958911f607709c7d69db5",
+      "role": "rabbit",
+      "sha256": "4f646e2d88ad6a8b1439dff2e9e720239f33908dc6aa79c86680f03b12955536",
+      "sourceSha256": "ee635971133b73b143acb237ee071651f3c5dd4e5f8ad922f87517a7c9bf18d0"
+    },
     "guides/picture.m4a": {
       "duration": 4.536,
       "fingerprint": "f5835c58c4ef2c48dabc6e4e0de2a023079b5f7edc3ada1d338d5ae263ccb6b9",
@@ -1955,11 +2368,11 @@
       "sourceSha256": "d633f087087916ba7886f547a9a80c7523bdb09adb3ccc1a6d2704bb211804d0"
     },
     "guides/retry.m4a": {
-      "duration": 6.0,
-      "fingerprint": "77beee7086956d7c4e0a5f215f4cba419bee5d7d0b9e88ebde4ee3530dd91cf6",
+      "duration": 2.784,
+      "fingerprint": "dd00a9c52dc6d3ca287604cfb7526419250615a086da3d0756f9ffceaebd9d9f",
       "role": "rabbit",
-      "sha256": "efff163cda8b29adaf64c50ffd553c032d41cab1c0a5df512e7b4245b42346f9",
-      "sourceSha256": "bb34078400bb0f34792c4fcd1fac4812080c4a8dacd74c7656a4a522bc8103ad"
+      "sha256": "e150e07ef78ea25ebe99876dfda7a3e2420ccc157b71fe010411c99a37b0503c",
+      "sourceSha256": "dd03513ab2e4f753b7b1a70d0b4eba5861d5082b79a74ef6737245095f466bc9"
     },
     "guides/scene.m4a": {
       "duration": 8.832,
@@ -2024,6 +2437,20 @@
       "sha256": "6ff9207f63fdb7f36a60b6aca3bc10eb10ce2459fb70069ef4a502e8603e9efc",
       "sourceSha256": "80eec2c86843310b91d7305113fed10a0bbed55c344ba4c1b35e888e725c1527"
     },
+    "guides/sleep.m4a": {
+      "duration": 5.64,
+      "fingerprint": "705ff8c07b2787b9937753e43bbba1fd7c3ed32f15bc3a9ee6d6f330573f4ccb",
+      "role": "rabbit",
+      "sha256": "6c8f6069c1030469f0343154dac09a2ad105386606609d620c28c11d94723455",
+      "sourceSha256": "4977bfcdfb0dd4b18b0870735855b424288c7dc65f99ab7415c8ee08b6d8e23e"
+    },
+    "guides/snore.m4a": {
+      "duration": 2.016,
+      "fingerprint": "c350951a6f06f5f7dc766396963a114a3c6e1d13a85c9740cc1863faf7bbdb56",
+      "role": "rabbit",
+      "sha256": "9d72f0d1bc1468e85176bb5939270e9efca453eb12231be249018a141fe86344",
+      "sourceSha256": "b88d3a89bd9e11920202b1782a02bb375540b41a410215ad3f126633fd6a9b16"
+    },
     "guides/speak-bird.m4a": {
       "duration": 3.072,
       "fingerprint": "df6f8ce72aba17820c0955f2b62620290b4ca8f350e7a1fbb524f1ee97ec8272",
@@ -2073,6 +2500,83 @@
       "sha256": "1ac6a7cf92000b6da5e09c5f1133e5cf50a39ef095bd7f75764ea0a8273fdbd1",
       "sourceSha256": "b3cb88a97cc362cdfac78bd2e8ad1e2269e2ba4a09b5be996a25331128717f96"
     },
+    "guides/start-here.m4a": {
+      "duration": 4.032,
+      "fingerprint": "380a495a34d810cee39623e272f8e4c6386cf9ae7dc9ec8b07dd17a0ddeca194",
+      "role": "rabbit",
+      "sha256": "5d709c9f5b8baf2711832e045484ae22ec84e02ea14db7622944cb0090e34938",
+      "sourceSha256": "ae6f79e21d0cf7f4883536c0485b17b18b31b5d22b75e93795089b891ea01955"
+    },
+    "guides/steps-eight.m4a": {
+      "duration": 1.896,
+      "fingerprint": "8aab3f092559ee7aecf5c8b205b4df0a62ed8ec89bd07804300f76c75444d646",
+      "role": "rabbit",
+      "sha256": "ab9de3afb0ba723f008a941bde5c216d111e346129dc3c643239171dc991fbed",
+      "sourceSha256": "7fbf1275833ae1e71dbf60ebad075f0bff256b863244256a23efcb00017217ee"
+    },
+    "guides/steps-five.m4a": {
+      "duration": 1.872,
+      "fingerprint": "cdbd31258417997efb003bf0a936b8c4a20dd0854016a49a233275982c9af391",
+      "role": "rabbit",
+      "sha256": "3d74ee572b4f8a91f0ee0767bb87e7ff84956d4e8e58063e9f61d6eb4b4ffc9c",
+      "sourceSha256": "0fda884d73721a6b14d3fb7da5daa95923f3b10d5b21f86c2d68f006facb753e"
+    },
+    "guides/steps-four.m4a": {
+      "duration": 1.872,
+      "fingerprint": "22217727ece232c673351eb60a71f6c6ae769ba4a8dea8aee2415cd8f550374f",
+      "role": "rabbit",
+      "sha256": "2d5a40bb7034e5d370db55c5599c364034cea58707652a271d37041c59ed2e17",
+      "sourceSha256": "98883f2383ee23b5d00ad1d4a26a1043d2fcedd7cfbbe2cafea4aba000b4f04d"
+    },
+    "guides/steps-nine.m4a": {
+      "duration": 1.896,
+      "fingerprint": "125f72578c8db198ad9ed1cd6f45864b59db0a689335a4e50158aff3d254a0ca",
+      "role": "rabbit",
+      "sha256": "0ef73b8b5e282a3bc87903f2c4874b4f9f0b10359f1da30ed30d390dac0cc73f",
+      "sourceSha256": "e4bf50670d18da5963113adfd4b6061824634ce4c42b867d9c02aa3cc4482adc"
+    },
+    "guides/steps-one.m4a": {
+      "duration": 1.872,
+      "fingerprint": "060b10bf91209689f5174d1f30a7b840825502a231c98222683c3957b2a893c4",
+      "role": "rabbit",
+      "sha256": "dcd6b9b40c2c4e4b197f620d193dbcc77e133acbeb75ecd22fbedaed199c05f5",
+      "sourceSha256": "8280be0eba19ebb21a96dfc207bd43eef0d0fe308cef4356dac75b111d3474f9"
+    },
+    "guides/steps-seven.m4a": {
+      "duration": 1.92,
+      "fingerprint": "fbbaa10a41e4c707b94eead5e0525a241f9446c3bfdd60ac47580994e0d6dce0",
+      "role": "rabbit",
+      "sha256": "1c3ed3104e729789388e19ae641bc5740bc44e1eaa3d415af2791bdaf45e5eb7",
+      "sourceSha256": "df79cd1abe939a9da0aaa495e1d2c21b4879d84d6d5f2eba04dd0e743872324b"
+    },
+    "guides/steps-six.m4a": {
+      "duration": 1.872,
+      "fingerprint": "74cb92cabdd95c606c65887f09f182a0455f9accd34a1a56765b2c80bee3b48c",
+      "role": "rabbit",
+      "sha256": "fc06019bb5ae38b59c24391b69603f0a604ff3d266d7a21d78735512dd732e77",
+      "sourceSha256": "358ce02c0006717296e09e9850b3a0d2ee046e44d66a1c1a077829d948c9c2bd"
+    },
+    "guides/steps-ten.m4a": {
+      "duration": 1.896,
+      "fingerprint": "e6af5b0522e0e720272bb93469f1aaf501249a5c72824c74223e38dd4dc85e4c",
+      "role": "rabbit",
+      "sha256": "e6cee3b0a719de8a24a4ba92260561fb99235c3e2b004368d9ed8146a4b287c6",
+      "sourceSha256": "4197caf4c2bde46a5c401ed3a33df4d5fa77cca3ebb633dd11e1ba07fe86756e"
+    },
+    "guides/steps-three.m4a": {
+      "duration": 1.896,
+      "fingerprint": "aad81da1ac6353631e2f7648e61987270d93cd05770ca1158c1a84d3aa67f9a6",
+      "role": "rabbit",
+      "sha256": "99eb116b59130b656c5ab6ddb7cd100950c556eab4dad983aa8842b331f0fd30",
+      "sourceSha256": "8db0ec6204314f5adcd2838621a8b39cee3566ef3337d80ef7d51b96a8bf30c0"
+    },
+    "guides/steps-two.m4a": {
+      "duration": 1.872,
+      "fingerprint": "85ae9200f94c9ae314ccd445ab14aba7f75bcc0f827bc882b6e4092f556af749",
+      "role": "rabbit",
+      "sha256": "2245afc4cde3c0d2660efbdbf43faeb6b26b5da68da8091097b2ac426f5b0807",
+      "sourceSha256": "027bec1dbdcf20558051534b2bb4c95d2a9ae18a1cbd79f2cc342677cc88c627"
+    },
     "guides/stroke.m4a": {
       "duration": 5.448,
       "fingerprint": "5729f9afd4eb50f4706aa9f977f005457b70dacfd989ffe87943c5b5beca6cbd",
@@ -2086,6 +2590,20 @@
       "role": "rabbit",
       "sha256": "734159307b781f0d212f3eba3b1a1dbb8fece4c2c10f390daa86748372ccd1cd",
       "sourceSha256": "f0ce67c8d5950f288ea41358c4174016abdde95e3a35037a824dd3e90c500840"
+    },
+    "guides/wardrobe.m4a": {
+      "duration": 3.432,
+      "fingerprint": "68ae48fdee3d8ff12fbe51c0e6dae573c5822e20575f8bd1ecbb87529053c0b6",
+      "role": "rabbit",
+      "sha256": "4e083ccebc92d01acee1ad0d5e86436d974d0bdd1c0052f01529f07cfb09e4af",
+      "sourceSha256": "a3f2ae60950f883e9484b6d6970526eeb4e8103df0cbadb7b45ff25931bc92de"
+    },
+    "guides/water.m4a": {
+      "duration": 5.088,
+      "fingerprint": "9690de8eb6cc54fb63a327e578e53781ad305c9123aef7e715261dca746f4c2e",
+      "role": "rabbit",
+      "sha256": "e81ecb578755522434ce89a20354d5e0f571ba7124df6f48a087e60f8aef8cfc",
+      "sourceSha256": "e48f6943a467b1d8783ba213a92586da05c4b3b5f4c447406341cd3a0b67fb46"
     },
     "guides/word.m4a": {
       "duration": 4.2,
@@ -5474,6 +5992,349 @@
       "role": "narrator",
       "sha256": "f0ccbf53f10bfd4e50c046b1a2a522aa2583f4e02fce1b44edd0b7c76c8a3bb6",
       "sourceSha256": "c49f52041a93c874ab4cef8f7df88a82a4c88fd5db69ccdeac254a27e0bb6600"
+    },
+    "readings/ba5.m4a": {
+      "duration": 0.385,
+      "fingerprint": "c836531827ad9234aeb20fa3d40d8598318133540986a43379b815c23fb8654e",
+      "role": "narrator",
+      "sha256": "fa9dfaf27c62d12c93ee456c53c7d15d0e31f5de65ea0bef90d65e2de6f1f6fa",
+      "sourceSha256": "ea084eb27df186401df029466c5e8568310e86acd5b94566a2fc993fffa79c89"
+    },
+    "readings/bei1.m4a": {
+      "duration": 1.872,
+      "fingerprint": "87c24d1108d482aa8f739cd8cd52a5b39c3e14b73c811385461422cdd27b0167",
+      "role": "narrator",
+      "sha256": "ffeeee7481b1944f0dd48a7b18f0723c60c0e50556dd40899d5bf8b8ce661ccd",
+      "sourceSha256": "6cc9ce65942be41f43e15ec03e195a23960bb5f87772aba6f050bada4d66f3d8"
+    },
+    "readings/bo5.m4a": {
+      "duration": 0.555,
+      "fingerprint": "49727b99dc3f42d30b098828712cfb3bc459bb03548d428d51f136b2cea2bf26",
+      "role": "narrator",
+      "sha256": "fabd2f9240d6ed026cbe904b2577e3e5d46b1c34ca1d781881b57fac4c60f230",
+      "sourceSha256": "d922bff709f287623b9e0986698994105c251841939497d51b5a4aa31b4f8632"
+    },
+    "readings/cang2.m4a": {
+      "duration": 1.872,
+      "fingerprint": "88b555145ace053ce728b260b06740b947224227e08b359e879cac12c462e3fd",
+      "role": "narrator",
+      "sha256": "bc98e16c96e36e7009817a7eef051837d61ff9326efa65f5712a1b101afec71b",
+      "sourceSha256": "2d572c2c93079dbde5fe67fbd87664cf27a6a00716aad4a1b0d2b8703bb9facb"
+    },
+    "readings/chang2.m4a": {
+      "duration": 1.872,
+      "fingerprint": "c1002833dc7dec699582caa69ec138fbcb762e789562a643c75361e332391191",
+      "role": "narrator",
+      "sha256": "40838daf9595a6b7c116100c5b778980957304569331dc9926b8cc35a50b1baf",
+      "sourceSha256": "7312af731f5b1e7c8883a1715faf41255e89279a8a612f9b936fc1d556b7bc07"
+    },
+    "readings/da2.m4a": {
+      "duration": 1.872,
+      "fingerprint": "18cfa91e11f320867e074d89b96a33ce4ffdc66a86ddb2c160f4864fd62cb3e7",
+      "role": "narrator",
+      "sha256": "62952338a69e86c8ccdd0ec1f1fb2ff47c2959d46d14b54e7c2799184aecd931",
+      "sourceSha256": "491057380768efa29ab64ccbcbbc6cad1538154eafe1deae74e167500b049b45"
+    },
+    "readings/de5.m4a": {
+      "duration": 0.361,
+      "fingerprint": "fc535825cb330967a37f5e0721363cc66b4ab3fa24379e126e3ef4474107d8f2",
+      "role": "narrator",
+      "sha256": "c29b8f0629e931808590ea260d78d90c3d376a1ec3a76bd019a13d13998b0b8c",
+      "sourceSha256": "ae6a32f76b490507a90608520512886c02a70e4d552fbf7a4e1d6ba3339dc8a9"
+    },
+    "readings/di4.m4a": {
+      "duration": 1.872,
+      "fingerprint": "faefea24cef84121ff8bedfe9d4091184dc52f9e22a49c9c69e95b32a1228d92",
+      "role": "narrator",
+      "sha256": "db37862438b8bd64e5b237dac771857bf11d573e2a184f5597c46a7b1fcd0168",
+      "sourceSha256": "ce7579bb6bb3cf20308d68424a9d7856a1a20161b582b89d39850622c469a58c"
+    },
+    "readings/di5.m4a": {
+      "duration": 0.408,
+      "fingerprint": "833b99be0ba712aa6dc756bccf8441925d47ab1788b9a1116800c436e51358f6",
+      "role": "narrator",
+      "sha256": "5158cdd18ffe7b4fe6409d7ea77020b2358672ff102a089ecc4b89810e00e3b2",
+      "sourceSha256": "17ed7f8da72df5d676def5a6517b571b3b0958bb72c9ed68a09cd6e3b70daa26"
+    },
+    "readings/duo5.m4a": {
+      "duration": 0.515,
+      "fingerprint": "912ef107a6e934abc160ee842fff12217e7c91d20a196a31266223e9b6a24212",
+      "role": "narrator",
+      "sha256": "fe2c169ada8ae6f090b74cc42a44f7aacc66e20b1bb84613e1b1422111f98d74",
+      "sourceSha256": "5a23a76d9e78d379910bb9b03565f2238e48092bbcc388d279367b614133f799"
+    },
+    "readings/fa1.m4a": {
+      "duration": 1.872,
+      "fingerprint": "983e39898611b0f20dd3e5ca8d24036a83aaa45d4ae72a878a0b362a776fad9a",
+      "role": "narrator",
+      "sha256": "0981f78b47bc73a950e9de1ec79a36c40f99bfc8c4435d1a1886435ac5ac39bb",
+      "sourceSha256": "237064db189af2f5e4b891e2d6a7bc9a80935b0b44646d3efb4f6a6957ae9a09"
+    },
+    "readings/fa4.m4a": {
+      "duration": 1.872,
+      "fingerprint": "ead358fc170ed34d26d7be589f6ef3c979d7b9c9a057bacd92f3419704ba2876",
+      "role": "narrator",
+      "sha256": "e1d188aea73b705a4572db613e18c0765f08464b5e4f938e7606093c0b30e443",
+      "sourceSha256": "2ce0d5141cff2b1ff629144084745b6f8bfb421145a8e0aabc21e158b78c5974"
+    },
+    "readings/ge5.m4a": {
+      "duration": 0.42,
+      "fingerprint": "de2c5a23a6f3217aeb568a24415815f4bf85cfdbb90141bfe5fda2a2dd82a6d1",
+      "role": "narrator",
+      "sha256": "ce7b02f5ce04a9e80f1f03395a6f9cabb1ca463c41c4891f1b8771814ffb03c2",
+      "sourceSha256": "7e462a7194dc850e7a6f47247811607708fb7942898d07414be459a0a0edc7fe"
+    },
+    "readings/gei3.m4a": {
+      "duration": 1.872,
+      "fingerprint": "cc1afa90c1c135f5122e1134d65108160c76124c12e3ce5ee69a9c873cafbbe1",
+      "role": "narrator",
+      "sha256": "b1d09285bb989f5015d88af68ff1858dd02da2ba0a5e4fd8d6083f1683c94c75",
+      "sourceSha256": "20eae94b43e0e672980ed825d6505776723e17fa1ebc1eaa68642dfaf7196ea0"
+    },
+    "readings/hao3.m4a": {
+      "duration": 1.872,
+      "fingerprint": "c2f06052143dda7a1de7c1243208a52974c6077a515d107366c3620d08b4719e",
+      "role": "narrator",
+      "sha256": "8313be9c6f303f521ebddb2f056a863f44980a11bb2bd9e0ae44817bd44be357",
+      "sourceSha256": "930b7aa0dcf6aebc1844378815b6fb7e85a5773ef139346c284ddb399c7e0acd"
+    },
+    "readings/he2.m4a": {
+      "duration": 1.872,
+      "fingerprint": "f8305500b64f9de72f1d1cc340e54f915ec6ea6341691f367dda418606f9ae11",
+      "role": "narrator",
+      "sha256": "7cb0d53677c2fb75c0979bc7a8b30c7bf6e46fe68a2176354adc265678755e66",
+      "sourceSha256": "cdc6491e979004f50d0b2b559bf68a8b035a8e0f82df2e4d09c82e711efd5e93"
+    },
+    "readings/ji3.m4a": {
+      "duration": 1.872,
+      "fingerprint": "3f125d37f365968ec8ddee779890a9158affcac789fa91462f018ae9491753b4",
+      "role": "narrator",
+      "sha256": "c80b811d648fc46242c409dab07bb9bbe3d5806c9a0e7450814f15012d3a9cc9",
+      "sourceSha256": "17387c2013ce82606eb2bc63874113872cec8c38091cc6580efefb6c1798bb25"
+    },
+    "readings/jiao4.m4a": {
+      "duration": 1.872,
+      "fingerprint": "e15a6b87a10c43720867838ea8dda981e2d35e3d84a4aaeff267bac0c390bc37",
+      "role": "narrator",
+      "sha256": "c7de4956301c3bc72c03ba347d7cef51e9ebb05d067ab439220688ee66e9b233",
+      "sourceSha256": "ca4aa9e5f8d0cf268522201a30f75e69c2b5e24b0882803a5f759a40ea86ced4"
+    },
+    "readings/jie5.m4a": {
+      "duration": 0.391,
+      "fingerprint": "56cb116f435e6156264b2340f498fbafd8a28b9a0f1a7ba272afe18263dc1198",
+      "role": "narrator",
+      "sha256": "0d4a9c094a95a98db0537f63d6c0cc83b6ae438d0f206a50914768b696385b80",
+      "sourceSha256": "45480eebd0773d4036754fd6fa3ec63b9495fc28ab2d337e16dee255c73d695c"
+    },
+    "readings/kan4.m4a": {
+      "duration": 1.872,
+      "fingerprint": "20e69f339271f5c78098e84d3d9abd7de2fbe0bfa75e9a4a16186e4621b4b27b",
+      "role": "narrator",
+      "sha256": "7163a7fc0d35d2eb0084404fce7646234c710b6d1c271371d1d2a55a97c862f2",
+      "sourceSha256": "277398438e6d286f1a347cf955624f530e289495ce09a734a595b0bf26fbe555"
+    },
+    "readings/la5.m4a": {
+      "duration": 0.558,
+      "fingerprint": "18e6c1ed01e53068290afe8d84e4ed385a50f64102a5780623a97d9c94c281b1",
+      "role": "narrator",
+      "sha256": "35feea8acee9fcd84212084d0071394af5ee7f4608afd51de65b90e0dc331e69",
+      "sourceSha256": "aa78e7b8a4d864a4fe3c515eb0aace52a6011c4abbb3d33bb8230096399d73d3"
+    },
+    "readings/le5.m4a": {
+      "duration": 0.526,
+      "fingerprint": "9858af5bd3fbf2f7e93a30a1ba8b28fe0a2f4eaa4b843fcb9004b26411ed3946",
+      "role": "narrator",
+      "sha256": "4f07d17ad5d101754fbbb1429da6171858b99c4809064bd6c7ca88dc37c39074",
+      "sourceSha256": "28710e2f5a8503f180ac8cabb13f1911351503c890ddd78fea900428cb0a63f5"
+    },
+    "readings/li5.m4a": {
+      "duration": 0.41,
+      "fingerprint": "87fd6ae00affee85dcf80cc5fd1509d988fbf6725e0af6c4bf3d3c9777a93873",
+      "role": "narrator",
+      "sha256": "f28b9c4d5567b5f02b7479d650198f74d4177af5226ebfc055969612f4cc5164",
+      "sourceSha256": "f2233c0a6092f0dc18904f7b4b57f76ca7ee8ec480d7c36c6eb4933988aad516"
+    },
+    "readings/liang5.m4a": {
+      "duration": 0.431,
+      "fingerprint": "069f249f9a55f0b3fb835d5d6511bcc850dc977ff3a828e605005a25b9fc4ea1",
+      "role": "narrator",
+      "sha256": "d4d66ecff1237b89a6dd27af4eb597fb92aa02b92105ae8d564595e40353ef7f",
+      "sourceSha256": "6c738cb14e0515bccead101df355e74d277f14ffc1479e7cee6429edb4854237"
+    },
+    "readings/luo4.m4a": {
+      "duration": 1.872,
+      "fingerprint": "48f041d65eab05f0c4a57b04aef83a7baeb48a5d68134c12c772deae2df6d649",
+      "role": "narrator",
+      "sha256": "06f441221b7e49d9cb7598e2ad4af9e4ec009ef82685570bec905f3455842856",
+      "sourceSha256": "b948c6f8107c292af65eb61e2c24be83d42d98a55ece3016d29ef51027875e9c"
+    },
+    "readings/ma5.m4a": {
+      "duration": 0.57,
+      "fingerprint": "56c7eab42de944b394f12a3a497e561932de8715498d005e41100fa3c8c36c91",
+      "role": "narrator",
+      "sha256": "a0fe601099900b697630da19a06d2a3f9a047e4c046bce5cd44e0f888855624e",
+      "sourceSha256": "cbca847c6924b5b90233d6569f577f4b37b39a3b178ae7056f22339eef5ca513"
+    },
+    "readings/ma5mother.m4a": {
+      "duration": 0.364,
+      "fingerprint": "c9009b223be399c22750bf755feca493f5176372a4fabc6c8e007fec8f02b5ea",
+      "role": "narrator",
+      "sha256": "0af9344a0c8761ebad926c8ecb1f7115905e35a1a0ef4e8f9477f4751207618f",
+      "sourceSha256": "2efddd814b1a41e4e475d1bc9d0478fe14417bc82d57f49c6f408a13a742e4c4"
+    },
+    "readings/me5.m4a": {
+      "duration": 0.545,
+      "fingerprint": "4a49f18f571392adf57e8abb3ef213acd7ea0d246755352d468180abe649af69",
+      "role": "narrator",
+      "sha256": "ad7220e023e84818d82f4453690daa26f0dab658edec0fb02026eb8a8074ca24",
+      "sourceSha256": "8cadc4c7deb9dada3d5e8d0ec5a598f2d97fddb870c04269969af7fe69d0f148"
+    },
+    "readings/mei5.m4a": {
+      "duration": 0.38,
+      "fingerprint": "59e3922ac127b5f1986bb53a993cc742adaa28005cf3c71e72069488aa3751b1",
+      "role": "narrator",
+      "sha256": "4e0a0e69e2cb6b999de50d6f23ec2ca238b6c46060555c24fc10f5c48d10862b",
+      "sourceSha256": "fcda063ac1ac2e89f09b0928273118af516822a6ba2cbd7a265ac395a407442c"
+    },
+    "readings/nai5.m4a": {
+      "duration": 0.385,
+      "fingerprint": "c8f881f5af2ae76d89939fe6a51019c3e5ee3173b4393ea99962dc54dcbfc454",
+      "role": "narrator",
+      "sha256": "f3e305800d8621a3a2ecd9fa71cb06220bbe8892dae1fc2bf501ca1ed958f925",
+      "sourceSha256": "f3d9e2c3871489334a167ac26eb6194d4582a78b2b5d8e7c6ae730d2d546c3fa"
+    },
+    "readings/ne5.m4a": {
+      "duration": 0.57,
+      "fingerprint": "96ea28a907dff57d7b6f38ffa87760354fd5aad522c55e696c7d1d389009bf65",
+      "role": "narrator",
+      "sha256": "3d91c657a70154662e39f527c3d60fa2bd8373b2eec7bb06a688f425a96dcc47",
+      "sourceSha256": "feb4be140ecf67def5331ba8f754f1c10eab23e905f43b125b53fdb1b458a003"
+    },
+    "readings/qie2.m4a": {
+      "duration": 1.872,
+      "fingerprint": "0ef44160080fa6122ac9ce6678092a82972f0ed1c5d6adcbea77ac3fdcc52772",
+      "role": "narrator",
+      "sha256": "0e1101344772cb88e2a351aa54982a6e356eef713245c2b93ef51dc244e6fb80",
+      "sourceSha256": "a9752e6493fd248b7287ef701cf6baaa2097632d18e3377f35689d32d4055af4"
+    },
+    "readings/sao3.m4a": {
+      "duration": 1.872,
+      "fingerprint": "dccf1f2679467d84906435b892cf527efd9db3b933deb794bd7d38b207c49b88",
+      "role": "narrator",
+      "sha256": "22f557a670fb3c6770aa4845d5b9d4546a61b74860e8c5772a7f4321e7b776ce",
+      "sourceSha256": "2e9b157b77a61632e4be9d7a548dea0f7a2d6984edf9f88795ad8487935c7e90"
+    },
+    "readings/shan4.m4a": {
+      "duration": 1.872,
+      "fingerprint": "f14ec5166eff98d9aed524149a1c842190c6fde2f2bd14d1d0e8ccb105d5a7cb",
+      "role": "narrator",
+      "sha256": "fd3ad17dbb28c7e98b9191641bab09c172da3e3e64d4dca2f89cd816b4105c33",
+      "sourceSha256": "d3b172384968e83711426136e9dfa7c56dd383c10ee37e0842673aec09c5f6a2"
+    },
+    "readings/shui2.m4a": {
+      "duration": 1.872,
+      "fingerprint": "2dea8ce2d8d025e969ffce47609e73174f8665ce249427af8e3d6d34d1e9fd6f",
+      "role": "narrator",
+      "sha256": "190f7e75c6b82caab20ab3be1a0308340a445533d2aa008e2bcbc729ec4ef4a6",
+      "sourceSha256": "a86347c1a0140797295c56b8957a20a74c612a2308dcfa30caaebc19b6853909"
+    },
+    "readings/tao5.m4a": {
+      "duration": 0.6,
+      "fingerprint": "f199c60c8bfb4a6ce0e183c867fd7515c7b4b7096fe46520c5bcc55ad8bb628f",
+      "role": "narrator",
+      "sha256": "2d32ab09b3d85ad48eae8121834edc72109cd7c6a0cfd30761960adfcc35c757",
+      "sourceSha256": "544a5b7325b6114ba7af25d5a0e1fc5ab8763f09cf8589127298de83ce763b30"
+    },
+    "readings/tou5.m4a": {
+      "duration": 0.595,
+      "fingerprint": "81f96eef71316582602b477fb007598d3961f6214cd759d85467411f33208001",
+      "role": "narrator",
+      "sha256": "f8f093588d0b81b06b4e2ff0cb98c2d5986a1086d1cfb164fe4125d88a33847b",
+      "sourceSha256": "c71d15a3c137f10de767a2c37cc68a3772a1ed171a1483c4e805d972fe03d8c9"
+    },
+    "readings/tu3.m4a": {
+      "duration": 1.872,
+      "fingerprint": "56c24cb8788aad61e328a3537ac5246c82f38649f41dfc6777483e94222b56d9",
+      "role": "narrator",
+      "sha256": "1008b748ab0bce7628eb6ba52e0de8f6b73fee095eb1a53e5fc118fba8d03445",
+      "sourceSha256": "8335848c1b493722211b1d6d4e1fa53da4fa5035989c53fcf2447d764129293d"
+    },
+    "readings/xiao4.m4a": {
+      "duration": 1.872,
+      "fingerprint": "50bba71dc852b45925b0f46a716a74096d76becda825ccbd723c760a00a47021",
+      "role": "narrator",
+      "sha256": "9ea4f5438686c0aee1fe6c95541e959b1685fe86601825701e2996cfab81aefc",
+      "sourceSha256": "ef97e6c35d57c9a32304bac6dfd05e9ac63def210696f22e99bef539af5bc7c5"
+    },
+    "readings/ye5.m4a": {
+      "duration": 0.391,
+      "fingerprint": "0209ea63c55c421624c7444d5e60afcd48f4e03814b8063d434f498e87c55e8f",
+      "role": "narrator",
+      "sha256": "6e997ec6c299c18090f73df4415783e8318a00aef1a0d58269fe766c7440e8f3",
+      "sourceSha256": "f356791d7f66b146f06ae2a39a4a5fb1ad3629441940793a6724e3c15edf80bf"
+    },
+    "readings/yi2.m4a": {
+      "duration": 1.872,
+      "fingerprint": "d194fd3e1ba264d12afdb6d719a1db4fdf039660ca46a409ee0c36b5056ba32f",
+      "role": "narrator",
+      "sha256": "2d4914734be7be4d7496455cbcf762df672d0f4038bd32b75f4887c032febbd9",
+      "sourceSha256": "50e67cde3adbbe1d8acac48e383f8b5948fb60db84b66efbfacf71a3e3f63d45"
+    },
+    "readings/yi4.m4a": {
+      "duration": 1.872,
+      "fingerprint": "f729c53feb664b86c195479d9c12f9855b017005d6338aaf4271cc7dd5fd4bac",
+      "role": "narrator",
+      "sha256": "017d65d470c44ed097677a9dc6ec57b2245b1449715ed880aa9c13d9d0e51d60",
+      "sourceSha256": "77a929162b932196f0b13a3e320c09eb11b1b353393cfa9e785ac2d972808a8d"
+    },
+    "readings/you5.m4a": {
+      "duration": 0.585,
+      "fingerprint": "6d40f77d389b83b24238f1f079318ffe86a19cb8237109361a238907e9829480",
+      "role": "narrator",
+      "sha256": "3d5524005ce6398a469a3a2f052577bd7d57a7f1e79c46184f7de61b499106c4",
+      "sourceSha256": "9c37811a64e319fcc908b2b99fe747e9b79c7545ad8e971dc2801dc2d72e54ed"
+    },
+    "readings/zhe5.m4a": {
+      "duration": 0.363,
+      "fingerprint": "db379c75a99ddbb9243998dca00aadeb5ada0cb8412d3d49e5e201e77b9921c6",
+      "role": "narrator",
+      "sha256": "26e5d7edf1b17b4d04aaf1eb86c65edb44b6063a1383982327dfeae2722395f2",
+      "sourceSha256": "ae4d146bbe7c9058e38a5b5a19b108bc40a8a05ea2b3797b0f4e8eb630a42719"
+    },
+    "readings/zhi1.m4a": {
+      "duration": 1.872,
+      "fingerprint": "49b100f835c90d717ed16b52925e91c10bae85afab370705a62c8caff50d539d",
+      "role": "narrator",
+      "sha256": "3426573f2f4652b31c57fc51dda1e478fcdca6bf620137ac9941495f1da8f06f",
+      "sourceSha256": "1a56a8269595fa9ab13f93b9f4130e62f3cce2caffb6cb8dea3339507baddac2"
+    },
+    "readings/zhong1.m4a": {
+      "duration": 1.872,
+      "fingerprint": "ed6e757eff084089dea1399c95ccd732215d93cac625c6193df7771f5d30d90f",
+      "role": "narrator",
+      "sha256": "5603c3fdee29c74226f435a464960e18840e2ff603dd2a28d691a3ec0e4313ad",
+      "sourceSha256": "f3c22e08f9c474d66339ae90397469298dfd8aa3847c03ba6782d43e7a69a8e8"
+    },
+    "readings/zhong4.m4a": {
+      "duration": 1.872,
+      "fingerprint": "40258c235f503a5f3e35ef5909e8312d6532ff02d15ba5ba0beccb6414143bed",
+      "role": "narrator",
+      "sha256": "e14ba0f618c7718f3bf4205008c492debc4534d994b7754b8848819a1e811423",
+      "sourceSha256": "636eea04640afc0d38364aecfda01c1fdc6814d03960f6fb60305f616016054d"
+    },
+    "readings/zhuan3.m4a": {
+      "duration": 1.872,
+      "fingerprint": "28030e3436f0b1e9fd61aa34ea81bafc3240608545b1e7c7c677aeaf6c5588e2",
+      "role": "narrator",
+      "sha256": "d09602b156c29dfd9252273e56d874b3cfdd531e6e3b35df296feb437346e470",
+      "sourceSha256": "55bc38c73d91724f12944e1c89270786ca933f7b13252a2a6eb7c725709a4f32"
+    },
+    "readings/zi5.m4a": {
+      "duration": 0.562,
+      "fingerprint": "5a5156d84ee1bedc82dff72c9a9960a2f4238de5625019de18ee0501634ba204",
+      "role": "narrator",
+      "sha256": "8b3c4df3567e050c24911ddd3746bcb0f7fbe9ceed937e2c31158e65df313084",
+      "sourceSha256": "8c7f16d92c33f2f6c8caa0532433c7b709bc6b5ee693b08202ad5f808d27ac72"
     },
     "ren.m4a": {
       "duration": 2.376,
@@ -10840,7 +11701,7 @@
     "narrator": "-10%",
     "rabbit": "-5%"
   },
-  "revision": "40eb94e73aee76e6",
+  "revision": "e91f6583ad447bfe",
   "voice": "zh-CN-XiaoxiaoNeural",
   "voices": {
     "narrator": "zh-CN-XiaoxiaoNeural",

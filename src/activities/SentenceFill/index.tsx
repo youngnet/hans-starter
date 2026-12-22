@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { CharacterPicture } from "../../components/CharacterPicture";
 import { quizOptions } from "../../domain/questions";
 import {
   useQuestion,
@@ -16,6 +17,9 @@ export default function SentenceFill(props: ActivityStepProps) {
   return (
     <>
       <h1>哪个字藏起来了？</h1>
+      <div className="fill-picture">
+        <CharacterPicture item={item} />
+      </div>
       <Listen
         questionId={q.questionId}
         label="听完整句子"
@@ -24,7 +28,12 @@ export default function SentenceFill(props: ActivityStepProps) {
         听句子
       </Listen>
       <div className="journey-fill" ref={line}>
-        <Sentence item={item} highlight={q.highlight} hidden={!q.solved} />
+        <Sentence
+          item={item}
+          highlight={q.highlight}
+          hidden={!q.solved}
+          onGap={() => q.sentence()}
+        />
       </div>
       <div className="journey-options">
         {choices.map((c) => (
@@ -34,7 +43,9 @@ export default function SentenceFill(props: ActivityStepProps) {
             drop={line}
             label={"填入" + c.char}
             onPick={() => q.choose(c.id, { sentence: true })}
-            disabled={q.solved}
+            wrong={q.wrong.includes(c.id)}
+            suggested={q.suggest && c.id === item.id}
+            disabled={q.solved || q.wrong.includes(c.id)}
           />
         ))}
       </div>

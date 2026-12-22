@@ -11,13 +11,13 @@ import { Capacitor } from "@capacitor/core";
 import { persistAppSnapshot, readAppSnapshot } from "../domain/store";
 import type { AppSnapshot } from "../domain/storage";
 import { snapshotReducer, unlockRewards } from "../domain/snapshotReducer";
-import type { BadgeId, LearningOutcome } from "../types";
+import type { ActivityGuide, BadgeId, LearningOutcome } from "../types";
 import type { Evidence } from "../domain/scheduler";
 import type { TwinPair } from "../domain/questions";
 import type { AccessoryId } from "../domain/garden";
 import type { ParkEvent, SceneId } from "../game/contracts";
 
-function usePersistence(snapshot: AppSnapshot) {
+function usePersistence(snapshot: AppSnapshot, profileId: string) {
   const [storageProblem, setStorageProblem] = useState(false);
   const pending = useRef<AppSnapshot | null>(null);
   const timer = useRef<number>(undefined);
@@ -37,14 +37,14 @@ function usePersistence(snapshot: AppSnapshot) {
       setStorageProblem(failed);
     };
     try {
-      void persistAppSnapshot(value).then(
+      void persistAppSnapshot(value, profileId).then(
         () => report(false),
         () => report(true),
       );
     } catch {
       report(true);
     }
-  }, []);
+  }, [profileId]);
 
   useLayoutEffect(() => {
     if (lastScheduled.current === snapshot) return;
@@ -79,17 +79,19 @@ function usePersistence(snapshot: AppSnapshot) {
   return storageProblem;
 }
 
-export function useAppSnapshot() {
+export function useAppSnapshot(profileId: string) {
   const [snapshot, dispatch] = useReducer(snapshotReducer, undefined, () =>
-    unlockRewards(readAppSnapshot(), Date.now()),
+    unlockRewards(readAppSnapshot(profileId), Date.now()),
   );
-  const storageProblem = usePersistence(snapshot);
+  const storageProblem = usePersistence(snapshot, profileId);
   const actions = useMemo(
     () => ({
       setSnapshot: (snapshot: AppSnapshot) =>
         dispatch({ type: "replace", snapshot, at: Date.now() }),
-      toggleSound: () => dispatch({ type: "sound", at: Date.now() }),
-      turnOn: () => dispatch({ type: "sound", enabled: true, at: Date.now() }),
+      addSeconds: (seconds: number, at: number) =>
+        dispatch({ type: "seconds", seconds, at }),
+      heardGuide: (guide: ActivityGuide) =>
+        dispatch({ type: "guide", guide, at: Date.now() }),
       wear: (id: AccessoryId) => dispatch({ type: "wear", id, at: Date.now() }),
       discover: (char: string) =>
         dispatch({ type: "discover", char, at: Date.now() }),

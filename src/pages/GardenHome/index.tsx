@@ -1,20 +1,25 @@
-import { useState, useEffect } from "react";
+import { lazy, useState, useEffect, useLayoutEffect } from "react";
 import {
-  ArrowRight,
-  MapTrifold,
   Flower,
-  CoatHanger,
-  EnvelopeOpen,
   SpeakerHigh,
   Sun,
   MoonStars,
+  BookOpen,
 } from "@phosphor-icons/react";
-import { speakGuide } from "../../media/audioEngine";
+import { speakGuide, playSequence, stopAudio } from "../../media/audioEngine";
+import {
+  PawPrint,
+  GardenStar,
+  Mailbox,
+  AppleBasket,
+  HatStand,
+  SleepingRabbit,
+} from "./GardenObjects";
 import RabbitCompanion from "../../media/RabbitCompanion";
 import { WardrobeDialog } from "./Wardrobe";
 import { Meadow } from "./Meadow";
 import { GardenArt } from "../../media/GardenArt";
-import { landmarks, type AccessoryId } from "../../domain/garden";
+import { accessories, landmarks, type AccessoryId } from "../../domain/garden";
 import { learnedCount } from "../../domain/bookProgress";
 import { upcoming } from "../../domain/trail";
 import type { AppSnapshot } from "../../domain/storage";
@@ -23,9 +28,14 @@ import { GrowthBed } from "./GrowthBed";
 import type { CharacterData, LearningState } from "../../types";
 import "./home.css";
 
+const Treasure = lazy(() => import("./Treasure"));
 type HomeLetter = Pick<CharacterData, "id" | "char">;
 
 type Props = {
+  resting: boolean;
+  bedtime: boolean;
+  booksAllowed: boolean;
+  listen: (mode: "books" | "rhymes") => void;
   state: LearningState;
   daily: HomeLetter[];
   shelf: AppSnapshot["books"];
@@ -49,6 +59,10 @@ function isEvening() {
 }
 export default function GardenHome({
   state,
+  resting,
+  bedtime,
+  booksAllowed,
+  listen,
   daily,
   shelf,
   due,
@@ -64,7 +78,9 @@ export default function GardenHome({
   openBooks,
   startPark,
 }: Props) {
-  const [panel, setPanel] = useState<"wardrobe" | "meadow" | null>(null);
+  const [panel, setPanel] = useState<"wardrobe" | "meadow" | "hunt" | null>(
+    null,
+  );
   const [notice, setNotice] = useState("");
   const [waving, setWaving] = useState(false);
   const [dusk, setDusk] = useState(isEvening);
@@ -103,14 +119,64 @@ export default function GardenHome({
     else if (!(await speakGuide("home")))
       setNotice("请家人陪你点绿色按钮开始。");
   }
-  const { current, completed, remaining } = trailProgress(state);
+  const { current, completed } = trailProgress(state);
   const next = upcoming(completed, shelf, wardrobe.unlocked);
   const latest = landmarks.findIndex((d) => d.id === gardenDecor.at(-1));
   const effects = sound && enableSfx;
   const reviewing = !!daily.length && daily.every((c) => due.includes(c));
   const Sky = dusk ? MoonStars : Sun;
+  const prize = accessories.find((a) => a.name === next?.prize);
+  const recent = Object.entries(state.progress)
+    .filter(([, p]) => p.completedAt !== undefined)
+    .sort(([, a], [, b]) => b.lastSeenAt - a.lastSeenAt)[0]?.[0];
+  const hasRhymes = Object.keys(state.badges).some(
+    (id) =>
+      id.startsWith("theme-") &&
+      state.badges[id as keyof typeof state.badges]?.tier === 3,
+  );
+  const night = resting && bedtime;
+  useLayoutEffect(() => {
+    if (resting && sound) void speakGuide(night ? "night" : "sleep");
+    return stopAudio;
+  }, [resting, night, sound]);
+  function progress() {
+    if (!next) return explore();
+    setWaving(true);
+    setNotice("再走 " + next.distance + " 站 · " + next.prize);
+    if (!sound) return;
+    const distance = [
+      "one",
+      "two",
+      "three",
+      "four",
+      "five",
+      "six",
+      "seven",
+      "eight",
+      "nine",
+      "ten",
+    ][next.distance - 1];
+    const gift = prize
+      ? "gift-" + prize.id
+      : next.prize === "绘本来信"
+        ? "book-prize"
+        : "path-prize";
+    void playSequence([
+      ...(distance ? ["guides/steps-" + distance] : []),
+      "guides/" + gift,
+    ]);
+  }
+  function close() {
+    stopAudio();
+    setPanel(null);
+  }
+
   return (
-    <section className={"garden-home" + (dusk ? " dusk" : "")}>
+    <section
+      className={
+        "garden-home" + (resting ? " dusk resting" : dusk ? " dusk" : "")
+      }
+    >
       <img
         className="garden-art"
         src="/assets/garden/garden.webp"
@@ -119,110 +185,205 @@ export default function GardenHome({
       />
       <div className="garden-copy">
         <h1>
-          小兔的<span>汉字花园</span>
-        </h1>
-        <div className="garden-greeting">
-          <Sky size={25} weight="duotone" />
-          {reviewing ? "和老朋友见面" : "今日旅程"}
-        </div>
-        <div className="garden-today">
-          {daily.map((c) => (
-            <button
-              key={c.id}
-              aria-label={"认识" + c.char}
-              onClick={() => start([c])}
-            >
-              {c.char}
-            </button>
-          ))}
-        </div>
-        <button
-          className="button primary garden-start"
-          onClick={() => (daily.length ? start(daily) : explore())}
-        >
-          {daily.length ? "和小兔一起玩" : "挑个喜欢的字"}
-          <ArrowRight size={24} weight="bold" />
-        </button>
-        <button className="garden-next" onClick={explore}>
-          <MapTrifold weight="duotone" size={21} />
-          {current ? (
-            <>
-              第 {completed + 1} 站 ·{" "}
-              {next
-                ? "再走 " + next.distance + " 站 · " + next.prize
-                : remaining.map((c) => c.char).join(" ")}
-            </>
+          {resting ? (
+            night ? (
+              "晚安，小兔"
+            ) : (
+              "小兔休息啦"
+            )
           ) : (
-            "再走一次探险小路"
+            <>
+              小兔的<span>汉字花园</span>
+            </>
           )}
-        </button>
-        <button className="garden-park" onClick={startPark}>
-          <Flower weight="duotone" size={26} />
-          {parkLabel}
-          <ArrowRight size={19} />
-        </button>
+        </h1>
+        {resting ? (
+          <div className="night-actions">
+            {booksAllowed && Object.keys(shelf).length > 0 && (
+              <button
+                className="button primary"
+                onClick={() => listen("books")}
+              >
+                <BookOpen size={26} />
+                连续听绘本
+              </button>
+            )}
+            {booksAllowed && night && hasRhymes && (
+              <button
+                className="button secondary"
+                onClick={() => listen("rhymes")}
+              >
+                <SpeakerHigh size={26} />
+                连续听童谣
+              </button>
+            )}
+            <p>明天再一起种花吧</p>
+          </div>
+        ) : (
+          <>
+            <div className="garden-greeting">
+              <Sky size={25} weight="duotone" />
+              {reviewing ? "和老朋友见面" : "今日旅程"}
+            </div>
+            <div className="garden-today">
+              {daily.map((c) => (
+                <button
+                  key={c.id}
+                  aria-label={"认识" + c.char}
+                  onClick={() => start([c])}
+                >
+                  {c.char}
+                </button>
+              ))}
+            </div>
+            <button
+              className="button primary garden-start"
+              onClick={() => (daily.length ? start(daily) : explore())}
+            >
+              <svg
+                aria-hidden="true"
+                width="30"
+                height="30"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  fill="currentColor"
+                  d="M4 4Q4 1 7 2L21 10Q24 12 21 14L7 22Q4 23 4 20Z"
+                />
+              </svg>
+              {daily.length ? "和小兔一起玩" : "挑个喜欢的字"}
+            </button>
+            <button
+              className="garden-next"
+              aria-label={
+                current && next
+                  ? "第 " +
+                    (completed + 1) +
+                    " 站，再走 " +
+                    next.distance +
+                    " 站，" +
+                    next.prize
+                  : "探险地图"
+              }
+              onClick={progress}
+            >
+              {Array.from({ length: Math.min(completed, 3) }, (_, i) => (
+                <PawPrint key={i} />
+              ))}
+              {Array.from({ length: next?.distance ?? 0 }, (_, i) => (
+                <i key={i} />
+              ))}
+              {prize ? (
+                <GardenArt tile={prize.tile} />
+              ) : next?.prize === "绘本来信" ? (
+                <GardenArt tile={15} />
+              ) : (
+                <GardenStar />
+              )}
+            </button>
+            <button className="garden-park" onClick={startPark}>
+              <Flower weight="duotone" size={26} />
+              {parkLabel}
+            </button>
+          </>
+        )}
       </div>
-      <button
-        className={"garden-mail" + (unread ? " has-post" : "")}
-        onClick={openBooks}
-      >
-        <EnvelopeOpen size={30} weight="duotone" />
-        <span>{unread ? "新绘本寄到啦！" : "绘本信箱"}</span>
-      </button>
-      <button className="garden-bunny" aria-label="听怎么玩" onClick={greet}>
-        <span className="garden-bubble">
-          <SpeakerHigh size={21} weight="fill" />
-          {notice || (waving ? "你好呀！" : "听怎么玩")}
-        </span>
-        <RabbitCompanion mood={waving ? "wave" : "idle"} />
-      </button>
-      {due.length > 0 && (
+      {booksAllowed && (
         <button
-          className="garden-apple"
+          className={
+            "garden-mail garden-object" +
+            (unread && !resting ? " has-post" : "")
+          }
+          onClick={openBooks}
+          aria-label={unread ? "新绘本寄到啦！" : "绘本信箱"}
+        >
+          <Mailbox unread={!!unread && !resting} />
+        </button>
+      )}
+      {resting ? (
+        <button
+          className="garden-bunny sleeping"
+          aria-label="小兔睡着了"
+          onClick={() => {
+            if (sound) void speakGuide("snore");
+          }}
+        >
+          <SleepingRabbit night={night} />
+        </button>
+      ) : (
+        <button className="garden-bunny" aria-label="听怎么玩" onClick={greet}>
+          <span className="garden-bubble">
+            <SpeakerHigh size={21} weight="fill" />
+            {waving ? notice || "你好呀！" : "听怎么玩"}
+          </span>
+          <RabbitCompanion mood={waving ? "wave" : "idle"} />
+        </button>
+      )}
+      {!resting && due.length > 0 && (
+        <button
+          className="garden-apple garden-object"
           onClick={() => start(due.slice(0, 3), "apple")}
           aria-label="帮小兔摘苹果"
         >
-          <img src="/assets/pictures/ping-fruit.webp" alt="" />
-          摘苹果
+          <AppleBasket />
         </button>
       )}
       <div className="garden-play">
+        {!resting && (
+          <button
+            className="garden-object"
+            onClick={() => {
+              setPanel("wardrobe");
+              if (sound) void speakGuide("wardrobe");
+            }}
+            aria-label="小兔衣橱"
+          >
+            <HatStand />
+          </button>
+        )}
         <button
-          className="garden-pin"
-          onClick={() => setPanel("wardrobe")}
-          aria-label="小兔衣橱"
-        >
-          <CoatHanger size={24} weight="duotone" />
-          衣橱
-        </button>
-        <button
-          className="garden-pin"
-          onClick={() => setPanel("meadow")}
+          className="garden-object"
+          onClick={() => {
+            setPanel("meadow");
+            if (sound && !resting) void speakGuide("meadow");
+          }}
           aria-label="逛秘密花园"
         >
           <GardenArt sheet="landmarks" tile={latest < 0 ? 0 : latest} />
-          逛花园
         </button>
       </div>
+      {!resting && recent && (
+        <button
+          aria-label="生活寻宝卡"
+          className="garden-hunt"
+          onClick={() => setPanel("hunt")}
+        >
+          <GardenStar />
+        </button>
+      )}
+      {panel === "hunt" && recent && (
+        <Treasure id={recent} sound={sound} effects={effects} close={close} />
+      )}
       {panel === "wardrobe" && (
         <WardrobeDialog
           wardrobe={wardrobe}
           completed={completed}
           onWear={onWear}
           effects={effects}
-          onClose={() => setPanel(null)}
+          onClose={close}
         />
       )}
       {panel === "meadow" && (
         <Meadow
           decor={gardenDecor}
           count={learnedCount(state)}
-          effects={effects}
-          dusk={dusk}
-          onClose={() => setPanel(null)}
+          effects={effects && !resting}
+          resting={resting}
+          dusk={dusk || resting}
+          onClose={close}
         />
       )}
-      <GrowthBed state={state} sound={sound} />
+      {!resting && <GrowthBed state={state} sound={sound} />}
     </section>
   );
 }

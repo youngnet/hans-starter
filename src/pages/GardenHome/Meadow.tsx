@@ -10,12 +10,14 @@ export function Meadow({
   decor,
   count,
   effects,
+  resting,
   dusk,
   onClose,
 }: {
   decor: Landmark["id"][];
   count: number;
   effects: boolean;
+  resting?: boolean;
   dusk: boolean;
   onClose: () => void;
 }) {
@@ -30,9 +32,14 @@ export function Meadow({
   }
   return (
     <Dialog title="小兔的秘密花园" onClose={onClose} className="meadow-dialog">
-      <div className={"meadow" + (dusk ? " evening" : "")}>
+      <div
+        className={
+          "meadow" + (dusk ? " evening" : "") + (resting ? " sleeping" : "")
+        }
+      >
         <RabbitCompanion
-          mood={play ? "happy" : "wave"}
+          paused={resting}
+          mood={resting ? "idle" : play ? "happy" : "wave"}
           className="meadow-rabbit"
         />
         {landmarks.map((d, i) => {
@@ -44,6 +51,7 @@ export function Meadow({
               className={
                 "meadow-spot spot-" + d.id + (active ? " playing" : "")
               }
+              disabled={resting}
               onClick={() => touch(d)}
               aria-label={d.name}
               aria-pressed={d.id === "lantern" ? lit : undefined}
@@ -73,12 +81,14 @@ export function Meadow({
         })}
       </div>
       <div className="meadow-notice" role="status">
-        {dark
-          ? "灯笼睡着了，再点一下叫醒它吧。"
-          : (play?.spot.text ??
-            (decor.length
-              ? "点一点，花园里藏着什么？"
-              : "和小兔一起认字，种下第一丛花。"))}
+        {resting
+          ? "晚安，花园里的小伙伴们。"
+          : dark
+            ? "灯笼睡着了，再点一下叫醒它吧。"
+            : (play?.spot.text ??
+              (decor.length
+                ? "点一点，花园里藏着什么？"
+                : "和小兔一起认字，种下第一丛花。"))}
       </div>
       <div className="meadow-growth">
         <GardenArt

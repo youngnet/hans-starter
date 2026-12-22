@@ -59,7 +59,6 @@ describe("Radio", () => {
           },
         })}
         sound={true}
-        onTurnOn={vi.fn()}
       />,
     );
 
@@ -84,7 +83,6 @@ describe("Radio", () => {
           badges: { "theme-park": { earnedAt: 1, tier: 3 } },
         })}
         sound={true}
-        onTurnOn={vi.fn()}
       />,
     );
 
@@ -119,18 +117,16 @@ describe("Radio", () => {
   });
 
   it("asks to turn on sound instead of starting muted playback", () => {
-    const onTurnOn = vi.fn();
     render(
       <Radio
         state={state({ badges: { "theme-park": { earnedAt: 1, tier: 3 } } })}
         sound={false}
-        onTurnOn={onTurnOn}
       />,
     );
 
     fireEvent.click(screen.getByRole("button", { name: /公园主题/ }));
-    fireEvent.click(screen.getByRole("button", { name: "开启声音" }));
-    expect(onTurnOn).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole("button", { name: "静音陪读" }));
+    expect(screen.getByRole("status").textContent).toContain("请家长");
     expect(audio.speakRhyme).not.toHaveBeenCalled();
   });
 });

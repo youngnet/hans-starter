@@ -14,12 +14,8 @@ import {
   Stamp,
   Leaf,
   Pause,
-  Play,
   SpeakerHigh,
-  SpeakerSlash,
 } from "@phosphor-icons/react";
-import { Capacitor } from "@capacitor/core";
-import { App as NativeApp } from "@capacitor/app";
 import {
   scenes,
   sceneTasks,
@@ -30,7 +26,8 @@ import {
 import type { Settings } from "../types";
 import { byId } from "../domain/curriculum";
 import { CharacterPicture } from "../components/CharacterPicture";
-import { Dialog } from "../components/Dialog";
+import { RewardBurst } from "../components/RewardBurst";
+import { PauseDialog, useActivity } from "../app/ActivityControls";
 import {
   feedback,
   speakCharacter,
@@ -47,8 +44,8 @@ type Props = {
   settings: Settings & { enableSfx?: boolean };
   onEvent: (event: ParkEvent) => void;
   onExit: () => void;
-  onToggleSound?: () => void;
   sceneId?: SceneId;
+  allowReplay?: boolean;
 };
 
 export function WorldActivity({
@@ -56,8 +53,8 @@ export function WorldActivity({
   settings,
   onEvent,
   onExit,
-  onToggleSound,
   sceneId = "park",
+  allowReplay = true,
 }: Props) {
   const scene = scenes[sceneId];
   const tasks = useMemo(() => sceneTasks(sceneId), [sceneId]);
@@ -65,12 +62,10 @@ export function WorldActivity({
   const item = byId.get(task.characterId)!;
   const [paused, setPaused] = useState(false);
   const [pressed, setPressed] = useState(false);
-  const [breakDue, setBreakDue] = useState(false);
   const [notice, setNotice] = useState("");
   const [showHint, setShowHint] = useState(false);
   const [audioBusy, setAudioBusy] = useState(false);
   const request = useRef(0);
-  const elapsed = useRef(0);
   const eventHandler = useRef(onEvent);
   eventHandler.current = onEvent;
   const pausedRef = useRef(false);
@@ -95,6 +90,8 @@ export function WorldActivity({
   }, []);
   const previousPhase = useRef(session.phase);
   useEffect(() => {
+    if (previousPhase.current === "quiz" && session.phase === "reward")
+      feedback("done", settings.sound && !!settings.enableSfx);
     if (previousPhase.current === "reward" && session.phase === "complete")
       feedback("stamp", settings.sound && !!settings.enableSfx);
     previousPhase.current = session.phase;
@@ -132,46 +129,10 @@ export function WorldActivity({
       if (document.visibilityState === "hidden") pause();
     };
     document.addEventListener("visibilitychange", hidden);
-    let disposed = false;
-    let remove: (() => Promise<void>) | undefined;
-    if (Capacitor.isNativePlatform()) {
-      void NativeApp.addListener("appStateChange", ({ isActive }) => {
-        if (!isActive) pause();
-      })
-        .then((handle) => {
-          if (disposed) void handle.remove();
-          else remove = () => handle.remove();
-        })
-        .catch(() => {
-          /* 网页 visibilitychange 仍可作为暂停入口。 */
-        });
-    }
-    return () => {
-      disposed = true;
-      document.removeEventListener("visibilitychange", hidden);
-      void remove?.();
-    };
+    return () => document.removeEventListener("visibilitychange", hidden);
   }, [pause]);
 
-  useEffect(() => {
-    if (
-      paused ||
-      session.phase === "intro" ||
-      session.phase === "complete" ||
-      breakDue
-    )
-      return;
-    const timer = window.setInterval(() => {
-      elapsed.current += 1000;
-      if (elapsed.current >= settings.sessionMinutes * 60_000) {
-        setBreakDue(true);
-        pause();
-      }
-    }, 1000);
-    return () => {
-      window.clearInterval(timer);
-    };
-  }, [paused, session.phase, settings.sessionMinutes, breakDue, pause]);
+  const home = useActivity(paused, pause);
 
   async function play(explanation = false) {
     if (pausedRef.current) return;
@@ -230,10 +191,6 @@ export function WorldActivity({
   function resume() {
     pausedRef.current = false;
     setPaused(false);
-    if (breakDue) {
-      elapsed.current = 0;
-      setBreakDue(false);
-    }
   }
   async function guide() {
     if (pausedRef.current) return;
@@ -254,15 +211,14 @@ export function WorldActivity({
       setNotice("声音暂时放不了，可以请家人读一读任务。");
   }
 
-  const inScene = ["intro", "explore", "reward", "complete"].includes(
-    session.phase,
-  );
+  const rewarding = session.phase === "reward" || session.phase === "complete";
+  const inScene =
+    rewarding || session.phase === "intro" || session.phase === "explore";
   return (
     <main className="world-activity" aria-label={scene.name}>
       <header className="world-toolbar">
-        <button className="world-back" onClick={leave}>
+        <button className="world-back" aria-label="返回花园" onClick={pause}>
           <ArrowLeft size={21} />
-          先休息
         </button>
         <div className="world-location">
           <Leaf size={18} weight="fill" />
@@ -271,19 +227,6 @@ export function WorldActivity({
           <span>{scene.entry}</span>
         </div>
         <div className="world-toolbar-actions">
-          {onToggleSound && (
-            <button
-              className="world-pause"
-              aria-label={settings.sound ? "关闭声音" : "开启声音"}
-              onClick={onToggleSound}
-            >
-              {settings.sound ? (
-                <SpeakerHigh size={21} />
-              ) : (
-                <SpeakerSlash size={21} />
-              )}
-            </button>
-          )}
           <button className="world-pause" aria-label="暂停" onClick={pause}>
             <Pause size={21} weight="fill" />
           </button>
@@ -481,9 +424,10 @@ export function WorldActivity({
           </section>
         )}
 
-        {(session.phase === "reward" || session.phase === "complete") && (
+        {rewarding && (
           <section className="world-reward world-story-panel">
             <div className="world-reward-flower">
+              {session.phase === "reward" && <RewardBurst />}
               <RabbitCompanion
                 mood={session.phase === "reward" ? "happy" : "wave"}
                 paused={paused}
@@ -491,21 +435,16 @@ export function WorldActivity({
               />
             </div>
             {session.phase === "complete" ? (
-              <span className={`passport-mark${pressed ? " fresh-imprint" : ""}`}>
+              <h1 className={`passport-mark${pressed ? " fresh-imprint" : ""}`}>
                 {scene.name} · 已盖章
-              </span>
+              </h1>
             ) : (
-              <span className="world-kicker">{scene.kicker}</span>
+              <h1>{scene.reward}</h1>
             )}
-            <h1>
-              {session.phase === "reward" ? scene.reward : scene.complete}
-            </h1>
-            <p>{scene.ending}</p>
             <div className="world-keepsakes" aria-label="今天遇见的汉字">
-              {tasks.map((entry, index) => (
+              {tasks.map((entry) => (
                 <span key={entry.id}>
                   {byId.get(entry.characterId)?.char ?? entry.characterId}
-                  {index < tasks.length - 1 ? " · " : ""}
                 </span>
               ))}
             </div>
@@ -526,48 +465,34 @@ export function WorldActivity({
                   玩好了
                   <Check size={21} />
                 </button>
-                <button
-                  className="text-button"
-                  onClick={() => {
-                    elapsed.current = 0;
-                    setBreakDue(false);
-                    send({ type: "restart" });
-                  }}
-                >
-                  {scene.again}
-                </button>
+                {allowReplay && (
+                  <button
+                    className="text-button"
+                    onClick={() => {
+                      send({ type: "restart" });
+                    }}
+                  >
+                    {scene.again}
+                  </button>
+                )}
               </>
             )}
           </section>
         )}
       </div>
-      <div className="world-footer-note" role="status">
-        <Leaf size={17} />
-        <span>{inScene && notice ? notice : scene.description}</span>
-      </div>
+      {!rewarding && (
+        <div className="world-footer-note" role="status">
+          <Leaf size={17} />
+          <span>{inScene && notice ? notice : scene.description}</span>
+        </div>
+      )}
 
       {paused && (
-        <Dialog
-          title={breakDue ? "小眼睛，休息一下吧。" : "小兔在这里等你。"}
-          onClose={resume}
-          className="world-pause-dialog"
-        >
-          <div className="world-pause-body">
-            <Leaf size={40} weight="duotone" />
-            <p>
-              {breakDue
-                ? "已经玩了一会儿，可以和家人看看远处。"
-                : "刚才的发现都记着，准备好再继续。"}
-            </p>
-            <button className="button primary" onClick={resume}>
-              <Play size={20} weight="fill" />
-              继续玩
-            </button>
-            <button className="text-button" onClick={leave}>
-              先休息，回到刚才的页面
-            </button>
-          </div>
-        </Dialog>
+        <PauseDialog
+          sound={settings.sound}
+          resume={resume}
+          exit={home ?? leave}
+        />
       )}
     </main>
   );

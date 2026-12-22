@@ -34,131 +34,80 @@
   max-height: none;
   user-select: none;
 }
-/* 每个姿势分别对齐额头、领口与爪心。手持物以柄为旋转中心。 */
-.rabbit-pose {
-  --head-x: 51%;
-  --head-y: 30%;
-  --tilt: -3deg;
-  --neck-x: 51%;
-  --neck-y: 52%;
-  --paw-x: 65%;
-  --paw-y: 61%;
-  --lean: 46deg;
-}
-[data-mood="walk"] .rabbit-pose {
-  --head-x: 39%;
-  --head-y: 26%;
-  --tilt: -19deg;
-  --neck-x: 39%;
-  --neck-y: 49%;
-  --paw-x: 21%;
-  --paw-y: 54%;
-  --lean: -43deg;
-}
-[data-mood="happy"] .rabbit-pose {
-  --head-x: 45%;
-  --head-y: 26%;
-  --tilt: 16deg;
-  --neck-x: 40%;
-  --neck-y: 47%;
-  --paw-x: 67%;
-  --paw-y: 40%;
-  --lean: 48deg;
-}
-[data-mood="think"] .rabbit-pose {
-  --head-x: 51%;
-  --head-y: 27%;
-  --tilt: -22deg;
-  --neck-x: 60%;
-  --neck-y: 50%;
-  --paw-x: 68%;
-  --paw-y: 58%;
-  --lean: 52deg;
-}
-[data-mood="pour"] .rabbit-pose {
-  --head-x: 41%;
-  --head-y: 28%;
-  --tilt: 3deg;
-  --neck-x: 45%;
-  --neck-y: 51%;
-  --paw-x: 48%;
-  --paw-y: 63%;
-  --lean: 67deg;
-}
-[data-mood="wave"] .rabbit-pose {
-  --head-x: 47%;
-  --head-y: 28%;
-  --tilt: -7deg;
-  --neck-x: 49%;
-  --neck-y: 51%;
-  --paw-x: 59%;
-  --paw-y: 60%;
-  --lean: 51deg;
-}
-.rabbit-pose .wearable {
+
+.rabbit-costume {
   position: absolute;
-  display: block;
-  pointer-events: none;
-  filter: drop-shadow(0 1px 1px #6436075c);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
-.wearable[data-slot="head"] {
-  width: 46%;
-  top: var(--head-y);
-  left: var(--head-x);
-  transform-origin: 50% 82%;
-  transform: translate(-50%, -82%) rotate(var(--tilt));
+.rabbit-pack use {
+  filter: hue-rotate(176deg) saturate(0.87) brightness(0.87);
 }
-.wearable[data-accessory="wreath"] {
-  width: 39%;
-  transform: translate(-50%, -60%) rotate(var(--tilt));
+.rabbit-trim {
+  filter: drop-shadow(0 3px 2px #5b2b1570);
 }
-.wearable[data-accessory="beret"] {
-  width: 38%;
+.rabbit-companion[data-mood="idle"] [data-bone="head"] {
+  animation: rabbit-nod 5.6s ease-in-out infinite;
 }
-.wearable[data-accessory="chef"] {
-  width: 39%;
+.rabbit-companion[data-mood="idle"] [data-bone="arm"] {
+  animation: rabbit-lift 3.6s ease-in-out infinite;
 }
-.wearable[data-accessory="crown"] {
-  width: 33%;
+.rabbit-companion:is([data-mood="idle"], [data-mood="wave"])
+  [data-bone="grip"] {
+  animation: rabbit-tilt 3.6s ease-in-out infinite;
 }
-.wearable[data-slot="neck"] {
-  width: 14%;
-  top: var(--neck-y);
-  left: var(--neck-x);
-  transform: translate(-50%, -14%);
+.rabbit-companion[data-mood="wave"] [data-bone="free"] {
+  animation: rabbit-wave 0.6s ease-in-out 4;
 }
-.wearable[data-accessory="flower"] {
-  top: calc(var(--neck-y) + 3%);
+.rabbit-companion[data-mood="happy"] [data-bone="arm"] {
+  animation: rabbit-cheer 0.74s ease-in-out 2;
 }
-.wearable[data-accessory="bow"] {
-  width: 21%;
+.rabbit-companion[data-mood="happy"] [data-bone="free"] {
+  animation: rabbit-cheer 0.74s ease-in-out 2;
+  --raise: 8deg;
 }
-.wearable[data-accessory="bag"] {
-  width: 25%;
-  left: calc(var(--neck-x) + 3%);
-  top: calc(var(--neck-y) + 9%);
+.rabbit-wheel {
+  animation: rabbit-spin 3.4s linear infinite;
 }
-.wearable[data-accessory="scarf"] {
-  width: 31%;
-  transform: translate(-50%, -23%);
+@keyframes rabbit-nod {
+  0%,
+  46%,
+  100% {
+    transform: rotate(0);
+  }
+  65% {
+    transform: rotate(-4deg) translateY(2px);
+  }
+  85% {
+    transform: rotate(1deg);
+  }
 }
-.wearable[data-accessory="cape"] {
-  width: 45%;
-  transform: translate(-50%, -21%);
+@keyframes rabbit-lift {
+  50% {
+    transform: rotate(4deg);
+  }
 }
-.wearable[data-slot="held"] {
-  width: 34%;
-  top: var(--paw-y);
-  left: var(--paw-x);
-  transform-origin: 50% 85%;
-  z-index: 1;
-  transform: translate(-50%, -85%) rotate(var(--lean));
+@keyframes rabbit-wave {
+  50% {
+    transform: rotate(-16deg);
+  }
 }
-.wearable[data-accessory="umbrella"] {
-  width: 49%;
+@keyframes rabbit-cheer {
+  44% {
+    transform: rotate(var(--raise, -8deg));
+  }
 }
-.wearable[data-accessory="wand"] {
-  width: 38%;
+@keyframes rabbit-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes rabbit-tilt {
+  50% {
+    transform: rotate(-5deg);
+  }
 }
 .rabbit-companion:is([data-mood="walk"], [data-mood="happy"]) .rabbit-pose {
   animation: rabbit-hop 0.74s ease-in-out 2;
@@ -170,7 +119,7 @@
   animation: rabbit-water 1.6s ease-in-out 2;
 }
 .rabbit-companion:is([data-paused="true"], [data-reduced-motion="true"])
-  .rabbit-pose {
+  :is([data-bone], .rabbit-wheel) {
   animation: none;
 }
 @keyframes rabbit-breathe {

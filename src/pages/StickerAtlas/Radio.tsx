@@ -11,6 +11,7 @@ import {
 import type { LearningState, ThemeId } from "../../types";
 import { characters, themes } from "../../data/content";
 import rhymes from "../../data/rhymes.json";
+import { useFreePlay } from "../../app/ActivityControls";
 import { Dialog } from "../../components/Dialog";
 import {
   currentPlayback,
@@ -39,14 +40,13 @@ const themeLabels: Record<ThemeId, string> = {
 export default function Radio({
   state,
   sound,
-  onTurnOn,
 }: {
   state: LearningState;
   sound: boolean;
-  onTurnOn: () => void;
 }) {
   const [selected, setSelected] = useState<Rhyme | null>(null);
   const [line, setLine] = useState<number | null>(null);
+  useFreePlay(line !== null, () => stopPlayback("先休息一下，回来可以再听"));
   const [error, setError] = useState("");
   const [paused, setPaused] = useState<number | null>(null);
   const activePlaybackId = useRef<number | null>(null);
@@ -107,7 +107,7 @@ export default function Radio({
 
   function play() {
     if (!selected) return;
-    if (!sound) return onTurnOn();
+    if (!sound) return setError("静音陪读，请家长在工作台开启声音。");
     if (line !== null) {
       setPaused(line);
       stopPlayback();
@@ -163,7 +163,7 @@ export default function Radio({
           <h2 id="rhythm-radio-title" tabIndex={-1}>
             小兔留声机
           </h2>
-          <p>拿到主题金章，就能听小兔和姐姐念儿歌。</p>
+          <p>集齐一个主题的字，就能听小兔和姐姐念儿歌。</p>
         </div>
         <Sparkle className="rhythm-radio-sparkle" size={24} weight="fill" />
       </div>
@@ -245,7 +245,7 @@ export default function Radio({
                 <Play size={21} weight="fill" />
               )}
               {!sound
-                ? "开启声音"
+                ? "静音陪读"
                 : line !== null
                   ? "暂停童谣"
                   : paused !== null

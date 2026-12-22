@@ -214,3 +214,41 @@
     border-radius: 20px;
   }
 }
+.stroke-sandbox-board[role="button"] {
+  cursor: pointer;
+}
+.stroke-fill,
+.live-ink {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.stroke-fill {
+  stroke: #38896f;
+  stroke-width: 230;
+}
+.live-ink {
+  stroke: #fff2a0;
+  stroke-width: 36;
+  filter: drop-shadow(0 0 16px #ffd350);
+}
+.stroke-sandbox-firefly.show-start circle:first-child {
+  fill: #ffbf39a8;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stroke-fill.flying {
+    animation: ink-flow 0.62s linear both;
+  }
+  .stroke-sandbox-firefly.show-start circle:first-child {
+    animation: stroke-sandbox-glow 0.45s infinite alternate;
+  }
+}
+@keyframes ink-flow {
+  from {
+    stroke-dasharray: 0 1;
+  }
+  to {
+    stroke-dasharray: 1 1;
+  }
+}

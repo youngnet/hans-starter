@@ -6,6 +6,7 @@ import { createParkSession } from "../game/session";
 import type { SnapshotActions } from "./useAppSnapshot";
 import type { Overlay } from "./useHashRoute";
 
+const BedtimePlayer = lazy(() => import("./BedtimePlayer"));
 const Reader = lazy(() => import("../activities/MiniBookReader"));
 const Session = lazy(() => import("./Session"));
 const WorldActivity = lazy(() =>
@@ -14,12 +15,16 @@ const WorldActivity = lazy(() =>
 
 export function ActivityOverlay({
   overlay,
+  resting,
+  booksAllowed,
   snapshot,
   actions,
   read,
   exit,
 }: {
   overlay: NonNullable<Overlay>;
+  resting: boolean;
+  booksAllowed: boolean;
   snapshot: AppSnapshot;
   actions: SnapshotActions;
   read: (book: Book) => void;
@@ -42,26 +47,39 @@ export function ActivityOverlay({
   );
 
   switch (overlay.kind) {
+    case "bedtime":
+      return (
+        <BedtimePlayer
+          stopAfterCurrent={!booksAllowed}
+          snapshot={snapshot}
+          mode={overlay.mode}
+          onRead={actions.read}
+          onExit={exit}
+        />
+      );
     case "reader":
       return (
         <Reader
           book={overlay.book}
-          settings={snapshot.settings}
+          settings={
+            resting
+              ? { ...snapshot.settings, enableSfx: false }
+              : snapshot.settings
+          }
           startPage={snapshot.books[overlay.book.id]?.page ?? 0}
           onPage={savePage}
           onComplete={complete}
           onExit={exit}
-          onToggleSound={actions.toggleSound}
         />
       );
     case "park":
       return (
         <WorldActivity
+          allowReplay={!resting}
           sceneId={overlay.sceneId}
           session={snapshot.scenes[overlay.sceneId] ?? createParkSession()}
           settings={snapshot.settings}
           onEvent={parkEvent}
-          onToggleSound={actions.toggleSound}
           onExit={exit}
         />
       );
@@ -71,7 +89,7 @@ export function ActivityOverlay({
           session={overlay}
           snapshot={snapshot}
           actions={actions}
-          read={read}
+          read={booksAllowed ? read : undefined}
           exit={exit}
         />
       );

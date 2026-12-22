@@ -1,4 +1,4 @@
-import { waitForSave } from "./smoke-helpers.mjs";
+import { setupGarden, waitForSave } from "./smoke-helpers.mjs";
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -25,6 +25,7 @@ async function ready(page) {
 
 async function enter(page) {
   await page.goto(baseURL);
+  await setupGarden(page);
   await page.getByRole("button", { name: "去公园种花", exact: true }).click();
   await page.getByRole("button", { name: "一起出发", exact: true }).click();
   await ready(page);

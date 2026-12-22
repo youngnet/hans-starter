@@ -1,5 +1,6 @@
 import { familiar } from "../../domain/curriculum";
-import { useEffect } from "react";
+import { useLayoutEffect, useState } from "react";
+import { MutedNotice } from "../../app/ActivityControls";
 import {
   ArrowRight,
   BookOpen,
@@ -28,6 +29,8 @@ const sections = [
 ];
 
 type Props = {
+  resting: boolean;
+  bedtime: boolean;
   learning: LearningState;
   shelf: AppSnapshot["books"];
   sound: boolean;
@@ -36,16 +39,19 @@ type Props = {
 };
 export default function BookShelf({
   learning,
+  resting,
+  bedtime,
   shelf,
   sound,
   read,
   learn,
 }: Props) {
   const fresh = books.some((b) => shelf[b.id]?.readCount === 0);
-  useEffect(() => {
-    if (sound && fresh) void speakGuide("book-mail");
+  const [muted, showMuted] = useState(false);
+  useLayoutEffect(() => {
+    if (sound && !bedtime) void speakGuide(fresh ? "book-mail" : "book-shelf");
     return () => stopAudio();
-  }, [sound, fresh]);
+  }, [sound, fresh, bedtime]);
   function practice(b: Book) {
     const needed = missingLetters(b, learning);
     const more = bookJourney.filter((c) => !familiar(learning, c.id));
@@ -57,17 +63,25 @@ export default function BookShelf({
     );
   }
   return (
-    <section className="book-shelf">
+    <section className={"book-shelf" + (bedtime ? " night-shelf" : "")}>
       <header>
         <div>
           <p>小兔的故事信箱</p>
           <h1>绘本小书屋</h1>
         </div>
-        <button disabled={!sound} onClick={() => void speakGuide("book-shelf")}>
+        <button
+          onClick={() =>
+            sound ? void speakGuide("book-shelf") : showMuted(true)
+          }
+        >
           <SpeakerHigh size={24} weight="fill" />
           听怎么玩
         </button>
       </header>
+      {muted && !sound && <MutedNotice />}
+      {resting && !Object.keys(shelf).length && (
+        <p>小兔的书架还空着，明天一起找新故事吧。</p>
+      )}
       {fresh && <p className="mail-note">新绘本寄到啦！</p>}
       <nav className="shelf-jumps" aria-label="按级别找绘本">
         {sections.map(([name, title], i) => (
@@ -93,6 +107,7 @@ export default function BookShelf({
             {books
               .filter((b) => b.level === i + 1)
               .map((b) => {
+                if (resting && !shelf[b.id]) return null;
                 const entry = shelf[b.id],
                   open = !!entry;
                 const left = open ? 0 : remainingLetters(b, learning);

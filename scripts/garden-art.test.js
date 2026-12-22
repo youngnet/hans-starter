@@ -70,13 +70,32 @@ it("十个主题封面和花园背景均本地可用", () => {
   checkWebp("/assets/garden/garden.webp", 1536, 1024);
 });
 
-it("含 env() 的动态视口高度先检查 WebView 的 dvh 支持", () => {
-  const css = readFileSync("src/pages/GardenHome/home.css", "utf8");
-  expect(css).toMatch(/100vh - 72px - env\(safe-area-inset-bottom\)/);
-  expect(css).toMatch(
-    /@supports \(height: 100dvh\)\s*\{\s*\.garden-home\s*\{[^}]*100dvh - 72px - env/,
-  );
-  expect(css.match(/100dvh - 72px/g)).toHaveLength(1);
+it("不支持 dvh 的 WebView 在平板和手机布局下都能保留首页的 vh 高度", () => {
+  const style = document.createElement("style");
+  style.textContent = readFileSync("src/pages/GardenHome/home.css", "utf8");
+  document.head.append(style);
+  const rules = [...style.sheet.cssRules];
+  style.remove();
+
+  // 旧 WebView 会跳过 @supports 内的声明，直接使用媒体查询里的高度。
+  for (const width of [850, 740]) {
+    const mediaRules = rules
+      .filter((rule) => rule.media?.mediaText.includes(`max-width: ${width}px`))
+      .flatMap((rule) => [...rule.cssRules]);
+    const supported = mediaRules
+      .filter((rule) => rule.conditionText === "(height: 100dvh)")
+      .flatMap((rule) => [...rule.cssRules]);
+    const height = (list) =>
+      list
+        .filter((rule) => rule.selectorText === ".garden-home")
+        .map((rule) => rule.style.getPropertyValue("min-height"))
+        .filter(Boolean)
+        .at(-1);
+    expect(height(mediaRules), `max-width: ${width}px`).toMatch(
+      /100vh.*env\(safe-area-inset-bottom\)/,
+    );
+    expect(height(supported)).toBe(height(mediaRules).replace("100vh", "100dvh"));
+  }
 });
 
 it("水彩角色、衣橱和花园的发布资源保留透明通道，原稿单独保存", () => {

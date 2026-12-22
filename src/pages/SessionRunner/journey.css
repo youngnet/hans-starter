@@ -441,6 +441,7 @@
   justify-content: center;
   min-height: 100vh;
   min-height: 100dvh;
+  overflow-x: clip;
   padding-block: max(14px, env(safe-area-inset-top))
     max(20px, env(safe-area-inset-bottom));
 }
@@ -457,25 +458,29 @@
   width: clamp(65px, 10vh, 91px);
   height: clamp(73px, 11vh, 100px);
 }
-.journey-finish .parent-prompt,
-.journey-finish .reward-keepsake {
-  width: 100%;
-  max-width: 460px;
-  margin: 8px auto;
-  padding: 12px 16px;
-}
 .journey-finish .parent-prompt {
-  margin-bottom: 18px;
+  display: block;
+  width: min(100%, 400px);
+  background: none;
+  border: none;
+  margin: 4px auto 12px;
+  padding: 0;
+  text-align: center;
+  color: #506846;
+}
+.parent-prompt summary {
+  cursor: pointer;
+  width: fit-content;
+  padding: 12px;
+  min-height: 48px;
+  margin: auto;
+}
+.parent-prompt summary svg {
+  vertical-align: middle;
+  margin: 0 4px;
 }
 .journey-finish .parent-prompt p {
   color: #645e4c;
-}
-.journey-finish .round-effort-badges {
-  margin: 6px 0;
-}
-.journey-finish .round-effort-badges > p,
-.journey-finish .round-effort-badges > small {
-  margin: 3px 0;
 }
 .journey-bar .journey-guide {
   flex-direction: column;
@@ -492,9 +497,8 @@
   position: relative;
   margin: 0;
   border-radius: 10px;
-  color: #676e5f;
-  font-size: 13px;
-  padding: 3px 7px;
+  width: clamp(9px, 2.8vw, 22px);
+  height: 10px;
   background: #eae9e0;
 }
 .journey-bar .journey-progress span.reached {
@@ -513,7 +517,7 @@
 }
 @media (max-width: 700px) {
   .journey-bar .journey-progress span {
-    width: 15px;
+    width: clamp(7px, 2.6vw, 15px);
     height: 8px;
     font-size: 0;
     padding: 0;
@@ -592,7 +596,9 @@
   color: #734722;
   border-color: #e7bc65;
   font-size: clamp(32px, 5vh, 42px);
-  box-shadow: inset 0 -4px #e4a13c4a, 0 0 14px #f8c34163;
+  box-shadow:
+    inset 0 -4px #e4a13c4a,
+    0 0 14px #f8c34163;
 }
 .journey-finish .water-seeds {
   padding-block: 5px;
@@ -646,31 +652,155 @@
   }
 }
 @keyframes bunny-twirl {
-  35% { transform: perspective(400px) translateY(-10%) rotateY(120deg); }
-  75% { transform: perspective(400px) translateY(-4%) rotateY(346deg); }
-  to { transform: perspective(400px) rotateY(360deg); }
+  35% {
+    transform: perspective(400px) translateY(-10%) rotateY(120deg);
+  }
+  75% {
+    transform: perspective(400px) translateY(-4%) rotateY(346deg);
+  }
+  to {
+    transform: perspective(400px) rotateY(360deg);
+  }
 }
 @keyframes seed-glow {
-  50% { box-shadow: inset 0 -4px #e4a13c4a, 0 0 22px #ffce55b8; }
+  50% {
+    box-shadow:
+      inset 0 -4px #e4a13c4a,
+      0 0 22px #ffce55b8;
+  }
 }
 @keyframes tip-can {
-  45% { transform: rotate(24deg); }
+  45% {
+    transform: rotate(24deg);
+  }
 }
 @keyframes seed-drop {
-  from { opacity: 0; transform: translate(-80%, -82px) rotate(-45deg) scale(.6); }
-  40%, 88% { opacity: 1; }
-  to { opacity: 0; transform: translate(-50%, 0) rotate(-45deg); }
+  from {
+    opacity: 0;
+    transform: translate(-80%, -82px) rotate(-45deg) scale(0.6);
+  }
+  40%,
+  88% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, 0) rotate(-45deg);
+  }
 }
 @keyframes seed-ripple {
-  from { opacity: 1; transform: translateX(-50%) scale(.3); }
-  to { opacity: 0; transform: translateX(-50%) scale(3.4, .8); }
+  from {
+    opacity: 1;
+    transform: translateX(-50%) scale(0.3);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-50%) scale(3.4, 0.8);
+  }
 }
 @keyframes sprout-rise {
-  from { transform: scale(.28, .04); }
-  65% { transform: scale(.98, 1.08); }
-  to { transform: scale(1); }
+  from {
+    transform: scale(0.28, 0.04);
+  }
+  65% {
+    transform: scale(0.98, 1.08);
+  }
+  to {
+    transform: scale(1);
+  }
 }
 @keyframes seed-rise {
-  0%, 38% { transform: translateY(125%) scale(.88); }
-  82% { transform: translateY(-8%) scale(1.1); }
+  0%,
+  38% {
+    transform: translateY(125%) scale(0.88);
+  }
+  82% {
+    transform: translateY(-8%) scale(1.1);
+  }
+}
+.journey-tile.wrong:disabled {
+  color: #8c877c;
+  background: #e4e0d8;
+  box-shadow: none;
+  opacity: 0.65;
+}
+.journey-tile.suggested {
+  outline: 5px solid #efba46;
+  box-shadow: 0 0 20px #ffd562;
+}
+.fill-picture {
+  width: clamp(86px, 18vh, 180px);
+  aspect-ratio: 1;
+}
+.fill-picture > * {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.journey .journey-gap {
+  color: #986027;
+  font-weight: 700;
+  min-width: 1.6em;
+  min-height: 1.6em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .journey-tile.wrong {
+    animation: tile-shake 0.3s ease-out;
+  }
+  .journey-tile.suggested,
+  .invite-magic svg {
+    animation: help-glow 0.85s ease-in-out infinite alternate;
+  }
+  .highlight-letter .journey-letter,
+  .highlight-picture .journey-picture {
+    animation: card-glow 1.3s ease-in-out 2;
+  }
+  .intro-nav .primary {
+    animation: soft-intro 1.35s ease-out;
+  }
+  .intro-nav .primary svg {
+    animation: next-arrow 0.85s 1.2s 4 alternate;
+  }
+}
+@keyframes tile-shake {
+  25%,
+  75% {
+    transform: translateX(-5px);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+}
+@keyframes help-glow {
+  to {
+    transform: scale(1.07);
+    filter: drop-shadow(0 0 9px #f6be46);
+  }
+}
+@keyframes card-glow {
+  50% {
+    transform: scale(1.025);
+    box-shadow: 0 0 24px #f3c75c9c;
+  }
+}
+@keyframes soft-intro {
+  0%,
+  88% {
+    opacity: 0.48;
+  }
+}
+@keyframes next-arrow {
+  to {
+    transform: translateX(6px);
+  }
+}
+.journey > .quiet-tip {
+  position: fixed;
+  z-index: 5;
+  top: max(76px, calc(66px + env(safe-area-inset-top)));
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 94vw;
+  pointer-events: none;
 }

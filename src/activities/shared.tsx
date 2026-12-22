@@ -10,6 +10,8 @@ import {
   currentPlayback,
   observePlayback,
   audiblePlayback,
+  playSequence,
+  type SequenceTrack,
   speakGuide,
   speakExploration,
   stopAudio,
@@ -26,7 +28,10 @@ import type { Evidence } from "../domain/scheduler";
 export type ActivityStepProps = {
   item: CharacterData;
   paused: boolean;
+  onMuted?: () => void;
   autoPrompt?: boolean;
+  beforePrompt?: SequenceTrack[];
+  round?: CharacterData[];
   settings: AppSettings;
   effect: (sound: Cue) => void;
   onEffort: (id: EffortBadgeId) => void;
@@ -40,6 +45,7 @@ export function useReading({
   settings,
   paused,
   onEffort,
+  onMuted,
 }: ActivityStepProps) {
   const [notice, setNotice] = useState("");
   const [highlight, setHighlight] = useState(-1);
@@ -65,6 +71,7 @@ export function useReading({
     const current = ++token.current;
     setNotice("");
     if (question) heard.current = false;
+    if (!settings.sound) onMuted?.();
     const playback = settings.sound && play().catch(() => false);
     const id = currentPlayback();
     if (question) questionId.current = id;
@@ -83,13 +90,18 @@ export function useReading({
       );
     }
   }
-  const sentence = (intentional = true) =>
+  const sentence = (intentional = true, before: SequenceTrack[] = []) =>
     read(
       () =>
-        speakExploration(item.id, item.theme, {
-          text: item.sentence + item.question,
-          highlight: setHighlight,
-        }),
+        speakExploration(
+          item.id,
+          item.theme,
+          {
+            text: item.sentence + item.question,
+            highlight: setHighlight,
+          },
+          before,
+        ),
       item.sentence,
       true,
       intentional,
@@ -99,24 +111,34 @@ export function useReading({
 
 export function useQuestion(
   props: ActivityStepProps,
-  prompt: "sentence" | (() => Promise<boolean>),
+  prompt: "sentence" | "character",
 ) {
   const voice = useReading(props);
-  // 每道题独立挂载。点击切题时，旧题先停止，新题再调用 play，暂停恢复不补播。
-  useLayoutEffect(() => {
-    if (!props.autoPrompt || !props.settings.sound || props.paused) return;
-    if (prompt === "sentence") void voice.sentence(false);
-    else void voice.read(prompt, props.item.word, true, false);
-  }, []);
-  const [retry, setRetry] = useState(false);
+  const [wrong, setWrong] = useState<string[]>([]);
+  const retry = wrong.length > 0;
   const [solved, setSolved] = useState(false);
+  function ask(before: SequenceTrack[] = []) {
+    if (prompt === "sentence") void voice.sentence(false, before);
+    else
+      void voice.read(
+        () => playSequence([...before, props.item.id]),
+        props.item.word,
+        true,
+        false,
+      );
+  }
+  // 每题独立挂载。暂停会清除听音证明，恢复后重新播题。
+  useLayoutEffect(() => {
+    if (props.autoPrompt && props.settings.sound && !props.paused && !solved)
+      ask(props.beforePrompt);
+  }, [props.paused, props.settings.sound]);
   function choose(id: string, evidence: Evidence) {
-    if (solved || props.paused) return;
+    if (solved || props.paused || wrong.includes(id)) return;
     if (retry) props.onEffort("trying");
     if (id !== props.item.id) {
       if (!retry) props.onAnswer("incorrect", { ...evidence, chosenId: id });
-      setRetry(true);
-      if (props.settings.sound && !evidence.sentence) void speakGuide("retry");
+      setWrong([...wrong, id]);
+      if (props.settings.sound) ask(["guides/retry"]);
       props.effect("retry");
       return;
     }
@@ -134,23 +156,39 @@ export function useQuestion(
     }
     props.effect(evidence.sentence ? "sentence" : "correct");
   }
-  return { ...voice, choose, solved, retry };
+  return {
+    ...voice,
+    choose,
+    solved,
+    retry,
+    wrong,
+    suggest: wrong.length >= 2 && !solved,
+  };
 }
 
 export function Sentence({
   item,
   highlight,
   hidden = false,
+  onGap,
 }: {
   item: CharacterData;
   highlight: number;
   hidden?: boolean;
+  onGap?: () => void;
 }) {
   return (
     <span className="journey-line">
       {Array.from(item.sentence).map((char, i) =>
         hidden && char === item.char ? (
-          <span className="journey-gap" key={i} aria-label="空格" />
+          <button
+            className="journey-gap"
+            key={i}
+            aria-label="空格"
+            onClick={onGap}
+          >
+            ？
+          </button>
         ) : (
           <span
             key={i}
@@ -199,12 +237,16 @@ export function Tile({
   drop,
   onPick,
   disabled,
+  wrong,
+  suggested,
 }: {
   label: string;
   text: string;
   drop?: RefObject<HTMLElement | null>;
   onPick: () => void;
   disabled?: boolean;
+  wrong?: boolean;
+  suggested?: boolean;
 }) {
   const drag = useRef<{ id: number; x: number; y: number } | null>(null);
   const moved = useRef(false);
@@ -215,7 +257,11 @@ export function Tile({
   }
   return (
     <button
-      className="journey-tile"
+      className={
+        "journey-tile" +
+        (wrong ? " wrong" : "") +
+        (suggested ? " suggested" : "")
+      }
       aria-label={label}
       disabled={disabled}
       onClick={(e) => {

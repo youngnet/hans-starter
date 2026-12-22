@@ -358,197 +358,341 @@
 .garden-home .growth-bed button:active {
   transform: translateY(-3px);
 }
-.garden-mail {
-  position: absolute;
-  right: 7%;
-  bottom: 24%;
-  z-index: 2;
+.garden-next {
   display: flex;
   align-items: center;
-  gap: 8px;
-  min-height: 56px;
-  padding: 8px 17px;
-  border-radius: 40px;
-  background: #fff1c8;
-  color: #87431d;
-  box-shadow:
-    0 4px #ac7140,
-    0 8px 18px #482d1738;
-  font-weight: 700;
+  justify-content: center;
+  gap: 9px;
+  padding: 5px 16px;
+  color: #784b2a;
+  margin-top: 14px;
+  min-height: 54px;
+  filter: drop-shadow(0 2px 3px #fff3b7);
 }
-.garden-mail.has-post {
-  box-shadow:
-    0 4px #ac7140,
-    0 0 24px 8px #ffe779bd;
+.garden-next i {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #956634;
+  background: #fff6dc;
+  border-radius: 100%;
 }
-.garden-mail.has-post::after {
-  content: "";
+.garden-next .garden-artwork {
+  width: 49px;
+}
+.garden-object {
+  position: relative;
+  width: clamp(75px, 8.1vw, 130px);
+  padding: 0;
+  line-height: 0;
+  filter: drop-shadow(0 5px 3px #54270459);
+  transition: transform 0.2s;
+}
+.garden-object svg,
+.sleeping-rabbit {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.garden-object:hover {
+  transform: translateY(-5px);
+}
+.garden-mail,
+.garden-apple,
+.garden-play,
+.garden-hunt {
   position: absolute;
-  top: 0;
-  right: 8px;
+  z-index: 2;
+}
+.garden-mail {
+  right: 9%;
+  bottom: 40%;
+}
+.garden-apple {
+  left: 39%;
+  bottom: 12%;
+}
+.garden-play {
+  display: flex;
+  gap: 1vw;
+  align-items: flex-end;
+  right: 4%;
+  bottom: 19%;
+}
+.hat-stand {
+  display: block;
+  position: relative;
+}
+.hat-stand .garden-artwork {
+  position: absolute;
+  width: 84%;
+  left: 5%;
+  top: -10%;
+  transform: rotate(-12deg);
+}
+.hat-stand .garden-artwork:last-child {
+  width: 70%;
+  left: 26%;
+  top: 23%;
+  transform: rotate(16deg);
+}
+.garden-hunt {
+  right: 24%;
+  bottom: 28%;
+  color: #ffd473;
+  border: 3px solid #fff9db;
+  background: #9d5a33;
   border-radius: 50%;
-  width: 15px;
-  height: 15px;
-  background: #bb4429;
-  border: 2px solid white;
+  width: 56px;
+  height: 56px;
+  box-shadow: 0 4px #752e1e;
+  display: grid;
+  place-items: center;
+}
+.treasure-card button:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 6px auto;
+  color: #376e44;
+}
+.treasure-card button:first-child > :first-child {
+  width: 104px;
+  height: 104px;
+  object-fit: contain;
+}
+.treasure-card b {
+  font-size: 56px;
+}
+.treasure-star {
+  display: grid;
+  position: relative;
+  --burst-size: 72px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .treasure-card [aria-pressed="true"] .treasure-star > svg {
+    animation: reward-bloom 520ms ease-out;
+  }
+}
+.garden-home.resting {
+  background: #423a54;
+  color: #fff4cd;
+}
+.garden-home.resting .garden-art {
+  filter: saturate(0.78) brightness(0.52);
+}
+.garden-home.resting::before {
+  background: linear-gradient(155deg, #252344c9, #70537575 40%, #f9a76735);
+}
+.garden-home.resting::after {
+  content: "✧　 ✦　　　 ✧　　 ✦　　 ✧";
+  position: absolute;
+  top: 18%;
+  right: 8%;
+  color: #ffe6a6;
+  z-index: -1;
+  font-size: clamp(22px, 3vw, 50px);
+}
+.garden-home.resting h1 {
+  color: #fff3c8;
+  text-shadow: 0 2px 8px #443040;
+}
+.night-actions {
+  display: grid;
+  gap: 18px;
+  margin-top: 26px;
+  text-align: center;
+  color: #fff6df;
+}
+.garden-bunny.sleeping {
+  width: clamp(195px, 24vw, 350px);
+  bottom: 18%;
+}
+.bedtime-player {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  text-align: center;
+  min-height: 100dvh;
+  padding: 72px 22px;
+  background: radial-gradient(ellipse at 50% 40%, #64506a, #27233e);
+  color: #ffe7bd;
+}
+.bedtime-player > button:first-child {
+  position: absolute;
+  top: max(18px, env(safe-area-inset-top));
+  left: 20px;
+  padding: 14px;
+  color: #ffe7bd;
+}
+.bedtime-player .rabbit-companion {
+  width: min(160px, 36vw);
+}
+.bedtime-player p {
+  font-size: clamp(20px, 4vw, 34px);
+}
+.night-shelf {
+  filter: sepia(0.32) brightness(0.76);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .garden-mail.has-post {
+    animation: invite 1.5s ease-in-out infinite;
+  }
+  .sleep-breath {
+    transform-origin: center bottom;
+    animation: breath 4s ease-in-out infinite;
+  }
+}
+@keyframes breath {
+  50% {
+    transform: scaleY(0.96) translateY(2px);
+  }
 }
 @media (max-width: 740px), (max-aspect-ratio: 4/5) {
-  .garden-mail {
-    left: 5%;
-    right: auto;
-    bottom: calc(22% + 66px);
-    padding: 6px 11px;
-    gap: 5px;
-    font-size: 15px;
-    min-height: 49px;
-  }
-  .garden-mail svg {
-    width: 24px;
-  }
   .mobile-nav > button {
     min-width: 0;
     flex: 1;
     white-space: nowrap;
   }
-}
-.garden-next,
-.garden-apple,
-.garden-pin {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  color: #614528;
-  background: #fffbecf5;
-  box-shadow:
-    0 3px #ab804c,
-    0 5px 13px #59381118;
-  font-size: 16px;
-  font-weight: 650;
-  border-radius: 28px;
-  padding: 8px 15px;
-  min-height: 46px;
-}
-.garden-next {
-  margin-top: 16px;
-  box-shadow: 0 1px 8px #58381616;
-  background: #fff5dcd9;
-}
-.garden-next svg {
-  color: #507343;
-}
-.garden-apple,
-.garden-play {
-  position: absolute;
-  z-index: 2;
-}
-.garden-apple {
-  right: 7%;
-  bottom: 38%;
-}
-.garden-apple img {
-  border-radius: 50%;
-  width: 34px;
-}
-.garden-pin .garden-artwork {
-  width: 29px;
-}
-.garden-play {
-  display: flex;
-  gap: 9px;
-  left: auto;
-  right: 7%;
-  bottom: 13%;
-}
-.garden-pin svg {
-  color: #d7603c;
-}
-@media (max-width: 740px), (max-aspect-ratio: 4/5) {
-  .garden-next {
-    font-size: 14px;
-    margin-top: 12px;
-    min-height: 42px;
-  }
-  .garden-apple,
-  .garden-pin {
-    font-size: 14px;
-    padding: 6px 10px;
-  }
-  .garden-pin {
-    padding: 5px 9px;
-    gap: 4px;
-  }
-  .garden-apple {
-    left: 5%;
-    right: auto;
-  }
   .garden-home {
-    min-height: 684px;
+    min-height: max(565px, calc(100vh - 73px - env(safe-area-inset-bottom)));
+    margin-bottom: calc(73px + env(safe-area-inset-bottom));
   }
   @supports (height: 100dvh) {
     .garden-home {
-      min-height: max(684px, calc(100dvh - 73px - env(safe-area-inset-bottom)));
+      min-height: max(565px, calc(100dvh - 73px - env(safe-area-inset-bottom)));
     }
+  }
+  .garden-copy {
+    padding-top: max(76px, calc(62px + env(safe-area-inset-top)));
+  }
+  .garden-copy .garden-start {
+    min-height: 60px;
+    min-width: 235px;
+  }
+  .garden-next {
+    margin-top: 7px;
+  }
+  .garden-next .garden-artwork {
+    width: 42px;
+  }
+  .garden-object {
+    width: clamp(63px, 18vw, min(9vh, 105px));
+  }
+  .garden-play {
+    left: 4%;
+    right: auto;
+    bottom: 14%;
+  }
+  .garden-park {
+    bottom: 26%;
+    left: 4%;
+    min-height: 45px;
+  }
+  .garden-mail {
+    left: 6%;
+    right: auto;
+    bottom: 33%;
+  }
+  .garden-apple {
+    left: 27%;
+    bottom: 33%;
+  }
+  .garden-hunt {
+    right: 4%;
+    bottom: 45%;
+    width: 47px;
+    height: 47px;
+  }
+  .garden-bunny {
+    left: 71%;
+    bottom: 13%;
+    width: clamp(112px, 17vh, 190px);
+  }
+  .garden-bunny.sleeping {
+    width: min(55vw, 300px);
+    bottom: 12%;
+    left: 65%;
+  }
+  .garden-bubble {
+    max-width: 43vw;
   }
   .garden-home .growth-bed {
     bottom: 1%;
   }
-  .garden-play {
-    left: 5%;
-    right: auto;
-    bottom: 13%;
+}
+
+@media (max-width: 740px) and (max-height: 800px) {
+  .garden-copy {
+    padding-top: max(68px, calc(49px + env(safe-area-inset-top)));
+  }
+  .garden-copy h1 {
+    font-size: 32px;
+  }
+  .garden-greeting {
+    margin: 3px 0 6px;
+  }
+  .garden-today {
+    margin-bottom: 14px;
+  }
+  .garden-copy .garden-start {
+    min-height: 50px;
+    min-width: 216px;
+  }
+  .garden-next {
+    margin-top: 4px;
+    min-height: 45px;
+    padding: 4px 8px;
+    gap: 6px;
+  }
+  .garden-next .garden-artwork {
+    width: 36px;
   }
   .garden-bunny {
-    bottom: 15%;
+    bottom: 14%;
+    width: clamp(96px, 16vh, 126px);
   }
-  .garden-apple {
-    bottom: calc(22% + 116px);
-  }
-  .garden-home {
-    margin-bottom: calc(73px + env(safe-area-inset-bottom));
-  }
-}
-/* 给最近四朵字花留出整行点击空间。窄横屏将右侧入口叠放。 */
-@media (min-width: 741px) and (min-aspect-ratio: 4/5) {
-  .garden-play {
-    bottom: 22%;
-    right: 5%;
-  }
-  .garden-mail {
-    bottom: calc(22% + 68px);
-    right: 5%;
-  }
-  .garden-apple {
-    bottom: calc(22% + 142px);
-    right: 5%;
-  }
-}
-@media (min-width: 741px) and (max-width: 979px) and (min-aspect-ratio: 4/5) {
-  .garden-play,
   .garden-mail,
   .garden-apple {
+    bottom: 36%;
+  }
+  .garden-play {
+    bottom: 14.8%;
+  }
+  .garden-object {
+    width: clamp(53px, 9vh, 65px);
+  }
+  .garden-park {
+    bottom: 27%;
+  }
+  .garden-hunt {
+    bottom: 45%;
     right: 3%;
   }
-  .garden-pin,
-  .garden-mail {
-    font-size: 14px;
+  .garden-bubble {
+    max-width: 39vw;
     padding: 6px 9px;
-    gap: 4px;
   }
-  .garden-bunny {
-    left: 59%;
-    width: clamp(138px, 18vw, 164px);
+  .garden-home .growth-bed button {
+    width: clamp(46px, 8.8vh, 64px);
   }
 }
-@media (max-width: 350px) {
-  .garden-play {
-    left: 3%;
-    gap: 5px;
+@media (max-width: 740px) and (max-height: 695px) {
+  .garden-greeting {
+    display: none;
   }
-  .garden-pin {
-    padding: 4px 7px;
+  .garden-today {
+    margin-top: 8px;
   }
-  .garden-bunny {
-    left: 74%;
+  .garden-next {
+    max-width: 80vw;
+    gap: 4px;
+  }
+  .garden-next i {
+    height: 11px;
+    width: 11px;
+    flex-shrink: 0;
   }
 }

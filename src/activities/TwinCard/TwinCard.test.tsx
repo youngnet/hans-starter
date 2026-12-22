@@ -17,7 +17,9 @@ vi.mock("../../media/audioEngine", () => ({ speakCharacter, stopAudio }));
 
 import TwinCard from "./index";
 
+import { createSnapshot } from "../../domain/storage";
 const settings: AppSettings = {
+  ...createSnapshot().settings,
   sound: true,
   pinyin: true,
   sessionMinutes: 5,

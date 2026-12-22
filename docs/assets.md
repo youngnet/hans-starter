@@ -25,7 +25,13 @@ npm test -- scripts/garden-art.test.js src/components/CharacterPicture.test.tsx
 
 ## 小兔与字形故事
 
-`src/media/RabbitCompanion.tsx` 使用 `public/assets/garden/rabbit.webp` 的 3 列 2 行透明水彩图集。以绘本《月亮下水了》首图为参考生成，依次为静候、走路、开心、思考、浇水和招手。CSS 按姿势分别定位头饰、颈饰与手持物，暂停和减少动态效果时保持静止。首页以设备本地时间 7 点和 18 点切换日间与傍晚光影。
+`src/media/RabbitCompanion.tsx` 使用 `public/assets/garden/rabbit.webp` 的 3 列 2 行透明水彩图集。以绘本《月亮下水了》首图为参考生成，依次为静候、走路、开心、思考、浇水和招手。首页以设备本地时间 7 点和 18 点切换日间与傍晚光影。
+
+衣橱和花园共用 [RabbitDoll](../src/game/wardrobe/RabbitDoll.tsx) 的 2D 分层角色。六个基础姿势切换原画，各姿势内的动作由关节驱动。头饰跟随头部，手持物与握爪一起跟随手腕和手臂，领口在下巴和前爪后方。暂停或减少动态效果时保留静态穿戴。
+
+- 更换角色原画时，在 [rig.ts](../src/game/wardrobe/rig.ts) 校准挂点和裁切轮廓。关节与 SVG 路径用整张原稿的像素坐标，躯干的 CSS 轮廓用当前单帧的百分比。
+- 添加配饰时，在 [equipment.ts](../src/game/wardrobe/equipment.ts) 为目录中的 ID 配置挂点和衣片。`crop` 相对图集单格左上角，`draw` 相对挂点。需要独立旋转的部件单独取样，例如风车叶片。
+- 运行 `node scripts/wardrobe.smoke.mjs` 检查六个姿势中帽子、衣领和握柄相对关节的位置，另看截图复核帽檐、爪心和衣袖的遮挡。
 
 衣橱和礼物共用 4 × 4 的 `wardrobe.webp`，其中 14 件配饰按 [garden.ts](../src/domain/garden.ts) 中的 `tile` 定位，末两格是礼盒和信封。秘密花园使用 `meadow.webp` 作背景，3 × 4 的 `landmarks.webp` 依次提供 10 处地标、锦鲤与小鸟。运行 `node scripts/build-garden-art.mjs --companions-only` 可从原稿按原尺寸重新编码这四张 WebP。
 

@@ -32,6 +32,7 @@ class ClipSpec:
     text: str
     role: str = NARRATOR_ROLE
     emit_timings: bool = False
+    excerpt: tuple[str, int, int] | None = None
 
 
 def ffmpeg_binary() -> str | None:
@@ -111,6 +112,28 @@ def content_clips(root: Path) -> list[ClipSpec]:
         for index, page in enumerate(book["pages"])
     ]
     clips += [ClipSpec(f"letters/{ord(character)}.wav", f"{character}。") for character in body_letters]
+    reading_path = root / "src/data/readings.json"
+    readings = json.loads(reading_path.read_text()) if reading_path.is_file() else {}
+    used = set()
+    for book in books:
+        for page in book["pages"]:
+            for pos, key in page.get("readings", {}).items():
+                if (not re.fullmatch(r"0|[1-9][0-9]*", pos) or int(pos) >= len(page["text"]) or not _is_hanzi(page["text"][int(pos)])
+                        or key not in readings or not re.fullmatch(r"[a-z0-9]+", key)):
+                    raise ValueError(f"无效绘本点读位置或读音：{book['id']} / {pos}")
+                used.add(key)
+    sources = {c.name: c.text for c in clips if c.name.startswith("books/")}
+    for key in sorted(used):
+        reading = readings[key]
+        name = f"readings/{key}.wav"
+        if "text" in reading:
+            clips.append(ClipSpec(name, reading["text"]))
+        else:
+            source = f"books/{reading['book']}.wav"
+            start, end = reading["start"], reading["end"]
+            if source not in sources or not 0 <= start < end:
+                raise ValueError(f"无效绘本切片：{key}")
+            clips.append(ClipSpec(name, f"{source}:{start}-{end}:{sources[source]}", excerpt=(source, start, end)))
     path = root / "src/data/rhymes.json"
     if path.is_file():
         rhymes = json.loads(path.read_text())
@@ -596,12 +619,21 @@ def publish(root: Path, converter: Callable[[Path, Path], None] = convert_clip) 
     with tempfile.TemporaryDirectory(prefix="hans-audio-publish-", dir=root) as temp_dir:
         staging = Path(temp_dir) / "audio"
         # 连读 WAV 仍参与完整性检查和切片，客户端只点读单个词。
+        # 仅复用同码率、源文件及压缩文件哈希同时匹配的音频，仍进行完整解码校验。
+        cached = _reusable_slices(_read_slice_manifest(output / "manifest.json")) if converter is convert_clip else {}
         main_clips = sorted(name for name in clips if not name.startswith("words/"))
         for index, name in enumerate(main_clips, start=1):
             source_path = source / name
             published_name = f"{name[:-4]}{EXTENSION}"
             destination = staging / published_name
-            converter(source_path, destination)
+            old = cached.get(published_name, {})
+            current = output / published_name
+            if (isinstance(old, dict) and old.get("sourceSha256") == clips[name]["sha256"]
+                    and current.is_file() and old.get("sha256") == digest(current.read_bytes())):
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(current, destination)
+            else:
+                converter(source_path, destination)
             if not valid_m4a(destination):
                 raise RuntimeError(f"压缩 M4A 校验失败：{published_name}")
             source_duration = wave.open(str(source_path), "rb")

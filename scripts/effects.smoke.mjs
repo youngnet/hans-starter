@@ -1,3 +1,4 @@
+import { openParents, setupGarden, toggleSound } from "./smoke-helpers.mjs";
 // 在隔离浏览器的花园里实播采样，检查解码缓存、出声和静音。
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -55,15 +56,19 @@ try {
     };
   });
   await page.goto(process.env.JOURNEY_BASE_URL || "http://127.0.0.1:5173");
+  await setupGarden(page);
   await page.waitForFunction((k) => !!localStorage[k], key);
   await page.evaluate(
     ([k, ids]) => {
       const save = JSON.parse(localStorage[k]);
       save.learning.parentKnown = ids;
+      save.learning.badges.reader = { earnedAt: Date.now() };
       localStorage[k] = JSON.stringify(save);
     },
     [key, ids],
   );
+  assert.equal(requests.length, 1); // 首次配置手势预热
+  requests.length = 0;
   await page.reload();
   await Promise.all([
     page.waitForResponse(
@@ -71,12 +76,7 @@ try {
     ),
     tap("逛秘密花园"),
   ]);
-  for (const [spot, id] of [
-    ["锦鲤池", "water"],
-    ["小鸟音乐屋", "bird"],
-    ["小风车", "cloth"],
-    ["彩虹拱门", "chime"],
-  ]) {
+  async function checkCue(spot, id) {
     const before = await page.evaluate(() => window.played.length);
     await tap(spot);
     await page.waitForFunction((i) => window.played[i]?.ended, before);
@@ -90,6 +90,10 @@ try {
     );
     assert(peak > 0.005, spot);
   }
+  await checkCue("锦鲤池", "water");
+  await checkCue("小鸟音乐屋", "bird");
+  await checkCue("小风车", "cloth");
+  await checkCue("彩虹拱门", "chime");
   const audible = await page.evaluate((clips) => {
     const { sampleRate } = window.decoded;
     const data = window.decoded.getChannelData(0);
@@ -104,13 +108,24 @@ try {
   }, clips);
   assert.equal(audible, 20);
   await tap("关闭");
-  await tap("关闭声音");
+  await openParents(page);
+  await page.getByText("查看全部成长记录").tap();
+  await checkCue("查看故事读者", "treasure");
+  await checkCue("翻看徽章", "page");
+  await tap("看好啦");
+  await tap("设置好了，继续陪伴");
+  await toggleSound(page);
   await tap("逛秘密花园");
   await tap("小鸟音乐屋");
-  assert.equal(await page.evaluate(() => window.played.length), 4);
+  await tap("关闭");
+  await openParents(page);
+  await page.getByText("查看全部成长记录").tap();
+  await tap("查看故事读者");
+  await tap("翻看徽章");
+  assert.equal(await page.evaluate(() => window.played.length), 6);
   assert.equal(requests.length, 1);
   assert.deepEqual(errors, []);
-  console.log("20 clips decoded once, 4 measured at output, muted tap silent");
+  console.log("20 clips decoded once, 6 measured at output, muted taps silent");
 } finally {
   await browser.close();
 }

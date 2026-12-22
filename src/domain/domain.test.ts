@@ -175,36 +175,37 @@ describe("复习和课程", () => {
     if (n > 2)
       expect(options.some((c) => target.confusables.includes(c.id))).toBe(true);
   });
-  it("先完整认字再动手，打乱辨认顺序，精选一道填空", () => {
-    const steps = planSession(items, true);
+  it("每字即学即练，混合复现不遗漏，新字不填空", () => {
+    const steps = planSession(items, "steady");
     expect(steps.map((s) => s.kind)).toEqual([
       "intro",
-      "intro",
+      "stroke",
       "intro",
       "stroke",
+      "intro",
       "stroke",
       "quiz",
       "quiz",
       "quiz",
-      "fill",
     ]);
-    expect(steps[5].item).not.toBe(items[1]);
-    expect(steps.slice(5, 8).map((s) => s.item)).not.toEqual(items);
-    expect(new Set(steps.slice(5, 8).map((s) => s.item))).toEqual(
-      new Set(items),
+    expect(steps.slice(0, 6).map((s) => s.item.id)).toEqual(
+      items.flatMap((c) => [c.id, c.id]),
     );
+    expect(new Set(steps.slice(6).map((s) => s.item))).toEqual(new Set(items));
   });
-  it("关闭描红后合体字仍可拼装，其余字使用点词互动", () => {
-    const steps = planSession([byId.get("hua")!, items[0]], false);
-    expect(steps.map((s) => s.kind)).toEqual([
-      "intro",
+  it("启蒙两字轮仍可拼装和点亮，听音在本轮字中选择", () => {
+    const pair = [byId.get("hua")!, items[0]];
+    expect(planSession(pair, "gentle").map((s) => s.kind)).toEqual([
       "intro",
       "build",
-      "word",
+      "intro",
+      "stroke",
       "quiz",
       "quiz",
-      "fill",
     ]);
+    expect(new Set(quizOptions(items[0], "sprout", 2, pair))).toEqual(
+      new Set(pair),
+    );
   });
 });
 

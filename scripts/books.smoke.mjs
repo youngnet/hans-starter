@@ -1,4 +1,9 @@
-import { waitForSave } from "./smoke-helpers.mjs";
+import {
+  setupGarden,
+  toggleSound,
+  exitActivity,
+  waitForSave,
+} from "./smoke-helpers.mjs";
 import assert from "node:assert/strict";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -13,7 +18,9 @@ const json = async (key) =>
 const [books, characters, scenes] = await Promise.all(
   ["books", "characters", "scenes"].map(json),
 );
-const timings = JSON.parse(await readFile("assets/source/audio-timings.json", "utf8"));
+const timings = JSON.parse(
+  await readFile("assets/source/audio-timings.json", "utf8"),
+);
 const browser = await chromium.launch({
   headless: true,
   executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE,
@@ -92,6 +99,7 @@ async function profile(width, height, level = 2) {
     );
   };
   await p.goto(base);
+  await setupGarden(p);
   await btn("绘本信箱").waitFor();
   await p.waitForFunction((k) => !!localStorage[k], key);
   const save = await state();
@@ -211,6 +219,42 @@ async function measure() {
   assert.deepEqual(problems, []);
   await p.close();
 }
+async function checkReadings() {
+  const { p, tap } = await profile(360, 746, 4);
+  await tap("新绘本寄到啦！");
+  const keys = new Set();
+  let positions = 0;
+  for (const book of books) {
+    if (!book.pages.some((page) => page.readings)) continue;
+    await tap(book.title + "，读故事");
+    await tap("自己读");
+    for (const [n, page] of book.pages.entries()) {
+      if (n) await tap("下一页");
+      for (const [index, key] of Object.entries(page.readings ?? {})) {
+        const letter = p.getByTestId("book-letter-" + index);
+        assert.equal(await letter.textContent(), page.text[index], book.id);
+        await p.evaluate(() => (window.events = []));
+        await letter.tap();
+        await p.waitForFunction(() =>
+          window.events.some((path) =>
+            /^\/audio\/(letters|readings)\//.test(path),
+          ),
+        );
+        assert.equal(
+          await p.evaluate(() => window.events.at(-1)),
+          "/audio/readings/" + key + ".m4a",
+          book.id + "-" + n + " " + page.text[index],
+        );
+        keys.add(key);
+        positions++;
+      }
+    }
+    await tap("读完啦");
+  }
+  assert.deepEqual(keys, new Set(Object.keys(await json("readings"))));
+  console.log(positions, "个点读位置，实际播放", keys.size, "种语境读音");
+  await p.close();
+}
 async function checkLibrary() {
   const { p, tap, btn, shot, state } = await profile(360, 746, 4);
   await p.emulateMedia({ reducedMotion: "no-preference" });
@@ -227,7 +271,8 @@ async function checkLibrary() {
   );
   await tap("点一点笑脸");
   await shot("mirror");
-  await tap("退出绘本");
+  await exitActivity(p, "退出绘本");
+  await p.goto(base + "#books");
   await tap("跳到四级，四季与远方");
   await shot("seasons");
   await p.goto(base + "#explore");
@@ -348,12 +393,16 @@ async function check(width, height) {
   );
   await tap("点一点日出");
   await tap("下一页");
-  await tap("退出绘本");
+  await exitActivity(p, "退出绘本");
+  await p.goto(base + "#books");
   await btn("月亮下水了，接着读").waitFor();
   await p.reload();
   await tap("月亮下水了，接着读");
   await p.getByText("第 2 / 4 页").waitFor();
-  await tap("关闭声音");
+  await exitActivity(p, "退出绘本");
+  await toggleSound(p);
+  await p.goto(base + "#books");
+  await tap("月亮下水了，接着读");
   await tap("下一页");
   await tap("下一页");
   await tap("读完啦");
@@ -373,11 +422,11 @@ async function check(width, height) {
   );
   await tap("继续");
   await p.waitForSelector(".journey-step");
-  await tap("先休息");
+  await exitActivity(p);
   await tap("和小兔一起玩");
   await p.waitForSelector(".journey-step");
   assert.equal((await state()).learning.confusions.ri["mu-eye"], 2);
-  await tap("先休息");
+  await exitActivity(p);
   await p.goto(base + "#games");
   await btn("去动物农场").waitFor();
   await shot("worlds");
@@ -392,7 +441,7 @@ async function check(width, height) {
     );
     assert.equal(await p.locator(".park-status").isVisible(), false);
     await shot("park-intro");
-    await tap("先休息");
+    await exitActivity(p);
   }
   if (width === 390)
     for (const [id, scene] of Object.entries(scenes)) {
@@ -430,6 +479,7 @@ async function check(width, height) {
 try {
   if (process.env.BOOK_TIMING === "1") await measure();
   else {
+    await checkReadings();
     await checkLibrary();
     for (const dims of [
       [390, 844],

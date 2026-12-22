@@ -235,3 +235,77 @@ it("Web 主备均不可用时把原文留在隔离键，新的练习仍可保存
   expect(localStorage.getItem(APP_STORAGE_KEY + ":backup")).toBe("无法读取");
   expect(readAppSnapshot()).toEqual(createSnapshot());
 });
+
+it("多孩存档独立备份，旧键归首个孩子，索引拒绝重名键或越界档案", async () => {
+  const { readProfiles, saveProfiles } = await import("./store");
+  native.isNativePlatform.mockReturnValue(false);
+  localStorage.clear();
+  const first = makeSnapshot();
+  await persistAppSnapshot(first);
+  const index = readProfiles();
+  expect(index.current).toBe("default");
+  const key = "kid-abc";
+  const next = {
+    current: key,
+    profiles: [
+      ...index.profiles,
+      { id: key, name: "小熊", avatar: "bear" as const },
+    ],
+  };
+  await saveProfiles(next);
+  expect(readProfiles()).toEqual(next);
+  await persistAppSnapshot(createSnapshot(), key);
+  const other = makeSnapshot();
+  other.learning.sessions = 10;
+  await persistAppSnapshot(other, key);
+  expect(readAppSnapshot(key).learning.sessions).toBe(10);
+  expect(readAppSnapshot().learning.sessions).toBe(4);
+  expect(
+    JSON.parse(localStorage.getItem(APP_STORAGE_KEY + ":" + key + ":backup")!)
+      .learning.sessions,
+  ).toBe(0);
+  await expect(
+    saveProfiles({ ...next, profiles: [...next.profiles, ...next.profiles] }),
+  ).rejects.toThrow();
+  expect(readProfiles()).toEqual(next);
+});
+it("原生冷启动先读索引，再恢复对应孩子，索引缓存写失败不会切换原生档案", async () => {
+  const { hydrateProfiles, readProfiles, saveProfiles } =
+    await import("./store");
+  localStorage.clear();
+  native.isNativePlatform.mockReturnValue(true);
+  preferences.get.mockReset().mockResolvedValue({ value: null });
+  preferences.set.mockReset().mockResolvedValue(undefined);
+  const id = "kid-native";
+  const index = {
+    current: id,
+    profiles: [
+      ...readProfiles().profiles,
+      { id, name: "天天", avatar: "cat" as const },
+    ],
+  };
+  preferences.get
+    .mockResolvedValueOnce({ value: JSON.stringify(index) })
+    .mockResolvedValueOnce({ value: JSON.stringify(makeSnapshot()) });
+  await hydrateProfiles();
+  expect(preferences.get.mock.calls).toEqual([
+    [{ key: APP_STORAGE_KEY + ":profiles" }],
+    [{ key: APP_STORAGE_KEY + ":" + id }],
+  ]);
+  expect(readProfiles().current).toBe(id);
+  expect(readAppSnapshot(id).learning.sessions).toBe(4);
+  expect(readAppSnapshot().learning.sessions).toBe(0);
+  vi.spyOn(Storage.prototype, "setItem").mockImplementationOnce(() => {
+    throw Error("quota");
+  });
+  await expect(saveProfiles({ ...index, current: "default" })).rejects.toThrow(
+    "quota",
+  );
+  expect(preferences.set).not.toHaveBeenCalled();
+  expect(readProfiles().current).toBe(id);
+  preferences.set.mockRejectedValueOnce(Error("disk"));
+  await expect(saveProfiles({ ...index, current: "default" })).rejects.toThrow(
+    "disk",
+  );
+  expect(readProfiles().current).toBe(id);
+});

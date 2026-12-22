@@ -15,7 +15,7 @@ const startup = vi.hoisted(() => ({
 vi.mock("react-dom/client", () => ({
   createRoot: () => ({ render: startup.render }),
 }));
-vi.mock("./domain/store", () => ({ hydrateNativeSnapshot: startup.hydrate }));
+vi.mock("./domain/store", () => ({ hydrateProfiles: startup.hydrate }));
 vi.mock("./App", () => ({ default: () => <div>花园已启动</div> }));
 
 afterEach(cleanup);

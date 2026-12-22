@@ -35,6 +35,7 @@ afterEach(() => {
 
 it("首页进入公园，纯物件操作不计认字答对，刷新后保留显字检查点且不重复接触", async () => {
   const original = createSnapshot();
+  original.settings.setupDone = true;
   original.learning.sessions = 4;
   original.settings.sound = false;
   localStorage.setItem(APP_STORAGE_KEY, JSON.stringify(original));
@@ -78,6 +79,7 @@ it("首页进入公园，纯物件操作不计认字答对，刷新后保留显�
 
 it("第三题完成和奖励领取只增加一轮，退出回小游戏，其他字的进度保留", async () => {
   const snap = createSnapshot();
+  snap.settings.setupDone = true;
   const learning = record(snap.learning, "ri", "independent", 1);
   learning.sessions = 2;
 
@@ -104,9 +106,11 @@ it("第三题完成和奖励领取只增加一轮，退出回小游戏，其他�
     await screen.findByRole("button", { name: "继续探险" }, { timeout: 3000 }),
   );
   expect(feedback).not.toHaveBeenCalledWith("stamp", true);
+  expect(feedback).toHaveBeenCalledWith("done", true);
+  expect(screen.queryByText(/接了水，浇了花/)).toBeNull();
   fireEvent.click(screen.getByRole("button", { name: "把小花种进花园" }));
   expect(feedback).toHaveBeenCalledWith("stamp", true);
-  expect(feedback).toHaveBeenCalledOnce();
+  expect(feedback).toHaveBeenCalledTimes(2);
   await waitFor(() =>
     expect(
       JSON.parse(localStorage.getItem(APP_STORAGE_KEY)!).learning.sessions,
@@ -127,4 +131,5 @@ it("第三题完成和奖励领取只增加一轮，退出回小游戏，其他�
   expect(stored.learning.sessions).toBe(3);
   expect(stored.learning.progress.ri.independentCount).toBe(1);
   expect(stored.scenes.park.flowerUnlocked).toBe(true);
+  expect(feedback).toHaveBeenCalledTimes(2);
 });

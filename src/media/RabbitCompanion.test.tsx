@@ -59,3 +59,30 @@ it.each(["idle", "walk", "happy", "think", "pour", "wave"] as const)(
     ).toBeTruthy();
   },
 );
+
+it.each(["idle", "walk", "happy", "think", "pour", "wave"] as const)(
+  "%s 的头饰和头部、握柄和前爪分别使用同一关节，风车只有叶片自转",
+  (mood) => {
+    const { container } = render(
+      <RabbitCompanion
+        mood={mood}
+        preview={{ head: "crown", neck: "cape", held: "pinwheel" }}
+      />,
+    );
+    const bone = (name: string) =>
+      container.querySelector(`[data-bone="${name}"]`)!;
+    const item = (name: string) =>
+      container.querySelector(`[data-accessory="${name}"]`)!;
+    expect(bone("head").contains(item("crown"))).toBe(true);
+    expect(bone("head").querySelector(".rabbit-head")).toBeTruthy();
+    expect(bone("body").contains(item("cape"))).toBe(true);
+    expect(bone("head").contains(item("cape"))).toBe(false);
+    expect(bone("arm").contains(bone("grip"))).toBe(true);
+    expect(bone("grip").contains(item("pinwheel"))).toBe(true);
+    expect(bone("grip").querySelector(".rabbit-paw")).toBeTruthy();
+    expect(item("pinwheel").querySelectorAll("image")).toHaveLength(2);
+    expect(
+      item("pinwheel").querySelectorAll(".rabbit-wheel image"),
+    ).toHaveLength(1);
+  },
+);

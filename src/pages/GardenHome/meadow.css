@@ -298,3 +298,9 @@
     transform: translate(12%, -25%) rotate(10deg);
   }
 }
+
+.meadow.sleeping *,
+.meadow.sleeping *::before,
+.meadow.sleeping *::after {
+  animation: none;
+}

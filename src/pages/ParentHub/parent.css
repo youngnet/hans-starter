@@ -268,3 +268,71 @@
     font-size: 16pt;
   }
 }
+.parent-hub .duration-setting > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.parent-hub .duration-setting button {
+  flex: 1 0 76px;
+}
+.parent-hub details {
+  margin: 12px 0;
+}
+.parent-hub summary {
+  padding: 10px 0;
+  color: #356842;
+  cursor: pointer;
+  font-weight: 650;
+}
+.family-week {
+  background: linear-gradient(120deg, #edf5df, #fff2d5);
+  padding: 17px 20px;
+  border-radius: 22px;
+  margin: 14px 0;
+}
+.family-week p {
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 6px 0;
+}
+.week-stats,
+.week-pair,
+.family-chooser > div,
+.family-chooser form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 10px 0;
+}
+.week-stats span {
+  flex: 1;
+  display: grid;
+  text-align: center;
+  font-size: 14px;
+}
+.week-stats b {
+  font-size: 26px;
+  color: #326646;
+}
+.week-pair {
+  justify-content: space-between;
+}
+.week-pair button,
+.family-chooser button:not(.primary),
+.family-chooser input {
+  background: #fffefa;
+  border: 1px solid #dbdfc9;
+  padding: 8px 12px;
+  border-radius: 14px;
+  min-height: 44px;
+}
+.family-chooser input {
+  min-width: 0;
+  max-width: 100%;
+}
+.family-chooser button[aria-pressed="true"]:not(.primary) {
+  border-color: #568848;
+  background: #e4f0d7;
+}

@@ -109,6 +109,31 @@ class GenerationTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn("letters/40856.wav", manifest["clips"])
         self.assertEqual(manifest["clips"]["books/sun-0.wav"]["role"], "narrator")
 
+    async def test_page_readings_follow_source_and_reject_invalid_positions(self):
+        data = self.root / "src/data"
+        pages = [{"text": "来了。", "readings": {"1": "le5"}}] + [{"text": "月。"}] * 3
+        books = [{"id": "sun", "pages": pages}]
+        (data / "books.json").write_text(json.dumps(books))
+        (data / "readings.json").write_text(json.dumps({"le5": {"book": "sun-0", "start": 10, "end": 80}}))
+        result = await self.generate()
+        self.assertIn("readings/le5.wav", result["clips"])
+        self.assertFalse(any("books/" in text for text, _, _ in self.calls))
+        path = self.root / "assets/source/audio/readings/le5.wav"
+        with wave.open(str(path), "rb") as audio:
+            self.assertAlmostEqual(audio.getnframes() / audio.getframerate(), 0.32, places=3)
+        before = path.read_bytes()
+        source = self.root / "assets/source/audio/books/sun-0.wav"
+        source.write_bytes(b"broken")
+        await self.generate()
+        self.assertNotEqual(hashlib.sha256(path.read_bytes()).digest(), hashlib.sha256(before).digest())
+        with self.assertRaises(ValueError):
+            generator.extract_reading(source, path, 0, 150)
+        for readings in [{"3": "le5"}, {"2": "le5"}, {"1": "../x"}, {"01": "le5"}]:
+            pages[0]["readings"] = readings
+            (data / "books.json").write_text(json.dumps(books))
+            with self.assertRaises(ValueError):
+                generator._COMPRESS.content_clips(self.root)
+
     async def test_book_word_boundaries_are_persisted_under_book_key(self):
         page = lambda index, text: {
             "text": text, "image": f"sun-{index}", "alt": "", "spots": [],

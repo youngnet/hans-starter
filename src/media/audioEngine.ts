@@ -17,6 +17,7 @@ type Track = PlaybackEvents & {
 };
 let playing: HTMLAudioElement | undefined;
 let playbackId = 0;
+let cancelSequence: (() => void) | undefined;
 let audibleId: number | null = null;
 const observers = new Set<() => void>();
 export function observePlayback(listener: () => void) {
@@ -65,6 +66,8 @@ export function characterAt(
 
 export function stopAudio() {
   playbackId++;
+  cancelSequence?.();
+  cancelSequence = undefined;
   // 在 play() 尚未完成时也要通知被抢占的播放器。
   notifyPlayback(null, !!playing);
   const previous = playing;
@@ -78,11 +81,70 @@ export function stopAudio() {
   stopEffects();
 }
 
-async function playFile(
+function playFile(name: string, track?: Track | PlaybackEvents) {
+  stopAudio();
+  return startFile(name, track);
+}
+
+export type SequenceTrack =
+  | string
+  | {
+      name: string;
+      events?: Track | PlaybackEvents;
+      onStart?: () => void;
+    };
+
+// 返回值只证明最后一段（题目）已开始。前置引导失败仍尝试播题。
+export function playSequence(
+  tracks: SequenceTrack[],
+  gapMs = 260,
+): Promise<boolean> {
+  stopAudio();
+  const id = playbackId;
+  return new Promise((resolve) => {
+    let timer: ReturnType<typeof setTimeout>;
+    cancelSequence = () => {
+      clearTimeout(timer);
+      resolve(false);
+    };
+    function run(i: number) {
+      if (id !== playbackId || !tracks[i]) return resolve(false);
+      const entry = tracks[i];
+      const { name, events, onStart } =
+        typeof entry === "string" ? { name: entry } : entry;
+      const last = i === tracks.length - 1;
+      const advance = () => {
+        if (!last && id === playbackId)
+          timer = setTimeout(() => run(i + 1), gapMs);
+      };
+      const result = startFile(name, {
+        ...events,
+        onEnded() {
+          events?.onEnded?.();
+          advance();
+        },
+        onError() {
+          events?.onError?.();
+          advance();
+        },
+      });
+      result.then((ok) => {
+        if (id !== playbackId) return;
+        if (ok) onStart?.();
+        if (last) {
+          cancelSequence = undefined;
+          resolve(ok);
+        }
+      });
+    }
+    run(0);
+  });
+}
+
+async function startFile(
   name: string,
   track?: Track | PlaybackEvents,
 ): Promise<boolean> {
-  stopAudio();
   const audio = new Audio(
     `/audio/${name}.${audioRevision.format}?v=${audioRevision.revision}`,
   );
@@ -163,9 +225,13 @@ export function speakBookPage(
   const timings = loadTimings("books", id, key);
   return playFile(key, { text, timings, highlight, onEnded });
 }
-export function speakBookLetter(char: string) {
+export function speakBookLetter(char: string, reading?: string) {
   if (!/^\p{Script=Han}$/u.test(char)) return Promise.resolve(false);
-  return playFile("letters/" + char.codePointAt(0));
+  return playFile(
+    reading && /^[a-z0-9]+$/.test(reading)
+      ? "readings/" + reading
+      : "letters/" + char.codePointAt(0),
+  );
 }
 
 export const speakCharacter = (id: string) => playFile(encodeURIComponent(id));
@@ -178,10 +244,11 @@ export function speakExploration(
   id: string,
   theme: ThemeId,
   track: Omit<Track, "timings">,
+  before: SequenceTrack[] = [],
 ) {
   const key = "sentences/" + encodeURIComponent(id);
-  return playFile(key, {
-    ...track,
-    timings: loadTimings("sentences", theme, key),
-  });
+  const events = { ...track, timings: loadTimings("sentences", theme, key) };
+  return before.length
+    ? playSequence([...before, { name: key, events }])
+    : playFile(key, events);
 }

@@ -14,10 +14,15 @@ export function AudioQuiz(
 ) {
   const { item, settings } = props;
   const [options] = useState(() =>
-    quizOptions(item, props.stage, settings.quizChoices),
+    quizOptions(
+      item,
+      props.stage,
+      settings.pace === "gentle" ? 2 : settings.quizChoices,
+      props.round,
+    ),
   );
   const [hint, setHint] = useState(!settings.sound);
-  const q = useQuestion(props, () => speakCharacter(item.id));
+  const q = useQuestion(props, "character");
   return (
     <>
       {props.apple && (
@@ -56,7 +61,7 @@ export function AudioQuiz(
           {hint ? "收起图片提示" : "看看图片提示"}
         </button>
       </div>
-      {hint && (
+      {(hint || q.suggest || q.solved || !!q.notice) && (
         <div className="journey-picture-hint">
           <CharacterPicture item={item} />
           <span>{item.word}</span>
@@ -69,7 +74,9 @@ export function AudioQuiz(
             text={c.char}
             label={"答案" + c.char}
             onPick={() => q.choose(c.id, { choices: options.length })}
-            disabled={q.solved}
+            wrong={q.wrong.includes(c.id)}
+            suggested={q.suggest && c.id === item.id}
+            disabled={q.solved || q.wrong.includes(c.id)}
           />
         ))}
       </div>

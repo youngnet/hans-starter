@@ -74,3 +74,45 @@ it("仍在播放的请求失败时，向界面报告故障以提供陪读提示"
   );
   expect(await speakCharacter("ri")).toBe(false);
 });
+
+it("引导结束后留出间隔才播目标，只有目标启动才算听到，间隔也可取消", async () => {
+  vi.useFakeTimers();
+  const tracks: { src: string; onended?: () => void }[] = [];
+  vi.stubGlobal(
+    "Audio",
+    class {
+      ended = true;
+      constructor(public src: string) {
+        tracks.push(this);
+      }
+      play = async () => {};
+      pause() {}
+    },
+  );
+  try {
+    const { playSequence, currentPlayback } = await import("./audioEngine");
+    let heard = false;
+    const playback = playSequence(["guides/listen", "ri"]).then((ok) => {
+      heard = ok;
+    });
+    const id = currentPlayback();
+    await vi.advanceTimersByTimeAsync(500);
+    expect(heard).toBe(false);
+    tracks[0].onended!();
+    await vi.advanceTimersByTimeAsync(259);
+    expect(tracks).toHaveLength(1);
+    await vi.advanceTimersByTimeAsync(1);
+    await playback;
+    expect(tracks[1].src).toContain("/audio/ri.m4a");
+    expect(currentPlayback()).toBe(id);
+    expect(heard).toBe(true);
+    const other = playSequence(["ri", "stories/ri"]);
+    tracks[2].onended!();
+    stopAudio();
+    await vi.advanceTimersByTimeAsync(500);
+    expect(await other).toBe(false);
+    expect(tracks).toHaveLength(3);
+  } finally {
+    vi.useRealTimers();
+  }
+});

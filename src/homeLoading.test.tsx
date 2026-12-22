@@ -14,6 +14,7 @@ afterEach(cleanup);
 it("恢复存档并展示首页无需完整字库，进入认字页再读取词语和读音", async () => {
   vi.spyOn(window, "scrollTo").mockImplementation(() => {});
   const snap = createSnapshot();
+  snap.settings.setupDone = true;
   snap.learning.parentKnown = ["ri"];
   snap.settings.sound = false;
   localStorage.setItem(APP_STORAGE_KEY, JSON.stringify(snap));

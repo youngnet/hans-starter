@@ -11,6 +11,7 @@ import type { Book } from "../domain/books";
 import type { AppSnapshot } from "../domain/storage";
 import type { AccessoryId } from "../domain/garden";
 import type { SceneId } from "../game/contracts";
+import type { TwinPair } from "../domain/questions";
 import type { ActivityMode } from "../types";
 import { stopAudio, feedback } from "../media/audioEngine";
 
@@ -19,6 +20,7 @@ export type Page = (typeof pages)[number];
 export type Overlay =
   | {
       kind: "session";
+      compare?: TwinPair;
       ids: string[];
       mode: ActivityMode;
       previousBooks: string[];
@@ -27,6 +29,7 @@ export type Overlay =
     }
   | { kind: "park"; sceneId: SceneId; originPage: Page }
   | { kind: "reader"; book: Book }
+  | { kind: "bedtime"; mode: "books" | "rhymes"; originPage: Page }
   | null;
 type AppDialog = "gate" | "parents" | "about" | null;
 
@@ -54,6 +57,8 @@ function useAndroidBack(onBack: (canGoBack: boolean) => void) {
 }
 
 export function useHashRoute(snapshot: AppSnapshot) {
+  const returning = useRef<Page | null>(null);
+  const pause = useRef<(() => void) | null>(null);
   const [page, setPage] = useState(readPage);
   const [overlay, setOverlay] = useState<Overlay>(null);
   const [dialog, setDialog] = useState<AppDialog>(null);
@@ -78,33 +83,98 @@ export function useHashRoute(snapshot: AppSnapshot) {
     stopAudio();
     window.scrollTo({ top: 0 });
   }, []);
-  useEffect(() => {
-    const onHash = () => show(readPage());
-    window.addEventListener("hashchange", onHash);
-    return () => window.removeEventListener("hashchange", onHash);
-  }, [show]);
+  useLayoutEffect(() => {
+    // Web 使用一条同地址历史接住侧滑。Android 已有原生返回事件。
+    const url = window.location.href;
+    const protect = () => history.pushState({ gardenActivity: true }, "", url);
+    if (
+      overlay &&
+      Capacitor.getPlatform() !== "android" &&
+      !history.state?.gardenActivity
+    )
+      protect();
+    function onBack(event: Event) {
+      if (event.type === "popstate" && returning.current) {
+        const destination = returning.current;
+        returning.current = null;
+        if (readPage() === destination) {
+          if (!location.hash) history.replaceState(null, "", "#" + destination);
+          return;
+        }
+      }
+      // 浏览器可能在同一次手势中依次发出 popstate 和 hashchange。
+      if (event.type === "hashchange" && location.href === url) return;
+      const modal = Array.from(document.querySelectorAll("dialog[open]")).at(
+        -1,
+      );
+      if (!overlay && !modal) {
+        if (readPage() !== page) show(readPage());
+        return;
+      }
+      if (overlay) {
+        if (event.type === "popstate") protect();
+        else history.replaceState({ gardenActivity: true }, "", url);
+      } else if (location.href !== url) history.pushState(null, "", url);
+      if (modal) modal.dispatchEvent(new Event("cancel", { cancelable: true }));
+      else pause.current?.();
+    }
+    window.addEventListener("popstate", onBack);
+    window.addEventListener("hashchange", onBack);
+    return () => {
+      window.removeEventListener("popstate", onBack);
+      window.removeEventListener("hashchange", onBack);
+    };
+  }, [show, overlay, page]);
+
+  const leave = useCallback(
+    (destination: Page) => {
+      const samePage = readPage() === destination;
+      const guarded = history.state?.gardenActivity;
+      if (guarded || !samePage || !location.hash)
+        history.replaceState(null, "", "#" + destination);
+      show(destination);
+      // 同页结算时退回实际入口，避免下一次返回仍停留在原页。
+      if (guarded && samePage) {
+        returning.current = destination;
+        history.back();
+      }
+    },
+    [show],
+  );
+  const home = useCallback(() => leave("home"), [leave]);
 
   const navigate = useCallback(
     (next: Page, activity: Overlay = null) => {
-      if (window.location.hash !== "#" + next)
-        window.history.pushState(null, "", "#" + next);
+      if (window.location.hash !== "#" + next) {
+        if (history.state?.gardenActivity)
+          history.replaceState(null, "", "#" + next);
+        else history.pushState(null, "", "#" + next);
+      }
       show(next, activity);
     },
     [show],
   );
   const start = useCallback(
-    (items: { id: string }[], mode: ActivityMode = "learn") => {
+    (
+      items: { id: string }[],
+      mode: ActivityMode = "learn",
+      compare?: TwinPair,
+    ) => {
       if (!items.length) return;
       show(page, {
         kind: "session",
-        ids: items.map((c) => c.id),
+        ids: (mode === "learn"
+          ? items.slice(0, settings.pace === "gentle" ? 2 : 3)
+          : items
+        ).map((c) => c.id),
+        compare,
         mode,
         originPage: page,
         previousGifts: wardrobe.unlocked,
         previousBooks: Object.keys(books),
       });
     },
-    [show, page, wardrobe.unlocked, books],
+    [show, page, wardrobe.unlocked, books, settings.pace],
   );
   const startPark = useCallback(
     (sceneId: SceneId = "park") => {
@@ -120,17 +190,17 @@ export function useHashRoute(snapshot: AppSnapshot) {
     (stamped = false) => {
       if (!overlay) return;
       if (overlay.kind !== "reader") {
-        show(overlay.originPage);
+        leave(overlay.originPage);
         return;
       }
-      show("books");
+      leave("books");
       if (stamped)
         setBookStamp({
           title: overlay.book.title,
           sound: settings.sound && settings.enableSfx,
         });
     },
-    [show, overlay, settings.sound, settings.enableSfx],
+    [leave, overlay, settings.sound, settings.enableSfx],
   );
   const closeDialog = useCallback(() => setDialog(null), []);
 
@@ -142,7 +212,7 @@ export function useHashRoute(snapshot: AppSnapshot) {
     if (modal) {
       modal.dispatchEvent(new Event("cancel", { cancelable: true }));
     } else if (dialog) closeDialog();
-    else if (overlay) exit();
+    else if (overlay) pause.current?.();
     else if (canGoBack) window.history.back();
     else if (page !== "home") {
       window.history.replaceState(null, "", "#home");
@@ -152,6 +222,8 @@ export function useHashRoute(snapshot: AppSnapshot) {
 
   return {
     page,
+    pause,
+    home,
     overlay,
     dialog,
     setDialog,

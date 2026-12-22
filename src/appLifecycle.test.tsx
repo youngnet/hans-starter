@@ -10,12 +10,15 @@ import {
 } from "@testing-library/react";
 import App from "./App";
 import { APP_STORAGE_KEY } from "./domain/store";
-import { createSnapshot } from "./domain/storage";
-import { record } from "./domain/scheduler";
+import { createSnapshot as blankSnapshot } from "./domain/storage";
+import { dayKey, record } from "./domain/scheduler";
 import { Dialog } from "./components/Dialog";
 
 const native = vi.hoisted(() => ({
-  listeners: new Map<string, (event: { canGoBack: boolean }) => void>(),
+  listeners: new Map<
+    string,
+    (event: { canGoBack?: boolean; isActive?: boolean }) => void
+  >(),
   minimizeApp: vi.fn(async () => {}),
 }));
 vi.mock("@capacitor/core", () => ({
@@ -45,8 +48,35 @@ const tap = (name: string) =>
 const back = (canGoBack = true) =>
   act(() => native.listeners.get("backButton")?.({ canGoBack }));
 
+function createSnapshot() {
+  const s = blankSnapshot();
+  s.settings.setupDone = true;
+  return s;
+}
+async function openSound() {
+  tap("家长专区");
+  const [a, sign, b] = document
+    .querySelector('label[for="parent-code"] strong')!
+    .textContent!.split(" ");
+  fireEvent.change(document.getElementById("parent-code")!, {
+    target: {
+      value: String(
+        sign === "+" ? Number(a) + Number(b) : Number(a) - Number(b),
+      ),
+    },
+  });
+  tap("进入家长专区");
+  return screen.findByRole(
+    "switch",
+    { name: "播放普通话读音" },
+    { timeout: 3000 },
+  );
+}
 beforeEach(() => {
   localStorage.clear();
+  localStorage.setItem(APP_STORAGE_KEY, JSON.stringify(createSnapshot()));
+  vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue();
+  vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
   window.history.replaceState(null, "", "/");
   vi.spyOn(window, "scrollTo").mockImplementation(() => {});
   HTMLDialogElement.prototype.showModal = function () {
@@ -63,14 +93,15 @@ afterEach(async () => {
 });
 
 it("短时间多次修改只写最后一份快照，上一份保留为备份", async () => {
-  vi.useFakeTimers();
   render(<App />);
+  const toggle = await openSound();
+  vi.useFakeTimers();
   const initial = localStorage.getItem(APP_STORAGE_KEY);
   const write = vi.spyOn(Storage.prototype, "setItem");
-  tap("关闭声音");
+  fireEvent.click(toggle);
   act(() => vi.advanceTimersByTime(250));
-  tap("开启声音");
-  tap("关闭声音");
+  fireEvent.click(toggle);
+  fireEvent.click(toggle);
   act(() => vi.advanceTimersByTime(250));
   expect(write).not.toHaveBeenCalled();
   await act(() => vi.advanceTimersByTimeAsync(250));
@@ -83,9 +114,10 @@ it("短时间多次修改只写最后一份快照，上一份保留为备份", a
 
 it.each(["pause", "hidden", "pagehide", "unmount"])(
   "%s 在防抖期内立即保存",
-  (event) => {
+  async (event) => {
     const view = render(<App />);
-    tap("关闭声音");
+    const toggle = await openSound();
+    fireEvent.click(toggle);
     expect(saved().settings.sound).toBe(true);
     if (event === "pause")
       act(() => native.listeners.get("pause")?.({ canGoBack: false }));
@@ -109,10 +141,11 @@ it("Android 返回依次处理局部弹窗、家长门、学习页和历史，�
   back();
   expect(screen.queryByRole("dialog")).toBeNull();
   tap("认识日");
-  await screen.findByRole("button", { name: "先休息" }, { timeout: 3000 });
+  await screen.findByRole("button", { name: "返回花园" }, { timeout: 3000 });
   back();
+  tap("回花园");
   expect(screen.getByRole("button", { name: "认识日" })).toBeTruthy();
-  expect(window.location.hash).toBe("");
+  expect(window.location.hash).toBe("#home");
   expect(historyBack).not.toHaveBeenCalled();
   back(false);
   expect(native.minimizeApp).toHaveBeenCalledOnce();
@@ -141,6 +174,12 @@ it("绘本返回书架时保留当前页，不跳过书架", async () => {
   );
   fireEvent.click(await screen.findByRole("button", { name: "下一页" }));
   back();
+  tap("回花园");
+  fireEvent.click(
+    within(screen.getByRole("navigation", { name: "主导航" })).getByText(
+      "绘本屋",
+    ),
+  );
   expect(
     await screen.findByRole("button", { name: "月亮下水了，接着读" }),
   ).toBeTruthy();
@@ -237,18 +276,15 @@ it("Android 返回先退出暂停层，再离开场景，深链无历史时回�
   expect(screen.queryByRole("dialog")).toBeNull();
   expect(screen.getByRole("button", { name: "一起出发" })).toBeTruthy();
   back(false);
-  expect(
-    await screen.findByRole("button", { name: "去公园种花" }),
-  ).toBeTruthy();
-  expect(window.location.hash).toBe("#games");
-  back(false);
+  tap("回花园");
   expect(window.location.hash).toBe("#home");
   expect(screen.getByRole("button", { name: "认识日" })).toBeTruthy();
 });
 
 it("切后台保存失败后返回前台，会重试最新进度并撤销告警", async () => {
   render(<App />);
-  tap("关闭声音");
+  const toggle = await openSound();
+  fireEvent.click(toggle);
   vi.spyOn(Storage.prototype, "setItem").mockImplementationOnce(() => {
     throw new Error("storage blocked");
   });
@@ -264,4 +300,74 @@ it("切后台保存失败后返回前台，会重试最新进度并撤销告警"
   });
   expect(saved().settings.sound).toBe(false);
   expect(screen.queryByText(/浏览器暂时无法保存进度/)).toBeNull();
+});
+
+it("浏览器返回和侧滑只暂停，确认后才离开，时间在暂停中冻结", async () => {
+  const snap = createSnapshot();
+  snap.settings.setupDone = true;
+  snap.settings.sound = false;
+  localStorage.setItem(APP_STORAGE_KEY, JSON.stringify(snap));
+  render(<App />);
+  tap("认识日");
+  await screen.findByRole("button", { name: "动手玩" }, { timeout: 3000 });
+  vi.useFakeTimers();
+  act(() => vi.advanceTimersByTime(6500));
+  window.history.replaceState(null, "", "#games");
+  fireEvent(window, new Event("hashchange"));
+  expect(screen.getByText("要回花园休息了吗？")).toBeTruthy();
+  act(() => vi.advanceTimersByTime(30000));
+  tap("继续玩");
+  tap("动手玩");
+  fireEvent(window, new Event("popstate"));
+  tap("回花园");
+  fireEvent(window, new Event("pagehide"));
+  expect(saved().learning.days[dayKey(Date.now())].seconds).toBe(6);
+  expect(screen.getByRole("button", { name: "认识日" })).toBeTruthy();
+});
+
+it("在学习途中到时仍能答题和浇水，回花园才休眠，受限绘本也不能从地址打开", async () => {
+  const s = createSnapshot();
+  s.settings.sound = false;
+  s.settings.limitBooks = true;
+  s.learning.days[dayKey(Date.now())] = { ids: [], sessions: 0, seconds: 899 };
+  localStorage.setItem(APP_STORAGE_KEY, JSON.stringify(s));
+  render(<App />);
+  tap("认识日");
+  await screen.findByRole("button", { name: "动手玩" }, { timeout: 3000 });
+  vi.useFakeTimers();
+  await act(async () => vi.advanceTimersByTimeAsync(6500));
+  tap("动手玩");
+  tap("这次先跳过");
+  tap("答案日");
+  await act(async () => vi.advanceTimersByTimeAsync(950));
+  tap("浇浇水");
+  tap("玩好了");
+  expect(screen.getByRole("button", { name: "小兔睡着了" })).toBeTruthy();
+  expect(screen.queryByRole("button", { name: "绘本信箱" })).toBeNull();
+  window.history.replaceState(null, "", "#books");
+  fireEvent(window, new Event("hashchange"));
+  expect(screen.queryByRole("heading", { name: "绘本小书屋" })).toBeNull();
+  expect(window.location.hash).toBe("#home");
+});
+
+it("仅收到原生后台通知也暂停睡前连播，返回时不计入后台秒数", async () => {
+  const snap = createSnapshot();
+  snap.settings.bedtime = true;
+  snap.books.sun = { unlockedAt: 1, readCount: 0 };
+  localStorage.setItem(APP_STORAGE_KEY, JSON.stringify(snap));
+  const now = new Date(2026, 5, 4, 21).getTime();
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(now);
+  render(<App />);
+  tap("连续听绘本");
+  await screen.findByRole("button", { name: "暂停播放" });
+  const stateChange = (isActive: boolean) =>
+    act(() => native.listeners.get("appStateChange")?.({ isActive }));
+  vi.setSystemTime(now + 6000);
+  stateChange(false);
+  vi.setSystemTime(now + 66000);
+  stateChange(true);
+  expect(screen.getByRole("button", { name: "继续听" })).toBeTruthy();
+  fireEvent(window, new Event("pagehide"));
+  expect(saved().learning.days[dayKey(now)].seconds).toBe(6);
 });

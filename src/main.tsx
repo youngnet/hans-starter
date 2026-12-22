@@ -7,14 +7,14 @@ let root: Root | undefined;
 
 async function start() {
   try {
-    const [{ createRoot }, { default: App }, { hydrateNativeSnapshot }] =
+    const [{ createRoot }, { default: App }, { hydrateProfiles }] =
       await Promise.all([
         import("react-dom/client"),
         import("./App"),
         import("./domain/store"),
       ]);
     root ??= createRoot(container);
-    await hydrateNativeSnapshot();
+    await hydrateProfiles();
     root.render(
       <StrictMode>
         <App />

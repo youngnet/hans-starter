@@ -5015,11 +5015,25 @@
       "sha256": "77ab0d8858136c109834d47a193ef0592c680d8342eca56f5b89029baf23e7a1",
       "voice": "zh-CN-XiaoxiaoNeural"
     },
+    "guides/apple.wav": {
+      "fingerprint": "6208e6a35bd0e160c8ce96d2fc5d940f29b3332ba4d0599f22d89f2cc5b750c8",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "143d18b58d00ad68c53809e39d5f5e64b345aa9814987b33a8b680d85e4ada87",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
     "guides/book-mail.wav": {
       "fingerprint": "37c4aac65bfec290101bebec1f37113ba4ede63d323946fc31e2d8150145a474",
       "rate": "-5%",
       "role": "rabbit",
       "sha256": "eb16ba2e7985be1ce9e9260e4a2159570944a1397f3bb89b535038cebbb7cd20",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/book-prize.wav": {
+      "fingerprint": "593f3bd09e02f2ac786df605ccee2a83883e057e6756b8b73643eabdf2e59b2c",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "0f7d3851d6bf0568816231ab1a02d2cf5fa87ed442267b0e6810321998431cae",
       "voice": "zh-CN-XiaoyiNeural"
     },
     "guides/book-shelf.wav": {
@@ -5114,10 +5128,10 @@
       "voice": "zh-CN-XiaoyiNeural"
     },
     "guides/correct.wav": {
-      "fingerprint": "1c956924cb1ca2d5118583b729b8074655644e6e3cb6a24dfe26f85e4f58c23c",
+      "fingerprint": "5ffc58e1b1b2b680ada1a96bdd4fbc965c4da4bf9168751d0e2a96b13b84f0b5",
       "rate": "-5%",
       "role": "rabbit",
-      "sha256": "2b59650037ef33d81e3900f6e84a6667ca31523ec129a37dc7cfeac5d170f5c4",
+      "sha256": "2195f902ba76835fc85e9bc28122c0abd018f6b91b1300f882921b5e5af0ff73",
       "voice": "zh-CN-XiaoyiNeural"
     },
     "guides/done.wav": {
@@ -5183,11 +5197,368 @@
       "sha256": "a2a63847a9f3c174af722821240aa7d8de67fbf0145e25ad70f97b1232fb5ff1",
       "voice": "zh-CN-XiaoyiNeural"
     },
+    "guides/gift-bag.wav": {
+      "fingerprint": "5218b4be2e0d0a4e5414a1aede911e4555251bb6fbaa4e12b6d5ed2265bd4734",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "6a47c903ec72d767519b98e6ce02dc978d8e22222e93b0cf109571efc87cfcda",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-beret.wav": {
+      "fingerprint": "f0662547d2d7ab04edfba4ee4c72b9fc64ea5889e8f4d9c9fec10d9489bb064b",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "1d5a23068491d5409635499611ed2278ba5668d806c1e6bec28ae90df4017f2a",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-book-ball.wav": {
+      "fingerprint": "281dfd737692ae0f5af8500f25885fe218c9d244c15cc0c06511525127715e88",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "153188891165efc73617b72aa9d63f887d10440f3f44fd8f1c6c03019da87ec5",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-book-basket.wav": {
+      "fingerprint": "d0353d6fdf4359a79485d79ece42bba20758da6ca3014ba9d25ff51bf9b15355",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "7ef86ab711e8b29c9e6e72579bb1e59395495ba93429113e20b8f9ae9ce3ed9a",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-book-bridge.wav": {
+      "fingerprint": "73d298d41a35f71f9ebbf36674a205ee8142ee731d25d212c75f1a124d4cb2d6",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "e381ded71e03697a419081a0c1e762aac3352c49cf6a6836ad7d7b49678e8cf4",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-book-cart.wav": {
+      "fingerprint": "14bc649554f66edf247720c05a43155cd7cc6fb4bd8e787926ea88ca7e543e47",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "f442d7fa91ac4b2ece77f8c85ab22bcb31d2bd4956e13dd429cc58e87a3d0daf",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-book-farm.wav": {
+      "fingerprint": "9590cbf305af7c4f0d9490f2cc509ebff7e71c12b1ca9c00c188750bd0a814ae",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "bfec1443e3137baec5bfad37b34efdff3a5fde447189aff371866b31a74055da",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-book-feast.wav": {
+      "fingerprint": "67fec5e643acaf9328100191bfa9a5d1f42807625dd88f19a830a14787ab9884",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "fbbe5254092677168f872339214be3a6261201cea985ae9ebe55e55e599a5e81",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-book-hug.wav": {
+      "fingerprint": "4fc4e9d364db415e590d9cf0c9dda05f7e8b069c860883a290ebb8a005c0bd58",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "8e332e7e0b151fee6967e4cd78e5b7896d249119a55f25f541bd61a863198e0c",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-book-island.wav": {
+      "fingerprint": "60b7920e53612856e5cc1a504480e74d0a440822c811bd51cac250715c057da1",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "47cf2a0f1cd15e02a0ecc764c1182188a40f5da7cb8837f1a795e98b4c3079cf",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-book-library.wav": {
+      "fingerprint": "8c6ff7c434ce2f66bf2b99b3630969b6be79825df0652e61ccc9c8dfb59d25ba",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "83ca85a381c597b1f230b956f462a9ec115ba265709a533ad4e4a8a33e44d58c",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-book-map.wav": {
+      "fingerprint": "d096be4556fed68a80c4b37d4359ea43cc83eb2e36678bd2c1ef138aad0d9dbe",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "543f55cc00beb21525d1b286a497a6bedf12fda98d0aacc7bf355724c27835ab",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-book-mirror.wav": {
+      "fingerprint": "d42ba90eceb5b62a73fa8a431db496eb58f43705ff3722070e63168afe4bdbd7",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "508274a283980e98177b0cf3f82ec7a6827c593fe782916fe18320d38d2e5991",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-book-nest.wav": {
+      "fingerprint": "ac0dbe3d41d35487944700289d6c91d33066c7d653f968c7232aa0f99db650f0",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "6aa5a04119dbcc4d1f5a2dcc119722e988256e1ce6d360c5bc03a971d35efc99",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-book-night.wav": {
+      "fingerprint": "5224c552f61496f83ac6a85acdf0e31dc85838484c3f9732523fc1d4d716f2dd",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "e95c340a00c11690aa97a43853bd276afbdec10631fd5aa8a1fd06484fd98cb6",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-book-orchard.wav": {
+      "fingerprint": "aa012f1bb581ba5d47974e3d50d11493884c5ac49aee9c86f6ba0ad4c090c566",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "6b11a12d8613c6cb253604652fca90f19e57ca21086124b2ef4480af18852e85",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-book-parade.wav": {
+      "fingerprint": "0cf63d3be9c466092a3af4069a3eaf427b3883eb75473244c97239af876ec16d",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "e7019178de1f1a15efeb820d71680bfdb903c730f96db714b354cc49c4039776",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-book-picnic.wav": {
+      "fingerprint": "e46d301489be2959fe676f2b9cda3e93db299517748e2eebf64eedadbc9c180a",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "7c012e9537cef93af22217be7e206b4d6d79a5cc510ed7b5dcc4d017538784d6",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-book-pond.wav": {
+      "fingerprint": "1841831471344a96d64cca8c30911eaecca6f1a4ad35dd183ce19361fe94e339",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "65915efd66e0b436f7e5d0b6ab688092c1036fe5f6ff80fb6777642352b89213",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-book-porridge.wav": {
+      "fingerprint": "3aaa007e0ee9cc0bff2ce5676933e84f5927b43046c6848dcab68e9c4897c276",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "822a1ce446519bc2b2076ed5d2a647ac77bef1fe4b7b43346af2030298b88bb1",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-book-prints.wav": {
+      "fingerprint": "30cd8322db666f6e2c6ccd22aae79ae56b8353a44d91968879eb731ddb881563",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "5e6739f3f30a2eb4ac78c216d081302d61c95e93b078baf712b03962faa9206b",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-book-rafts.wav": {
+      "fingerprint": "63b3f53e6ec8c6b85cdf35f293b86d2a9809991fcb22406e8e35148552b4eae0",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "4236201f25466e08fba04744952948ef1577203e31cce95eac806dcfc2cf1415",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-book-seasons-path.wav": {
+      "fingerprint": "d1181c498b5a956d52776a7e1fac974d0c933b6a2770d6a9d4b485557e9d558e",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "38af575cf6b22aa1aaa4d5a9080495b2240f63d67afcd55a5799b479b090ca7d",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-book-seed.wav": {
+      "fingerprint": "60ff0004e09d9fd7a1fcbf19632baf5951595d2c8ba90fa283a5e2d2239bafea",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "024b16106e53f1890be0376136d4550a10b109617b67cc540cc745f4faeacacb",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-book-shadows.wav": {
+      "fingerprint": "a987c613f7ed82df3ffda6b48f98d7f0f625dfc731108568b12aaa90f67a4fb9",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "18845492d31f30b04cdf9d09aafdd9ba410251aa2145a91a972fab758f9d828d",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-book-sky.wav": {
+      "fingerprint": "46570f0dfeba1e5ff3fc5f05e6dd91c2489468eee3ae6d796c331b655e6f5852",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "22813e517107524b86889755075e95b054f1fec933d50c83ee614a3441464571",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-book-socks.wav": {
+      "fingerprint": "961323d4cc1221bf6402fc6e8e2bae2ffdc4cadb78254cce223efca11f110da8",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "c0674d927ac6a1df600f41d18f32304ebf47ecfc737231d333f349a0afcd92f4",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-book-sun.wav": {
+      "fingerprint": "c572e785f6a473418b7889e3a4069648856acb9ade94cdec49404986c05cb719",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "82fc9ef819d037ba79f9e9232a6ec656a30a487bd1093d01e823870d6d204eed",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-book-supper.wav": {
+      "fingerprint": "c428d8f3012b66fd1607ae79712daf7b163e303148b73c479c48978c544f2b67",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "f1c5e7819fe298d279471f9988b5bfc377452a82e006a6f21299faecd76372c5",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-book-table.wav": {
+      "fingerprint": "add167370625b61e8d36bfbd11da01e7cbea1fdb83b1eb1c2fc28a2ee53a53b3",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "f100d5b48e02c52eb52b861d2a24f28dcd92648beac16650410ad19939987656",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-book-ticket.wav": {
+      "fingerprint": "a96dae8ea0ef09f4689dfc1ee7fba0b833d430e2322b606af2f682b5b5ccc8f0",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "e6b7e079a1e3d10a4d866c3543179704bb3aefd804d3dea514f135777cd5cf73",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-book-voices.wav": {
+      "fingerprint": "3c0d458245c07d39be9f9b5d2631e5879905b18759533f070a405d9f4d8356e1",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "f46fe89481677bd68455e7c0a3e5facedaa7ad866b7bd2c60b43c8bca21b6a84",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-bow.wav": {
+      "fingerprint": "c41a4f720419ac4824cffa82a2f3a03fbaa8dd90214af73657ca6a0ae9e9be97",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "080873d078c98b0d99d89abd507cc7713475df86b5e00434ea535c3b036ca536",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-cape.wav": {
+      "fingerprint": "c29d2e4a2085b3c512a05cc8de1d9f9df6e2fc7103d133bddd971cee0c2be0ce",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "a0b48a51f397dd6389f7de3826e6b8196a2dedd11173292745ccd56247801728",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-chef.wav": {
+      "fingerprint": "f0d9aa747cc20a899a7e75535877e90ab81251b412612ba75a9ff00578dc9069",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "f02782b489ed5441caa7b3b1f90131f6907b3c5307a06ca3a4233e5724e7ca37",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-crown.wav": {
+      "fingerprint": "9b7514e0c66219b79889d63e27db0daf127c6d04ba9339ddf2e074e88c407146",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "4de384d35e1bbc83eacd6f23e8a1097ff7f7e41e4d0f0233c31a08741baec850",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-flower.wav": {
+      "fingerprint": "f171b351d70d8fa8a267a3c9e273cd6a03cc484f79dade62e6bcf9112886ffc1",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "c6a263fa49ef0f53b58b7c035c79ee447055a767cf28037497cb028d70b9359a",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-lens.wav": {
+      "fingerprint": "8a8eeaf70d5418cbc8eaa9977b2ecdfa2f55ff2fa358dc3d52335bfd06f4f413",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "e2d34d76a8c2da63527879f9687661499a3f699868dd3b09eba66285c0f30a3a",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-pinwheel.wav": {
+      "fingerprint": "b07f841f98d309a8822896a734d85290d045c62499f958321e39f72e68213eb6",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "f6e854cff88efac761561dd4f3fd8649f1bae61412042aaa2a8e77af8711f27c",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-scarf.wav": {
+      "fingerprint": "01f2e6ebdce357d290e3931dcfddd46b86eb3b819ae2e184353f2d151498287b",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "a8504bdbaa7c41cfa21447a6458d62ff7350eee72baf76b341c304b28d291315",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-straw.wav": {
+      "fingerprint": "bc68c8a8a2c489899c7d16710466e17b5a3e7b3d16cd66be2a6d88d66432213f",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "49e979801c9018a05205b2855c5440270f449fcdd329b6fddcf0169a4db259f1",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-umbrella.wav": {
+      "fingerprint": "472c3ade11a4359355697f933eb303f0106ff08a2e83bc3fae27f352caac26a5",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "4007f37046b6ceeac4237995199d969ed5429852b9deb56dbef7269d12d4f88b",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-wand.wav": {
+      "fingerprint": "5eb9a48602cddaa7975e49a56353e96f75165ee0d4bcef9fba740913c128eb72",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "ab0ca30e742cb16a73e3cae39b631bf2cd1d13797c90ec44f03a1c2a4b84ad23",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/gift-wreath.wav": {
+      "fingerprint": "d3c2db95b12973abc3d563817df3f6dcf4c9d45f35454c456244b17ea471cdbf",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "238449783b684e5dce9d3365b67f71e85ffad7226bbd681631be245820aee4b8",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/goodnight.wav": {
+      "fingerprint": "a4b6015979ef45c84e7fc3d121ffc6f9e82a61c709979791ddeab6445391a0e0",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "b095ef22484aaa8285141f858242a013223a348fdd65fe33c6f0853028089372",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
     "guides/home.wav": {
       "fingerprint": "7d0cee93964dbdc3fe9d0e8ac9f55529cf537b9c152c4532155cabc797f2e8ba",
       "rate": "-5%",
       "role": "rabbit",
       "sha256": "c9c581895a5b7dd9639564a7c36e9dec467e57aa8bdf47331ca98f6064898edc",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/hunt-mi.wav": {
+      "fingerprint": "31c08513cc66bcce1631d73fd5f9ae77a47d40b9b450b6401eb20cab68f7daf6",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "d180f728aba46982fd8db4e7cf3bf6e496c89e8f8f56e2d0cddf7e6f5e59232f",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/hunt-mian.wav": {
+      "fingerprint": "a51f2b628af7c82728615670bb7ee37849cd16b53102cd7fdd9e500edba8a5b4",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "a222068265b217b1c2651fcf2cbbf148c0af06352727892ffb60f49cf7899006",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/hunt-ri.wav": {
+      "fingerprint": "fdb8a180f0360614a59e87db88fec1821fcbe03789185994226ef59d11e93d12",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "cd29611bb1e94371b6839f382be2a07cb548dc3e54ebf2d6d8da1ddc03f2b9e4",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/hunt-shan.wav": {
+      "fingerprint": "9f55635f39dd47793e5c04ea82ae3c3c0be793036aa225eb7ef5691626f02627",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "4cffa48c074f5dd53b87c2a09a93b7c877ed93fa4def2c79f6e9a22570afaca7",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/hunt-shui.wav": {
+      "fingerprint": "59991c929d04fb3cf5f14ce5b69bd4e47a55bd86a1947d62bfb0849e967f406d",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "7548119d2fa5efd278e592e228fdb2c4171d9362add80efcb12fdfecc86d1b0b",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/hunt.wav": {
+      "fingerprint": "d88a86e34eb02742d84ce132a0be730c511045371392afcddc404c36dae09f19",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "ee2996262df21d0431ff0627327d72172d599303edfc6e22f6d462bb915b0e4d",
       "voice": "zh-CN-XiaoyiNeural"
     },
     "guides/kitchen-bei-cup.wav": {
@@ -5246,11 +5617,18 @@
       "sha256": "0da935977ef04d831de9ff6fd8ebd748fa7e9a7dd586cf86184336d3ec34abda",
       "voice": "zh-CN-XiaoyiNeural"
     },
-    "guides/listen.wav": {
-      "fingerprint": "3517620e3ab71c184709a1bbb53f3af2be9100231551f54ebba0dbc9ba93685a",
+    "guides/light.wav": {
+      "fingerprint": "bf9e08189bda189752cd0927de4ab7b54d24c8f1691c7ee91d9a8fc358cc57aa",
       "rate": "-5%",
       "role": "rabbit",
-      "sha256": "344f9aeef92cb7ce7606c917365a7face0177e98c376fb49397df7ade54d7349",
+      "sha256": "1d66f77cbc0293d984b3f2b0b91f758cff08919ac3b1ca9835c113692946d1e2",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/listen.wav": {
+      "fingerprint": "96f414ea646a8be0ca5969ae476195a4b2500b7c762d8666ffd51186249700c5",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "43072acf535617e19bdf0f52747e649f0a78b8b45d6c73721aabdfc256149d7d",
       "voice": "zh-CN-XiaoyiNeural"
     },
     "guides/living-chuang.wav": {
@@ -5300,6 +5678,20 @@
       "rate": "-5%",
       "role": "rabbit",
       "sha256": "7963a2846da5b88c029d8484708e6ecaa12a7f80d5c7628d0861e3861f5e6344",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/magic.wav": {
+      "fingerprint": "7b75946cf6f965e6e18fc0ec3eaafd4c2f27a9cd6c8e5cd3708be881fb444152",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "5cb943d63b685b025294e2357717c496ccb8157045884ed2b5ea21c61e99b2ef",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/meadow.wav": {
+      "fingerprint": "addf73fb851d6d61db133612b8669503bcf6152db56199e8fb43358f85760d1a",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "697b09ca383e19d9f81e8311fd79e4fcd39eaa980a6f9ff15a070531737b8767",
       "voice": "zh-CN-XiaoyiNeural"
     },
     "guides/morph-ba-number.wav": {
@@ -5582,6 +5974,13 @@
       "sha256": "ec543e81af1fbd91e861d3ed38b1949cc1facabb7f77dc489a8c2db1d3ec83a3",
       "voice": "zh-CN-XiaoyiNeural"
     },
+    "guides/night.wav": {
+      "fingerprint": "aa91c791be3700671ea457ff547f1d796bb7876e85bd7247dcf7ce14617eda05",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "1c39b31d037296ae19030ab5cd66c5b6ef18176d294db41c0a5ca5c842096d96",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
     "guides/pair-correct.wav": {
       "fingerprint": "dfbf12d8c4737b278b3171cccfe49b7175adfe89a946d6c09e0aedcae9f9e126",
       "rate": "-5%",
@@ -5631,6 +6030,20 @@
       "sha256": "e2e8118086c54ca71f0e4146c89e96e48473d84a43f577948f8907b4b8d0e3d6",
       "voice": "zh-CN-XiaoyiNeural"
     },
+    "guides/path-prize.wav": {
+      "fingerprint": "75616f7889d155e785ed4ebe7b0684f4c145226a91727b99731bf993bd103bb7",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "44b9a37335dd0aec575bfe8416908b3e031f46048bea15f65c7be3ecbad10afa",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/pause.wav": {
+      "fingerprint": "bf90a28f629e6c5c0cf049f48f7e6402f54fc24c5be958911f607709c7d69db5",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "ee635971133b73b143acb237ee071651f3c5dd4e5f8ad922f87517a7c9bf18d0",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
     "guides/picture.wav": {
       "fingerprint": "f5835c58c4ef2c48dabc6e4e0de2a023079b5f7edc3ada1d338d5ae263ccb6b9",
       "rate": "-5%",
@@ -5639,10 +6052,10 @@
       "voice": "zh-CN-XiaoyiNeural"
     },
     "guides/retry.wav": {
-      "fingerprint": "77beee7086956d7c4e0a5f215f4cba419bee5d7d0b9e88ebde4ee3530dd91cf6",
+      "fingerprint": "dd00a9c52dc6d3ca287604cfb7526419250615a086da3d0756f9ffceaebd9d9f",
       "rate": "-5%",
       "role": "rabbit",
-      "sha256": "bb34078400bb0f34792c4fcd1fac4812080c4a8dacd74c7656a4a522bc8103ad",
+      "sha256": "dd03513ab2e4f753b7b1a70d0b4eba5861d5082b79a74ef6737245095f466bc9",
       "voice": "zh-CN-XiaoyiNeural"
     },
     "guides/scene.wav": {
@@ -5708,6 +6121,20 @@
       "sha256": "80eec2c86843310b91d7305113fed10a0bbed55c344ba4c1b35e888e725c1527",
       "voice": "zh-CN-XiaoyiNeural"
     },
+    "guides/sleep.wav": {
+      "fingerprint": "705ff8c07b2787b9937753e43bbba1fd7c3ed32f15bc3a9ee6d6f330573f4ccb",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "4977bfcdfb0dd4b18b0870735855b424288c7dc65f99ab7415c8ee08b6d8e23e",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/snore.wav": {
+      "fingerprint": "c350951a6f06f5f7dc766396963a114a3c6e1d13a85c9740cc1863faf7bbdb56",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "b88d3a89bd9e11920202b1782a02bb375540b41a410215ad3f126633fd6a9b16",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
     "guides/speak-bird.wav": {
       "fingerprint": "df6f8ce72aba17820c0955f2b62620290b4ca8f350e7a1fbb524f1ee97ec8272",
       "rate": "-5%",
@@ -5757,6 +6184,83 @@
       "sha256": "b3cb88a97cc362cdfac78bd2e8ad1e2269e2ba4a09b5be996a25331128717f96",
       "voice": "zh-CN-XiaoyiNeural"
     },
+    "guides/start-here.wav": {
+      "fingerprint": "380a495a34d810cee39623e272f8e4c6386cf9ae7dc9ec8b07dd17a0ddeca194",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "ae6f79e21d0cf7f4883536c0485b17b18b31b5d22b75e93795089b891ea01955",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/steps-eight.wav": {
+      "fingerprint": "8aab3f092559ee7aecf5c8b205b4df0a62ed8ec89bd07804300f76c75444d646",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "7fbf1275833ae1e71dbf60ebad075f0bff256b863244256a23efcb00017217ee",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/steps-five.wav": {
+      "fingerprint": "cdbd31258417997efb003bf0a936b8c4a20dd0854016a49a233275982c9af391",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "0fda884d73721a6b14d3fb7da5daa95923f3b10d5b21f86c2d68f006facb753e",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/steps-four.wav": {
+      "fingerprint": "22217727ece232c673351eb60a71f6c6ae769ba4a8dea8aee2415cd8f550374f",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "98883f2383ee23b5d00ad1d4a26a1043d2fcedd7cfbbe2cafea4aba000b4f04d",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/steps-nine.wav": {
+      "fingerprint": "125f72578c8db198ad9ed1cd6f45864b59db0a689335a4e50158aff3d254a0ca",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "e4bf50670d18da5963113adfd4b6061824634ce4c42b867d9c02aa3cc4482adc",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/steps-one.wav": {
+      "fingerprint": "060b10bf91209689f5174d1f30a7b840825502a231c98222683c3957b2a893c4",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "8280be0eba19ebb21a96dfc207bd43eef0d0fe308cef4356dac75b111d3474f9",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/steps-seven.wav": {
+      "fingerprint": "fbbaa10a41e4c707b94eead5e0525a241f9446c3bfdd60ac47580994e0d6dce0",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "df79cd1abe939a9da0aaa495e1d2c21b4879d84d6d5f2eba04dd0e743872324b",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/steps-six.wav": {
+      "fingerprint": "74cb92cabdd95c606c65887f09f182a0455f9accd34a1a56765b2c80bee3b48c",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "358ce02c0006717296e09e9850b3a0d2ee046e44d66a1c1a077829d948c9c2bd",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/steps-ten.wav": {
+      "fingerprint": "e6af5b0522e0e720272bb93469f1aaf501249a5c72824c74223e38dd4dc85e4c",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "4197caf4c2bde46a5c401ed3a33df4d5fa77cca3ebb633dd11e1ba07fe86756e",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/steps-three.wav": {
+      "fingerprint": "aad81da1ac6353631e2f7648e61987270d93cd05770ca1158c1a84d3aa67f9a6",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "8db0ec6204314f5adcd2838621a8b39cee3566ef3337d80ef7d51b96a8bf30c0",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/steps-two.wav": {
+      "fingerprint": "85ae9200f94c9ae314ccd445ab14aba7f75bcc0f827bc882b6e4092f556af749",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "027bec1dbdcf20558051534b2bb4c95d2a9ae18a1cbd79f2cc342677cc88c627",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
     "guides/stroke.wav": {
       "fingerprint": "5729f9afd4eb50f4706aa9f977f005457b70dacfd989ffe87943c5b5beca6cbd",
       "rate": "-5%",
@@ -5769,6 +6273,20 @@
       "rate": "-5%",
       "role": "rabbit",
       "sha256": "f0ce67c8d5950f288ea41358c4174016abdde95e3a35037a824dd3e90c500840",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/wardrobe.wav": {
+      "fingerprint": "68ae48fdee3d8ff12fbe51c0e6dae573c5822e20575f8bd1ecbb87529053c0b6",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "a3f2ae60950f883e9484b6d6970526eeb4e8103df0cbadb7b45ff25931bc92de",
+      "voice": "zh-CN-XiaoyiNeural"
+    },
+    "guides/water.wav": {
+      "fingerprint": "9690de8eb6cc54fb63a327e578e53781ad305c9123aef7e715261dca746f4c2e",
+      "rate": "-5%",
+      "role": "rabbit",
+      "sha256": "e48f6943a467b1d8783ba213a92586da05c4b3b5f4c447406341cd3a0b67fb46",
       "voice": "zh-CN-XiaoyiNeural"
     },
     "guides/word.wav": {
@@ -9157,6 +9675,349 @@
       "rate": "-10%",
       "role": "narrator",
       "sha256": "c49f52041a93c874ab4cef8f7df88a82a4c88fd5db69ccdeac254a27e0bb6600",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/ba5.wav": {
+      "fingerprint": "c836531827ad9234aeb20fa3d40d8598318133540986a43379b815c23fb8654e",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "ea084eb27df186401df029466c5e8568310e86acd5b94566a2fc993fffa79c89",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/bei1.wav": {
+      "fingerprint": "87c24d1108d482aa8f739cd8cd52a5b39c3e14b73c811385461422cdd27b0167",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "6cc9ce65942be41f43e15ec03e195a23960bb5f87772aba6f050bada4d66f3d8",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/bo5.wav": {
+      "fingerprint": "49727b99dc3f42d30b098828712cfb3bc459bb03548d428d51f136b2cea2bf26",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "d922bff709f287623b9e0986698994105c251841939497d51b5a4aa31b4f8632",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/cang2.wav": {
+      "fingerprint": "88b555145ace053ce728b260b06740b947224227e08b359e879cac12c462e3fd",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "2d572c2c93079dbde5fe67fbd87664cf27a6a00716aad4a1b0d2b8703bb9facb",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/chang2.wav": {
+      "fingerprint": "c1002833dc7dec699582caa69ec138fbcb762e789562a643c75361e332391191",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "7312af731f5b1e7c8883a1715faf41255e89279a8a612f9b936fc1d556b7bc07",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/da2.wav": {
+      "fingerprint": "18cfa91e11f320867e074d89b96a33ce4ffdc66a86ddb2c160f4864fd62cb3e7",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "491057380768efa29ab64ccbcbbc6cad1538154eafe1deae74e167500b049b45",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/de5.wav": {
+      "fingerprint": "fc535825cb330967a37f5e0721363cc66b4ab3fa24379e126e3ef4474107d8f2",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "ae6a32f76b490507a90608520512886c02a70e4d552fbf7a4e1d6ba3339dc8a9",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/di4.wav": {
+      "fingerprint": "faefea24cef84121ff8bedfe9d4091184dc52f9e22a49c9c69e95b32a1228d92",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "ce7579bb6bb3cf20308d68424a9d7856a1a20161b582b89d39850622c469a58c",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/di5.wav": {
+      "fingerprint": "833b99be0ba712aa6dc756bccf8441925d47ab1788b9a1116800c436e51358f6",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "17ed7f8da72df5d676def5a6517b571b3b0958bb72c9ed68a09cd6e3b70daa26",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/duo5.wav": {
+      "fingerprint": "912ef107a6e934abc160ee842fff12217e7c91d20a196a31266223e9b6a24212",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "5a23a76d9e78d379910bb9b03565f2238e48092bbcc388d279367b614133f799",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/fa1.wav": {
+      "fingerprint": "983e39898611b0f20dd3e5ca8d24036a83aaa45d4ae72a878a0b362a776fad9a",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "237064db189af2f5e4b891e2d6a7bc9a80935b0b44646d3efb4f6a6957ae9a09",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/fa4.wav": {
+      "fingerprint": "ead358fc170ed34d26d7be589f6ef3c979d7b9c9a057bacd92f3419704ba2876",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "2ce0d5141cff2b1ff629144084745b6f8bfb421145a8e0aabc21e158b78c5974",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/ge5.wav": {
+      "fingerprint": "de2c5a23a6f3217aeb568a24415815f4bf85cfdbb90141bfe5fda2a2dd82a6d1",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "7e462a7194dc850e7a6f47247811607708fb7942898d07414be459a0a0edc7fe",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/gei3.wav": {
+      "fingerprint": "cc1afa90c1c135f5122e1134d65108160c76124c12e3ce5ee69a9c873cafbbe1",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "20eae94b43e0e672980ed825d6505776723e17fa1ebc1eaa68642dfaf7196ea0",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/hao3.wav": {
+      "fingerprint": "c2f06052143dda7a1de7c1243208a52974c6077a515d107366c3620d08b4719e",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "930b7aa0dcf6aebc1844378815b6fb7e85a5773ef139346c284ddb399c7e0acd",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/he2.wav": {
+      "fingerprint": "f8305500b64f9de72f1d1cc340e54f915ec6ea6341691f367dda418606f9ae11",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "cdc6491e979004f50d0b2b559bf68a8b035a8e0f82df2e4d09c82e711efd5e93",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/ji3.wav": {
+      "fingerprint": "3f125d37f365968ec8ddee779890a9158affcac789fa91462f018ae9491753b4",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "17387c2013ce82606eb2bc63874113872cec8c38091cc6580efefb6c1798bb25",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/jiao4.wav": {
+      "fingerprint": "e15a6b87a10c43720867838ea8dda981e2d35e3d84a4aaeff267bac0c390bc37",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "ca4aa9e5f8d0cf268522201a30f75e69c2b5e24b0882803a5f759a40ea86ced4",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/jie5.wav": {
+      "fingerprint": "56cb116f435e6156264b2340f498fbafd8a28b9a0f1a7ba272afe18263dc1198",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "45480eebd0773d4036754fd6fa3ec63b9495fc28ab2d337e16dee255c73d695c",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/kan4.wav": {
+      "fingerprint": "20e69f339271f5c78098e84d3d9abd7de2fbe0bfa75e9a4a16186e4621b4b27b",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "277398438e6d286f1a347cf955624f530e289495ce09a734a595b0bf26fbe555",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/la5.wav": {
+      "fingerprint": "18e6c1ed01e53068290afe8d84e4ed385a50f64102a5780623a97d9c94c281b1",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "aa78e7b8a4d864a4fe3c515eb0aace52a6011c4abbb3d33bb8230096399d73d3",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/le5.wav": {
+      "fingerprint": "9858af5bd3fbf2f7e93a30a1ba8b28fe0a2f4eaa4b843fcb9004b26411ed3946",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "28710e2f5a8503f180ac8cabb13f1911351503c890ddd78fea900428cb0a63f5",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/li5.wav": {
+      "fingerprint": "87fd6ae00affee85dcf80cc5fd1509d988fbf6725e0af6c4bf3d3c9777a93873",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "f2233c0a6092f0dc18904f7b4b57f76ca7ee8ec480d7c36c6eb4933988aad516",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/liang5.wav": {
+      "fingerprint": "069f249f9a55f0b3fb835d5d6511bcc850dc977ff3a828e605005a25b9fc4ea1",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "6c738cb14e0515bccead101df355e74d277f14ffc1479e7cee6429edb4854237",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/luo4.wav": {
+      "fingerprint": "48f041d65eab05f0c4a57b04aef83a7baeb48a5d68134c12c772deae2df6d649",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "b948c6f8107c292af65eb61e2c24be83d42d98a55ece3016d29ef51027875e9c",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/ma5.wav": {
+      "fingerprint": "56c7eab42de944b394f12a3a497e561932de8715498d005e41100fa3c8c36c91",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "cbca847c6924b5b90233d6569f577f4b37b39a3b178ae7056f22339eef5ca513",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/ma5mother.wav": {
+      "fingerprint": "c9009b223be399c22750bf755feca493f5176372a4fabc6c8e007fec8f02b5ea",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "2efddd814b1a41e4e475d1bc9d0478fe14417bc82d57f49c6f408a13a742e4c4",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/me5.wav": {
+      "fingerprint": "4a49f18f571392adf57e8abb3ef213acd7ea0d246755352d468180abe649af69",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "8cadc4c7deb9dada3d5e8d0ec5a598f2d97fddb870c04269969af7fe69d0f148",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/mei5.wav": {
+      "fingerprint": "59e3922ac127b5f1986bb53a993cc742adaa28005cf3c71e72069488aa3751b1",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "fcda063ac1ac2e89f09b0928273118af516822a6ba2cbd7a265ac395a407442c",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/nai5.wav": {
+      "fingerprint": "c8f881f5af2ae76d89939fe6a51019c3e5ee3173b4393ea99962dc54dcbfc454",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "f3d9e2c3871489334a167ac26eb6194d4582a78b2b5d8e7c6ae730d2d546c3fa",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/ne5.wav": {
+      "fingerprint": "96ea28a907dff57d7b6f38ffa87760354fd5aad522c55e696c7d1d389009bf65",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "feb4be140ecf67def5331ba8f754f1c10eab23e905f43b125b53fdb1b458a003",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/qie2.wav": {
+      "fingerprint": "0ef44160080fa6122ac9ce6678092a82972f0ed1c5d6adcbea77ac3fdcc52772",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "a9752e6493fd248b7287ef701cf6baaa2097632d18e3377f35689d32d4055af4",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/sao3.wav": {
+      "fingerprint": "dccf1f2679467d84906435b892cf527efd9db3b933deb794bd7d38b207c49b88",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "2e9b157b77a61632e4be9d7a548dea0f7a2d6984edf9f88795ad8487935c7e90",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/shan4.wav": {
+      "fingerprint": "f14ec5166eff98d9aed524149a1c842190c6fde2f2bd14d1d0e8ccb105d5a7cb",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "d3b172384968e83711426136e9dfa7c56dd383c10ee37e0842673aec09c5f6a2",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/shui2.wav": {
+      "fingerprint": "2dea8ce2d8d025e969ffce47609e73174f8665ce249427af8e3d6d34d1e9fd6f",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "a86347c1a0140797295c56b8957a20a74c612a2308dcfa30caaebc19b6853909",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/tao5.wav": {
+      "fingerprint": "f199c60c8bfb4a6ce0e183c867fd7515c7b4b7096fe46520c5bcc55ad8bb628f",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "544a5b7325b6114ba7af25d5a0e1fc5ab8763f09cf8589127298de83ce763b30",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/tou5.wav": {
+      "fingerprint": "81f96eef71316582602b477fb007598d3961f6214cd759d85467411f33208001",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "c71d15a3c137f10de767a2c37cc68a3772a1ed171a1483c4e805d972fe03d8c9",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/tu3.wav": {
+      "fingerprint": "56c24cb8788aad61e328a3537ac5246c82f38649f41dfc6777483e94222b56d9",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "8335848c1b493722211b1d6d4e1fa53da4fa5035989c53fcf2447d764129293d",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/xiao4.wav": {
+      "fingerprint": "50bba71dc852b45925b0f46a716a74096d76becda825ccbd723c760a00a47021",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "ef97e6c35d57c9a32304bac6dfd05e9ac63def210696f22e99bef539af5bc7c5",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/ye5.wav": {
+      "fingerprint": "0209ea63c55c421624c7444d5e60afcd48f4e03814b8063d434f498e87c55e8f",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "f356791d7f66b146f06ae2a39a4a5fb1ad3629441940793a6724e3c15edf80bf",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/yi2.wav": {
+      "fingerprint": "d194fd3e1ba264d12afdb6d719a1db4fdf039660ca46a409ee0c36b5056ba32f",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "50e67cde3adbbe1d8acac48e383f8b5948fb60db84b66efbfacf71a3e3f63d45",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/yi4.wav": {
+      "fingerprint": "f729c53feb664b86c195479d9c12f9855b017005d6338aaf4271cc7dd5fd4bac",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "77a929162b932196f0b13a3e320c09eb11b1b353393cfa9e785ac2d972808a8d",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/you5.wav": {
+      "fingerprint": "6d40f77d389b83b24238f1f079318ffe86a19cb8237109361a238907e9829480",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "9c37811a64e319fcc908b2b99fe747e9b79c7545ad8e971dc2801dc2d72e54ed",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/zhe5.wav": {
+      "fingerprint": "db379c75a99ddbb9243998dca00aadeb5ada0cb8412d3d49e5e201e77b9921c6",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "ae4d146bbe7c9058e38a5b5a19b108bc40a8a05ea2b3797b0f4e8eb630a42719",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/zhi1.wav": {
+      "fingerprint": "49b100f835c90d717ed16b52925e91c10bae85afab370705a62c8caff50d539d",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "1a56a8269595fa9ab13f93b9f4130e62f3cce2caffb6cb8dea3339507baddac2",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/zhong1.wav": {
+      "fingerprint": "ed6e757eff084089dea1399c95ccd732215d93cac625c6193df7771f5d30d90f",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "f3c22e08f9c474d66339ae90397469298dfd8aa3847c03ba6782d43e7a69a8e8",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/zhong4.wav": {
+      "fingerprint": "40258c235f503a5f3e35ef5909e8312d6532ff02d15ba5ba0beccb6414143bed",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "636eea04640afc0d38364aecfda01c1fdc6814d03960f6fb60305f616016054d",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/zhuan3.wav": {
+      "fingerprint": "28030e3436f0b1e9fd61aa34ea81bafc3240608545b1e7c7c677aeaf6c5588e2",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "55bc38c73d91724f12944e1c89270786ca933f7b13252a2a6eb7c725709a4f32",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "readings/zi5.wav": {
+      "fingerprint": "5a5156d84ee1bedc82dff72c9a9960a2f4238de5625019de18ee0501634ba204",
+      "rate": "-10%",
+      "role": "narrator",
+      "sha256": "8c7f16d92c33f2f6c8caa0532433c7b709bc6b5ee693b08202ad5f808d27ac72",
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "ren.wav": {
@@ -36772,7 +37633,7 @@
     "narrator": "-10%",
     "rabbit": "-5%"
   },
-  "revision": "f703e911555f5b3b",
+  "revision": "3152ed195918a50f",
   "voice": "zh-CN-XiaoxiaoNeural",
   "voices": {
     "narrator": "zh-CN-XiaoxiaoNeural",

@@ -189,4 +189,50 @@ describe("StrokeSandbox", () => {
     ]);
     expect(onComplete).toHaveBeenCalledTimes(1);
   });
+
+  it("偏离后可以回到笔画，实时笔迹和百分之八十的进度能吸附完成", async () => {
+    mockStrokeData();
+    const stroke = vi.fn();
+    render(
+      <StrokeSandbox
+        character={character}
+        paused={false}
+        onStroke={stroke}
+        onComplete={vi.fn()}
+      />,
+    );
+    const board = await screen.findByRole("img");
+    dispatchPointer(board, "pointerdown", [100, 100]);
+    dispatchPointer(board, "pointermove", [500, 100]);
+    expect(board.querySelector(".live-ink")).toBeTruthy();
+    dispatchPointer(board, "pointermove", [520, 530]);
+    expect(
+      board.querySelector(".stroke-fill")?.getAttribute("stroke-dasharray"),
+    ).toBe("0.5 1");
+    dispatchPointer(board, "pointermove", [740, 100]);
+    dispatchPointer(board, "pointerup", [740, 100]);
+    expect(stroke).toHaveBeenCalledOnce();
+  });
+  it("点亮模式只接受当前起点，飞行中连点不会越过笔顺", async () => {
+    mockStrokeData();
+    const stroke = vi.fn(),
+      done = vi.fn();
+    render(
+      <StrokeSandbox
+        character={character}
+        paused={false}
+        light
+        onStroke={stroke}
+        onComplete={done}
+      />,
+    );
+    const board = await screen.findByRole("button", { name: "点亮第1笔" });
+    dispatchPointer(board, "pointerdown", [900, 900]);
+    expect(stroke).not.toHaveBeenCalled();
+    dispatchPointer(board, "pointerdown", [100, 100]);
+    dispatchPointer(board, "pointerdown", [100, 100]);
+    await screen.findByRole("button", { name: "点亮第2笔" });
+    expect(stroke).toHaveBeenCalledOnce();
+    expect(done).not.toHaveBeenCalled();
+  });
 });

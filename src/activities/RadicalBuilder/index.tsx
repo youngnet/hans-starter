@@ -26,7 +26,7 @@ const explanations: Record<string, Parameters<typeof speakGuide>[0]> = {
 
 type Props = Pick<
   ActivityStepProps,
-  "item" | "onSolved" | "effect" | "settings"
+  "item" | "onSolved" | "effect" | "settings" | "onMuted"
 > & {
   /** 0 表示初见；熟悉期按奇偶交替挖空两个部件。 */
   practiceCount?: number;
@@ -40,6 +40,7 @@ export default function RadicalBuilder(props: Props) {
 function Builder({
   item,
   onSolved,
+  onMuted,
   effect,
   settings,
   practiceCount = 0,
@@ -55,9 +56,15 @@ function Builder({
     : 1;
   const target = parts[missingIndex];
   const choices = useMemo(
-    () => shuffled([target, distractor, meta.secondDistractor]),
-    [distractor, meta.secondDistractor, target],
+    () =>
+      shuffled(
+        settings.pace === "gentle"
+          ? [target, distractor]
+          : [target, distractor, meta.secondDistractor],
+      ),
+    [distractor, meta.secondDistractor, target, settings.pace],
   );
+  const [wrong, setWrong] = useState<string[]>([]);
   const [status, setStatus] = useState<"ready" | "retry" | "done">("ready");
   const [helper, setHelper] = useState("");
   const slot = useRef<HTMLSpanElement>(null);
@@ -72,6 +79,7 @@ function Builder({
 
   function playAudio(play: () => Promise<boolean>, fallback: string) {
     if (!settings.sound) {
+      onMuted?.();
       setHelper("声音关着，和家人一起读“" + fallback + "”");
       return;
     }
@@ -84,6 +92,8 @@ function Builder({
     if (done) return;
     setHelper("");
     if (part !== target) {
+      setWrong([...wrong, part]);
+      if (settings.sound) void speakGuide("retry");
       setStatus("retry");
       effect("retry");
       return;
@@ -174,7 +184,9 @@ function Builder({
             key={part}
             text={part}
             label={`部件${part}`}
-            disabled={done}
+            wrong={wrong.includes(part)}
+            suggested={wrong.length >= 2 && !done && part === target}
+            disabled={done || wrong.includes(part)}
             drop={slot}
             onPick={() => pick(part)}
           />

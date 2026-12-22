@@ -1,3 +1,4 @@
+import { setupGarden, toggleSound } from "./smoke-helpers.mjs";
 // 仅在隔离的浏览器存档中预置主题勋章，实播离线音频并检查连播、暂停和离开。
 import assert from "node:assert/strict";
 import { mkdir, readFile } from "node:fs/promises";
@@ -57,6 +58,7 @@ try {
     };
   });
   await page.goto(base + "#garden");
+  await setupGarden(page);
   await page.locator(".rhythm-radio").waitFor();
   assert.equal(await page.locator(".rhythm-radio-card:disabled").count(), 10);
   await page.waitForFunction((k) => !!localStorage[k], key);
@@ -81,7 +83,11 @@ try {
   );
   await shot("radio");
   await card(rhymes[0].title).tap();
-  await tap("开启声音");
+  await tap("静音陪读");
+  await page.getByText(/请家长在工作台开启声音/).waitFor();
+  await tap("关闭");
+  await toggleSound(page);
+  await card(rhymes[0].title).tap();
   assert.deepEqual(await page.evaluate(() => window.heard), []);
   await tap("播放童谣");
   await page.waitForFunction(() => window.heard.length === 2);

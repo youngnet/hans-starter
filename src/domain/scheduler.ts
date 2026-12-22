@@ -27,6 +27,31 @@ export function dayKey(now: number) {
     String(d.getDate()).padStart(2, "0"),
   ].join("-");
 }
+function updateDay(
+  state: LearningState,
+  key: string,
+  day: LearningState["days"][string],
+) {
+  const days = { ...state.days, [key]: day };
+  const dated = Object.keys(days);
+  if (dated.length > 366) delete days[dated.sort()[0]];
+  return { ...state, days };
+}
+
+export function recordSeconds(
+  state: LearningState,
+  seconds: number,
+  at: number,
+) {
+  if (!Number.isSafeInteger(seconds) || seconds <= 0) return state;
+  const key = dayKey(at);
+  const today = state.days[key] ?? { sessions: 0, ids: [] };
+  return updateDay(state, key, {
+    ...today,
+    seconds: Math.min(90000, (today.seconds ?? 0) + seconds),
+  });
+}
+
 export function finishSession(
   state: LearningState,
   ids: string[],
@@ -34,18 +59,16 @@ export function finishSession(
 ): LearningState {
   const key = dayKey(now);
   const today = state.days[key] ?? { sessions: 0, ids: [] };
-  const days = {
-    ...state.days,
-    [key]: {
+  return {
+    ...updateDay(state, key, {
+      ...today,
       sessions: today.sessions + 1,
       ids: [
         ...new Set([...today.ids, ...ids.filter((id) => catalogById.has(id))]),
       ],
-    },
+    }),
+    sessions: state.sessions + 1,
   };
-  const dated = Object.keys(days);
-  if (dated.length > 366) delete days[dated.sort()[0]];
-  return { ...state, days, sessions: state.sessions + 1 };
 }
 export function recordBadge(
   state: LearningState,
@@ -250,6 +273,7 @@ export function dailyJourney<T extends { id: string }>(
   state: LearningState,
   limit: number,
   now = Date.now(),
+  size = 3,
 ) {
   const start = new Date(now).setHours(0, 0, 0, 0);
   const used = Object.values(state.progress).filter(
@@ -285,12 +309,12 @@ export function dailyJourney<T extends { id: string }>(
   const priority = [...new Set([...due, ...unfinished])];
   return [
     ...new Set([
-      ...priority.slice(0, fresh.length ? 2 : 3),
+      ...priority.slice(0, fresh.length ? size - 1 : size),
       ...fresh,
       ...priority,
       ...seen,
     ]),
-  ].slice(0, 3);
+  ].slice(0, size);
 }
 
 // 手动选字不受首页推荐上限限制，也会记入当天接触过的字。

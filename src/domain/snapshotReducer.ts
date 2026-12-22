@@ -1,10 +1,11 @@
-import type { BadgeId, LearningEvent } from "../types";
+import type { ActivityGuide, BadgeId, LearningEvent } from "../types";
 import { scenes, type SceneId, type ParkEvent } from "../game/contracts";
 import { createParkSession, transitionPark } from "../game/session";
 import { unlockBooks } from "./bookProgress";
 import { toggleAccessory, unlockGarden, type AccessoryId } from "./garden";
 import {
   finishSession,
+  recordSeconds,
   record,
   recordBadge,
   reviewTwins,
@@ -17,6 +18,8 @@ import type { AppSnapshot } from "./storage";
 export type SnapshotAction = {
   at: number;
 } & (
+  | { type: "seconds"; seconds: number }
+  | { type: "guide"; guide: ActivityGuide }
   | { type: "replace"; snapshot: AppSnapshot }
   | {
       type: "record";
@@ -32,7 +35,6 @@ export type SnapshotAction = {
   | { type: "stamp"; position: number }
   | { type: "wear"; id: AccessoryId }
   | { type: "discover"; char: string }
-  | { type: "sound"; enabled?: boolean }
 );
 
 export function unlockRewards(snapshot: AppSnapshot, at: number) {
@@ -85,6 +87,21 @@ function applyAction(
   const { learning, settings } = snapshot;
   const { at } = action;
   switch (action.type) {
+    case "seconds":
+      return {
+        ...snapshot,
+        learning: recordSeconds(learning, action.seconds, at),
+      };
+    case "guide":
+      return settings.heardGuides.includes(action.guide)
+        ? snapshot
+        : {
+            ...snapshot,
+            settings: {
+              ...settings,
+              heardGuides: [...settings.heardGuides, action.guide],
+            },
+          };
     case "record":
       return {
         ...snapshot,
@@ -135,11 +152,6 @@ function applyAction(
             ...snapshot,
             magicDiscoveries: [...snapshot.magicDiscoveries, action.char],
           };
-    case "sound":
-      return {
-        ...snapshot,
-        settings: { ...settings, sound: action.enabled ?? !settings.sound },
-      };
     case "replace":
       return action.snapshot;
   }
@@ -147,7 +159,7 @@ function applyAction(
 
 export function snapshotReducer(previous: AppSnapshot, action: SnapshotAction) {
   const next = applyAction(previous, action);
-  return previous.learning === next.learning
+  return action.type === "seconds" || previous.learning === next.learning
     ? next
     : unlockRewards(next, action.at);
 }

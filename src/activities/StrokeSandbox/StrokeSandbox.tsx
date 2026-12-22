@@ -2,6 +2,7 @@ import {
   useCallback,
   useEffect,
   useRef,
+  useId,
   useState,
   type PointerEvent as ReactPointerEvent,
 } from "react";
@@ -21,13 +22,13 @@ type StrokeSandboxProps = {
   onComplete: () => void;
   onStroke: () => void;
   paused: boolean;
+  light?: boolean;
+  onMiss?: () => void;
 };
 
 const VIEWBOX_SIZE = 1024;
-const START_RADIUS = 145;
-const TRACE_RADIUS = 155;
-const END_RADIUS = 155;
-const MIN_TRAVEL = 36;
+const START_RADIUS = 185;
+const TRACE_RADIUS = 195;
 
 const EMPTY_ASSET: StrokeAsset = { strokes: [], medians: [] };
 
@@ -97,16 +98,18 @@ function closestOnSegment(point: Point, start: Point, end: Point) {
 
 function closestOnMedian(point: Point, median: Point[]) {
   let best = { distance: Number.POSITIVE_INFINITY, progress: 0 };
-  for (let index = 0; index < median.length - 1; index += 1) {
-    const candidate = closestOnSegment(point, median[index], median[index + 1]);
-    if (candidate.distance < best.distance) {
+  let length = 0;
+  for (let i = 1; i < median.length; i++) {
+    const segment = distance(median[i - 1], median[i]);
+    const candidate = closestOnSegment(point, median[i - 1], median[i]);
+    if (candidate.distance < best.distance)
       best = {
         distance: candidate.distance,
-        progress: index + candidate.progress,
+        progress: length + candidate.progress * segment,
       };
-    }
+    length += segment;
   }
-  return best;
+  return { ...best, progress: best.progress / (length || 1), length };
 }
 
 function medianPath(median: Point[]) {
@@ -168,6 +171,8 @@ export default function StrokeSandbox({
   onComplete,
   onStroke,
   paused,
+  light = false,
+  onMiss,
 }: StrokeSandboxProps) {
   const svgRef = useRef<SVGSVGElement>(null);
   const drawing = useRef<{
@@ -177,8 +182,14 @@ export default function StrokeSandbox({
     maxProgress: number;
     travel: number;
     samples: number;
-    failed: boolean;
+    points: Point[];
   } | null>(null);
+  const clip = useId();
+  const [ink, setInk] = useState<{ progress: number; points: Point[] } | null>(
+    null,
+  );
+  const [misses, setMisses] = useState(0);
+  const [flying, setFlying] = useState(false);
   const completionNotified = useRef(false);
   const [asset, setAsset] = useState<StrokeAsset>(EMPTY_ASSET);
   const [loading, setLoading] = useState(true);
@@ -193,7 +204,10 @@ export default function StrokeSandbox({
     setLoadError(false);
     setAsset(EMPTY_ASSET);
     setCompletedStrokes([]);
-    setFeedback("从萤火虫出发，沿着中间线慢慢写。");
+    setFeedback(light ? "点亮萤火虫" : "从萤火虫出发，沿着中间线慢慢写。");
+    setInk(null);
+    setMisses(0);
+    setFlying(false);
     drawing.current = null;
     completionNotified.current = false;
     fetch(`/strokes/${encodeURIComponent(character.id)}.json`)
@@ -220,7 +234,7 @@ export default function StrokeSandbox({
       alive = false;
       drawing.current = null;
     };
-  }, [character.id]);
+  }, [character.id, light]);
 
   const pointFromEvent = useCallback(
     (event: ReactPointerEvent<SVGSVGElement>): Point => {
@@ -241,118 +255,120 @@ export default function StrokeSandbox({
     [],
   );
 
+  const currentStroke = completedStrokes.length;
+  const median = asset.medians[currentStroke];
+
   useEffect(() => {
-    if (paused) drawing.current = null;
+    if (!paused) return;
+    drawing.current = null;
+    setInk(null);
+    setFlying(false);
   }, [paused]);
 
-  const failStroke = useCallback(() => {
+  function finishStroke() {
+    setInk(null);
+    setFlying(false);
+    if (completionNotified.current || !median || paused) return;
+    setCompletedStrokes([...completedStrokes, currentStroke]);
+    onStroke();
+    if (currentStroke + 1 === asset.medians.length) {
+      setFeedback("完成啦！");
+      completionNotified.current = true;
+      onComplete();
+    } else setFeedback(light ? "点亮下一笔" : "太棒了，接着写下一笔。");
+  }
+
+  // 同一根中线同时控制萤火虫飞行和底槽填色。暂停取消尚未落定的一笔。
+  const finishRef = useRef(finishStroke);
+  finishRef.current = finishStroke;
+  useEffect(() => {
+    if (!flying || paused) return;
+    const timer = window.setTimeout(
+      () => finishRef.current(),
+      reducedMotion ? 0 : 620,
+    );
+    return () => window.clearTimeout(timer);
+  }, [flying, paused, reducedMotion, character.id]);
+
+  function failStroke() {
     drawing.current = null;
-    setFeedback("再试一次，从萤火虫的位置出发。");
-  }, []);
-
-  const handlePointerDown = useCallback(
-    (event: ReactPointerEvent<SVGSVGElement>) => {
-      if (
-        drawing.current ||
-        paused ||
-        loading ||
-        loadError ||
-        completedStrokes.length >= asset.medians.length
-      )
-        return;
-      const strokeIndex = completedStrokes.length;
-      const median = asset.medians[strokeIndex];
-      if (!median) return;
-      const point = pointFromEvent(event);
-      if (distance(point, median[0]) > START_RADIUS) {
-        failStroke();
-        return;
-      }
-      drawing.current = {
-        pointerId: event.pointerId,
-        strokeIndex,
-        last: point,
-        maxProgress: 0,
-        travel: 0,
-        samples: 1,
-        failed: false,
-      };
-      event.currentTarget.setPointerCapture?.(event.pointerId);
-      setFeedback("沿着虚线，慢慢写。");
-    },
-    [
-      asset.medians,
-      completedStrokes.length,
-      failStroke,
-      loadError,
-      loading,
-      paused,
-      pointFromEvent,
-    ],
-  );
-
-  const handlePointerMove = useCallback(
-    (event: ReactPointerEvent<SVGSVGElement>) => {
-      const active = drawing.current;
-      if (!active || active.pointerId !== event.pointerId || paused) return;
-      const median = asset.medians[active.strokeIndex];
-      if (!median) return;
-      const point = pointFromEvent(event);
-      const nearest = closestOnMedian(point, median);
-      if (
-        nearest.distance > TRACE_RADIUS ||
-        nearest.progress + 0.35 < active.maxProgress
-      ) {
-        active.failed = true;
-        return;
-      }
-      active.maxProgress = Math.max(active.maxProgress, nearest.progress);
-      active.travel += distance(active.last, point);
-      active.last = point;
-      active.samples += 1;
-    },
-    [asset.medians, paused, pointFromEvent],
-  );
-
-  const handlePointerUp = useCallback(
-    (event: ReactPointerEvent<SVGSVGElement>) => {
-      const active = drawing.current;
-      if (!active || active.pointerId !== event.pointerId) return;
-      const median = asset.medians[active.strokeIndex];
-      drawing.current = null;
-      if (!median || paused) return;
-      const point = pointFromEvent(event);
-      const progress =
-        median.length - 1 === 0 ? 0 : active.maxProgress / (median.length - 1);
-      const isValid =
-        !active.failed &&
-        active.samples >= 2 &&
-        active.travel >= MIN_TRAVEL &&
-        progress >= 0.86 &&
-        distance(point, median[median.length - 1]) <= END_RADIUS;
-      if (!isValid) {
-        failStroke();
-        return;
-      }
-      setCompletedStrokes((previous) => [...previous, active.strokeIndex]);
-      onStroke();
-      const isComplete = active.strokeIndex >= asset.medians.length - 1;
-      if (isComplete) {
-        setFeedback("完成啦！");
-        if (!completionNotified.current) {
-          completionNotified.current = true;
-          onComplete();
-        }
-      } else {
-        setFeedback("太棒了，接着写下一笔。");
-      }
-    },
-    [asset.medians, failStroke, onComplete, onStroke, paused, pointFromEvent],
-  );
-
+    setInk(null);
+    setFeedback(light ? "点点发光的地方" : "再试一次，从萤火虫的位置出发。");
+  }
+  function handlePointerDown(event: ReactPointerEvent<SVGSVGElement>) {
+    if (
+      drawing.current ||
+      flying ||
+      paused ||
+      !median ||
+      event.isPrimary === false ||
+      event.button > 0
+    )
+      return;
+    const point = pointFromEvent(event);
+    if (distance(point, median[0]) > START_RADIUS) {
+      failStroke();
+      setMisses(misses + 1);
+      if (misses === 1) onMiss?.();
+      return;
+    }
+    setMisses(0);
+    if (light) {
+      setFlying(true);
+      return;
+    }
+    drawing.current = {
+      pointerId: event.pointerId,
+      strokeIndex: currentStroke,
+      last: point,
+      maxProgress: 0,
+      travel: 0,
+      samples: 1,
+      points: [point],
+    };
+    event.currentTarget.setPointerCapture?.(event.pointerId);
+    setInk({ progress: 0, points: [point] });
+    setFeedback("沿着虚线，慢慢写。");
+  }
+  function handlePointerMove(event: ReactPointerEvent<SVGSVGElement>) {
+    const active = drawing.current;
+    if (!active || paused || active.pointerId !== event.pointerId) return;
+    const point = pointFromEvent(event);
+    const nearest = closestOnMedian(point, median);
+    if (
+      nearest.distance > TRACE_RADIUS ||
+      nearest.progress + 0.12 < active.maxProgress ||
+      (nearest.progress - active.maxProgress > 0.56 && nearest.length > 240)
+    ) {
+      setFeedback("回到发光的地方，继续写。");
+      return;
+    }
+    active.travel += distance(active.last, point);
+    active.last = point;
+    active.samples++;
+    active.maxProgress = Math.max(active.maxProgress, nearest.progress);
+    active.points.push(point);
+    setInk({ progress: active.maxProgress, points: active.points });
+    setFeedback("沿着虚线，慢慢写。");
+  }
+  function handlePointerUp(event: ReactPointerEvent<SVGSVGElement>) {
+    const active = drawing.current;
+    if (!active || active.pointerId !== event.pointerId || paused) return;
+    handlePointerMove(event);
+    drawing.current = null;
+    const length = closestOnMedian(median[0], median).length;
+    if (
+      active.samples < 2 ||
+      active.travel < Math.min(36, length * 0.5) ||
+      active.maxProgress < 0.78 ||
+      closestOnMedian(active.last, median).progress <=
+        closestOnMedian(active.points[0], median).progress
+    )
+      return failStroke();
+    finishStroke();
+  }
   const finished =
     asset.medians.length > 0 && completedStrokes.length >= asset.medians.length;
-  const currentStroke = completedStrokes.length;
 
   return (
     <section
@@ -361,7 +377,6 @@ export default function StrokeSandbox({
     >
       <div className="stroke-sandbox-heading">
         <div>
-          <p className="stroke-sandbox-kicker">跟着萤火虫写</p>
           <h2>{character.char}</h2>
         </div>
         <p className="stroke-sandbox-feedback" aria-live="polite">
@@ -386,13 +401,36 @@ export default function StrokeSandbox({
             ref={svgRef}
             className={`stroke-sandbox-board${reducedMotion ? " is-reduced-motion" : ""}`}
             viewBox={`0 0 ${VIEWBOX_SIZE} ${VIEWBOX_SIZE}`}
-            role="img"
-            aria-label={`${character.char}描红画板`}
-            aria-describedby="stroke-sandbox-help"
+            role={light && !finished ? "button" : "img"}
+            aria-label={
+              light && !finished
+                ? "点亮第" + (currentStroke + 1) + "笔"
+                : character.char + "描红画板"
+            }
+            tabIndex={light && !finished ? 0 : undefined}
+            onClick={(e) => {
+              if (e.detail === 0 && light && !paused && !flying && !finished)
+                setFlying(true);
+            }}
+            onKeyDown={(e) => {
+              if (
+                light &&
+                !paused &&
+                !flying &&
+                !finished &&
+                !e.repeat &&
+                ["Enter", " "].includes(e.key)
+              ) {
+                e.preventDefault();
+                setFlying(true);
+              }
+            }}
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
-            onPointerCancel={failStroke}
+            onPointerCancel={(e) => {
+              if (drawing.current?.pointerId === e.pointerId) failStroke();
+            }}
           >
             <rect
               className="stroke-sandbox-paper"
@@ -423,29 +461,54 @@ export default function StrokeSandbox({
                 d={medianPath(median)}
               />
             ))}
+            {median && (ink || flying) && (
+              <>
+                <defs>
+                  <clipPath id={clip}>
+                    <path
+                      transform="translate(0 900) scale(1 -1)"
+                      d={asset.strokes[currentStroke]}
+                    />
+                  </clipPath>
+                </defs>
+                <path
+                  d={medianPath(median)}
+                  clipPath={`url(#${clip})`}
+                  className={"stroke-fill" + (flying ? " flying" : "")}
+                  pathLength={1}
+                  strokeDasharray={flying ? "1 1" : ink?.progress + " 1"}
+                />
+                {ink && (
+                  <path d={medianPath(ink.points)} className="live-ink" />
+                )}
+              </>
+            )}
             {completedStrokes.map((index) =>
               petalsFor(asset.medians[index], index),
             )}
             {!finished && asset.medians[currentStroke] && (
-              <g className="stroke-sandbox-firefly" aria-hidden="true">
+              <g
+                key={currentStroke + "-" + flying}
+                className={
+                  "stroke-sandbox-firefly" + (misses >= 2 ? " show-start" : "")
+                }
+                aria-hidden="true"
+              >
                 <circle
-                  cx={asset.medians[currentStroke][0][0]}
-                  cy={asset.medians[currentStroke][0][1]}
-                  r="20"
+                  cx={median[0][0]}
+                  cy={median[0][1]}
+                  r={misses >= 2 ? 84 : 52}
                 />
-                {!reducedMotion && (
-                  <circle
-                    cx={asset.medians[currentStroke][0][0]}
-                    cy={asset.medians[currentStroke][0][1]}
-                    r="12"
-                  >
+                <circle cx={median[0][0]} cy={median[0][1]} r={light ? 33 : 24}>
+                  {!reducedMotion && !paused && (!light || flying) && (
                     <animateMotion
-                      dur="1.8s"
-                      repeatCount="indefinite"
-                      path={relativeMedianPath(asset.medians[currentStroke])}
+                      dur={light ? "0.62s" : "1.8s"}
+                      repeatCount={light ? 1 : "indefinite"}
+                      fill="freeze"
+                      path={relativeMedianPath(median)}
                     />
-                  </circle>
-                )}
+                  )}
+                </circle>
               </g>
             )}
             {paused && (
@@ -466,9 +529,6 @@ export default function StrokeSandbox({
           </div>
         )}
       </div>
-      <p className="stroke-sandbox-help" id="stroke-sandbox-help">
-        看到萤火虫了吗？从它出现的地方开始，沿着虚线写一笔。
-      </p>
     </section>
   );
 }

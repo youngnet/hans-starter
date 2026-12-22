@@ -110,6 +110,25 @@ async def synthesize(text: str, destination: Path, voice: str, rate: str, captur
     return timings
 
 
+def extract_reading(source: Path, destination: Path, start: int, end: int) -> None:
+    """从本批绘本原声截取轻声，做 5 ms 淡入淡出并在两端留白。"""
+    from array import array
+    with wave.open(str(source), "rb") as wav:
+        rate = wav.getframerate()
+        if end * rate // 1000 > wav.getnframes():
+            raise ValueError(f"点读切片超出原声：{source.name}")
+        wav.setpos(start * rate // 1000)
+        samples = array("h", wav.readframes((end - start) * rate // 1000))
+    fade = min(len(samples) // 2, rate // 200)
+    for i in range(fade):
+        samples[i] = round(samples[i] * i / fade)
+        samples[-1-i] = round(samples[-1-i] * i / fade)
+    silence = bytes(2 * (rate // 8))
+    with wave.open(str(destination), "wb") as wav:
+        wav.setparams((1, 2, rate, 0, "NONE", ""))
+        wav.writeframes(silence + samples.tobytes() + silence)
+
+
 def publish_audio(root: Path) -> dict:
     """在源 WAV 清单完整更新后，原子发布压缩网站资源。"""
     return _COMPRESS.publish(root)
@@ -177,6 +196,9 @@ async def generate(root: Path, voice: str = VOICE, rate: str = RATE, force: bool
             and old.get("sha256") == digest(destination.read_bytes())
         )
         missing_timings = spec.emit_timings and (not isinstance(old, dict) or not _has_timings(old.get("timings")))
+        # 原声被修复或重新合成时，依赖这页的轻声也要重新切片。
+        if spec.excerpt and spec.excerpt[0] not in entries:
+            reusable = False
         if fill_missing_timings and missing_timings:
             reusable = False
         if reusable:
@@ -204,7 +226,13 @@ async def generate(root: Path, voice: str = VOICE, rate: str = RATE, force: bool
             async with semaphore:
                 destination = staging / spec.name
                 destination.parent.mkdir(parents=True, exist_ok=True)
-                measured_timings = await synthesize(spec.text, destination, role_voice, role_rate, capture_timings=spec.emit_timings)
+                if spec.excerpt:
+                    source, start, end = spec.excerpt
+                    original = staging / source if (staging / source).exists() else output / source
+                    extract_reading(original, destination, start, end)
+                    measured_timings = []
+                else:
+                    measured_timings = await synthesize(spec.text, destination, role_voice, role_rate, capture_timings=spec.emit_timings)
                 if not valid_audio(destination):
                     raise RuntimeError(f"音频校验失败：{spec.name}")
                 entry = {
@@ -221,7 +249,9 @@ async def generate(root: Path, voice: str = VOICE, rate: str = RATE, force: bool
                 if completed % 20 == 0 or completed == len(pending):
                     print(f"已生成并校验 {completed}/{len(pending)}", flush=True)
 
-        results = await asyncio.gather(*(render_clip(*clip) for clip in pending), return_exceptions=True)
+        results = await asyncio.gather(*(render_clip(*clip) for clip in pending if not clip[0].excerpt), return_exceptions=True)
+        if not any(isinstance(result, BaseException) for result in results):
+            results += await asyncio.gather(*(render_clip(*clip) for clip in pending if clip[0].excerpt), return_exceptions=True)
         failures = [result for result in results if isinstance(result, BaseException)]
         if failures:
             raise RuntimeError(f"{len(failures)} 段生成失败，旧音频未替换：{failures[0]}") from failures[0]

@@ -2,8 +2,7 @@
   width: min(100%, 358px);
   margin: 8px auto 14px;
 }
-.trail-present button,
-.reward-stage .unwrap-gift {
+.trail-present button {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -12,8 +11,6 @@
   font-weight: 700;
   font-size: clamp(17px, 5vw, 21px);
   border-radius: 21px;
-}
-.trail-present button {
   width: 100%;
   min-height: 106px;
   padding: 6px 12px;
@@ -41,21 +38,13 @@
   border-color: #a7be77;
   box-shadow: 0 3px #7f9b58;
 }
-.accessory-prize .garden-artwork {
+.prize-art {
+  position: relative;
   flex: 0 0 80px;
-  width: 80px;
 }
-.reward-stage .unwrap-gift {
-  flex-direction: column;
-  gap: 5px;
-  font-size: 17px;
-}
-.reward-stage .unwrap-gift > span:last-child {
-  background: #ffedba;
-  border: 1px solid #e4bb6f;
-  box-shadow: 0 2px #bd874c;
-  padding: 6px 18px;
-  border-radius: 20px;
+.letter-art .reward-burst {
+  --burst-delay: 190ms;
+  --burst-size: 88%;
 }
 .gift-box {
   position: relative;
@@ -65,9 +54,6 @@
   flex: none;
   transform-origin: 50% 90%;
   filter: drop-shadow(0 4px 3px #86370229);
-}
-.reward-stage .gift-box {
-  width: clamp(110px, 19vh, 156px);
 }
 /* 金色盒底和可掀的盖子，缎带沿水彩图集第 15 格的轮廓裁出。 */
 .gift-box::before,
@@ -168,88 +154,6 @@
     0 6px 8px #71391238;
   transform-origin: left center;
 }
-.badge-flip {
-  position: relative;
-  background: none;
-  transform-style: preserve-3d;
-  transition: transform 0.55s;
-}
-.badge-flip[aria-pressed="true"] {
-  transform: rotateY(180deg);
-}
-.badge-flip .reward-medal,
-.badge-back {
-  backface-visibility: hidden;
-}
-.badge-back {
-  position: absolute;
-  inset: 0;
-  background: #fce299;
-  box-shadow: inset 0 0 0 8px #dda144;
-  border-radius: 50%;
-  transform: rotateY(180deg);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-weight: bold;
-  color: #643e1f;
-}
-.badge-back b {
-  font-size: 42px;
-}
-.reward-medal[data-shape="shield"] .reward-seal {
-  border-radius: 22% 22% 55% 55% / 22% 22% 45% 45%;
-}
-.reward-medal[data-shape="leaf"] .reward-seal {
-  border-radius: 72% 16%;
-}
-.reward-medal[data-shape="star"]::before {
-  content: "";
-  position: absolute;
-  inset: -12%;
-  background: linear-gradient(140deg, #fff6ae, #d99e35);
-  clip-path: polygon(
-    50% 0,
-    62% 14%,
-    85% 6%,
-    86% 30%,
-    100% 42%,
-    90% 60%,
-    96% 85%,
-    68% 86%,
-    50% 100%,
-    32% 86%,
-    4% 85%,
-    10% 60%,
-    0 42%,
-    14% 30%,
-    15% 6%,
-    38% 14%
-  );
-}
-.reward-medal .reward-seal::before {
-  border-radius: inherit;
-}
-.medal-reveal .reward-seal {
-  overflow: hidden;
-}
-.reward-stage[data-tier="1"] .reward-seal {
-  background: linear-gradient(135deg, #ffe5b6, #e3a26e);
-  border-color: #b37945;
-}
-.reward-stage[data-tier="2"] .reward-seal {
-  background: linear-gradient(135deg, #f6fbff, #c2d6df);
-  border-color: #8dabb8;
-  box-shadow:
-    0 6px #688699,
-    inset 0 0 0 3px white;
-  color: #334f62;
-}
-.reward-stage[data-tier="3"] .reward-seal {
-  background: linear-gradient(135deg, #fff9ba, #ffcf55);
-  border-color: #c89329;
-}
 @media (prefers-reduced-motion: no-preference) {
   .gift-box:not(.untied) {
     animation: gift-ready 1.5s ease-in-out 2;
@@ -281,21 +185,6 @@
   }
   .letter-cover {
     animation: unfold-cover 500ms 170ms ease-out both;
-  }
-  .medal-reveal .reward-medal {
-    animation: unwrap-prize 640ms ease-out both;
-  }
-  .medal-reveal .reward-seal::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      110deg,
-      transparent 35%,
-      #fff9 50%,
-      transparent 65%
-    );
-    animation: medal-shimmer 700ms 390ms ease-in-out both;
   }
 }
 @keyframes gift-ready {
@@ -389,11 +278,471 @@
     opacity: 1;
   }
 }
-@keyframes medal-shimmer {
+
+/* 结算时直接展示本轮徽章。浇水后收成一排，给新芽和礼物留位置。 */
+.round-badges {
+  display: flex;
+  width: min(100%, 580px);
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 16px auto;
+}
+.round-badges button {
+  --medal: clamp(68px, 21vw, 108px);
+  --delay: 0ms;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  max-width: 100%;
+  padding: 0;
+  font-size: clamp(15px, 4.5vw, 20px);
+  border-radius: 16px;
+}
+.round-badges button:only-child {
+  --medal: clamp(112px, 18vh, 164px);
+  font-size: clamp(22px, 6vw, 28px);
+}
+.round-badges button:nth-child(2) {
+  --delay: 85ms;
+}
+.round-badges button:nth-child(n + 3) {
+  --delay: 170ms;
+}
+.round-medal {
+  position: relative;
+  width: var(--medal);
+  aspect-ratio: 1;
+  margin-bottom: calc(var(--medal) * 0.28);
+  --burst-delay: calc(var(--delay) + 110ms);
+}
+[data-watered="true"] .round-badges {
+  margin: 4px auto;
+  gap: 8px;
+}
+[data-watered="true"] .round-badges button {
+  --medal: 34px;
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  gap: 8px;
+  font-size: 15px;
+  padding: 0 8px;
+}
+[data-watered="true"] .round-medal {
+  margin-bottom: 5px;
+}
+[data-watered="true"] .round-medal .reward-stars,
+[data-watered="true"] .round-medal .reward-burst {
+  display: none;
+}
+
+.dialog.reward-dialog {
+  --medal: min(55vw, 202px);
+  width: min(396px, calc(100% - 32px));
+  border: 2px solid #fffdf5;
+  border-radius: 32px;
+  background: radial-gradient(
+    ellipse at 50% 35%,
+    #ffe8a5,
+    #fff9e6 52%,
+    #fffdf6 80%
+  );
+  text-align: center;
+  overflow-x: hidden;
+}
+.reward-dialog::backdrop {
+  background: #142f28a6;
+}
+.dialog.reward-dialog > .dialog-inner {
+  position: relative;
+  padding: 18px 24px 24px;
+  overflow: clip;
+}
+.reward-dialog .dialog-heading {
+  justify-content: flex-end;
+  margin: 0;
+}
+.reward-dialog .dialog-heading h2 {
+  position: absolute;
+  clip-path: inset(50%);
+}
+.reward-dialog .icon-button {
+  position: relative;
+  z-index: 1;
+  background: #fcf0cc;
+  color: #61491e;
+  width: 46px;
+  height: 46px;
+}
+.reward-dialog .reward-voice {
+  position: absolute;
+  top: 18px;
+  left: 24px;
+}
+.reward-stage {
+  position: relative;
+  isolation: isolate;
+  margin: 0 auto;
+  width: var(--medal);
+  aspect-ratio: 1;
+}
+.reward-stage::before,
+.round-medal::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: -43%;
+  background: repeating-conic-gradient(
+    #ffce5c66 0deg 8deg,
+    transparent 8deg 22.5deg
+  );
+  mask-image: radial-gradient(circle, black 25%, transparent 69%);
+}
+[data-watered="true"] .round-medal::before {
+  content: none;
+}
+.reward-glint {
+  position: absolute;
+  width: 15%;
+  height: 15%;
+  color: #e69a23;
+  left: -20%;
+  top: 52%;
+  filter: drop-shadow(0 2px #fff);
+}
+.reward-glint + .reward-glint {
+  left: auto;
+  right: -18%;
+  top: 3%;
+  width: 19%;
+  height: 19%;
+  color: #ecac2e;
+}
+.badge-flip {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  perspective: 760px;
+  border-radius: 50%;
+}
+.badge-coin {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 460ms cubic-bezier(0.3, 0.04, 0.2, 1);
+}
+.badge-flip[aria-pressed="true"] .badge-coin {
+  transform: rotateY(180deg);
+}
+.flip-hint {
+  position: absolute;
+  right: -4%;
+  bottom: 3%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--green);
+  border: 3px solid #fffdf5;
+  box-shadow: 0 3px 6px #6d4a1838;
+}
+.reward-medal,
+.badge-back {
+  display: block;
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+.reward-ribbon {
+  position: absolute;
+  top: 68%;
+  width: 33%;
+  height: 53%;
+  background: linear-gradient(
+    90deg,
+    #388261 6%,
+    #acd790 7% 12%,
+    #579c68 13%,
+    #347855 86%,
+    #a3d187 87% 92%,
+    #367858 93%
+  );
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+}
+.ribbon-left {
+  left: 14%;
+  transform: rotate(18deg);
+}
+.ribbon-right {
+  right: 14%;
+  transform: rotate(-18deg);
+}
+.reward-seal,
+.badge-back {
+  --edge: #e5a731;
+  --rim: #bb7623;
+  --face: #ffd66c;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: calc(var(--medal) * 0.042) solid var(--edge);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #fffdf0 5%, var(--face) 78%);
+  box-shadow:
+    0 calc(var(--medal) * 0.036) var(--rim),
+    0 calc(var(--medal) * 0.08) calc(var(--medal) * 0.1) #8d5b242e,
+    inset 0 0 0 calc(var(--medal) * 0.022) #fffdf6d9;
+  overflow: hidden;
+}
+.reward-seal::before {
+  content: "";
+  position: absolute;
+  inset: 6%;
+  border: 1px dashed var(--rim);
+  border-radius: inherit;
+  opacity: 0.74;
+}
+.reward-seal > svg {
+  color: #386643;
+  width: 49%;
+  height: 49%;
+  filter: drop-shadow(0 2px #ffffff78);
+}
+.reward-stars {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 14%;
+  gap: 4%;
+  color: var(--rim);
+}
+.reward-stars svg {
+  width: 7%;
+  height: 100%;
+}
+.reward-stars :nth-child(2) {
+  width: 12%;
+}
+[data-shape="shield"] .reward-seal {
+  border-radius: 26% 26% 55% 55% / 26% 26% 45% 45%;
+}
+[data-shape="leaf"] .reward-seal {
+  border-radius: 72% 16%;
+}
+[data-shape="star"] .reward-seal {
+  outline: calc(var(--medal) * 0.04) solid #ffd25c;
+}
+.reward-medal[data-shape="star"]::before {
+  content: "";
+  position: absolute;
+  inset: -13%;
+  background: linear-gradient(140deg, #ffe591, #c58323);
+  clip-path: polygon(
+    50% 0,
+    62% 14%,
+    85% 6%,
+    86% 30%,
+    100% 42%,
+    90% 60%,
+    96% 85%,
+    68% 86%,
+    50% 100%,
+    32% 86%,
+    4% 85%,
+    10% 60%,
+    0 42%,
+    14% 30%,
+    15% 6%,
+    38% 14%
+  );
+}
+[data-tier="1"] :is(.reward-seal, .badge-back) {
+  --face: #f6bd85;
+  --edge: #ca8350;
+  --rim: #994f25;
+}
+[data-tier="2"] :is(.reward-seal, .badge-back) {
+  --face: #cedee9;
+  --edge: #9ab5c5;
+  --rim: #5f7d93;
+}
+.badge-back {
+  transform: rotateY(180deg);
+  padding: 9%;
+  gap: 4px;
+  color: #513715;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+.badge-back b {
+  font-size: 40px;
+  line-height: 1.1;
+}
+.badge-back small {
+  font-size: 12px;
+  white-space: nowrap;
+}
+.reward-reason {
+  min-height: calc(var(--medal) * 0.31);
+  display: grid;
+  align-items: center;
+  margin: 0 auto;
+  padding: 10px 0 4px;
+  font-size: 15px;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+.reward-content h3 {
+  margin: 0 0 20px;
+  font-size: clamp(24px, 7vw, 32px);
+  line-height: 1.3;
+}
+.reward-content .button.reward-accept {
+  width: 100%;
+  min-height: 56px;
+  border-radius: 30px;
+  font-size: 20px;
+}
+@media (min-width: 530px) and (max-height: 510px) {
+  .dialog.reward-dialog {
+    --medal: clamp(150px, 44dvh, 180px);
+    width: min(570px, calc(100% - 28px));
+    background: radial-gradient(
+      circle at 25% 43%,
+      #ffe8a5,
+      #fff9e6 40%,
+      #fffdf6 80%
+    );
+  }
+  .dialog.reward-dialog > .dialog-inner {
+    padding: 12px 18px 18px;
+  }
+  .reward-dialog .dialog-heading {
+    position: absolute;
+    right: 14px;
+    top: 10px;
+  }
+  .reward-dialog .reward-voice {
+    top: 10px;
+    left: 14px;
+  }
+  .reward-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr auto 1fr;
+    align-items: center;
+    column-gap: 12px;
+  }
+  .reward-stage {
+    grid-area: 1 / 1 / 4 / 2;
+    margin: 12px auto calc(var(--medal) * 0.25);
+  }
+  .badge-back b {
+    font-size: 32px;
+  }
+  .badge-back small span {
+    display: block;
+  }
+  .flip-hint {
+    right: -9%;
+    bottom: 0;
+  }
+  .reward-content h3 {
+    grid-area: 1 / 2;
+    align-self: end;
+    font-size: 24px;
+    margin: 0;
+  }
+  .reward-reason {
+    grid-area: 2 / 2;
+    min-height: 54px;
+    padding: 4px 0;
+  }
+  .reward-content .button.reward-accept {
+    align-self: start;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .round-medal .reward-medal,
+  .badge-flip {
+    animation: medal-arrive 630ms var(--delay, 0ms)
+      cubic-bezier(0.22, 0.75, 0.32, 1) both;
+  }
+  .reward-seal::after {
+    content: "";
+    position: absolute;
+    inset: -40% -10%;
+    background: linear-gradient(
+      90deg,
+      transparent 32%,
+      #fff9 50%,
+      transparent 68%
+    );
+    animation: medal-polish 620ms calc(var(--delay, 0ms) + 355ms) ease-in-out
+      both;
+  }
+  .reward-glint {
+    animation: medal-twinkle 620ms 220ms ease-in-out 2 both;
+  }
+  .reward-glint + .reward-glint {
+    animation-delay: 370ms;
+  }
+  .reward-stage::before,
+  .round-medal::before {
+    animation: prize-rays 1.6s ease-out both;
+  }
+}
+@keyframes medal-arrive {
   from {
-    transform: translateX(-105%);
+    opacity: 0;
+    transform: translateY(25%) scale(0.32) rotate(-24deg);
+  }
+  42% {
+    opacity: 1;
+    transform: translateY(-4%) scale(1.12) rotate(6deg);
+  }
+  70% {
+    transform: scale(0.95) rotate(-3deg);
   }
   to {
-    transform: translateX(105%);
+    transform: none;
+  }
+}
+@keyframes medal-polish {
+  from {
+    transform: translateX(-80%) rotate(27deg);
+  }
+  to {
+    transform: translateX(80%) rotate(27deg);
+  }
+}
+@keyframes medal-twinkle {
+  50% {
+    transform: scale(1.4) rotate(35deg);
+  }
+}
+@keyframes prize-rays {
+  from {
+    opacity: 0;
+    transform: rotate(-38deg) scale(0.6);
+  }
+  33% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.72;
+    transform: none;
   }
 }

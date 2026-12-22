@@ -1,0 +1,195 @@
+{
+  "ba5": {
+    "book": "supper-1",
+    "end": 430,
+    "start": 295
+  },
+  "bei1": {
+    "text": "杯。"
+  },
+  "bo5": {
+    "book": "feast-3",
+    "end": 655,
+    "start": 350
+  },
+  "cang2": {
+    "text": "藏。"
+  },
+  "chang2": {
+    "text": "常。"
+  },
+  "da2": {
+    "text": "达。"
+  },
+  "de5": {
+    "book": "prints-2",
+    "end": 2294,
+    "start": 2183
+  },
+  "di4": {
+    "text": "弟。"
+  },
+  "di5": {
+    "book": "porridge-1",
+    "end": 1888,
+    "start": 1730
+  },
+  "duo5": {
+    "book": "voices-0",
+    "end": 895,
+    "start": 630
+  },
+  "fa1": {
+    "text": "发。"
+  },
+  "fa4": {
+    "text": "珐。"
+  },
+  "ge5": {
+    "book": "porridge-1",
+    "end": 482,
+    "start": 312
+  },
+  "gei3": {
+    "text": "给。"
+  },
+  "hao3": {
+    "text": "好。"
+  },
+  "he2": {
+    "text": "河。"
+  },
+  "ji3": {
+    "text": "己。"
+  },
+  "jiao4": {
+    "text": "叫。"
+  },
+  "jie5": {
+    "book": "supper-2",
+    "end": 443,
+    "start": 302
+  },
+  "kan4": {
+    "text": "看。"
+  },
+  "la5": {
+    "book": "sun-0",
+    "end": 1840,
+    "start": 1532
+  },
+  "le5": {
+    "book": "shadows-1",
+    "end": 1320,
+    "start": 1044
+  },
+  "li5": {
+    "book": "voices-1",
+    "end": 1565,
+    "start": 1405
+  },
+  "liang5": {
+    "book": "night-0",
+    "end": 500,
+    "start": 319
+  },
+  "luo4": {
+    "text": "洛。"
+  },
+  "ma5": {
+    "book": "socks-2",
+    "end": 2490,
+    "start": 2170
+  },
+  "ma5mother": {
+    "book": "supper-1",
+    "end": 1584,
+    "start": 1470
+  },
+  "me5": {
+    "book": "porridge-2",
+    "end": 1680,
+    "start": 1385
+  },
+  "mei5": {
+    "book": "supper-2",
+    "end": 1790,
+    "start": 1660
+  },
+  "nai5": {
+    "book": "supper-0",
+    "end": 1585,
+    "start": 1450
+  },
+  "ne5": {
+    "book": "basket-3",
+    "end": 1010,
+    "start": 690
+  },
+  "qie2": {
+    "text": "茄。"
+  },
+  "sao3": {
+    "text": "扫。"
+  },
+  "shan4": {
+    "text": "善。"
+  },
+  "shui2": {
+    "text": "谁。"
+  },
+  "tao5": {
+    "book": "basket-3",
+    "end": 2600,
+    "start": 2250
+  },
+  "tou5": {
+    "book": "cart-1",
+    "end": 2380,
+    "start": 2035
+  },
+  "tu3": {
+    "text": "土。"
+  },
+  "xiao4": {
+    "text": "笑。"
+  },
+  "ye5": {
+    "book": "supper-0",
+    "end": 439,
+    "start": 298
+  },
+  "yi2": {
+    "text": "姨。"
+  },
+  "yi4": {
+    "text": "意。"
+  },
+  "you5": {
+    "book": "orchard-3",
+    "end": 900,
+    "start": 565
+  },
+  "zhe5": {
+    "book": "socks-3",
+    "end": 2228,
+    "start": 2115
+  },
+  "zhi1": {
+    "text": "枝。"
+  },
+  "zhong1": {
+    "text": "钟。"
+  },
+  "zhong4": {
+    "text": "众。"
+  },
+  "zhuan3": {
+    "text": "转。"
+  },
+  "zi5": {
+    "book": "supper-2",
+    "end": 1240,
+    "start": 928
+  }
+}

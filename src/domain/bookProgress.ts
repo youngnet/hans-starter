@@ -10,6 +10,7 @@ type Spot = {
   effect: "sparkle" | "splash" | "leaf" | "heart" | "note";
 };
 export type BookPage = {
+  readings?: Record<number, string>;
   text: string;
   image: string;
   alt: string;

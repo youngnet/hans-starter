@@ -16,6 +16,7 @@ vi.mock("../media/audioEngine", () => ({
   speakCharacter: vi.fn().mockResolvedValue(true),
   speakStory: vi.fn().mockResolvedValue(true),
   stopAudio: vi.fn(),
+  speakGuide: vi.fn(),
 }));
 vi.mock("./engine/ParkGame", () => ({ ParkGame: () => <div>公园画面</div> }));
 

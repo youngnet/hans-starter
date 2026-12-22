@@ -2,6 +2,7 @@ import { expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import characters from "../src/data/characters.json";
+import readings from "../src/data/readings.json";
 import guides from "../src/data/guides.json";
 import rhymes from "../src/data/rhymes.json";
 
@@ -91,6 +92,7 @@ it("所有网站音频均来自已完成的 Edge-TTS 批次，文件与清单一
     ...characters.map((c) => `${c.id}.m4a`),
     ...characters.map((c) => `stories/${c.id}.m4a`),
     ...characters.map((c) => `sentences/${c.id}.m4a`),
+    ...Object.keys(readings).map((id) => `readings/${id}.m4a`),
     ...Object.keys(guides).map((id) => `guides/${id}.m4a`),
     ...rhymeLines.map(({ key }) => key + ".m4a"),
     ...bookPages.map(({ book, index }) => `books/${book.id}-${index}.m4a`),
@@ -239,7 +241,9 @@ it("每个点读词都能找到对应的独立切片、原声和当前版本", (
     });
 });
 it("全部例句的词边界与本批源文件一致，时间单调并在音频范围内", () => {
-  const data = JSON.parse(readFileSync("assets/source/audio-timings.json", "utf8"));
+  const data = JSON.parse(
+    readFileSync("assets/source/audio-timings.json", "utf8"),
+  );
   const source = JSON.parse(
     readFileSync("assets/source/audio/manifest.json", "utf8"),
   );
@@ -292,7 +296,9 @@ it("全部例句的词边界与本批源文件一致，时间单调并在音频�
 });
 
 it("L1 数数和短句间留出停顿，重复的字各有对应的录音位置", () => {
-  const timings = JSON.parse(readFileSync("assets/source/audio-timings.json", "utf8"));
+  const timings = JSON.parse(
+    readFileSync("assets/source/audio-timings.json", "utf8"),
+  );
   for (const { book, page, index } of bookPages) {
     if (book.level !== 1) continue;
     const id = `books/${book.id}-${index}`;
@@ -311,7 +317,9 @@ it("L1 数数和短句间留出停顿，重复的字各有对应的录音位置"
 });
 
 it("每个主题和每本绘本的时间轴都能单独读取且与完整记录一致", () => {
-  const full = JSON.parse(readFileSync("assets/source/audio-timings.json", "utf8"));
+  const full = JSON.parse(
+    readFileSync("assets/source/audio-timings.json", "utf8"),
+  );
   const result = {};
   for (const theme of new Set(characters.map((c) => c.theme))) {
     const part = JSON.parse(
@@ -367,4 +375,37 @@ it("互动音效在 250 KB 内，20 段 PCM 均有声音，分段间无串音", 
     samples.add(digest(pcm));
   }
   expect(samples.size).toBe(20);
+});
+
+it("暂停、点亮、寻宝与睡前引导都能离线播放，拆信后能听到书名", () => {
+  for (const id of [
+    "pause",
+    "light",
+    "hunt",
+    "sleep",
+    "night",
+    "snore",
+    "wardrobe",
+    "meadow",
+    "water",
+    "goodnight",
+  ]) {
+    expect(guides[id], id).toBeTruthy();
+    expect(existsSync("public/audio/guides/" + id + ".m4a")).toBe(true);
+  }
+  for (const book of books)
+    expect(guides["gift-book-" + book.id]).toContain(book.title);
+});
+it("按正文位置区分毛发、发芽、动词背和轻声，所有覆盖项都指向有效汉字", () => {
+  const reading = (book, i, at) =>
+    books.find((b) => b.id === book).pages[i].readings?.[at];
+  expect(reading("mirror", 3, 5)).toBe("fa4");
+  expect(reading("seed", 1, 6)).toBe("fa1");
+  expect(reading("island", 2, 2)).toBe("bei1");
+  expect(reading("socks", 3, 9)).toBe("zhe5");
+  for (const { page } of bookPages)
+    for (const [idx, key] of Object.entries(page.readings || {})) {
+      expect(page.text[idx]).toMatch(/^\p{Script=Han}$/u);
+      expect(existsSync("public/audio/readings/" + key + ".m4a")).toBe(true);
+    }
 });

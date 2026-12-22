@@ -16,7 +16,7 @@ function completeRound(
   now: number,
 ) {
   const initial = s;
-  for (const { item, kind } of planSession(items, true, s)) {
+  for (const { item, kind } of planSession(items, "steady", s)) {
     const result =
       kind === "intro"
         ? "exposure"
@@ -118,15 +118,20 @@ describe("新花园", () => {
   });
   it("三新字最多九步、每字都有辨认、熟字跳过初遇且保留进阶机会", () => {
     const items = course.slice(0, 3);
-    const steps = planSession(items, true);
+    const steps = planSession(items, "steady");
     expect(steps).toHaveLength(9);
     expect(steps.filter((s) => s.kind === "quiz")).toHaveLength(3);
     let s = storage.createSnapshot().learning;
     for (const c of items)
       for (const t of [0, day]) s = record(s, c.id, "independent", t);
-    const review = planSession(items, true, s);
+    const review = planSession(items, "steady", s);
     expect(review.some((step) => step.kind === "intro")).toBe(false);
-    expect(review.filter((step) => step.kind === "fill")).toHaveLength(3);
+    expect(review.filter((step) => step.kind === "fill")).toHaveLength(1);
+    expect(
+      planSession(items.slice(0, 2), "gentle", s).some(
+        (step) => step.kind === "fill",
+      ),
+    ).toBe(false);
   });
   it("稳定记忆进入 60、90、180 天抽查，失误后立即巩固", () => {
     let s = storage.createSnapshot().learning;

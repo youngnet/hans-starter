@@ -60,11 +60,22 @@
 .world-hint > svg { width:65px; height:65px; }
 .world-hint strong { font-size:25px; }
 .world-footer-note { display:flex; align-items:center; justify-content:center; gap:8px; margin-top:15px; color:#879078; font-size:13px; }
-.world-reward-flower { color:#bd9452; width:90px; height:90px; background:#f5e8c0; border-radius:50%; display:grid; place-items:center; margin-bottom:10px; }
+.world-reward-flower { position:relative; width:112px; height:112px; background:radial-gradient(#fff8d7, #ffdf8e); border:3px solid #fffcdf; box-shadow:0 4px #e4b766; border-radius:50%; display:grid; place-items:center; margin-bottom:10px; }
 .world-reward h1 { font-size:clamp(26px,3vw,37px); max-width:500px; }
 .world-keepsakes { display:flex; flex-wrap:wrap;gap:5px; margin-bottom:22px; font-size:30px; font-family:"Kaiti SC","STKaiti","KaiTi",serif; }
-.world-keepsakes span { color:#38583b; }
-@media(max-width:600px){.world-keepsakes{font-size:21px;gap:2px}.world-story-panel p{max-width:30ch}}
+.world-keepsakes span { color:#38583b; margin-inline:3px; width:1.75em; text-align:center; background:#fffdf4; border:1px solid #dfd7af; border-radius:12px; box-shadow:0 3px #dac99d; }
+@media(max-width:600px){.world-keepsakes{font-size:27px}.world-story-panel p{max-width:30ch}}
+@media (prefers-reduced-motion: no-preference) {
+  .world-phase-reward .world-reward-flower,
+  .world-keepsakes span { animation: garden-award 510ms ease-out both; }
+  .world-keepsakes span:nth-child(2) { animation-delay: 90ms; }
+  .world-keepsakes span:nth-child(3) { animation-delay: 180ms; }
+}
+@keyframes garden-award {
+  from { transform: translateY(22%) scale(.4) rotate(-12deg); opacity: 0; }
+  55% { transform: scale(1.12) rotate(5deg); opacity: 1; }
+  to { transform: none; }
+}
 .world-reward .text-button { margin-top:14px; }
 .world-pause-dialog { max-width:460px; background:#faf8ed; }
 .world-pause-dialog .dialog-heading h2 { font-size:23px; }
@@ -92,4 +103,8 @@
   .world-phase-explore .world-playfield { padding-top:0; }
 }
 
-.world-reward .passport-mark{display:inline-block;color:#a54c34;font-weight:bold;transform:rotate(-6deg);border:4px double;border-radius:50%;padding:10px 16px}
+.world-reward .passport-mark{display:inline-block;color:#a54c34;font-weight:bold;font-size:20px;transform:rotate(-6deg);border:4px double;border-radius:50%;padding:10px 16px}
+@media (max-width: 600px) {
+  .world-story-panel.world-reward { align-items:center; text-align:center; padding:18px 12px; background:radial-gradient(#fffcedfa,#fff8dddb 65%,#fff8ddb0); }
+  .world-reward h1 { font-size:clamp(22px, 6vw, 28px); }
+}

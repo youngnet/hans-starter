@@ -1,4 +1,4 @@
-import { waitForSave } from "./smoke-helpers.mjs";
+import { setupGarden, waitForSave } from "./smoke-helpers.mjs";
 // 仅在独立浏览器上下文里构造首批 v3 备份，覆盖真机已有胸针和全进度两种情形。
 import assert from "node:assert/strict";
 import { mkdir, readFile } from "node:fs/promises";
@@ -17,6 +17,46 @@ const ids = JSON.parse(await readFile("src/data/characters.json", "utf8")).map(
   (c) => c.id,
 );
 const key = "little-hanzi-garden:v3";
+
+// 取动作中间帧，转回各自的关节坐标系，检查帽子、衣领和风车柄有没有滑动。
+async function checkJoints(page, mood, reduced) {
+  const actor = page.locator(`.wardrobe-mirror [data-mood="${mood}"]`);
+  await actor.waitFor();
+  const result = await actor.evaluate((root) => {
+    const matrix = (selector) => root.querySelector(selector).getScreenCTM();
+    const local = (layer, slot) => {
+      const sprite = matrix(`[data-slot="${slot}"] image`);
+      const { a, b, c, d, e, f } = matrix(layer).inverse().multiply(sprite);
+      return [a, b, c, d, e, f];
+    };
+    const clips = root.getAnimations({ subtree: true });
+    clips.forEach((clip) => clip.pause());
+    const samples = [0, 0.25, 0.5, 0.65, 0.9].map((progress) => {
+      for (const clip of clips)
+        clip.currentTime = clip.effect.getTiming().duration * progress;
+      return [
+        ...local(".rabbit-head", "head"),
+        ...local(".rabbit-costume", "neck"),
+        ...local(".rabbit-paw", "held"),
+      ];
+    });
+    const drift = Math.max(
+      ...samples.flatMap((frame) =>
+        frame.map((value, i) => Math.abs(value - samples[0][i])),
+      ),
+    );
+    clips.forEach((clip) => clip.play());
+    return { drift, motions: clips.map((clip) => clip.animationName) };
+  });
+  assert.ok(result.drift < 0.01, `${mood} drift: ${result.drift}`);
+  if (reduced) assert.deepEqual(result.motions, []);
+  else {
+    assert.ok(result.motions.includes("rabbit-spin"));
+    if (mood === "wave") assert.ok(result.motions.includes("rabbit-wave"));
+    if (mood === "idle") assert.ok(result.motions.includes("rabbit-nod"));
+  }
+}
+
 async function check(width, height) {
   const reducedMotion = width === 360 ? "reduce" : "no-preference";
   const p = await browser.newPage({
@@ -49,10 +89,20 @@ async function check(width, height) {
     p.evaluate((k) => JSON.parse(localStorage.getItem(k)), key);
   try {
     await p.goto(base);
+    await setupGarden(p);
     await button("小兔衣橱").waitFor();
     await tap("小兔衣橱");
     await tap("试戴小草帽");
     await shot("try");
+    await tap("颈饰");
+    await tap("试戴小黄雨衣");
+    await tap("手持");
+    await tap("试戴小风车");
+    await shot("outfit");
+    for (const mood of ["idle", "wave", "happy", "walk", "think", "pour"]) {
+      await checkJoints(p, mood, reducedMotion === "reduce");
+      await tap("换个动作");
+    }
     await tap("关闭");
     const { wardrobe, gardenDecor, magicDiscoveries, ...old } = await state();
     assert.deepEqual(wardrobe.equipped, {});
@@ -194,7 +244,20 @@ async function check(width, height) {
       "吐",
       "好",
     ]);
-    assert.deepEqual((await state()).learning, old.learning);
+    // 魔法台只累计前台陪伴秒数，不能生成答题或通关记录。
+    await p.waitForFunction(
+      (k) =>
+        Object.values(JSON.parse(localStorage[k]).learning.days).some(
+          (day) => day.seconds > 0,
+        ),
+      key,
+    );
+    const { days, ...learning } = (await state()).learning;
+    for (const day of Object.values(days)) {
+      assert.ok(Number.isInteger(day.seconds) && day.seconds > 0);
+      assert.deepEqual(day, { ids: [], sessions: 0, seconds: day.seconds });
+    }
+    assert.deepEqual({ ...learning, days: {} }, old.learning);
     assert.deepEqual(errors, []);
     console.log(
       width,

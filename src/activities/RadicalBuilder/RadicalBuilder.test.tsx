@@ -6,7 +6,11 @@ import { characters } from "../../data/content";
 import RadicalBuilder from ".";
 import { getBuilderMeta, hasCheckedStructure } from "./builderData";
 
-const settings = { ...createSnapshot().settings, sound: false };
+const settings = {
+  ...createSnapshot().settings,
+  pace: "steady" as const,
+  sound: false,
+};
 const hua = byId.get("hua")!;
 const props = (practiceCount = 0) => ({
   item: hua,

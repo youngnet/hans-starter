@@ -1,7 +1,6 @@
 import {
   ArrowLeft,
   SpeakerHigh,
-  SpeakerSlash,
   ImageBroken,
   ArrowCounterClockwise,
   MusicNotes,
@@ -18,6 +17,7 @@ import {
   type KeyboardEvent,
   type PointerEvent,
 } from "react";
+import { PauseDialog, useActivity } from "../../app/ActivityControls";
 import type { Book } from "../../domain/books";
 import {
   feedback,
@@ -36,7 +36,6 @@ export type MiniBookReaderProps = {
   onPage: (index: number) => void;
   onComplete: () => void;
   onExit: (stamped?: boolean) => void;
-  onToggleSound: () => void;
 };
 
 const spotIcons = {
@@ -156,7 +155,6 @@ export function MiniBookReader({
   onPage,
   onComplete,
   onExit,
-  onToggleSound,
 }: MiniBookReaderProps) {
   const [pageIndex, setPageIndex] = useState(() =>
     clampPage(startPage, book.pages.length),
@@ -171,7 +169,6 @@ export function MiniBookReader({
   const [imageFailed, setImageFailed] = useState(false);
   const pointerStart = useRef<number | undefined>(undefined);
   const [burst, setBurst] = useState(0);
-  const elapsed = useRef(0);
   const finished = useRef(false);
   const currentPage = book.pages[pageIndex];
 
@@ -246,21 +243,15 @@ export function MiniBookReader({
     };
   }, [pause]);
 
-  useEffect(() => {
-    if (paused) return;
-    const duration = Math.max(1, settings.sessionMinutes) * 60 * 1000;
-    const started = Date.now();
-    const timer = window.setTimeout(
-      () => {
-        pause("读了好一会儿，休息一下再继续吧。");
-      },
-      Math.max(0, duration - elapsed.current),
-    );
-    return () => {
-      window.clearTimeout(timer);
-      elapsed.current = (elapsed.current + Date.now() - started) % duration;
-    };
-  }, [pause, paused, settings.sessionMinutes]);
+  const [confirming, setConfirming] = useState(false);
+  const wasPaused = useRef(false);
+  const ask = useCallback(() => {
+    if (confirming) return;
+    wasPaused.current = paused;
+    pause();
+    setConfirming(true);
+  }, [confirming, paused, pause]);
+  const home = useActivity(paused, ask, pause);
 
   useEffect(() => {
     return () => stopAudio();
@@ -293,7 +284,7 @@ export function MiniBookReader({
       event.preventDefault();
       goToPage(pageIndex - 1);
     } else if (event.key === "Escape") {
-      onExit();
+      if (!confirming) ask();
     }
   };
 
@@ -305,7 +296,10 @@ export function MiniBookReader({
       return;
     }
     setStatus(char);
-    void speakBookLetter(char).then((ok) => {
+    const reading = currentPage.readings?.[index];
+    void (
+      reading ? speakBookLetter(char, reading) : speakBookLetter(char)
+    ).then((ok) => {
       if (!ok) setStatus("声音暂时没准备好。");
     });
   };
@@ -351,15 +345,9 @@ export function MiniBookReader({
           className="mini-book-exit"
           aria-label="退出绘本"
           type="button"
-          onClick={() => {
-            stopAudio();
-            onExit();
-          }}
+          onClick={ask}
         >
-          <ArrowLeft size={22} aria-hidden="true" />
-          <span className="mini-book-exit-label">
-            退出<span>绘本</span>
-          </span>
+          <ArrowLeft size={24} aria-hidden="true" />
         </button>
         <div className="mini-book-heading">
           <p className="mini-book-kicker">第 {book.level} 级 · 小小绘本屋</p>
@@ -375,25 +363,6 @@ export function MiniBookReader({
             aria-label={paused ? "继续阅读" : "休息一下"}
           >
             {paused ? "继续阅读" : "休息一下"}
-          </button>
-          <button
-            className={`mini-book-sound${settings.sound ? "" : " is-muted"}`}
-            type="button"
-            onClick={() => {
-              setStatus(
-                settings.sound ? "已静音，点字仍会高亮。" : "声音打开啦。",
-              );
-              onToggleSound();
-            }}
-            aria-label={settings.sound ? "关闭声音" : "开启声音"}
-            aria-pressed={settings.sound}
-          >
-            {settings.sound ? (
-              <SpeakerHigh size={24} />
-            ) : (
-              <SpeakerSlash size={24} />
-            )}
-            <span>{settings.sound ? "有声音" : "静音"}</span>
           </button>
         </div>
       </header>
@@ -522,8 +491,10 @@ export function MiniBookReader({
           <button
             type="button"
             className="mini-book-repeat"
-            disabled={paused || !settings.sound}
+            disabled={paused}
             onClick={() => {
+              if (!settings.sound)
+                return setStatus("已静音，可以和家人一起读。");
               setStatus("");
               repeat();
             }}
@@ -567,6 +538,16 @@ export function MiniBookReader({
       <p className="mini-book-status" role="status" aria-live="polite">
         {status || "点字听读音，左右滑动翻页"}
       </p>
+      {confirming && (
+        <PauseDialog
+          sound={settings.sound}
+          exit={home ?? (() => onExit())}
+          resume={() => {
+            setConfirming(false);
+            if (!wasPaused.current) resume();
+          }}
+        />
+      )}
       {paused && (
         <div className="mini-book-paused-note" aria-hidden="true">
           先歇一歇，准备好再继续

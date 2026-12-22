@@ -17,7 +17,7 @@ export default function Session({
   session: Extract<Overlay, { kind: "session" }>;
   snapshot: AppSnapshot;
   actions: SnapshotActions;
-  read: (book: Book) => void;
+  read?: (book: Book) => void;
   exit: () => void;
 }) {
   const items = useMemo(
@@ -35,6 +35,7 @@ export default function Session({
   return (
     <SessionRunner
       items={items}
+      compare={session.compare}
       mode={session.mode}
       learning={snapshot.learning}
       settings={snapshot.settings}
@@ -55,7 +56,7 @@ export default function Session({
       onEarnBadge={actions.onEarnBadge}
       onFinish={finish}
       onExit={exit}
-      onToggleSound={actions.toggleSound}
+      onGuide={actions.heardGuide}
     />
   );
 }

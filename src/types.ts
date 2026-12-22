@@ -122,9 +122,25 @@ export type LearningState = {
   reviewedConfusions: Record<string, Record<string, number>>;
   sessions: number;
   badges: BadgeRecords;
-  days: Record<string, { sessions: number; ids: string[] }>;
+  days: Record<string, { sessions: number; ids: string[]; seconds?: number }>;
 };
+export const activityGuides = [
+  "listen",
+  "fill",
+  "pair",
+  "build",
+  "stroke",
+  "light",
+  "twins",
+] as const;
+export type ActivityGuide = (typeof activityGuides)[number];
 export type AppSettings = Settings & {
+  dailyLimitMinutes: 10 | 15 | 20 | 30 | "unlimited";
+  limitBooks: boolean;
+  bedtime: boolean;
+  pace: "gentle" | "steady";
+  setupDone: boolean;
+  heardGuides: ActivityGuide[];
   enableStroke: boolean;
   enableSfx: boolean;
   enableSpeakAlong: boolean;

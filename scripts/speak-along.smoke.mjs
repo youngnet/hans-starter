@@ -1,4 +1,8 @@
-import { answerParentQuestion } from "./smoke-helpers.mjs";
+import {
+  setupGarden,
+  exitActivity,
+  answerParentQuestion,
+} from "./smoke-helpers.mjs";
 // 使用 Chromium 虚拟音频设备和本地合成波形，不接触宿主机麦克风。
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
@@ -91,7 +95,18 @@ async function check(width, height) {
   const button = (name) => p.getByRole("button", { name, exact: true });
   const tap = (name) => button(name).tap();
   const snapshot = () =>
-    p.evaluate(() => localStorage.getItem("little-hanzi-garden:v3"));
+    p.evaluate(() => {
+      const snapshot = JSON.parse(
+        localStorage.getItem("little-hanzi-garden:v3"),
+      );
+      // 跟读只消耗前台陪伴时间，不产生学习或录音记录。
+      for (const [day, entry] of Object.entries(snapshot.learning.days)) {
+        delete entry.seconds;
+        if (!entry.sessions && !entry.ids.length)
+          delete snapshot.learning.days[day];
+      }
+      return snapshot;
+    });
   const shot = async (name) => {
     await p.evaluate(() => document.fonts.ready);
     if (await p.locator(".is-alive .voice-illustration").count()) {
@@ -127,6 +142,7 @@ async function check(width, height) {
       "麦克风没有释放",
     );
   await p.goto(url);
+  await setupGarden(p);
   await openParents();
   await tap("管理汉字");
   await tap("选择花");
@@ -162,7 +178,7 @@ async function check(width, height) {
       25,
   );
   await shot("heard");
-  assert.equal(await snapshot(), initial);
+  assert.deepEqual(await snapshot(), initial);
   await tap("再读一次");
   assert.equal(await p.evaluate(() => window.streams.length), 1);
   await tap("开始跟读");
@@ -195,8 +211,8 @@ async function check(width, height) {
   await shot("denied");
   await tap("和家人读完了");
   await tap("回到字卡");
-  assert.equal(await snapshot(), initial);
-  await tap("先休息");
+  assert.deepEqual(await snapshot(), initial);
+  await exitActivity(p);
   await p.evaluate(() => {
     navigator.mediaDevices.getUserMedia = window.fakeInput;
   });
@@ -215,7 +231,7 @@ async function check(width, height) {
       .waitFor({ state: "attached" });
     await shot(scene);
     await tap("回到字卡");
-    await tap("先休息");
+    await exitActivity(p);
   }
   await tap("认识日");
   await readAloud("bubbles", ".voice-bubble");

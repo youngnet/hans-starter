@@ -1,6 +1,11 @@
 import { useRef, useState } from "react";
 import { Capacitor } from "@capacitor/core";
 import { Check, DownloadSimple, UploadSimple } from "@phosphor-icons/react";
+import { Profiles, Week, type FamilyProps } from "./Family";
+import { BadgeCollection } from "../../components/BadgeCollection";
+import { learnedCount } from "../../domain/bookProgress";
+import { dayKey } from "../../domain/scheduler";
+import type { TwinPair } from "../../domain/questions";
 import { Dialog } from "../../components/Dialog";
 import { characters, themes } from "../../data/content";
 import { byId } from "../../domain/curriculum";
@@ -23,6 +28,8 @@ const switches = [
   ["enableStroke", "萤火虫描红"],
   ["enableSfx", "互动音效"],
   ["enableSpeakAlong", "开口跟读"],
+  ["limitBooks", "到时绘本也休息"],
+  ["bedtime", "20:00 后睡前听书"],
 ] as const;
 
 function Choices<T extends string | number>({
@@ -59,9 +66,11 @@ function Choices<T extends string | number>({
 
 function Backup({
   snapshot,
+  child,
   restore,
 }: {
   snapshot: AppSnapshot;
+  child: string;
   restore: (snapshot: AppSnapshot) => void;
 }) {
   const [pending, setPending] = useState<AppSnapshot | null>(null);
@@ -71,9 +80,13 @@ function Backup({
   async function download() {
     const data = JSON.stringify(snapshot, null, 2);
     const name =
-      "小小汉字园-" + new Date().toISOString().slice(0, 10) + ".json";
+      "小小汉字园-" +
+      child.replace(/[^\p{L}\p{N}-]/gu, "_") +
+      "-" +
+      dayKey(Date.now()) +
+      ".json";
     const file = new File([data], name, { type: "application/json" });
-    if (Capacitor.isNativePlatform()) {
+    if (Capacitor.isNativePlatform() || navigator.share) {
       // 部分系统 WebView 无法下载 blob 链接。优先用系统文件面板，再提供可复制的完整 JSON。
       try {
         if (navigator.canShare?.({ files: [file] })) {
@@ -84,8 +97,10 @@ function Backup({
         if (error instanceof DOMException && error.name === "AbortError")
           return;
       }
-      setExportText(data);
-      return;
+      if (Capacitor.isNativePlatform()) {
+        setExportText(data);
+        return;
+      }
     }
     const url = URL.createObjectURL(file);
     const link = document.createElement("a");
@@ -120,13 +135,20 @@ function Backup({
   }
   return (
     <section className="parent-backup">
-      <h3>把花园带到另一台设备</h3>
+      <h3>通过微信 / 隔空投送发送到新设备</h3>
+      <p>
+        {child} · 已认识 {learnedCount(snapshot.learning)} 字 ·{" "}
+        {dayKey(Date.now())}
+      </p>
+      <p>
+        只备份当前宝贝。若设备先下载文件，请把它分享给新设备，再在对应宝贝的花园里选择备份文件。
+      </p>
       <p>
         备份包含学习记录、场景进度、绘本、奖励和教学设置。文件由你保管，恢复时在本机读取。
       </p>
       <button className="button primary" onClick={download}>
         <DownloadSimple size={22} />
-        导出 JSON 备份
+        发送或保存备份
       </button>
       <label className="button secondary">
         <UploadSimple size={22} />
@@ -181,12 +203,16 @@ function Backup({
 
 export default function ParentHub({
   start,
+  profiles,
+  changeProfiles,
+  extraRound,
   snapshot,
   onChange,
   onClose,
-}: {
+}: FamilyProps & {
+  extraRound?: () => void;
   snapshot: AppSnapshot;
-  start: (items: CharacterData[]) => void;
+  start: (items: CharacterData[], compare?: TwinPair) => void;
   onChange: (next: AppSnapshot) => void;
   onClose: () => void;
 }) {
@@ -234,6 +260,20 @@ export default function ParentHub({
       </div>
       {tab === 0 && (
         <>
+          <Profiles profiles={profiles} changeProfiles={changeProfiles} />
+          {extraRound && (
+            <button className="button primary full-width" onClick={extraRound}>
+              再玩一轮
+            </button>
+          )}
+          <Week
+            state={learning}
+            compare={
+              extraRound
+                ? undefined
+                : (pair) => start([pair.left, pair.right], pair)
+            }
+          />
           <div className="parent-stages">
             {stages.map((s) => (
               <button
@@ -273,6 +313,21 @@ export default function ParentHub({
               ))}
             </section>
           )}
+          <Choices
+            title="起步节奏"
+            options={["gentle", "steady"] as const}
+            selected={settings.pace}
+            change={(pace) =>
+              onChange({
+                ...snapshot,
+                settings: { ...settings, pace, quizChoices: "auto" },
+              })
+            }
+            format={(v) => (v === "gentle" ? "轻松启蒙" : "稳步认字")}
+          />
+          <p>
+            轻松启蒙每轮最多两字，二选一。稳步认字每轮最多三字，熟字可看图填句。关闭描红后，改为点亮笔画。
+          </p>
           <div className="parent-switches">
             {switches.map(([key, label]) => (
               <div className="setting-row" key={key}>
@@ -299,20 +354,33 @@ export default function ParentHub({
             change={(v) => change("dailyNewLimit", v)}
             format={(v) => v + " 个"}
           />
+          {settings.pace === "steady" && (
+            <Choices
+              title="听音辨字选项"
+              options={["auto", 2, 3, 4] as const}
+              selected={settings.quizChoices}
+              change={(v) => change("quizChoices", v)}
+              format={(v) => (v === "auto" ? "自动" : v + " 选 1")}
+            />
+          )}
           <Choices
-            title="听音辨字选项"
-            options={["auto", 2, 3, 4] as const}
-            selected={settings.quizChoices}
-            change={(v) => change("quizChoices", v)}
-            format={(v) => (v === "auto" ? "自动" : v + " 选 1")}
+            title="每日陪伴时长"
+            options={[10, 15, 20, 30, "unlimited"] as const}
+            selected={settings.dailyLimitMinutes}
+            change={(v) => change("dailyLimitMinutes", v)}
+            format={(v) => (v === "unlimited" ? "不限" : v + " 分钟")}
           />
-          <Choices
-            title="休息提醒"
-            options={[5, 8, 10] as const}
-            selected={settings.sessionMinutes}
-            change={(v) => change("sessionMinutes", v)}
-            format={(v) => v + " 分钟"}
-          />
+          <p>
+            只计算前台活动时间，玩完本轮再休息。睡前模式持续至次日早上 7 点。
+          </p>
+          <details>
+            <summary>查看全部成长记录</summary>
+            <BadgeCollection
+              badges={learning.badges}
+              sound={settings.sound}
+              enableSfx={settings.enableSfx}
+            />
+          </details>
         </>
       )}
       {tab === 1 && (
@@ -396,7 +464,7 @@ export default function ParentHub({
               恢复推荐
             </button>
           </div>
-          {selected.length === 1 && (
+          {selected.length === 1 && !extraRound && (
             <button
               className="button primary full-width"
               onClick={() => start([byId.get(selected[0])!])}
@@ -452,6 +520,7 @@ export default function ParentHub({
       )}
       {tab === 2 && (
         <Backup
+          child={profiles.profiles.find((p) => p.id === profiles.current)!.name}
           snapshot={snapshot}
           restore={(value) => {
             setSelected([]);

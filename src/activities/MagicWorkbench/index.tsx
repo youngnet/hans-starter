@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState, type RefObject } from "react";
 import { Sparkle, ArrowLeft, ArrowClockwise } from "@phosphor-icons/react";
+import { useFreePlay } from "../../app/ActivityControls";
 import { GardenArt } from "../../media/GardenArt";
 import { Dialog } from "../../components/Dialog";
 import { learnedCount } from "../../domain/books";
@@ -121,11 +122,13 @@ export default function MagicWorkbench({
     text: "把两块积木放到木桌上，看看会变成什么字。",
   });
   const [result, setResult] = useState<MagicRecipe>();
+  const resting = useFreePlay(true);
   const [showDiscoveries, setShowDiscoveries] = useState(false);
   const [reduced] = useState(isReducedMotion);
   const tableRef = useRef<HTMLDivElement>(null);
 
   function place(char: string) {
+    if (resting && result) return;
     const next = result ? [char] : [...placed, char];
     if (result) setResult(undefined);
     if (next.length < 2) {
@@ -176,7 +179,7 @@ export default function MagicWorkbench({
           aria-label="退出魔法台"
         >
           <ArrowLeft size={20} weight="bold" />
-          游乐场
+          {resting ? "回花园" : "游乐场"}
         </button>
         <div>
           <h1>汉字积木魔法台</h1>
@@ -207,7 +210,7 @@ export default function MagicWorkbench({
                 <button
                   className="is-filled"
                   aria-label={"取下" + placed[index]}
-                  onClick={reset}
+                  onClick={resting ? onExit : reset}
                   key={index}
                 >
                   {placed[index]}
@@ -242,22 +245,24 @@ export default function MagicWorkbench({
           <button
             type="button"
             className="magic-workbench-again"
-            onClick={reset}
+            onClick={resting ? onExit : reset}
           >
             <ArrowClockwise size={19} weight="bold" />
-            再搭一次
+            {resting ? "玩好了" : "再搭一次"}
           </button>
         )}
       </section>
 
-      <section className="magic-workbench-pieces" aria-label="积木架">
-        {!result && <p>点一下，或把积木拖到木桌上</p>}
-        <div className="magic-workbench-piece-row">
-          {pieces.map((char) => (
-            <Piece char={char} key={char} onPlace={place} drop={tableRef} />
-          ))}
-        </div>
-      </section>
+      {!(resting && result) && (
+        <section className="magic-workbench-pieces" aria-label="积木架">
+          {!result && <p>点一下，或把积木拖到木桌上</p>}
+          <div className="magic-workbench-piece-row">
+            {pieces.map((char) => (
+              <Piece char={char} key={char} onPlace={place} drop={tableRef} />
+            ))}
+          </div>
+        </section>
+      )}
 
       {showDiscoveries && (
         <Dialog

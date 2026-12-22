@@ -9,7 +9,7 @@ export function AboutDialog({ onClose }: { onClose: () => void }) {
       <div className={styles.icon}>
         <Plant size={46} weight="duotone" />
       </div>
-      <p>小小汉字园是一座给 4–6 岁孩子和家长一起探索的识字小花园。</p>
+      <p>小小汉字园是一座给 3–6 岁孩子和家长一起探索的识字小花园。</p>
       <p>
         从生活中的 {characters.length}
         个汉字开始，通过图片、读音和小游戏，让汉字变成能看见、能听见的小发现。

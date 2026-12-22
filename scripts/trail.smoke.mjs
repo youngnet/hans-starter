@@ -1,4 +1,4 @@
-import { answerParentQuestion, waitForSave } from "./smoke-helpers.mjs";
+import { setupGarden, openParents, waitForSave } from "./smoke-helpers.mjs";
 // 全新浏览器上下文。仅固定日期，不预填、替换或修改应用存档。
 import assert from "node:assert/strict";
 import { mkdir, readFile } from "node:fs/promises";
@@ -28,6 +28,19 @@ async function check(width, height) {
     if (r.status() >= 400) errors.push(r.url());
   });
   await page.addInitScript(() => {
+    // 只固定日历。跨页复用 Playwright 时钟会使 performance.now()
+    // 领先新页面的动画时间轴，留下可点击却仍透明的题目。
+    const today = sessionStorage.getItem("trail-next-day")
+      ? new Date(2026, 5, 9, 13).getTime()
+      : new Date(2026, 5, 8, 12).getTime();
+    window.Date = class extends Date {
+      constructor(...args) {
+        super(...(args.length ? args : [today]));
+      }
+      static now() {
+        return today;
+      }
+    };
     window.animations = [];
     document.addEventListener("animationstart", (event) =>
       window.animations.push(event.animationName),
@@ -35,11 +48,12 @@ async function check(width, height) {
     window.audio = [];
     const play = HTMLMediaElement.prototype.play;
     HTMLMediaElement.prototype.play = function () {
-      this.addEventListener(
-        "playing",
-        () => window.audio.push(new URL(this.src).pathname),
-        { once: true },
-      );
+      if (document.querySelector(".journey-listen"))
+        this.addEventListener(
+          "playing",
+          () => window.audio.push(new URL(this.src).pathname),
+          { once: true },
+        );
       return play.call(this);
     };
   });
@@ -96,13 +110,27 @@ async function check(width, height) {
     const item = chars.find((c) => c.id === id);
     assert.ok(item, id);
     await page.evaluate(() => (window.audio = []));
-    await tap((fill ? "填入" : "答案") + item.char);
-    await tap("继续");
+    await page.waitForFunction(() => {
+      const step = document.querySelector(".journey-step");
+      return step && Number(getComputedStyle(step).opacity) > 0.99;
+    });
+    if (fill) {
+      await page.locator(".fill-picture").waitFor();
+      await shot("fill");
+      await button("填入" + item.char).dragTo(
+        page.locator(".journey-gap").first(),
+      );
+      await tap("继续");
+    } else {
+      const previous = await page.locator(".step-quiz").elementHandle();
+      await tap("答案" + item.char);
+      await previous.waitForElementState("hidden");
+    }
     return item.char;
   };
   try {
-    await page.clock.setFixedTime(new Date(2026, 5, 8, 12));
     await page.goto(base);
+    await setupGarden(page, { steady: true });
     for (const [i, letters] of ["日水山", "下大上", "月小三"].entries()) {
       await page
         .locator("button:visible")
@@ -118,25 +146,30 @@ async function check(width, height) {
       await current.tap();
       for (const [j, letter] of [...letters].entries()) {
         await button("听" + letter + "的读音").waitFor();
-        await tap(j < 2 ? "下一个字" : "动手玩");
+        await tap("动手玩");
+        await button("这次先跳过").waitFor();
+        if (j === 2) await page.evaluate(() => (window.audio = []));
+        await tap("这次先跳过");
       }
-      await tap("这次先跳过");
-      await tap("这次先跳过");
       const seen = [];
       for (let k = 0; k < 3; k++) seen.push(await question());
       assert.deepEqual(new Set(seen), new Set(letters));
-      await question(true);
+      if (i === 0) {
+        await button("查看小小探索家").waitFor();
+        await checkMotion("medal-arrive", "medal-polish", "reward-scatter");
+        await shot("round-badges");
+        await tap("查看小小探索家");
+        await settled(".reward-stage");
+        await shot("medal");
+        await tap("看好啦");
+      }
+      await tap("浇浇水");
       await waitForSave(page, "learning.sessions", i + 1);
       assert.equal((await state()).learning.sessions, i + 1);
       if (i === 0) {
-        await shot("badge-box");
-        await tap("解开蝴蝶结");
-        await tap("打开礼盒");
-        await checkMotion("unwrap-prize", "medal-shimmer");
-        await settled(".medal-reveal");
-        await shot("medal");
-        await tap("开心收下");
-      }
+        await button("玩好了").waitFor();
+        assert.equal(await button("解开蝴蝶结").count(), 0);
+      } else assert.equal(await button("玩好了").count(), 0);
       if (i === 1) {
         await tap("解开蝴蝶结");
         await checkMotion("untie");
@@ -155,11 +188,11 @@ async function check(width, height) {
       if (i === 2) {
         await settled(".letter-art");
         await shot("sealed");
-        await tap("拆开绘本来信");
+        await tap("拆信");
         await checkMotion("deliver-letter", "break-wax", "unfold-cover");
         await settled(".letter-art");
         await shot("letter");
-        await page.getByRole("button", { name: /马上读故事/ }).tap();
+        await page.getByRole("button", { name: /一起读/ }).tap();
         await tap("自己读");
         await tap("点读字：日");
         assert.equal(
@@ -203,7 +236,7 @@ async function check(width, height) {
       if (i >= 1)
         assert.equal((await state()).wardrobe.equipped.neck, "flower");
     }
-    await page.clock.setFixedTime(new Date(2026, 5, 9, 13));
+    await page.evaluate(() => sessionStorage.setItem("trail-next-day", "1"));
     await page.goto(base + "#home");
     await page.reload();
     await button("帮小兔摘苹果").waitFor();
@@ -212,7 +245,7 @@ async function check(width, height) {
       await page.evaluate(() => {
         const controls = Array.from(
           document.querySelectorAll(
-            ".garden-play button, .growth-bed button, .garden-apple, .garden-mail",
+            ".garden-play button, .growth-bed button, .garden-apple, .garden-mail, .garden-next, .garden-park, .garden-hunt, .garden-bubble",
           ),
         );
         return controls.some((a, i) => {
@@ -234,7 +267,7 @@ async function check(width, height) {
 
     await tap("帮小兔摘苹果");
     for (let i = 0; i < 3; i++) await question();
-    await tap("开心收下");
+    await tap("浇浇水");
     await tap("玩好了");
     await waitForSave(page, "learning.sessions", 4);
     const final = await state();
@@ -258,19 +291,14 @@ async function check(width, height) {
     assert.deepEqual(await state(), beforeWater);
     await shot("watered");
     await tap("玩好了");
-    await page
-      .locator("button:visible")
-      .filter({ hasText: "宝藏册" })
-      .first()
-      .tap();
+    await openParents(page);
+    await page.getByText("查看全部成长记录").tap();
     await button("查看故事读者").tap();
     await tap("翻看徽章");
+    await settled(".reward-stage");
     await shot("badge");
     await tap("看好啦");
     if (width === 1024) {
-      await tap("家长专区");
-      await answerParentQuestion(page);
-      await tap("进入家长专区");
       await tap("管理汉字");
       await page.getByLabel("课程级别").selectOption("1");
       await tap("选择日");
@@ -291,6 +319,23 @@ async function check(width, height) {
       }
       assert.equal(await page.evaluate(() => window.printRequests), 2);
     }
+    // 跨日独立答对两次的熟字，省略初见并追加看图填句。
+    if (width !== 1024) await tap("管理汉字");
+    const familiar = Object.entries(final.learning.progress).find(
+      ([, progress]) => progress.stage === "bud",
+    )[0];
+    const char = chars.find((c) => c.id === familiar).char;
+    await page.getByLabel("管理搜索").fill(char);
+    await tap("选择" + char);
+    await tap("一起学");
+    await button("这次先跳过").waitFor();
+    await page.evaluate(() => (window.audio = []));
+    await tap("这次先跳过");
+    assert.equal(await question(), char);
+    assert.equal(await question(true), char);
+    await tap("浇浇水");
+    await tap("玩好了");
+    await waitForSave(page, "learning.sessions", 6);
     assert.deepEqual(errors, []);
     console.log(
       width,

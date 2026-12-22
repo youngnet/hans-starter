@@ -1,17 +1,10 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import { accessories, type Outfit } from "../domain/garden";
-import { AccessoryArt } from "./GardenArt";
+import type { Outfit } from "../domain/garden";
+import { RabbitDoll } from "../game/wardrobe/RabbitDoll";
+import { fits, type RabbitMood } from "../game/wardrobe/rig";
 import "./RabbitCompanion.css";
 
-const poses = {
-  idle: [0, 0],
-  walk: [1, 0],
-  happy: [2, 0],
-  think: [0, 1],
-  pour: [1, 1],
-  wave: [2, 1],
-};
-export type RabbitMood = keyof typeof poses;
+export type { RabbitMood } from "../game/wardrobe/rig";
 export const RabbitOutfit = createContext<Outfit>({});
 export interface RabbitCompanionProps {
   mood?: RabbitMood;
@@ -45,7 +38,7 @@ export default function RabbitCompanion({
   const equipped = useContext(RabbitOutfit);
   const outfit = preview ?? equipped;
   const systemReduced = usePrefersReducedMotion();
-  const [col, row] = poses[mood];
+  const [col, row] = fits[mood].frame;
   return (
     <div
       className={"rabbit-companion " + className}
@@ -54,8 +47,8 @@ export default function RabbitCompanion({
       data-reduced-motion={systemReduced || reducedMotion}
       aria-hidden="true"
     >
-      <span className="rabbit-pose">
-        <span className="rabbit-frame">
+      <span className="rabbit-pose" data-bone="body">
+        <span className="rabbit-frame" style={{ clipPath: fits[mood].torso }}>
           <img
             src="/assets/garden/rabbit.webp"
             alt=""
@@ -63,11 +56,7 @@ export default function RabbitCompanion({
             style={{ left: -100 * col + "%", top: -100 * row + "%" }}
           />
         </span>
-        {accessories
-          .filter((item) => outfit[item.slot] === item.id)
-          .map((item) => (
-            <AccessoryArt item={item} key={item.id} />
-          ))}
+        <RabbitDoll mood={mood} outfit={outfit} />
       </span>
     </div>
   );

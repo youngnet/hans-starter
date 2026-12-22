@@ -125,17 +125,17 @@ function BadgeGroup({
 export function BadgeCollection({
   badges = {},
   sound,
+  enableSfx,
 }: {
   badges: BadgeRecords;
   sound: boolean;
+  enableSfx: boolean;
 }) {
   const [selectedBadge, setSelectedBadge] = useState<BadgeId | null>(null);
   const earnedCount = BADGE_IDS.filter(
     (id) => typeof badges[id]?.earnedAt === "number",
   ).length;
-  const selectedEarnedAt = selectedBadge
-    ? badges[selectedBadge]?.earnedAt
-    : undefined;
+  const selectedRecord = selectedBadge && badges[selectedBadge];
 
   return (
     <section className="badge-collection" aria-label="我的小徽章">
@@ -192,13 +192,12 @@ export function BadgeCollection({
         徽章保存在本机，家长可以导出备份。
       </p>
 
-      {selectedBadge && typeof selectedEarnedAt === "number" && (
+      {selectedBadge && selectedRecord && (
         <BadgeDialog
           badgeId={selectedBadge}
-          earnedAt={selectedEarnedAt}
           sound={sound}
-          record={badges[selectedBadge]}
-          isNew={false}
+          enableSfx={enableSfx}
+          record={selectedRecord}
           onClose={() => setSelectedBadge(null)}
         />
       )}

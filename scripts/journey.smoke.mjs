@@ -1,4 +1,9 @@
-import { answerParentQuestion, waitForSave } from "./smoke-helpers.mjs";
+import {
+  setupGarden,
+  exitActivity,
+  answerParentQuestion,
+  waitForSave,
+} from "./smoke-helpers.mjs";
 import assert from "node:assert/strict";
 import { mkdir, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -89,6 +94,7 @@ async function test(width, height) {
       page.mouse.move(
         box.x + (box.width - size) / 2 + (x / 1024) * size,
         box.y + (box.height - size) / 2 + ((900 - y) / 1024) * size,
+        { steps: 8 },
       );
     for (const [i, stroke] of medians.entries()) {
       await move(stroke[0]);
@@ -104,6 +110,7 @@ async function test(width, height) {
   }
   try {
     await page.goto(url);
+    await setupGarden(page, { trace: true });
     await btn("和小兔一起玩").waitFor();
     await page.waitForFunction(
       () =>
@@ -126,7 +133,9 @@ async function test(width, height) {
       if (pathname.endsWith("/characters.json"))
         assert(searchParams.has("catalog"), "首页提前下载了完整字库");
       assert(
-        !/\/assets\/(content|vendor-motion|vendor-activity-icons)-/.test(pathname),
+        !/\/assets\/(content|vendor-motion|vendor-activity-icons)-/.test(
+          pathname,
+        ),
         name,
       );
     }
@@ -134,6 +143,11 @@ async function test(width, height) {
     await page.locator('.garden-bunny [data-mood="wave"] img').waitFor();
     await click("和小兔一起玩");
     await btn("听日历").waitFor();
+    await page.waitForFunction(
+      () =>
+        window.clips.includes("/audio/ri.m4a") &&
+        window.clips.at(-1) === "/audio/stories/ri.m4a",
+    );
     await shot("intro");
     await click("变一变");
     const slider = page.getByRole("slider");
@@ -163,19 +177,23 @@ async function test(width, height) {
     await page.locator(".journey-line .reading").first().waitFor();
     await click("暂停");
     await click("继续玩");
-    await click("下一个字");
+    await click("动手玩");
+    await trace("ri");
     await click("变一变");
     await play(wand, "guides/morph-shui");
     await slider.fill("65");
     await page.waitForTimeout(950);
     assert.equal(await slider.inputValue(), "65");
     await click("关闭");
-    await click("下一个字");
     await click("动手玩");
-    await trace("ri");
     await trace("shui");
     const order = [];
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 2; i++) {
+      const target = i === 0 ? "ri" : "shui";
+      await page.waitForFunction(
+        (target) => window.clips.at(-1) === "/audio/" + target + ".m4a",
+        target,
+      );
       const id = await play("听题目");
       assert.ok(names[id]);
       order.push(id);
@@ -188,35 +206,31 @@ async function test(width, height) {
             "答案" + names[id]
           ) {
             await option.click();
+            assert(await option.isDisabled());
             break;
           }
         await page.getByText(/没关系，再试一次/).waitFor();
       }
+      const previous = await page.locator(".step-quiz").elementHandle();
       await click("答案" + names[id]);
-      await click("继续");
+      await page.locator(".journey-picture-hint").waitFor();
+      await previous.waitForElementState("hidden");
     }
-    assert.equal(new Set(order).size, 3);
-    assert.notDeepEqual(order, Object.keys(names));
-    assert.notEqual(order[0], "shui");
-    const fill = await play("听完整句子");
-    assert.ok(names[fill]);
-    await shot("fill");
-    await btn("填入" + names[fill]).dragTo(
-      page.locator(".journey-gap").first(),
-    );
-    await click("继续");
-    await btn("开心收下").waitFor();
+    assert.deepEqual(order, ["ri", "shui"]);
+    await btn("浇浇水").waitFor();
     await page.waitForFunction(
-      () => window.clips.at(-1) === "/audio/guides/done.m4a",
+      () => window.clips.at(-1) === "/audio/guides/water.m4a",
     );
     await shot("reward");
-    await click("开心收下");
+    await click("浇浇水");
     await page.locator(".finish-bunny .rabbit-pose img").waitFor();
     await shot("finished");
     const done = await btn("玩好了").boundingBox();
     assert.ok(done.y + done.height <= height, "结算按钮未出现在首屏");
     await click("玩好了");
     await waitForSave(page, "learning.sessions", 1);
+    await page.reload();
+    await btn("和小兔一起玩").waitFor();
     const saved = await state();
     assert.equal(saved.learning.sessions, 1);
     assert.ok(saved.learning.progress[order[0]].dueAt <= Date.now());
@@ -226,16 +240,17 @@ async function test(width, height) {
     for (const [i, id] of order.entries())
       assert.equal(
         saved.learning.progress[id].independentCount,
-        Number(i !== 0) + Number(id === fill),
+        Number(i !== 0),
       );
-    await page.reload();
     await click("家长专区");
     await answerParentQuestion(page);
     await click("进入家长专区");
+    await page.getByRole("dialog", { name: "家长工作台" }).waitFor();
+    await btn("本机备份").waitFor();
     await shot("parent");
     await click("本机备份");
     const pending = page.waitForEvent("download");
-    await click("导出 JSON 备份");
+    await click("发送或保存备份");
     const backup = await (await pending).path();
     assert.deepEqual(JSON.parse(await readFile(backup, "utf8")), saved);
     await click("管理汉字");
@@ -265,7 +280,7 @@ async function test(width, height) {
     await btn("和小兔一起玩").waitFor();
     assert.deepEqual(await state(), saved);
     await shot("grown");
-    assert.equal(await page.locator(".growth-bed button").count(), 3);
+    assert.equal(await page.locator(".growth-bed button").count(), 2);
     await page
       .locator("button:visible")
       .filter({ hasText: "宝藏册" })
@@ -285,8 +300,7 @@ async function test(width, height) {
     await page.getByText("轮廓联想", { exact: true }).waitFor();
     await shot("number");
     await click("关闭");
-    await click("先休息");
-    await btn("探索十").waitFor();
+    await exitActivity(page);
     await page
       .locator("button:visible")
       .filter({ hasText: "探险地图" })
@@ -319,7 +333,7 @@ async function test(width, height) {
       "PASS",
       width,
       order,
-      "三字旅程、听音和高亮、拼装、描红、错题、填空、导出、坏档拒绝与恢复",
+      "两字旅程、听音和高亮、拼装、描红、错题、浇水、导出、坏档拒绝与恢复",
     );
   } catch (error) {
     await page.screenshot({ path: resolve(output, width + "-failure.png") });

@@ -1,4 +1,6 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { App as NativeApp } from "@capacitor/app";
+import { Capacitor } from "@capacitor/core";
 import { warmEffects, stopEffects } from "../media/effects";
 import { stopAudio } from "../media/audioEngine";
 import type { AppSettings } from "../types";
@@ -31,5 +33,19 @@ export function useAppAudio({ sound, enableSfx }: AppSettings) {
       stopEffects();
     };
   }, [effectsEnabled]);
-  return effectsEnabled;
+  const [background, setBackground] = useState(false);
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+    let disposed = false;
+    const listener = NativeApp.addListener("appStateChange", ({ isActive }) => {
+      if (disposed) return;
+      if (!isActive) stopAudio();
+      setBackground(!isActive);
+    });
+    return () => {
+      disposed = true;
+      void listener.then((handle) => handle.remove()).catch(() => undefined);
+    };
+  }, []);
+  return { effectsEnabled, background };
 }

@@ -20,7 +20,9 @@ const audio = vi.hoisted(() => ({
 
 vi.mock("../../media/audioEngine", () => audio);
 
+import { createSnapshot } from "../../domain/storage";
 const settings: AppSettings = {
+  ...createSnapshot().settings,
   sound: true,
   pinyin: false,
   sessionMinutes: 5,
@@ -66,7 +68,6 @@ function renderReader(
       onPage={vi.fn()}
       onComplete={vi.fn()}
       onExit={vi.fn()}
-      onToggleSound={vi.fn()}
       {...overrides}
     />,
   );
@@ -198,17 +199,23 @@ describe("MiniBookReader", () => {
     expect(onComplete).toHaveBeenCalledTimes(1);
   });
 
-  it("gives real feedback for illustration spots and supports sound toggle and exit", () => {
+  it("gives real feedback for illustration spots and requires confirmation before exit", () => {
     const onExit = vi.fn();
-    const onToggleSound = vi.fn();
-    renderReader({ onExit, onToggleSound });
+    HTMLDialogElement.prototype.showModal = function () {
+      this.setAttribute("open", "");
+    };
+    HTMLDialogElement.prototype.close = function () {
+      this.removeAttribute("open");
+    };
+    renderReader({ onExit });
 
     fireEvent.click(screen.getByRole("button", { name: "点亮小星星" }));
     expect(audio.feedback).toHaveBeenCalledWith("bloom", true);
     expect(screen.getByRole("status").textContent).toContain("点亮小星星");
-    fireEvent.click(screen.getByRole("button", { name: "关闭声音" }));
-    expect(onToggleSound).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole("button", { name: "关闭声音" })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "退出绘本" }));
+    expect(onExit).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "回花园" }));
     expect(onExit).toHaveBeenCalledTimes(1);
     expect(audio.stopAudio).toHaveBeenCalled();
   });
@@ -304,14 +311,17 @@ describe("MiniBookReader", () => {
     expect(audio.speakBookPage).toHaveBeenCalledTimes(2);
   });
 
+  it("点读按正文下标使用读音覆盖，没有覆盖时使用单字原音", () => {
+    renderReader({
+      book: { ...book, pages: [{ ...book.pages[0], readings: { 4: "le5" } }] },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "点读字：了" }));
+    expect(audio.speakBookLetter).toHaveBeenCalledWith("了", "le5");
+  });
   it("shows muted feedback while keeping self-read controls usable", () => {
     renderReader({ settings: { ...settings, sound: false } });
 
-    expect(
-      screen
-        .getByRole("button", { name: "开启声音" })
-        .getAttribute("aria-pressed"),
-    ).toBe("false");
+    expect(screen.queryByRole("button", { name: "开启声音" })).toBeNull();
     expect(screen.getByRole("status").textContent).toMatch(/静音/);
     fireEvent.click(screen.getByRole("button", { name: "自己读" }));
     fireEvent.click(screen.getByRole("button", { name: "点读字：月" }));

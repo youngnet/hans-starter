@@ -1,3 +1,4 @@
+import { setupGarden, toggleSound, exitActivity } from "./smoke-helpers.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 const { chromium } = await import(
@@ -26,7 +27,8 @@ try {
   });
   const btn = (name) => p.getByRole("button", { name, exact: true });
   await p.goto(url + "#garden");
-  await btn("关闭声音").click();
+  await setupGarden(p);
+  await toggleSound(p);
   const covers = p.locator(".album-covers button");
   await covers.first().waitFor();
   const seen = new Set();
@@ -109,7 +111,8 @@ try {
       390,
     );
     await btn("关闭").click();
-    await btn("先休息").click();
+    await exitActivity(p);
+    await p.goto(url + "#explore");
     completed++;
   }
   assert.equal(completed, 40);
@@ -125,6 +128,7 @@ try {
     const page = await browser.newPage({ viewport: { width, height } });
     page.on("pageerror", (e) => errors.push(e.message));
     await page.goto(url);
+    await setupGarden(page);
     const pose = page.locator(".rabbit-pose");
     await page.waitForFunction(
       () => document.querySelector(".rabbit-pose img")?.naturalWidth > 0,

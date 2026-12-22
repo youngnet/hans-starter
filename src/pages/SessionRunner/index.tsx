@@ -1,8 +1,20 @@
+import {
+  PauseDialog,
+  useActivity,
+  MutedNotice,
+} from "../../app/ActivityControls";
 import type { Accessory } from "../../domain/garden";
 import { nextTwins, type TwinPair } from "../../domain/questions";
 import TwinCard from "../../activities/TwinCard";
 import SpeakAlong from "../../activities/SpeakAlong";
-import { useCallback, useContext, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useContext,
+  useLayoutEffect,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -12,11 +24,9 @@ import {
   Pause,
   Plant,
   SpeakerHigh,
-  SpeakerSlash,
+  SkipForward,
 } from "@phosphor-icons/react";
 import { motion, MotionConfig } from "motion/react";
-import { Capacitor } from "@capacitor/core";
-import { App as NativeApp } from "@capacitor/app";
 import {
   type ActivityStepProps,
   useReading,
@@ -32,13 +42,15 @@ import SentenceFill from "../../activities/SentenceFill";
 import StrokeSandbox from "../../activities/StrokeSandbox/StrokeSandbox";
 import { Dialog } from "../../components/Dialog";
 import type { Book } from "../../domain/books";
-import { CompletionReward } from "../../components/Celebration";
+import { CompletionReward, RoundBadges } from "../../components/Celebration";
 import { CharacterPicture } from "../../components/CharacterPicture";
 import { GrowthBed } from "../GardenHome/GrowthBed";
 import { planSession } from "../../domain/session";
 import type { Evidence } from "../../domain/scheduler";
 import {
   feedback,
+  playSequence,
+  type SequenceTrack,
   speakGuide,
   speakCharacter,
   speakStory,
@@ -48,6 +60,7 @@ import {
 } from "../../media/audioEngine";
 import type {
   ActivityMode,
+  ActivityGuide,
   BadgeId,
   CharacterData,
   LearningState,
@@ -65,7 +78,8 @@ type Props = {
   onEarnBadge: (id: BadgeId, at: number) => void;
   onFinish: () => void;
   onExit: () => void;
-  onToggleSound: () => void;
+  onGuide?: (key: ActivityGuide) => void;
+  compare?: TwinPair;
   onTwinsReviewed?: (pair: TwinPair) => void;
   mode?: ActivityMode;
   onBuild?: (id: string) => void;
@@ -75,12 +89,27 @@ type Props = {
   onWear?: (item: Accessory) => void;
 };
 
-function Encounter(props: ActivityStepProps & { wordsOnly: boolean }) {
-  const { item, wordsOnly, settings } = props;
+function Encounter(props: ActivityStepProps) {
+  const { item, settings } = props;
+  const [picture, setPicture] = useState(false);
   const voice = useReading(props);
   const [selected, setSelected] = useState(-1);
   const [showMorph, setShowMorph] = useState(false);
-  const story = !wordsOnly && item.level === 1 && getMorphStory(item.id);
+  const story = item.level === 1 && getMorphStory(item.id);
+  useLayoutEffect(() => {
+    if (!settings.sound || props.paused || showMorph) return;
+    setPicture(false);
+    void voice.read(
+      () =>
+        playSequence([
+          item.id,
+          { name: "stories/" + item.id, onStart: () => setPicture(true) },
+        ]),
+      item.word,
+      false,
+      false,
+    );
+  }, [settings.sound, props.paused, item.id]);
   function openMorph() {
     stopAudio();
     setShowMorph(true);
@@ -91,12 +120,18 @@ function Encounter(props: ActivityStepProps & { wordsOnly: boolean }) {
       <div className="encounter-heading">
         <RabbitCompanion
           className="encounter-bunny"
-          mood={wordsOnly ? "think" : "idle"}
+          mood="idle"
           paused={showMorph || props.paused}
         />
-        <h1>{wordsOnly ? "点一点，读一读" : "你好，" + item.char + "！"}</h1>
+        <h1>你好，{item.char}！</h1>
         {story && (
-          <button className="encounter-magic" onClick={openMorph}>
+          <button
+            className={
+              "encounter-magic" +
+              (picture || !settings.sound ? " invite-magic" : "")
+            }
+            onClick={openMorph}
+          >
             <MagicWand weight="duotone" size={23} />
             变一变
           </button>
@@ -123,7 +158,12 @@ function Encounter(props: ActivityStepProps & { wordsOnly: boolean }) {
           {voice.notice && <p role="status">{voice.notice}</p>}
         </Dialog>
       )}
-      <div className="journey-spread">
+      <div
+        className={
+          "journey-spread" +
+          (picture ? " highlight-picture" : " highlight-letter")
+        }
+      >
         <div className="journey-letter">
           {settings.pinyin && <span>{item.pinyin}</span>}
           {story && (
@@ -172,7 +212,6 @@ function Encounter(props: ActivityStepProps & { wordsOnly: boolean }) {
               setSelected(i);
               void voice.read(() => speakWord(item.id, i), word);
               props.effect("word");
-              if (wordsOnly) props.onSolved();
             }}
           >
             <SpeakerHigh size={19} />
@@ -180,16 +219,14 @@ function Encounter(props: ActivityStepProps & { wordsOnly: boolean }) {
           </button>
         ))}
       </div>
-      {!wordsOnly && (
-        <button
-          className="journey-sentence"
-          aria-label="听例句和问题"
-          onClick={() => voice.sentence()}
-        >
-          <SpeakerHigh size={22} />
-          <Sentence item={item} highlight={voice.highlight} />
-        </button>
-      )}
+      <button
+        className="journey-sentence"
+        aria-label="听例句和问题"
+        onClick={() => voice.sentence()}
+      >
+        <SpeakerHigh size={22} />
+        <Sentence item={item} highlight={voice.highlight} />
+      </button>
       {!showMorph && voice.notice && <p role="status">{voice.notice}</p>}
     </>
   );
@@ -204,7 +241,8 @@ export default function SessionRunner({
   onStrokeComplete,
   onFinish,
   onExit,
-  onToggleSound,
+  onGuide,
+  compare,
   onTwinsReviewed,
   newBook,
   onRead,
@@ -215,12 +253,12 @@ export default function SessionRunner({
 }: Props) {
   const [initial] = useState(learning);
   const badgeMode = mode === "apple" ? "listen" : mode;
-  const [twins, setTwins] = useState(() =>
-    mode === "learn" ? nextTwins(learning) : undefined,
+  const [twins, setTwins] = useState(
+    () => compare ?? (mode === "learn" ? nextTwins(learning) : undefined),
   );
   const [steps] = useState(() =>
     mode === "learn"
-      ? planSession(items, settings.enableStroke, initial)
+      ? planSession(items, settings.pace, initial)
       : items.map((item) => ({
           item,
           kind: mode === "pair" ? ("pair" as const) : ("quiz" as const),
@@ -229,46 +267,76 @@ export default function SessionRunner({
   const [index, setIndex] = useState(0);
   const [solved, setSolved] = useState(false);
   const [extraTrace, setExtraTrace] = useState(false);
-  const [pause, setPause] = useState<"break" | "pause" | null>(null);
+  const [paused, setPaused] = useState(false);
+  const [quiet, setQuiet] = useState(0);
+  const showMuted = () => setQuiet((n) => n + 1);
   const [watered, water] = useState(false);
   const outfit = useContext(RabbitOutfit);
-  const roundBadges = (Object.keys(learning.badges) as BadgeId[]).filter(
-    (id) =>
-      !initial.badges[id] ||
-      learning.badges[id]?.tier !== initial.badges[id]?.tier,
-  );
+  const [revealed, reveal] = useState(false);
   const known = useRef(new Set(Object.keys(initial.badges)));
   const advanced = useRef(-1);
-  const elapsed = useRef(0);
   const mistakes = useRef(new Set<string>());
   const lastTransition = useRef(0);
   const step = steps[index];
   const item = step?.item;
   const kind = extraTrace ? "stroke" : step?.kind;
-  const paused = pause !== null;
   const finished = !step;
   const effect = (cue: Cue) =>
     feedback(cue, settings.sound && settings.enableSfx);
   const suspend = useCallback(() => {
     stopAudio();
-    setPause((current) => current ?? "pause");
+    setPaused(true);
   }, []);
+  const home = useActivity(paused, suspend);
+  useLayoutEffect(() => stopAudio, []);
+  const pauseDialog = paused && (
+    <PauseDialog
+      sound={settings.sound}
+      resume={() => setPaused(false)}
+      exit={home ?? onExit}
+    />
+  );
   useEffect(() => {
-    if (finished || paused) return;
-    const timer = window.setInterval(() => {
-      if (++elapsed.current >= settings.sessionMinutes * 60) {
-        elapsed.current = 0;
-        stopAudio();
-        setPause("break");
-      }
-    }, 1000);
-    return () => window.clearInterval(timer);
-  }, [finished, paused, settings.sessionMinutes]);
+    if (!quiet) return;
+    const timer = window.setTimeout(() => setQuiet(0), 2400);
+    return () => window.clearTimeout(timer);
+  }, [quiet]);
+  const guide: ActivityGuide | "learn" = twins
+    ? "twins"
+    : kind === "intro" || !kind
+      ? "learn"
+      : kind === "quiz"
+        ? "listen"
+        : kind === "stroke" && !settings.enableStroke
+          ? "light"
+          : kind;
+  const beforePrompt: SequenceTrack[] =
+    guide !== "learn" && !settings.heardGuides.includes(guide)
+      ? [{ name: "guides/" + guide, onStart: () => onGuide?.(guide) }]
+      : [];
+  useLayoutEffect(() => {
+    if (
+      !settings.sound ||
+      paused ||
+      finished ||
+      solved ||
+      (!twins && (kind === "intro" || kind === "quiz" || kind === "fill"))
+    )
+      return;
+    const targets = twins ? [twins.left.id, twins.right.id] : [item.id];
+    void playSequence([...beforePrompt, ...targets]);
+    return stopAudio;
+  }, [twins, index, kind, paused, settings.sound]);
+  useEffect(() => {
+    if (kind !== "quiz" || !solved || paused) return;
+    const timer = window.setTimeout(() => next(), 900);
+    return () => window.clearTimeout(timer);
+  }, [kind, solved, paused, index]);
   // 等上一题清理播放通道后再发声，避免翻页和结算反馈被打断。
   useEffect(() => {
     if (lastTransition.current === index) return;
     lastTransition.current = index;
-    if (finished && settings.sound) void speakGuide("done");
+    if (finished && settings.sound) void speakGuide("water");
     feedback(finished ? "done" : "next", settings.sound && settings.enableSfx);
   }, [index, finished, settings.sound, settings.enableSfx]);
   useEffect(() => {
@@ -276,16 +344,7 @@ export default function SessionRunner({
       if (document.hidden) suspend();
     };
     document.addEventListener("visibilitychange", hidden);
-    const handle = Capacitor.isNativePlatform()
-      ? NativeApp.addListener("appStateChange", (e) => {
-          if (!e.isActive) suspend();
-        })
-      : undefined;
-    return () => {
-      stopAudio();
-      document.removeEventListener("visibilitychange", hidden);
-      void handle?.then((h) => h.remove()).catch(() => undefined);
-    };
+    return () => document.removeEventListener("visibilitychange", hidden);
   }, [suspend]);
   useEffect(() => {
     window.scrollTo({ top: 0 });
@@ -311,42 +370,52 @@ export default function SessionRunner({
     }
   }
   if (!step) {
-    const waterGift = !newBook && !newAccessory && !roundBadges.length;
+    const gift = newBook || newAccessory;
     const wearingGift =
       newAccessory && outfit[newAccessory.slot] === newAccessory.id;
     return (
-      <main className="activity-shell completion journey-finish">
+      <main
+        className="activity-shell completion journey-finish"
+        data-watered={watered}
+      >
+        {pauseDialog}
         <RabbitCompanion
           className={`finish-bunny${wearingGift ? " wearing-gift" : ""}`}
           mood={watered ? "pour" : "happy"}
         />
         <h1>
           {mode === "apple"
-            ? "摘到 " + items.length + " 个苹果啦！"
-            : "小花园又长大啦！"}
+            ? `摘到 ${items.length} 个苹果！`
+            : watered
+              ? "长大啦！"
+              : "完成啦！"}
         </h1>
+        <RoundBadges
+          before={initial.badges}
+          badges={learning.badges}
+          sound={settings.sound}
+          enableSfx={settings.enableSfx}
+        />
         {watered ? (
           <div className="grown-mark">
             <GrowthBed state={learning} sound={settings.sound} items={items} />
           </div>
         ) : (
           <div
-            className={`completed-characters${waterGift ? " seed-row" : ""}`}
+            className="completed-characters seed-row"
             role="group"
-            aria-label={waterGift ? "等着浇水的汉字种子" : "这一轮的汉字"}
+            aria-label="等着浇水的汉字种子"
           >
             {items.map((c) => (
-              <span key={c.id}>
-                {c.char}
-                {!waterGift && <Check size={18} />}
-              </span>
+              <span key={c.id}>{c.char}</span>
             ))}
           </div>
         )}
-        {waterGift && !watered && (
+        {!watered && (
           <button
             className="button secondary water-seeds"
             onClick={() => {
+              stopAudio();
               water(true);
               effect("water");
             }}
@@ -355,33 +424,39 @@ export default function SessionRunner({
             浇浇水
           </button>
         )}
-        <CompletionReward
-          effect={effect}
-          newBook={newBook}
-          newAccessory={newAccessory}
-          onRead={onRead}
-          onWear={onWear}
-          mode={badgeMode}
-          count={items.length}
-          badges={learning.badges}
-          newBadgeIds={roundBadges}
-        />
-        <div className="parent-prompt">
-          <Plant size={28} />
-          <div>
-            <strong>和家人一起做</strong>
-            <p>{items[0].parentTip}</p>
-          </div>
-        </div>
-        <button className="button primary" onClick={onExit}>
-          玩好了 <Check size={22} />
-        </button>
+        {watered && (
+          <CompletionReward
+            effect={effect}
+            newBook={newBook}
+            newAccessory={newAccessory}
+            onWear={onWear}
+            onRead={onRead}
+            onReveal={() => reveal(true)}
+            sound={settings.sound}
+          />
+        )}
+        {watered && (!gift || revealed) && (
+          <>
+            <details className="parent-prompt">
+              <summary>
+                <Plant size={21} aria-hidden="true" /> 和家人一起做
+              </summary>
+              <p>{items[0].parentTip}</p>
+            </details>
+            <button className="button primary" onClick={onExit}>
+              玩好了 <Check size={22} />
+            </button>
+          </>
+        )}
       </main>
     );
   }
   const common: ActivityStepProps = {
     item,
+    onMuted: showMuted,
     autoPrompt: !twins,
+    beforePrompt,
+    round: mode === "learn" ? items : undefined,
     paused,
     settings,
     effect,
@@ -398,17 +473,6 @@ export default function SessionRunner({
       );
     },
   };
-  const guide = (
-    {
-      intro: "learn",
-      quiz: "listen",
-      fill: "fill",
-      stroke: "stroke",
-      build: "build",
-      word: "word",
-      pair: "pair",
-    } as const
-  )[kind];
   const label =
     kind === "intro"
       ? "看一看"
@@ -419,37 +483,33 @@ export default function SessionRunner({
           : kind === "pair"
             ? "配一配"
             : kind === "stroke"
-              ? "描一描"
+              ? settings.enableStroke
+                ? "描一描"
+                : "点亮笔画"
               : kind === "build"
                 ? "拼一拼"
                 : "点一点";
   const nextLabel =
     kind === "intro"
-      ? steps[index + 1]?.kind === "intro"
-        ? "下一个字"
-        : "动手玩"
+      ? "动手玩"
       : kind === "stroke" && !solved
         ? "这次先跳过"
         : "继续";
-  const stageOf = (k: string) =>
-    k === "intro" ? 0 : k === "quiz" || k === "pair" ? 2 : k === "fill" ? 3 : 1;
-  const phases = ["看一看", "玩一玩", "找一找", "读句子"]
-    .map((name, i) => ({ name, i }))
-    .filter(({ i }) => steps.some((s) => stageOf(s.kind) === i));
-  const ready = kind === "intro" || kind === "stroke" || solved;
+  const ready =
+    kind === "intro" || kind === "stroke" || (solved && kind !== "quiz");
   return (
     <MotionConfig reducedMotion="user">
       <main className="journey">
         <header className="journey-bar">
-          <button onClick={onExit}>
-            <ArrowLeft size={23} />
-            先休息
+          <button onClick={suspend} aria-label="返回花园">
+            <ArrowLeft size={26} />
           </button>
           <button
             className="journey-guide"
             aria-label="听怎么玩"
-            disabled={!settings.sound}
-            onClick={() => void speakGuide(twins ? "twins" : guide)}
+            onClick={() =>
+              settings.sound ? void speakGuide(guide) : showMuted()
+            }
           >
             <strong>
               <SpeakerHigh size={20} weight="fill" />
@@ -473,36 +533,24 @@ export default function SessionRunner({
                     "步"
               }
             >
-              {phases.map(({ name, i }) => (
+              {steps.map((_, i) => (
                 <span
-                  key={name}
-                  className={!twins && i <= stageOf(kind) ? "reached" : ""}
-                  aria-current={
-                    !twins && i === stageOf(kind) ? "step" : undefined
-                  }
-                >
-                  {name}
-                </span>
+                  aria-hidden="true"
+                  key={i}
+                  className={!twins && i <= index ? "reached" : ""}
+                  aria-current={!twins && i === index ? "step" : undefined}
+                />
               ))}
               <Gift size={19} weight="duotone" />
             </span>
           </button>
           <div>
-            <button
-              aria-label={settings.sound ? "关闭声音" : "开启声音"}
-              onClick={onToggleSound}
-            >
-              {settings.sound ? (
-                <SpeakerHigh size={24} />
-              ) : (
-                <SpeakerSlash size={24} />
-              )}
-            </button>
             <button aria-label="暂停" onClick={suspend}>
               <Pause size={24} weight="fill" />
             </button>
           </div>
         </header>
+        {!!quiet && <MutedNotice />}
         {twins ? (
           <TwinCard
             {...twins}
@@ -536,9 +584,7 @@ export default function SessionRunner({
                   }}
                 />
               )}
-              {(kind === "intro" || kind === "word") && (
-                <Encounter {...common} wordsOnly={kind === "word"} />
-              )}
+              {kind === "intro" && <Encounter {...common} />}
               {kind === "build" && (
                 <RadicalBuilder
                   {...common}
@@ -552,11 +598,15 @@ export default function SessionRunner({
               {kind === "stroke" && (
                 <StrokeSandbox
                   character={item}
+                  light={!settings.enableStroke}
+                  onMiss={() => {
+                    if (settings.sound) void speakGuide("start-here");
+                  }}
                   paused={paused}
                   onStroke={() => effect("stroke")}
                   onComplete={() => {
                     setSolved(true);
-                    onStrokeComplete(item.id);
+                    if (settings.enableStroke) onStrokeComplete(item.id);
                     effect("trace");
                   }}
                 />
@@ -574,7 +624,10 @@ export default function SessionRunner({
               )}
               {kind === "fill" && <SentenceFill {...common} />}
             </motion.section>
-            <div className="journey-nav">
+            <div
+              key={index}
+              className={"journey-nav" + (kind === "intro" ? " intro-nav" : "")}
+            >
               {settings.enableSpeakAlong && !paused && kind === "intro" && (
                 <SpeakAlong key={index} item={item} settings={settings} />
               )}
@@ -598,28 +651,17 @@ export default function SessionRunner({
                   onClick={() => next()}
                 >
                   {nextLabel}
-                  <ArrowRight size={23} />
+                  {kind === "stroke" && !solved ? (
+                    <SkipForward size={23} />
+                  ) : (
+                    <ArrowRight size={23} />
+                  )}
                 </button>
               )}
             </div>
           </>
         )}
-        {paused && (
-          <Dialog
-            title={pause === "break" ? "让眼睛休息一下" : "小花园等你回来"}
-            onClose={() => setPause(null)}
-          >
-            <button
-              className="button primary full-width"
-              onClick={() => setPause(null)}
-            >
-              继续玩
-            </button>
-            <button className="button full-width" onClick={onExit}>
-              先去休息
-            </button>
-          </Dialog>
-        )}
+        {pauseDialog}
       </main>
     </MotionConfig>
   );

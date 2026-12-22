@@ -11,6 +11,7 @@ export function quizOptions(
   target: CharacterData,
   stage: MasteryStage,
   setting: AppSettings["quizChoices"],
+  round: CharacterData[] = [],
 ) {
   const n =
     setting === "auto"
@@ -25,7 +26,8 @@ export function quizOptions(
   const pool = shuffled(
     course.filter((c) => c.theme === target.theme && c.id !== target.id),
   );
-  const options = [target, ...new Set([...similar, ...pool])];
+  const peers = round.filter((c) => c.id !== target.id);
+  const options = [target, ...new Set([...peers, ...similar, ...pool])];
   return shuffled(options.slice(0, n));
 }
 

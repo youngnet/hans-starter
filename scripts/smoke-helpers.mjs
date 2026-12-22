@@ -21,3 +21,29 @@ export async function waitForSave(page, path, expected) {
     { path, expected },
   );
 }
+
+const button = (page, name) => page.getByRole("button", { name, exact: true });
+export async function setupGarden(
+  page,
+  { steady = false, trace = false } = {},
+) {
+  if (steady) await page.getByRole("button", { name: /稳步认字/ }).click();
+  if (trace) await page.getByRole("button", { name: /手指描红/ }).click();
+  await button(page, "进入花园").click();
+  await waitForSave(page, "settings.setupDone", true);
+}
+export async function openParents(page) {
+  await button(page, "家长专区").click();
+  await answerParentQuestion(page);
+  await button(page, "进入家长专区").click();
+}
+export async function toggleSound(page) {
+  await openParents(page);
+  await page.getByRole("switch", { name: "播放普通话读音" }).click();
+  await button(page, "设置好了，继续陪伴").click();
+}
+export async function exitActivity(page, label = "返回花园") {
+  await button(page, label).click();
+  await button(page, "回花园").click();
+  await button(page, "小小汉字园首页").waitFor();
+}

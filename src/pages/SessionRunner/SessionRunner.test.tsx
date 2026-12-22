@@ -65,11 +65,11 @@ afterEach(() => {
   stopped.length = 0;
 });
 
-it("先让孩子认识全部字再动手，词语独立发音，暂停后保留当前步骤", () => {
+it("自动讲字可被手动点读打断，单字即练，暂停确认后保留当前步骤", () => {
   const record = vi.fn();
   render(
     <SessionRunner
-      items={[ri, shan, hua]}
+      items={[ri, shan]}
       settings={settings}
       learning={createSnapshot().learning}
       onRecord={record}
@@ -77,25 +77,45 @@ it("先让孩子认识全部字再动手，词语独立发音，暂停后保留�
       onFinish={vi.fn()}
       onEarnBadge={vi.fn()}
       onExit={vi.fn()}
-      onToggleSound={vi.fn()}
     />,
   );
+  expect(files).toEqual(["/audio/ri.m4a"]);
   click("听日历");
-  expect(files).toEqual(["/audio/words/ri-1.m4a"]);
-  click("下一个字");
-  expect(screen.getByText("你好，山！")).toBeTruthy();
-  click("暂停");
-  click("继续玩");
-  click("下一个字");
-  expect(screen.getByText("你好，花！")).toBeTruthy();
-  expect(screen.queryAllByRole("button", { name: /^答案/ })).toHaveLength(0);
+  expect(files.at(-1)).toBe("/audio/words/ri-1.m4a");
   click("动手玩");
-  expect(record.mock.calls.map((c) => c.slice(0, 2))).toEqual([
-    ["ri", "exposure"],
-    ["shan", "exposure"],
-    ["hua", "exposure"],
+  expect(files.at(-1)).toBe("/audio/guides/light.m4a");
+  click("返回花园");
+  click("继续玩");
+  click("这次先跳过");
+  expect(screen.getByText("你好，山！")).toBeTruthy();
+  expect(record.mock.calls).toEqual([["ri", "exposure"]]);
+  expect(screen.getByRole("progressbar").getAttribute("aria-valuemax")).toBe(
+    "6",
+  );
+});
+
+it("二次误选排除错误项并提示答案，同一题只记一次误选", () => {
+  render(
+    <AudioQuiz
+      {...shared}
+      settings={{ ...settings, pace: "steady", quizChoices: 4 }}
+      stage="bud"
+    />,
+  );
+  const wrong = screen
+    .getAllByRole("button", { name: /^答案/ })
+    .filter((b) => b.ariaLabel !== "答案日");
+  fireEvent.click(wrong[0]);
+  expect(wrong[0].hasAttribute("disabled")).toBe(true);
+  expect(files.at(-1)).toBe("/audio/guides/retry.m4a");
+  fireEvent.click(wrong[1]);
+  expect(screen.getByText(ri.word)).toBeTruthy();
+  expect(button("答案日").className).toContain("suggested");
+  click("答案日");
+  expect(shared.onAnswer.mock.calls.map((call) => call[0])).toEqual([
+    "incorrect",
+    "assisted",
   ]);
-  expect(button("听日历")).toBeTruthy();
 });
 
 it("干扰部件不合成，正确拼字只完成一次", () => {
@@ -186,7 +206,6 @@ it("听小兔讲玩法会取消尚未开始的题目发音，不获得独立答�
       onFinish={vi.fn()}
       onEarnBadge={vi.fn()}
       onExit={vi.fn()}
-      onToggleSound={vi.fn()}
     />,
   );
   click("听题目");
@@ -205,7 +224,7 @@ it("填空后的自动朗读不授予主动听读徽章", async () => {
   expect(shared.onEffort).not.toHaveBeenCalled();
 });
 
-it("结算时上题卸载不会切断小兔的结束语", () => {
+it("结算时上题卸载不会切断小兔的结束语", async () => {
   render(
     <SessionRunner
       mode="listen"
@@ -217,13 +236,12 @@ it("结算时上题卸载不会切断小兔的结束语", () => {
       onFinish={vi.fn()}
       onEarnBadge={vi.fn()}
       onExit={vi.fn()}
-      onToggleSound={vi.fn()}
     />,
   );
   click("答案日");
-  click("继续");
-  expect(files.at(-1)).toBe("/audio/guides/done.m4a");
-  expect(stopped).not.toContain("/audio/guides/done.m4a");
+  await screen.findByRole("button", { name: "浇浇水" }, { timeout: 2000 });
+  expect(files.at(-1)).toBe("/audio/guides/water.m4a");
+  expect(stopped).not.toContain("/audio/guides/water.m4a");
 });
 
 it.each([true, false])(
@@ -240,13 +258,14 @@ it.each([true, false])(
         onFinish={vi.fn()}
         onEarnBadge={vi.fn()}
         onExit={vi.fn()}
-        onToggleSound={vi.fn()}
       />,
     );
     click("变一变");
     const slider = screen.getByRole("slider");
     fireEvent.change(slider, { target: { value: "50" } });
-    expect(files).toEqual(sound ? ["/audio/guides/morph-ri.m4a"] : []);
+    expect(files).toEqual(
+      sound ? ["/audio/ri.m4a", "/audio/guides/morph-ri.m4a"] : [],
+    );
     expect(screen.getAllByText(ri.pinyin)).toHaveLength(2);
     vi.spyOn(document, "hidden", "get").mockReturnValue(true);
     fireEvent(document, new Event("visibilitychange"));
@@ -287,7 +306,6 @@ it("开口跟读先听示范，跳过或拒绝麦克风也能继续，跟读不�
         onFinish={vi.fn()}
         onEarnBadge={vi.fn()}
         onExit={vi.fn()}
-        onToggleSound={vi.fn()}
       />,
     );
     click("开口跟读");
@@ -306,7 +324,9 @@ it("开口跟读先听示范，跳过或拒绝麦克风也能继续，跟读不�
     click("开口跟读");
     click("这次跳过");
     expect(getUserMedia).toHaveBeenCalledOnce();
-    click("下一个字");
+    click("动手玩");
+    click("部件化");
+    click("继续");
     expect(record.mock.calls).toEqual([["hua", "exposure"]]);
     expect(screen.getByText("你好，日！")).toBeTruthy();
   } finally {
@@ -327,27 +347,22 @@ it("从动手进入辨认自动播题，进度单向递增，不冒充主动听�
       onFinish={vi.fn()}
       onEarnBadge={earn}
       onExit={vi.fn()}
-      onToggleSound={vi.fn()}
     />,
   );
   const step = () =>
     screen.getByRole("progressbar").getAttribute("aria-valuenow");
   expect(step()).toBe("1");
   click("动手玩");
-  click("听日历");
-  click("继续");
+  click("这次先跳过");
   expect(step()).toBe("3");
-  await waitFor(() => expect(files.at(-1)).toBe("/audio/ri.m4a"));
-  expect(stopped).not.toContain("/audio/ri.m4a");
+  expect(files.at(-1)).toBe("/audio/guides/listen.m4a");
   expect(earn).not.toHaveBeenCalled();
   click("答案日");
-  expect(record.mock.calls.at(-1)?.[1]).toBe("independent");
-  click("继续");
-  expect(step()).toBe("4");
-  expect(files.at(-1)).toBe("/audio/sentences/ri.m4a");
+  expect(record.mock.calls.at(-1)?.[1]).toBe("assisted");
+  await screen.findByRole("button", { name: "浇浇水" }, { timeout: 2000 });
 });
 
-it("常规轮浇水后按真实阶段逐字点读，不额外结算或写入进度", () => {
+it("常规轮浇水后按真实阶段逐字点读，不额外结算或写入进度", async () => {
   const learning = record(createSnapshot().learning, ri.id, "assisted");
   const finish = vi.fn();
   const answer = vi.fn();
@@ -362,11 +377,10 @@ it("常规轮浇水后按真实阶段逐字点读，不额外结算或写入进�
       onFinish={finish}
       onEarnBadge={vi.fn()}
       onExit={vi.fn()}
-      onToggleSound={vi.fn()}
     />,
   );
   click("答案日");
-  click("继续");
+  await screen.findByRole("button", { name: "浇浇水" }, { timeout: 2000 });
   expect(
     screen.getByRole("group", { name: "等着浇水的汉字种子" }).textContent,
   ).toBe("日");

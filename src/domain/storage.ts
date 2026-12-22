@@ -1,5 +1,6 @@
 import {
   BADGE_IDS,
+  activityGuides,
   type LearningState,
   type AppSettings,
   type CharacterProgress,
@@ -53,7 +54,13 @@ export function createSnapshot(): AppSnapshot {
     settings: {
       sound: true,
       pinyin: false,
-      enableStroke: true,
+      enableStroke: false,
+      pace: "gentle",
+      setupDone: false,
+      heardGuides: [],
+      dailyLimitMinutes: 15,
+      limitBooks: false,
+      bedtime: false,
       enableSfx: true,
       enableSpeakAlong: true,
       dailyNewLimit: 3,
@@ -75,9 +82,19 @@ const ids = (value: unknown) =>
 function validSettings(value: unknown) {
   return (
     isRecord(value) &&
-    ["sound", "pinyin", "enableStroke", "enableSfx", "enableSpeakAlong"].every(
-      (k) => typeof value[k] === "boolean",
-    ) &&
+    [10, 15, 20, 30, "unlimited"].includes(value.dailyLimitMinutes as number) &&
+    ["gentle", "steady"].includes(value.pace as string) &&
+    uniqueList(value.heardGuides, activityGuides) &&
+    [
+      "limitBooks",
+      "bedtime",
+      "setupDone",
+      "sound",
+      "pinyin",
+      "enableStroke",
+      "enableSfx",
+      "enableSpeakAlong",
+    ].every((k) => typeof value[k] === "boolean") &&
     [5, 8, 10].includes(value.sessionMinutes as number) &&
     [1, 2, 3].includes(value.dailyNewLimit as number) &&
     ["auto", 2, 3, 4].includes(value.quizChoices as number)
@@ -275,7 +292,12 @@ function isSnapshot(
         new Date(key).toISOString().slice(0, 10) === key &&
         isRecord(d) &&
         count(d.sessions) &&
-        d.sessions > 0 &&
+        (d.seconds === undefined || (count(d.seconds) && d.seconds <= 90000)) &&
+        (d.sessions > 0 ||
+          (count(d.seconds) &&
+            d.seconds > 0 &&
+            Array.isArray(d.ids) &&
+            !d.ids.length)) &&
         ids(d.ids),
     ) &&
     isRecord(value.scenes) &&
@@ -321,6 +343,17 @@ export function parseBackup(raw: string | null): AppSnapshot | null {
       delete v.flowerEquipped;
       delete v.flowerUnlocked;
     }
+    // 仅补齐后续版本新增的设置，旧版必填字段仍须完整通过校验。
+    if (isRecord(v.settings))
+      v.settings = {
+        dailyLimitMinutes: 15,
+        limitBooks: false,
+        bedtime: false,
+        pace: "steady",
+        setupDone: true,
+        heardGuides: [],
+        ...v.settings,
+      };
     if (!isSnapshot(v)) return null;
     for (const id of sceneIds) {
       const s = v.scenes[id];

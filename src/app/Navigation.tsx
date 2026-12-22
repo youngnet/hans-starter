@@ -5,8 +5,6 @@ import {
   Leaf,
   MapTrifold,
   Plant,
-  SpeakerHigh,
-  SpeakerSlash,
   Sun,
   Users,
 } from "@phosphor-icons/react";
@@ -18,17 +16,20 @@ const pages: { id: Page; name: string; icon: typeof Leaf }[] = [
   { id: "garden", name: "宝藏册", icon: Plant },
 ];
 
-type NavigationProps = { page: Page; navigate: (page: Page) => void };
+type NavigationProps = {
+  resting: boolean;
+  booksAllowed: boolean;
+  page: Page;
+  navigate: (page: Page) => void;
+};
 
 export const Header = memo(function Header({
   page,
+  resting,
+  booksAllowed,
   navigate,
-  sound,
-  toggleSound,
   openParents,
 }: NavigationProps & {
-  sound: boolean;
-  toggleSound: () => void;
   openParents: () => void;
 }) {
   const navPage = page === "games" ? "explore" : page;
@@ -50,25 +51,24 @@ export const Header = memo(function Header({
           </span>
         </button>
         <nav aria-label="主导航">
-          {pages.map((p) => (
-            <button
-              key={p.id}
-              onClick={() => navigate(p.id)}
-              aria-current={navPage === p.id ? "page" : undefined}
-            >
-              <p.icon size={22} weight="duotone" /> {p.name}
-            </button>
-          ))}
+          {pages
+            .filter(
+              (p) =>
+                !resting ||
+                p.id === "home" ||
+                (booksAllowed && p.id === "books"),
+            )
+            .map((p) => (
+              <button
+                key={p.id}
+                onClick={() => navigate(p.id)}
+                aria-current={navPage === p.id ? "page" : undefined}
+              >
+                <p.icon size={22} weight="duotone" /> {p.name}
+              </button>
+            ))}
         </nav>
         <div className="header-actions">
-          <button
-            className="icon-button sound-toggle"
-            onClick={toggleSound}
-            aria-label={sound ? "关闭声音" : "开启声音"}
-            aria-pressed={sound}
-          >
-            {sound ? <SpeakerHigh size={21} /> : <SpeakerSlash size={21} />}
-          </button>
           <button className="parent-button" onClick={openParents}>
             <Users size={19} /> <span>家长专区</span>
           </button>
@@ -80,6 +80,8 @@ export const Header = memo(function Header({
 
 export const Footer = memo(function Footer({
   page,
+  resting,
+  booksAllowed,
   navigate,
   openAbout,
 }: NavigationProps & { openAbout: () => void }) {
@@ -100,16 +102,24 @@ export const Footer = memo(function Footer({
         </footer>
       )}
       <nav className="mobile-nav" aria-label="移动主导航">
-        {pages.map((p) => (
-          <button
-            key={p.id}
-            onClick={() => navigate(p.id)}
-            aria-current={navPage === p.id ? "page" : undefined}
-          >
-            <p.icon size={23} weight={navPage === p.id ? "fill" : "regular"} />
-            <span>{p.name}</span>
-          </button>
-        ))}
+        {pages
+          .filter(
+            (p) =>
+              !resting || p.id === "home" || (booksAllowed && p.id === "books"),
+          )
+          .map((p) => (
+            <button
+              key={p.id}
+              onClick={() => navigate(p.id)}
+              aria-current={navPage === p.id ? "page" : undefined}
+            >
+              <p.icon
+                size={23}
+                weight={navPage === p.id ? "fill" : "regular"}
+              />
+              <span>{p.name}</span>
+            </button>
+          ))}
       </nav>
     </>
   );

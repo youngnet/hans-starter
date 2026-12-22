@@ -1,5 +1,15 @@
-import { lazy, Suspense, useCallback, useState } from "react";
+import { lazy, Suspense, useCallback, useState, useEffect } from "react";
+import {
+  readProfiles,
+  saveProfiles,
+  persistAppSnapshot,
+  hydrateNativeSnapshot,
+  type ProfileIndex,
+} from "./domain/store";
+import { dayKey } from "./domain/scheduler";
+import { Setup } from "./app/Setup";
 import { AboutDialog } from "./app/AboutDialog";
+import { ActivityControls } from "./app/activityContext";
 import { ActivityOverlay } from "./app/ActivityOverlay";
 import { Footer, Header } from "./app/Navigation";
 import { ParentGate } from "./app/ParentGate";
@@ -8,7 +18,7 @@ import { useAppSnapshot } from "./app/useAppSnapshot";
 import { useHashRoute } from "./app/useHashRoute";
 import { useRecommendations } from "./app/useRecommendations";
 import { scenes } from "./game/contracts";
-import { feedback } from "./media/audioEngine";
+import { feedback, stopAudio } from "./media/audioEngine";
 import { RabbitOutfit } from "./media/RabbitCompanion";
 import GardenHome from "./pages/GardenHome";
 import type { ThemeId } from "./types";
@@ -21,9 +31,36 @@ const StickerAtlas = lazy(() => import("./pages/StickerAtlas"));
 const ParentHub = lazy(() => import("./pages/ParentHub"));
 
 export default function App() {
-  const { snapshot, actions, storageProblem } = useAppSnapshot();
+  const [profiles, update] = useState(readProfiles);
+  async function changeProfiles(next: ProfileIndex) {
+    if (next.current !== profiles.current)
+      await hydrateNativeSnapshot(next.current);
+    await saveProfiles(next);
+    stopAudio();
+    update(next);
+  }
+  return (
+    <Garden
+      key={profiles.current}
+      profiles={profiles}
+      changeProfiles={changeProfiles}
+    />
+  );
+}
+function Garden({
+  profiles,
+  changeProfiles,
+}: {
+  profiles: ProfileIndex;
+  changeProfiles: (index: ProfileIndex) => Promise<void>;
+}) {
+  const { snapshot, actions, storageProblem } = useAppSnapshot(
+    profiles.current,
+  );
   const {
-    page,
+    page: route,
+    pause,
+    home,
     overlay,
     dialog,
     setDialog,
@@ -36,8 +73,34 @@ export default function App() {
     bookStamp,
   } = useHashRoute(snapshot);
   const { learning: state, settings } = snapshot;
-  const effectsEnabled = useAppAudio(settings);
-  const { due, daily } = useRecommendations(state, settings.dailyNewLimit);
+  const { effectsEnabled, background } = useAppAudio(settings);
+  const { due, daily } = useRecommendations(
+    state,
+    settings.dailyNewLimit,
+    settings.pace === "gentle" ? 2 : 3,
+  );
+  const today = dayKey(Date.now());
+  const [bonus, grant] = useState("");
+  const [playing, setPlaying] = useState(false);
+  const hour = new Date().getHours();
+  const bedtime = settings.bedtime && (hour >= 20 || hour < 7);
+  const over =
+    settings.dailyLimitMinutes !== "unlimited" &&
+    (state.days[today]?.seconds ?? 0) >= settings.dailyLimitMinutes * 60;
+  const resting = (over || bedtime) && bonus !== today;
+  const booksAllowed = !over || !settings.limitBooks;
+  const page =
+    resting && !playing && !(route === "books" && booksAllowed)
+      ? "home"
+      : route;
+  useEffect(() => {
+    if (playing || (overlay && (overlay.kind !== "reader" || !booksAllowed)))
+      grant("");
+  }, [overlay, playing, booksAllowed]);
+  useEffect(() => {
+    if (!overlay && page !== route) home();
+  }, [overlay, page, route, home]);
+  const navigation = { resting, booksAllowed };
   const [albumPage, setAlbumPage] = useState(0);
   const [gardenTheme, setGardenTheme] = useState<ThemeId>("park");
   const [gameTheme, setGameTheme] = useState<ThemeId | "all">("all");
@@ -84,9 +147,8 @@ export default function App() {
         <Header
           page={page}
           navigate={navigate}
-          sound={settings.sound}
-          toggleSound={actions.toggleSound}
           openParents={openParents}
+          {...navigation}
         />
       )}
       {storageProblem && (
@@ -96,122 +158,157 @@ export default function App() {
       )}
 
       <div id="main-content" tabIndex={-1}>
-        <Suspense
-          fallback={
-            <p className="activity-loading" role="status">
-              正在打开…
-            </p>
-          }
+        <ActivityControls.Provider
+          value={{
+            pause,
+            home,
+            addSeconds: actions.addSeconds,
+            resting,
+            setPlaying,
+            background,
+          }}
         >
-          {overlay ? (
-            <ActivityOverlay
-              overlay={overlay}
-              snapshot={snapshot}
-              actions={actions}
-              read={read}
-              exit={exit}
-            />
-          ) : page === "magic" ? (
-            <MagicWorkbench
-              learning={state}
-              discoveries={snapshot.magicDiscoveries}
-              onDiscover={actions.discover}
-              sound={settings.sound}
-              enableSfx={settings.enableSfx}
-              onExit={games}
-            />
-          ) : (
-            <main
-              className={
-                page === "home" ? "main-content home-main" : "main-content"
-              }
-            >
-              {page === "home" && (
-                <GardenHome
-                  state={state}
-                  daily={daily}
-                  shelf={snapshot.books}
-                  due={due}
-                  wardrobe={snapshot.wardrobe}
-                  gardenDecor={snapshot.gardenDecor}
-                  onWear={actions.wear}
-                  enableSfx={settings.enableSfx}
-                  start={start}
-                  parkLabel={parkLabel}
-                  startPark={openPark}
-                  unread={unread}
-                  openBooks={openBooks}
-                  sound={settings.sound}
-                  explore={explore}
-                />
-              )}
-              {page === "books" && bookStamp && (
-                <div className="book-stamp-notice" role="status">
-                  <span className="fresh-imprint">
-                    《{bookStamp.title}》已盖进探险护照
-                  </span>
-                </div>
-              )}
-              {page === "books" && (
-                <BookShelf
-                  learning={state}
-                  shelf={snapshot.books}
-                  sound={settings.sound}
-                  read={read}
-                  learn={start}
-                />
-              )}
-              {page === "explore" && (
-                <WorldMap
-                  stamps={snapshot.stamps}
-                  onStamp={onStamp}
-                  state={state}
-                  start={start}
-                  startPark={startPark}
-                  games={games}
-                  shelf={snapshot.books}
-                  read={read}
-                />
-              )}
-              {page === "games" && (
-                <Games
-                  onMagic={openMagic}
-                  discoveries={snapshot.magicDiscoveries.length}
-                  {...{
-                    state,
-                    gameTheme,
-                    setGameTheme,
-                    start,
-                    startPark,
-                    sessions: snapshot.scenes,
-                  }}
-                />
-              )}
-              {page === "garden" && (
-                <StickerAtlas
-                  onStamp={onStamp}
-                  onTurnOn={actions.turnOn}
-                  {...{
-                    state,
-                    due,
-                    page: albumPage,
-                    setPage: setAlbumPage,
-                    gardenTheme,
-                    setGardenTheme,
-                    start,
-                  }}
-                  stamps={snapshot.stamps}
-                  pinyin={settings.pinyin}
-                  sound={settings.sound}
-                />
-              )}
-            </main>
-          )}
-        </Suspense>
+          <Suspense
+            fallback={
+              <p className="activity-loading" role="status">
+                正在打开…
+              </p>
+            }
+          >
+            {overlay ? (
+              <ActivityOverlay
+                resting={resting}
+                booksAllowed={booksAllowed}
+                overlay={overlay}
+                snapshot={snapshot}
+                actions={actions}
+                read={read}
+                exit={exit}
+              />
+            ) : page === "magic" ? (
+              <MagicWorkbench
+                learning={state}
+                discoveries={snapshot.magicDiscoveries}
+                onDiscover={actions.discover}
+                sound={settings.sound}
+                enableSfx={settings.enableSfx}
+                onExit={resting ? home : games}
+              />
+            ) : (
+              <main
+                className={
+                  page === "home" ? "main-content home-main" : "main-content"
+                }
+              >
+                {page === "home" && (
+                  <GardenHome
+                    listen={(mode) =>
+                      navigate("home", {
+                        kind: "bedtime",
+                        mode,
+                        originPage: "home",
+                      })
+                    }
+                    resting={resting}
+                    bedtime={bedtime}
+                    booksAllowed={booksAllowed}
+                    state={state}
+                    daily={daily}
+                    shelf={snapshot.books}
+                    due={due}
+                    wardrobe={snapshot.wardrobe}
+                    gardenDecor={snapshot.gardenDecor}
+                    onWear={actions.wear}
+                    enableSfx={settings.enableSfx}
+                    start={start}
+                    parkLabel={parkLabel}
+                    startPark={openPark}
+                    unread={unread}
+                    openBooks={openBooks}
+                    sound={settings.sound}
+                    explore={explore}
+                  />
+                )}
+                {page === "books" && bookStamp && (
+                  <div className="book-stamp-notice" role="status">
+                    <span className="fresh-imprint">
+                      《{bookStamp.title}》已盖进探险护照
+                    </span>
+                  </div>
+                )}
+                {page === "books" && (
+                  <BookShelf
+                    resting={resting}
+                    bedtime={bedtime}
+                    learning={state}
+                    shelf={snapshot.books}
+                    sound={settings.sound}
+                    read={read}
+                    learn={start}
+                  />
+                )}
+                {page === "explore" && (
+                  <WorldMap
+                    stamps={snapshot.stamps}
+                    onStamp={onStamp}
+                    state={state}
+                    start={start}
+                    startPark={startPark}
+                    games={games}
+                    shelf={snapshot.books}
+                    read={read}
+                  />
+                )}
+                {page === "games" && (
+                  <Games
+                    onMagic={openMagic}
+                    discoveries={snapshot.magicDiscoveries.length}
+                    {...{
+                      state,
+                      gameTheme,
+                      setGameTheme,
+                      start,
+                      startPark,
+                      sessions: snapshot.scenes,
+                    }}
+                  />
+                )}
+                {page === "garden" && (
+                  <StickerAtlas
+                    onStamp={onStamp}
+                    {...{
+                      state,
+                      due,
+                      page: albumPage,
+                      setPage: setAlbumPage,
+                      gardenTheme,
+                      setGardenTheme,
+                      start,
+                    }}
+                    stamps={snapshot.stamps}
+                    pinyin={settings.pinyin}
+                    sound={settings.sound}
+                  />
+                )}
+              </main>
+            )}
+          </Suspense>
+        </ActivityControls.Provider>
       </div>
 
       {showNavigation && (
-        <Footer page={page} navigate={navigate} openAbout={openAbout} />
+        <Footer
+          {...navigation}
+          page={page}
+          navigate={navigate}
+          openAbout={openAbout}
+        />
+      )}
+      {!settings.setupDone && !overlay && !dialog && (
+        <Setup
+          settings={settings}
+          save={(next) => actions.setSnapshot({ ...snapshot, settings: next })}
+        />
       )}
       {dialog === "gate" && (
         <ParentGate onClose={closeDialog} onPass={() => setDialog("parents")} />
@@ -220,7 +317,21 @@ export default function App() {
       {dialog === "parents" && (
         <Suspense fallback={<p role="status">正在打开家长工作台…</p>}>
           <ParentHub
-            start={start}
+            profiles={profiles}
+            changeProfiles={async (next) => {
+              if (next.current !== profiles.current)
+                await persistAppSnapshot(snapshot, profiles.current);
+              await changeProfiles(next);
+            }}
+            extraRound={
+              resting
+                ? () => {
+                    grant(today);
+                    home();
+                  }
+                : undefined
+            }
+            start={(items, compare) => start(items, "learn", compare)}
             snapshot={snapshot}
             onChange={actions.setSnapshot}
             onClose={closeDialog}

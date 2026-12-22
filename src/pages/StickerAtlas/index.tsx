@@ -11,7 +11,6 @@ import type { CharacterData, LearningState, ThemeId } from "../../types";
 import { characters, themes } from "../../data/content";
 import { Passport } from "./Passport";
 import { dayKey } from "../../domain/scheduler";
-import { BadgeCollection } from "../../components/BadgeCollection";
 import { CharacterPicture } from "../../components/CharacterPicture";
 import { speakCharacter } from "../../media/audioEngine";
 import { GrowthBed } from "../GardenHome/GrowthBed";
@@ -43,7 +42,6 @@ export default function StickerAtlas({
   setPage,
   gardenTheme,
   setGardenTheme,
-  onTurnOn,
   start,
 }: {
   state: LearningState;
@@ -56,7 +54,6 @@ export default function StickerAtlas({
   setPage: (page: number) => void;
   gardenTheme: ThemeId;
   setGardenTheme: (theme: ThemeId) => void;
-  onTurnOn: () => void;
   start: (items: Pick<CharacterData, "id">[], mode?: "listen") => void;
 }) {
   const now = new Date();
@@ -176,7 +173,7 @@ export default function StickerAtlas({
           })}
         </div>
       </section>
-      <Radio state={state} sound={sound} onTurnOn={onTurnOn} />
+      <Radio state={state} sound={sound} />
       <section className="passport">
         <Passport state={state} stamps={stamps} onStamp={onStamp} />
         <h2>{now.getMonth() + 1} 月的小花</h2>
@@ -198,13 +195,12 @@ export default function StickerAtlas({
                 aria-label={key + "，完成 " + (day?.sessions ?? 0) + " 轮"}
               >
                 {i + 1}
-                {day && <Flower weight="fill" />}
+                {!!day?.sessions && <Flower weight="fill" />}
               </span>
             );
           })}
         </div>
       </section>
-      <BadgeCollection badges={state.badges} sound={sound} />
     </div>
   );
 }

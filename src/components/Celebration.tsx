@@ -1,60 +1,27 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useId, useState } from "react";
 import { byId } from "../domain/curriculum";
-import { speakGuide, stopAudio, type Cue } from "../media/audioEngine";
+import {
+  feedback,
+  speakGuide,
+  stopAudio,
+  type Cue,
+} from "../media/audioEngine";
 import type { Book } from "../domain/books";
-import { Check, Flower, Sparkle, BookOpen } from "@phosphor-icons/react";
+import {
+  ArrowsClockwise,
+  BookOpen,
+  Check,
+  Sparkle,
+  SpeakerHigh,
+} from "@phosphor-icons/react";
 import { GardenArt } from "../media/GardenArt";
 import { wearVerb, type Accessory } from "../domain/garden";
 import { Dialog } from "./Dialog";
+import { RewardBurst } from "./RewardBurst";
 import "./Celebration.css";
 
-import type { BadgeId, BadgeRecords } from "../types";
+import { BADGE_IDS, type BadgeId, type BadgeRecords } from "../types";
 import { badgeDefinitions, badgeShape } from "../data/badges";
-
-// 固定轨迹让每次庆祝保持轻巧，也避免重新渲染时粒子跳动。
-const particles = [
-  [-112, -72, -28],
-  [-65, -100, 22],
-  [18, -108, -15],
-  [90, -86, 35],
-  [124, -27, -20],
-  [112, 50, 45],
-  [62, 93, -35],
-  [-22, 104, 25],
-  [-91, 75, -15],
-  [-128, 12, 38],
-  [-40, -65, 15],
-  [52, 47, -28],
-];
-
-function CelebrationBurst() {
-  return (
-    <span className="celebration-burst" aria-hidden="true">
-      {particles.map(([x, y, rotate], index) => (
-        <span
-          key={index}
-          className={`celebration-particle particle-${index % 3}`}
-          style={
-            {
-              "--particle-x": `${x}px`,
-              "--particle-y": `${y}px`,
-              "--particle-rotate": `${rotate}deg`,
-              "--particle-delay": `${(index % 4) * 35}ms`,
-            } as CSSProperties
-          }
-        >
-          {index % 3 === 0 ? (
-            <Sparkle weight="fill" />
-          ) : index % 3 === 1 ? (
-            <Flower weight="fill" />
-          ) : (
-            <i />
-          )}
-        </span>
-      ))}
-    </span>
-  );
-}
 
 function GiftBox({
   effect,
@@ -69,8 +36,8 @@ function GiftBox({
       className="unwrap-gift"
       onClick={() => {
         if (untied) {
-          effect("badge");
           onOpen();
+          effect("badge");
         } else {
           effect("ribbon");
           setUntied(true);
@@ -90,7 +57,9 @@ function BookLetter({
   book,
   effect,
   onRead,
+  onReveal,
 }: {
+  onReveal: () => void;
   book: Book;
   effect: (cue: Cue) => void;
   onRead?: (book: Book) => void;
@@ -99,8 +68,10 @@ function BookLetter({
   return (
     <button
       className={`book-letter${opened ? " opened" : ""}`}
+      disabled={opened && !onRead}
       onClick={() => {
         if (opened) return onRead?.(book);
+        onReveal();
         effect("letter");
         setOpened(true);
       }}
@@ -116,7 +87,10 @@ function BookLetter({
           <GardenArt tile={15} className="letter-wax" />
         </span>
         {opened && (
-          <img className="letter-cover" src={book.pages[0].image} alt="" />
+          <>
+            <img className="letter-cover" src={book.pages[0].image} alt="" />
+            <RewardBurst />
+          </>
         )}
       </span>
       <span aria-live="polite">
@@ -124,10 +98,10 @@ function BookLetter({
           <>
             <small>{book.title}</small>
             <BookOpen size={23} weight="duotone" aria-hidden="true" />{" "}
-            马上读故事
+            {onRead ? "一起读" : "明天读"}
           </>
         ) : (
-          "拆开绘本来信"
+          "拆信"
         )}
       </span>
     </button>
@@ -138,7 +112,9 @@ function AccessoryGift({
   item,
   effect,
   onWear,
+  onReveal,
 }: {
+  onReveal: () => void;
   item: Accessory;
   effect: (cue: Cue) => void;
   onWear?: (item: Accessory) => void;
@@ -146,7 +122,15 @@ function AccessoryGift({
   const [opened, setOpened] = useState(false);
   const [worn, setWorn] = useState(false);
   if (!opened)
-    return <GiftBox effect={effect} onOpen={() => setOpened(true)} />;
+    return (
+      <GiftBox
+        effect={effect}
+        onOpen={() => {
+          onReveal();
+          setOpened(true);
+        }}
+      />
+    );
   return (
     <button
       className="accessory-prize"
@@ -158,7 +142,10 @@ function AccessoryGift({
         effect("bloom");
       }}
     >
-      <GardenArt tile={item.tile} />
+      <span className="prize-art">
+        <GardenArt tile={item.tile} />
+        <RewardBurst key={worn ? "wear" : "open"} />
+      </span>
       {worn ? (
         <span role="status">
           <small>{item.name}</small>换好啦！
@@ -171,255 +158,207 @@ function AccessoryGift({
 }
 
 function BadgeMedal({ id }: { id: BadgeId }) {
-  const reward = badgeDefinitions[id];
-  const Icon = reward.icon;
+  const Icon = badgeDefinitions[id].icon;
   return (
-    <div
+    <span
       className="reward-medal"
       data-shape={badgeShape(id)}
       aria-hidden="true"
     >
       <span className="reward-ribbon ribbon-left" />
       <span className="reward-ribbon ribbon-right" />
-      <div className="reward-seal">
+      <span className="reward-seal">
         <span className="reward-stars">
           <Sparkle size={12} weight="fill" />
           <Sparkle size={19} weight="fill" />
           <Sparkle size={12} weight="fill" />
         </span>
-        <Icon size={64} weight="duotone" />
-        <span className="reward-seal-label">{reward.label}</span>
+        <Icon weight="duotone" />
+      </span>
+    </span>
+  );
+}
+
+type BadgeSound = { sound: boolean; enableSfx: boolean };
+const tiers = ["", "青铜", "白银", "黄金"];
+
+export function RoundBadges({
+  before,
+  badges,
+  sound,
+  enableSfx,
+}: BadgeSound & { before: BadgeRecords; badges: BadgeRecords }) {
+  const [selected, select] = useState<BadgeId>();
+  const earned = BADGE_IDS.filter((id) => {
+    const previous = before[id];
+    const current = badges[id];
+    return current && (!previous || (current.tier ?? 1) > (previous.tier ?? 1));
+  });
+  if (!earned.length) return null;
+  return (
+    <>
+      <div className="round-badges" role="group" aria-label="本轮徽章">
+        {earned.map((id) => {
+          const { tier } = badges[id]!;
+          const name = badgeDefinitions[id].title;
+          return (
+            <button
+              key={id}
+              aria-label={`查看${name}${tier ? " · " + tiers[tier] : ""}`}
+              aria-haspopup="dialog"
+              onClick={() => select(id)}
+            >
+              <span className="round-medal" data-tier={tier}>
+                <RewardBurst />
+                <BadgeMedal id={id} />
+              </span>
+              <strong>{name}</strong>
+            </button>
+          );
+        })}
       </div>
-    </div>
+      {selected && (
+        <BadgeDialog
+          badgeId={selected}
+          record={badges[selected]!}
+          sound={sound}
+          enableSfx={enableSfx}
+          onClose={() => select(undefined)}
+        />
+      )}
+    </>
   );
 }
 
 export function BadgeDialog({
   badgeId,
-  earnedAt,
   onClose,
-  isNew = false,
-  count,
   sound,
+  enableSfx,
   record,
-  effect,
-}: {
-  effect?: (cue: Cue) => void;
-  sound?: boolean;
-  record?: BadgeRecords[BadgeId];
+}: BadgeSound & {
+  record: NonNullable<BadgeRecords[BadgeId]>;
   badgeId: BadgeId;
-  earnedAt: number;
   onClose: () => void;
-  isNew?: boolean;
-  count?: number;
 }) {
   const reward = badgeDefinitions[badgeId];
+  const Icon = reward.icon;
   const [reverse, flip] = useState(false);
-  const [unwrapped, setUnwrapped] = useState(false);
-  const accept = useRef<HTMLButtonElement>(null);
-  const wrapped = isNew && !unwrapped && !!effect;
-  const tier = record?.tier && ["", "青铜", "白银", "黄金"][record.tier];
-  const featured = record?.featuredId && byId.get(record.featuredId)?.char;
-  useEffect(
-    () => () => {
-      if (!isNew) stopAudio();
-    },
-    [isNew],
-  );
+  const details = useId();
+  const { earnedAt, tier, featuredId } = record;
+  const featured = featuredId && byId.get(featuredId)?.char;
+  const effects = sound && enableSfx;
+  useEffect(() => {
+    feedback("badge", effects);
+    return stopAudio;
+  }, [effects]);
   return (
-    <Dialog
-      title={isNew ? "送你一枚小徽章" : "我的小徽章"}
-      onClose={onClose}
-      className={`reward-dialog reward-${badgeId}`}
-    >
+    <Dialog title="我的小徽章" onClose={onClose} className="reward-dialog">
       <div className="reward-content">
-        <div className="reward-stage" data-tier={record?.tier}>
-          <span className="reward-orbit orbit-one" />
-          <span className="reward-orbit orbit-two" />
-          {wrapped && effect ? (
-            <GiftBox
-              effect={effect}
-              onOpen={() => {
-                setUnwrapped(true);
-                accept.current?.focus({ preventScroll: true });
-              }}
-            />
-          ) : isNew ? (
-            <div className="medal-reveal">
-              <CelebrationBurst />
-              <BadgeMedal id={badgeId} />
-            </div>
-          ) : (
-            <button
-              className="badge-flip"
-              aria-label="翻看徽章"
-              aria-pressed={reverse}
-              onClick={() => flip(!reverse)}
-            >
-              <BadgeMedal id={badgeId} />
-              <span className="badge-back">
-                {featured && <b>{featured}</b>}
-                {tier}
-                <br />
-                {new Date(earnedAt).toLocaleDateString("zh-CN")}
-              </span>
-            </button>
-          )}
-          <Flower
-            className="reward-decoration decoration-flower"
-            size={28}
-            weight="duotone"
-          />
-          <Sparkle
-            className="reward-decoration decoration-star"
-            size={28}
-            weight="duotone"
-          />
-        </div>
-        {reverse && sound && (
+        {sound && (
           <button
-            className="text-button"
+            className="icon-button reward-voice"
+            aria-label="听小兔鼓励"
             onClick={() => void speakGuide("done")}
           >
-            听小兔鼓励
+            <SpeakerHigh size={24} weight="fill" />
           </button>
         )}
-        <p className="reward-eyebrow" aria-live="polite">
-          {!isNew
-            ? "点点徽章，翻个面"
-            : tier && !wrapped
-              ? (record?.upgradedAt !== undefined ? "升级为" : "获得") +
-                tier +
-                "章"
-              : "每一次尝试，都在长大"}
-        </p>
-        <h3>{reward.title}</h3>
-        <p className="reward-message">{reward.message}</p>
-        <p className="reward-reason">获得原因：{reward.reason}</p>
-        <span className="reward-round">
-          <Check size={17} weight="bold" aria-hidden="true" />
-          {isNew && count
-            ? `和 ${count} 个汉字朋友一起玩过啦`
-            : `首次获得 · ${new Date(earnedAt).toLocaleDateString("zh-CN")}`}
-        </span>
-        <button
-          ref={accept}
-          className="button primary reward-accept"
-          onClick={onClose}
+        <div className="reward-stage" data-tier={tier}>
+          <RewardBurst />
+          <Sparkle className="reward-glint" weight="fill" aria-hidden="true" />
+          <Sparkle className="reward-glint" weight="fill" aria-hidden="true" />
+          <button
+            className="badge-flip"
+            aria-label="翻看徽章"
+            aria-pressed={reverse}
+            aria-describedby={
+              reverse ? `${details} ${details}-reason` : undefined
+            }
+            onClick={() => {
+              flip(!reverse);
+              feedback("turn", effects);
+            }}
+          >
+            <span className="badge-coin">
+              <BadgeMedal id={badgeId} />
+              <span className="badge-back" id={details} aria-hidden={!reverse}>
+                {featured ? (
+                  <b>{featured}</b>
+                ) : (
+                  <Icon size={40} weight="duotone" aria-hidden="true" />
+                )}
+                {tier && <strong>{tiers[tier]}章</strong>}
+                <small>
+                  首次获得{" "}
+                  <span>{new Date(earnedAt).toLocaleDateString("zh-CN")}</span>
+                </small>
+              </span>
+            </span>
+            <span className="flip-hint" aria-hidden="true">
+              <ArrowsClockwise weight="bold" size={23} />
+            </span>
+          </button>
+        </div>
+        <div
+          className="reward-reason"
+          id={`${details}-reason`}
+          aria-live="polite"
         >
-          <Flower size={23} weight="duotone" aria-hidden="true" />{" "}
-          {isNew ? "开心收下" : "看好啦"}
+          {reverse &&
+            (tier ? `主题识字达到 ${[0, 25, 60, 100][tier]}%` : reward.reason)}
+        </div>
+        <h3>{reward.title}</h3>
+        <button className="button primary reward-accept" onClick={onClose}>
+          看好啦 <Check size={22} weight="bold" aria-hidden="true" />
         </button>
-        <p className="reward-footnote">拍拍小手，也给自己一个拥抱吧。</p>
       </div>
     </Dialog>
   );
 }
 
 export function CompletionReward({
-  mode,
-  count,
-  badges,
-  newBadgeIds,
   newBook,
   newAccessory,
   onRead,
   onWear,
   effect,
+  sound,
+  onReveal,
 }: {
   effect: (cue: Cue) => void;
   newBook?: Book;
   newAccessory?: Accessory;
   onRead?: (book: Book) => void;
   onWear?: (item: Accessory) => void;
-  mode: "pair" | "learn" | "listen";
-  count: number;
-  badges: BadgeRecords;
-  newBadgeIds: BadgeId[];
+  sound?: boolean;
+  onReveal?: () => void;
 }) {
-  const firstNew =
-    newBook || newAccessory
-      ? undefined
-      : newBadgeIds.includes(mode)
-        ? mode
-        : newBadgeIds[0];
-  const [selection, setSelection] = useState<{
-    id: BadgeId;
-    isNew: boolean;
-  } | null>(() => (firstNew ? { id: firstNew, isNew: true } : null));
-  const hasOpened = useRef(Boolean(firstNew));
-  const reopen = useRef<HTMLButtonElement>(null);
-  const keepsake = firstNew ?? mode;
-  const otherBadges = newBadgeIds.filter((id) => id !== keepsake);
-  const reward = badgeDefinitions[keepsake];
-  const Icon = reward.icon;
-
-  useEffect(() => {
-    if (selection) hasOpened.current = true;
-    else if (hasOpened.current) reopen.current?.focus({ preventScroll: true });
-  }, [selection]);
-
+  if (!newBook && !newAccessory) return null;
+  function reveal() {
+    onReveal?.();
+    const id = newBook ? "gift-book-" + newBook.id : "gift-" + newAccessory?.id;
+    if (sound) void speakGuide(id as Parameters<typeof speakGuide>[0]);
+  }
   return (
-    <>
-      {newBook || newAccessory ? (
-        <div className="trail-present">
-          {newBook ? (
-            <BookLetter book={newBook} effect={effect} onRead={onRead} />
-          ) : (
-            newAccessory && (
-              <AccessoryGift
-                item={newAccessory}
-                effect={effect}
-                onWear={onWear}
-              />
-            )
-          )}
-        </div>
-      ) : (
-        <div className="reward-keepsake">
-          <span className="reward-keepsake-icon" aria-hidden="true">
-            <Icon size={28} weight="duotone" />
-          </span>
-          <div>
-            <small>
-              {newBadgeIds.includes(keepsake)
-                ? "新徽章已加入收藏册"
-                : "又完成一次小探索"}
-            </small>
-            <strong>{reward.title}</strong>
-          </div>
-          <button
-            ref={reopen}
-            className="text-button"
-            onClick={() => setSelection({ id: keepsake, isNew: false })}
-          >
-            看看这枚徽章
-          </button>
-        </div>
-      )}
-      {otherBadges.length > 0 && (
-        <div className="round-effort-badges" role="status">
-          <p>这一轮的努力，也留下了小纪念</p>
-          {otherBadges.map((id) => (
-            <span key={id}>
-              <Flower size={18} aria-hidden="true" />
-              {badgeDefinitions[id].title}
-            </span>
-          ))}
-          <small>都已加入「宝藏册」里的徽章收藏册。</small>
-        </div>
-      )}
-      {selection && badges[selection.id] && (
-        <BadgeDialog
-          badgeId={selection.id}
-          record={badges[selection.id]}
+    <div className="trail-present">
+      {newBook ? (
+        <BookLetter
+          book={newBook}
           effect={effect}
-          earnedAt={badges[selection.id]!.earnedAt}
-          count={count}
-          isNew={selection.isNew}
-          onClose={() => setSelection(null)}
+          onRead={onRead}
+          onReveal={reveal}
         />
+      ) : (
+        newAccessory && (
+          <AccessoryGift
+            item={newAccessory}
+            effect={effect}
+            onWear={onWear}
+            onReveal={reveal}
+          />
+        )
       )}
-    </>
+    </div>
   );
 }
