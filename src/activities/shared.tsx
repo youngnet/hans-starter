@@ -40,18 +40,16 @@ export type ActivityStepProps = {
 };
 
 // 同一轮的不同题目各自持有播放证明。切后台、静音、切题都让未返回的播放请求失效。
-export function useReading({
-  item,
-  settings,
-  paused,
-  onEffort,
-  onMuted,
-}: ActivityStepProps) {
+export function useReading(
+  { item, settings, paused, onEffort, onMuted }: ActivityStepProps,
+  waitForAudio = false,
+) {
   const [notice, setNotice] = useState("");
   const [highlight, setHighlight] = useState(-1);
   const token = useRef(0);
   const heard = useRef(false);
   const questionId = useRef(-1);
+  const [pendingQuestion, setPendingQuestion] = useState<number | null>(null);
   const helped = useRef(!settings.sound);
   useLayoutEffect(() => {
     if (!settings.sound) helped.current = true;
@@ -74,9 +72,14 @@ export function useReading({
     if (!settings.sound) onMuted?.();
     const playback = settings.sound && play().catch(() => false);
     const id = currentPlayback();
-    if (question) questionId.current = id;
+    if (question) {
+      questionId.current = id;
+      if (waitForAudio && settings.sound) setPendingQuestion(id);
+    }
     const ok = await playback;
-    if (current !== token.current || id !== currentPlayback()) return;
+    if (current !== token.current) return;
+    if (question && waitForAudio) setPendingQuestion(null);
+    if (id !== currentPlayback()) return;
     if (ok) {
       if (question) heard.current = true;
       if (intentional) onEffort("listening");
@@ -106,25 +109,51 @@ export function useReading({
       true,
       intentional,
     );
-  return { read, sentence, highlight, notice, heard, helped, questionId };
+  // 设备长时间没有启动播放时，允许家长陪读。过期请求不能再提供听音证明。
+  useLayoutEffect(() => {
+    if (pendingQuestion === null || paused || !settings.sound) return;
+    const timeout = window.setTimeout(() => {
+      if (pendingQuestion !== currentPlayback()) return;
+      token.current++;
+      stopAudio();
+      helped.current = true;
+      setPendingQuestion(null);
+      setNotice("暂时无法播放，和家人一起读“" + item.word + "”");
+    }, 8000);
+    return () => window.clearTimeout(timeout);
+  }, [pendingQuestion, paused, settings.sound, item.word]);
+  return {
+    read,
+    sentence,
+    highlight,
+    notice,
+    heard,
+    helped,
+    questionId,
+    pendingQuestion,
+  };
 }
 
 export function useQuestion(
   props: ActivityStepProps,
   prompt: "sentence" | "character",
 ) {
-  const voice = useReading(props);
+  const voice = useReading(props, prompt === "character");
   const [wrong, setWrong] = useState<string[]>([]);
   const retry = wrong.length > 0;
   const [solved, setSolved] = useState(false);
-  function ask(before: SequenceTrack[] = []) {
+  const waiting =
+    prompt === "character" &&
+    props.settings.sound &&
+    voice.pendingQuestion !== null;
+  function ask(before: SequenceTrack[] = [], intentional = false) {
     if (prompt === "sentence") void voice.sentence(false, before);
     else
       void voice.read(
-        () => playSequence([...before, props.item.id]),
+        () => playSequence([...before, props.item.id], 100),
         props.item.word,
         true,
-        false,
+        intentional,
       );
   }
   // 每题独立挂载。暂停会清除听音证明，恢复后重新播题。
@@ -133,7 +162,7 @@ export function useQuestion(
       ask(props.beforePrompt);
   }, [props.paused, props.settings.sound]);
   function choose(id: string, evidence: Evidence) {
-    if (solved || props.paused || wrong.includes(id)) return;
+    if (waiting || solved || props.paused || wrong.includes(id)) return;
     if (retry) props.onEffort("trying");
     if (id !== props.item.id) {
       if (!retry) props.onAnswer("incorrect", { ...evidence, chosenId: id });
@@ -158,6 +187,8 @@ export function useQuestion(
   }
   return {
     ...voice,
+    ask,
+    waiting,
     choose,
     solved,
     retry,

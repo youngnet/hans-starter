@@ -25,6 +25,16 @@ def write_wav(path, value=1):
 
 
 class GenerationTests(unittest.IsolatedAsyncioTestCase):
+    def test_quiz_tail_trim_keeps_internal_pause_and_final_syllable(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "retry.wav"
+            sound = bytes([0, 8]) * 4410
+            for tail_ms, trimmed in [(0, 0), (120, 0), (900, 700)]:
+                with wave.open(str(path), "wb") as wav:
+                    wav.setparams((1, 2, 44100, 0, "NONE", ""))
+                    wav.writeframes(sound + bytes(44100) + sound + bytes(2 * (44100 * tail_ms // 1000)))
+                self.assertEqual(generator._COMPRESS._guide_trim_ms(path), trimmed)
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)

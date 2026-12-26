@@ -144,9 +144,11 @@ async function test(width, height) {
     await click("和小兔一起玩");
     await btn("听日历").waitFor();
     await page.waitForFunction(
-      () =>
-        window.clips.includes("/audio/ri.m4a") &&
-        window.clips.at(-1) === "/audio/stories/ri.m4a",
+      () => window.clips.at(-1) === "/audio/stories/ri.m4a",
+    );
+    assert(
+      !(await page.evaluate(() => window.clips.includes("/audio/ri.m4a"))),
+      "图画讲解前重复播放了同一段字词",
     );
     await shot("intro");
     await click("变一变");

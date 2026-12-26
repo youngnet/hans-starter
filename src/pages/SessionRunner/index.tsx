@@ -82,6 +82,7 @@ type Props = {
   compare?: TwinPair;
   onTwinsReviewed?: (pair: TwinPair) => void;
   mode?: ActivityMode;
+  readFirstReview?: boolean;
   onBuild?: (id: string) => void;
   newBook?: Book;
   onRead?: (book: Book) => void;
@@ -89,27 +90,23 @@ type Props = {
   onWear?: (item: Accessory) => void;
 };
 
-function Encounter(props: ActivityStepProps) {
-  const { item, settings } = props;
-  const [picture, setPicture] = useState(false);
+function Encounter(props: ActivityStepProps & { shortReading: boolean }) {
+  const { item, settings, shortReading } = props;
   const voice = useReading(props);
   const [selected, setSelected] = useState(-1);
   const [showMorph, setShowMorph] = useState(false);
   const story = item.level === 1 && getMorphStory(item.id);
   useLayoutEffect(() => {
-    if (!settings.sound || props.paused || showMorph) return;
-    setPicture(false);
+    if (!settings.sound || props.paused || showMorph || !props.autoPrompt)
+      return;
+    // 讲解音频已经包含读字和例词，避免初见时连续读两遍。
     void voice.read(
-      () =>
-        playSequence([
-          item.id,
-          { name: "stories/" + item.id, onStart: () => setPicture(true) },
-        ]),
+      () => (shortReading ? speakCharacter(item.id) : speakStory(item.id)),
       item.word,
       false,
       false,
     );
-  }, [settings.sound, props.paused, item.id]);
+  }, [settings.sound, props.paused, props.autoPrompt, item.id, shortReading]);
   function openMorph() {
     stopAudio();
     setShowMorph(true);
@@ -125,13 +122,7 @@ function Encounter(props: ActivityStepProps) {
         />
         <h1>你好，{item.char}！</h1>
         {story && (
-          <button
-            className={
-              "encounter-magic" +
-              (picture || !settings.sound ? " invite-magic" : "")
-            }
-            onClick={openMorph}
-          >
+          <button className="encounter-magic invite-magic" onClick={openMorph}>
             <MagicWand weight="duotone" size={23} />
             变一变
           </button>
@@ -158,12 +149,7 @@ function Encounter(props: ActivityStepProps) {
           {voice.notice && <p role="status">{voice.notice}</p>}
         </Dialog>
       )}
-      <div
-        className={
-          "journey-spread" +
-          (picture ? " highlight-picture" : " highlight-letter")
-        }
-      >
+      <div className="journey-spread">
         <div className="journey-letter">
           {settings.pinyin && <span>{item.pinyin}</span>}
           {story && (
@@ -250,6 +236,7 @@ export default function SessionRunner({
   onWear,
   onBuild,
   mode = "learn",
+  readFirstReview = false,
 }: Props) {
   const [initial] = useState(learning);
   const badgeMode = mode === "apple" ? "listen" : mode;
@@ -277,6 +264,7 @@ export default function SessionRunner({
   const advanced = useRef(-1);
   const mistakes = useRef(new Set<string>());
   const lastTransition = useRef(0);
+  const replayQuizGuide = useRef<(() => void) | null>(null);
   const step = steps[index];
   const item = step?.item;
   const kind = extraTrace ? "stroke" : step?.kind;
@@ -451,6 +439,7 @@ export default function SessionRunner({
       </main>
     );
   }
+  const lastResult = initial.progress[item.id]?.lastResult;
   const common: ActivityStepProps = {
     item,
     onMuted: showMuted,
@@ -507,9 +496,11 @@ export default function SessionRunner({
           <button
             className="journey-guide"
             aria-label="听怎么玩"
-            onClick={() =>
-              settings.sound ? void speakGuide(guide) : showMuted()
-            }
+            onClick={() => {
+              if (!settings.sound) showMuted();
+              else if (replayQuizGuide.current) replayQuizGuide.current();
+              else void speakGuide(guide);
+            }}
           >
             <strong>
               <SpeakerHigh size={20} weight="fill" />
@@ -584,7 +575,18 @@ export default function SessionRunner({
                   }}
                 />
               )}
-              {kind === "intro" && <Encounter {...common} />}
+              {kind === "intro" && (
+                <Encounter
+                  {...common}
+                  autoPrompt={
+                    lastResult !== "independent" ||
+                    (readFirstReview && index === 0)
+                  }
+                  shortReading={
+                    lastResult === "independent" || lastResult === "assisted"
+                  }
+                />
+              )}
               {kind === "build" && (
                 <RadicalBuilder
                   {...common}
@@ -613,6 +615,7 @@ export default function SessionRunner({
               )}
               {kind === "quiz" && (
                 <AudioQuiz
+                  replayGuide={replayQuizGuide}
                   apple={
                     mode === "apple"
                       ? { picked: index + Number(solved), total: items.length }

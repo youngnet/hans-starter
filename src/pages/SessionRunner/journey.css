@@ -250,6 +250,60 @@
   width: 95px;
   height: 75px;
 }
+/* 提示在答案下方占固定高度，重播、提示与答对均不移动触点。 */
+.step-quiz {
+  gap: clamp(10px, 2vh, 20px);
+}
+.step-quiz .journey-voice {
+  margin: 4px 0;
+}
+.step-quiz .journey-options {
+  --tile: clamp(64px, 20vw, 134px);
+  gap: clamp(8px, 2.5vw, 26px);
+}
+.step-quiz [data-choices="2"] {
+  --tile: clamp(108px, 35vw, 184px);
+  gap: clamp(18px, 5vw, 40px);
+}
+.step-quiz [data-choices="3"] {
+  --tile: clamp(78px, 27vw, 154px);
+}
+.step-quiz .journey-options .journey-tile {
+  width: var(--tile);
+  height: min(calc(var(--tile) * 1.1), 25vh);
+  font-size: min(calc(var(--tile) * 0.63), 16vh);
+}
+.step-quiz .journey-options[aria-busy="true"] .journey-tile:not(.wrong) {
+  opacity: 0.62;
+  cursor: wait;
+}
+.step-quiz .journey-tile.suggested:disabled {
+  background-color: #fff2c8;
+  opacity: 1;
+}
+.quiz-hint-space {
+  display: grid;
+  place-items: center;
+  height: clamp(58px, 10vh, 88px);
+}
+.quiz-hint-space .journey-picture-hint svg {
+  height: clamp(58px, 10vh, 88px);
+  width: clamp(68px, 12vh, 104px);
+}
+@media (max-height: 660px) {
+  .step-quiz {
+    padding: 4px 0;
+    gap: 8px;
+  }
+  .step-quiz .apple-harvest img {
+    width: 36px;
+  }
+  .step-quiz .journey-voice button {
+    padding: 8px 10px;
+    font-size: 16px;
+    gap: 5px;
+  }
+}
 .journey-fill {
   font-size: clamp(25px, 3.6vw, 40px);
   max-width: 100%;
@@ -588,14 +642,14 @@
 }
 
 .journey-finish .seed-row > span {
-  width: clamp(64px, 9vh, 84px);
+  width: clamp(72px, 11vh, 102px);
   height: auto;
   aspect-ratio: 1;
   border-radius: 62% 40% 55% 45%;
   background: radial-gradient(circle at 40% 30%, #fffce5, #ffdc90);
   color: #734722;
   border-color: #e7bc65;
-  font-size: clamp(32px, 5vh, 42px);
+  font-size: clamp(38px, 6vh, 54px);
   box-shadow:
     inset 0 -4px #e4a13c4a,
     0 0 14px #f8c34163;
@@ -605,6 +659,10 @@
 }
 .grown-mark .growth-bed button {
   --delay: 0ms;
+  width: clamp(78px, 12vh, 112px);
+}
+.grown-mark .growth-bed strong {
+  font-size: clamp(28px, 4vh, 40px);
 }
 .grown-mark .growth-bed button:nth-child(2) {
   --delay: 130ms;
@@ -747,13 +805,17 @@
   .journey-tile.wrong {
     animation: tile-shake 0.3s ease-out;
   }
-  .journey-tile.suggested,
-  .invite-magic svg {
+  .journey-tile.suggested:not(:disabled) {
     animation: help-glow 0.85s ease-in-out infinite alternate;
   }
-  .highlight-letter .journey-letter,
-  .highlight-picture .journey-picture {
-    animation: card-glow 1.3s ease-in-out 2;
+  .invite-magic svg {
+    animation: help-glow 0.85s 2.6s ease-in-out 2 alternate;
+  }
+  .journey-spread .journey-letter {
+    animation: card-glow 1.3s ease-in-out;
+  }
+  .journey-spread .journey-picture {
+    animation: card-glow 1.3s 1.3s ease-in-out;
   }
   .intro-nav .primary {
     animation: soft-intro 1.35s ease-out;

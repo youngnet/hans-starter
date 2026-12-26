@@ -33,7 +33,7 @@ npm test -- scripts/garden-art.test.js src/components/CharacterPicture.test.tsx
 - 添加配饰时，在 [equipment.ts](../src/game/wardrobe/equipment.ts) 为目录中的 ID 配置挂点和衣片。`crop` 相对图集单格左上角，`draw` 相对挂点。需要独立旋转的部件单独取样，例如风车叶片。
 - 运行 `node scripts/wardrobe.smoke.mjs` 检查六个姿势中帽子、衣领和握柄相对关节的位置，另看截图复核帽檐、爪心和衣袖的遮挡。
 
-衣橱和礼物共用 4 × 4 的 `wardrobe.webp`，其中 14 件配饰按 [garden.ts](../src/domain/garden.ts) 中的 `tile` 定位，末两格是礼盒和信封。秘密花园使用 `meadow.webp` 作背景，3 × 4 的 `landmarks.webp` 依次提供 10 处地标、锦鲤与小鸟。运行 `node scripts/build-garden-art.mjs --companions-only` 可从原稿按原尺寸重新编码这四张 WebP。
+衣橱和礼物共用 4 × 4 的 `wardrobe.webp`，其中 14 件配饰按 [garden.ts](../src/domain/garden.ts) 中的 `tile` 定位，末两格是礼盒和信封。秘密花园使用 `meadow.webp` 作背景，3 × 4 的 `landmarks.webp` 依次提供 10 处地标、锦鲤与小鸟。运行 `node scripts/build-garden-art.mjs --companions-only` 可从原稿按原尺寸重新编码这四张 WebP。首页衣架、脚印奖品和地标使用每格 192 像素的 `wardrobe-small.webp` 和 `landmarks-small.webp`，可用 `--thumbnails-only` 单独生成。角色穿戴和花园内部仍使用原尺寸图集。
 
 `src/activities/MorphIntro/morphData.ts` 保存 40 个字的教学轮廓。26 个采用象形示意，另 14 个用轮廓联想帮助记忆。图形是教学简画，未经逐字古文字摹本考证。故事文案取自 `src/data/guides.json`。从轮廓到规范字，组件按弧长采样轮廓和笔画中轴线，在同一坐标系插值，最后使用本地笔画文件的完整轮廓。笔画文件不可用时退回系统字体。
 

@@ -94,7 +94,21 @@ it("不支持 dvh 的 WebView 在平板和手机布局下都能保留首页的 v
     expect(height(mediaRules), `max-width: ${width}px`).toMatch(
       /100vh.*env\(safe-area-inset-bottom\)/,
     );
-    expect(height(supported)).toBe(height(mediaRules).replace("100vh", "100dvh"));
+    expect(height(supported)).toBe(
+      height(mediaRules).replace("100vh", "100dvh"),
+    );
+  }
+});
+
+it("首页用小图集显示衣架和地标，保留透明通道和网格比例", () => {
+  for (const [name, columns] of [
+    ["wardrobe", 4],
+    ["landmarks", 3],
+  ]) {
+    const bytes = readFileSync(`public/assets/garden/${name}-small.webp`);
+    expect(bytes[20] & 16).toBe(16);
+    expect(bytes.readUIntLE(24, 3) + 1).toBe(192 * columns);
+    expect(bytes.readUIntLE(27, 3) + 1).toBe(192 * 4);
   }
 });
 

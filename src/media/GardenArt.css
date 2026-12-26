@@ -13,3 +13,10 @@
   background-image: url("/assets/garden/landmarks.webp");
   background-size: 300% 400%;
 }
+.garden-play .garden-artwork.landmarks {
+  background-image: url("/assets/garden/landmarks-small.webp");
+}
+.garden-next .garden-artwork.wardrobe,
+.hat-stand .garden-artwork.wardrobe {
+  background-image: url("/assets/garden/wardrobe-small.webp");
+}

@@ -63,7 +63,20 @@ function tile(x, y, w, h, inset = 0) {
     inset
   );
 }
-// 保留原尺寸和透明通道，只对移动端发布副本做 WebP 编码。
+// 首页仅展示小图标，试戴和进入花园后再使用原尺寸图集。
+for (const [name, columns] of [
+  ["landmarks", 3],
+  ["wardrobe", 4],
+]) {
+  encode(
+    name,
+    `scale=${columns * 192}:768:flags=lanczos`,
+    `garden/${name}-small`,
+    90,
+  );
+}
+if (process.argv.includes("--thumbnails-only")) process.exit(0);
+
 for (const name of ["rabbit", "wardrobe", "landmarks", "meadow"]) {
   encode(name, "null", "garden/" + name, 90);
 }

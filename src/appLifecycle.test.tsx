@@ -211,6 +211,35 @@ it("打开弹窗的元素随页面卸载时，焦点回到主要内容", () => {
   expect(document.activeElement?.id).toBe("main-content");
 });
 
+it.each([
+  { review: true, sound: true, expected: ["/audio/shan.m4a"] },
+  { review: true, sound: false, expected: [] },
+  { review: false, sound: true, expected: ["/audio/stories/ri.m4a"] },
+])(
+  "首页「和小兔一起玩」首字自动朗读（复习 $review，声音 $sound）",
+  async ({ review, sound, expected }) => {
+    const snap = createSnapshot();
+    snap.settings.sound = sound;
+    if (review) snap.learning = record(snap.learning, "shan", "independent", 1);
+    localStorage.setItem(APP_STORAGE_KEY, JSON.stringify(snap));
+    const played: string[] = [];
+    vi.mocked(HTMLMediaElement.prototype.play).mockImplementation(
+      async function (this: HTMLMediaElement) {
+        played.push(new URL(this.src).pathname);
+      },
+    );
+    render(<App />);
+    tap("和小兔一起玩");
+    await screen.findByText(
+      review ? "你好，山！" : "你好，日！",
+      {},
+      { timeout: 3000 },
+    );
+    expect(played).toEqual(expected);
+    expect(HTMLMediaElement.prototype.pause).not.toHaveBeenCalled();
+  },
+);
+
 it("到达复习时间就展示苹果，无需等到次日或下次整分钟", () => {
   vi.useFakeTimers();
   const now = new Date(2026, 5, 3, 10).getTime();

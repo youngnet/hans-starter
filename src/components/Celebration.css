@@ -289,25 +289,29 @@
   margin: 16px auto;
 }
 .round-badges button {
-  --medal: clamp(68px, 21vw, 108px);
+  --medal: clamp(52px, min(16vw, 10vh), 84px);
   --delay: 0ms;
   display: grid;
   justify-items: center;
   align-content: start;
   max-width: 100%;
   padding: 0;
-  font-size: clamp(15px, 4.5vw, 20px);
+  font-size: clamp(14px, 3.7vw, 18px);
   border-radius: 16px;
 }
 .round-badges button:only-child {
-  --medal: clamp(112px, 18vh, 164px);
-  font-size: clamp(22px, 6vw, 28px);
+  --medal: clamp(80px, 13vh, 120px);
+  font-size: clamp(18px, 5vw, 24px);
 }
 .round-badges button:nth-child(2) {
   --delay: 85ms;
 }
 .round-badges button:nth-child(n + 3) {
   --delay: 170ms;
+}
+.round-badges button:not(:first-child) .round-medal::before,
+.round-badges button:not(:first-child) .reward-seal::after {
+  display: none;
 }
 .round-medal {
   position: relative;

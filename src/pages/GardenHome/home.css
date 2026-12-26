@@ -47,6 +47,10 @@
   object-position: 50% 82%;
   z-index: -2;
 }
+.garden-art {
+  opacity: 0.7;
+  filter: saturate(0.82);
+}
 .garden-home::before {
   content: "";
   z-index: -1;
@@ -58,7 +62,7 @@
   );
 }
 .garden-home.dusk .garden-art {
-  filter: saturate(0.86) brightness(0.88);
+  filter: saturate(0.75) brightness(0.82);
 }
 .garden-home.dusk::before {
   background:
@@ -171,16 +175,26 @@
   background: #245b3d;
 }
 .garden-park,
-.garden-bubble {
+.garden-bubble,
+.garden-next,
+.garden-object {
   background: #fffbed;
+  box-shadow:
+    0 3px #b28a56,
+    0 6px 12px #57361738;
+}
+.garden-park,
+.garden-bubble {
   color: #465d36;
-  margin-top: 20px;
   font-size: 17px;
   min-height: 51px;
   padding: 8px 18px;
-  box-shadow:
-    0 4px #bd9c65,
-    0 6px 15px #65351429;
+}
+.garden-park {
+  width: 100%;
+  padding-inline: 6px;
+  font-size: clamp(14px, 1.45vw, 17px);
+  gap: 6px;
 }
 .garden-park svg:first-child {
   color: #bf6329;
@@ -189,19 +203,21 @@
   position: absolute;
   bottom: 21%;
   left: 60%;
-  width: clamp(165px, 18vw, 29vh);
+  width: min(18vw, 29vh);
   padding: 0;
   transform: translateX(-50%);
 }
 .garden-bunny .rabbit-companion {
-  filter: drop-shadow(1px 3px 1px #62390659);
+  filter: drop-shadow(0 4px 3px #62390666);
+}
+.garden-bunny .rabbit-pose {
+  filter: drop-shadow(0 0 3px #fffbed) drop-shadow(0 0 1px #fffbed);
 }
 .garden-bubble {
   position: absolute;
   bottom: calc(100% + 10px);
   width: max-content;
   max-width: 220px;
-  margin: 0;
   animation: invite 3s ease-in-out infinite;
 }
 .garden-bubble::before {
@@ -228,6 +244,11 @@
   bottom: 3%;
   left: 66%;
   transform: translateX(-50%);
+}
+.garden-home .growth-bed strong {
+  box-shadow:
+    0 0 0 2px #fffdf3,
+    0 4px 0 #986438;
 }
 .growth-bed button {
   padding: 0;
@@ -315,15 +336,6 @@
     min-width: 220px;
     padding: 9px 20px;
   }
-  .garden-park {
-    position: absolute;
-    bottom: 22%;
-    left: 5%;
-    font-size: 15px;
-    min-height: 47px;
-    padding: 8px 12px;
-    gap: 6px;
-  }
   .garden-bunny {
     bottom: 16%;
     left: 71%;
@@ -363,11 +375,11 @@
   align-items: center;
   justify-content: center;
   gap: 9px;
-  padding: 5px 16px;
+  padding: 2px 16px;
+  border-radius: 40px;
   color: #784b2a;
-  margin-top: 14px;
+  margin-top: 20px;
   min-height: 54px;
-  filter: drop-shadow(0 2px 3px #fff3b7);
 }
 .garden-next i {
   width: 14px;
@@ -381,11 +393,14 @@
 }
 .garden-object {
   position: relative;
-  width: clamp(75px, 8.1vw, 130px);
+  display: grid;
+  place-items: center;
+  width: var(--object-size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px solid #fffef8;
   padding: 0;
   line-height: 0;
-  filter: drop-shadow(0 5px 3px #54270459);
-  transition: transform 0.2s;
 }
 .garden-object svg,
 .sleeping-rabbit {
@@ -393,34 +408,44 @@
   width: 100%;
   overflow: visible;
 }
-.garden-object:hover {
-  transform: translateY(-5px);
+.garden-object > svg,
+.garden-object > .garden-artwork {
+  width: 82%;
 }
-.garden-mail,
-.garden-apple,
+@media (hover: hover) {
+  .garden-object:hover,
+  .garden-park:hover,
+  .garden-next:hover,
+  .garden-hunt:hover {
+    transform: translateY(-3px);
+  }
+}
+.garden-home .garden-object:active,
+.garden-home .garden-park:active,
+.garden-home .garden-next:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px #b28a56;
+}
 .garden-play,
 .garden-hunt {
   position: absolute;
   z-index: 2;
 }
-.garden-mail {
-  right: 9%;
-  bottom: 40%;
-}
-.garden-apple {
-  left: 39%;
-  bottom: 12%;
-}
 .garden-play {
+  --object-size: clamp(64px, min(7.5vw, 11vh), 108px);
+  --object-gap: clamp(12px, 1.5vw, 24px);
   display: flex;
-  gap: 1vw;
-  align-items: flex-end;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--object-gap);
+  width: calc(2 * var(--object-size) + var(--object-gap));
   right: 4%;
-  bottom: 19%;
+  bottom: 21%;
 }
 .hat-stand {
   display: block;
   position: relative;
+  width: 65%;
 }
 .hat-stand .garden-artwork {
   position: absolute;
@@ -436,14 +461,14 @@
   transform: rotate(16deg);
 }
 .garden-hunt {
-  right: 24%;
+  right: 23%;
   bottom: 28%;
   color: #ffd473;
   border: 3px solid #fff9db;
   background: #9d5a33;
   border-radius: 50%;
-  width: 56px;
-  height: 56px;
+  width: clamp(47px, 5vw, 56px);
+  aspect-ratio: 1;
   box-shadow: 0 4px #752e1e;
   display: grid;
   place-items: center;
@@ -479,6 +504,7 @@
   color: #fff4cd;
 }
 .garden-home.resting .garden-art {
+  opacity: 1;
   filter: saturate(0.78) brightness(0.52);
 }
 .garden-home.resting::before {
@@ -573,38 +599,37 @@
     min-width: 235px;
   }
   .garden-next {
-    margin-top: 7px;
+    margin-top: 16px;
+    min-height: 46px;
   }
   .garden-next .garden-artwork {
     width: 42px;
   }
-  .garden-object {
-    width: clamp(63px, 18vw, min(9vh, 105px));
-  }
   .garden-play {
-    left: 4%;
+    --object-size: clamp(54px, min(16vw, 7.5vh), 84px);
+    --object-gap: clamp(10px, 2.2vh, 24px);
+    min-width: 132px;
+    left: 5%;
     right: auto;
     bottom: 14%;
   }
+  .resting .garden-play {
+    flex-direction: column;
+    align-items: flex-start;
+  }
   .garden-park {
-    bottom: 26%;
-    left: 4%;
+    font-size: clamp(14px, 3.9vw, 16px);
     min-height: 45px;
+    padding: 6px 4px;
+    gap: 4px;
   }
-  .garden-mail {
-    left: 6%;
-    right: auto;
-    bottom: 33%;
-  }
-  .garden-apple {
-    left: 27%;
-    bottom: 33%;
+  .garden-park svg {
+    width: 22px;
   }
   .garden-hunt {
     right: 4%;
     bottom: 45%;
     width: 47px;
-    height: 47px;
   }
   .garden-bunny {
     left: 71%;
@@ -642,9 +667,9 @@
     min-width: 216px;
   }
   .garden-next {
-    margin-top: 4px;
+    margin-top: 13px;
     min-height: 45px;
-    padding: 4px 8px;
+    padding: 3px 12px;
     gap: 6px;
   }
   .garden-next .garden-artwork {
@@ -654,18 +679,9 @@
     bottom: 14%;
     width: clamp(96px, 16vh, 126px);
   }
-  .garden-mail,
-  .garden-apple {
-    bottom: 36%;
-  }
   .garden-play {
+    --object-gap: 10px;
     bottom: 14.8%;
-  }
-  .garden-object {
-    width: clamp(53px, 9vh, 65px);
-  }
-  .garden-park {
-    bottom: 27%;
   }
   .garden-hunt {
     bottom: 45%;

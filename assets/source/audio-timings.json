@@ -3758,58 +3758,73 @@
   ],
   "sentences/ba": [
     {
-      "endMs": 425,
+      "endMs": 369,
       "startMs": 106,
-      "text": "爸爸"
+      "text": "爸"
     },
     {
-      "endMs": 619,
-      "startMs": 453,
-      "text": "拍"
+      "endMs": 842,
+      "startMs": 675,
+      "text": "快"
     },
     {
-      "endMs": 1244,
-      "startMs": 633,
-      "text": "拍手"
+      "endMs": 1161,
+      "startMs": 842,
+      "text": "看"
     },
     {
-      "endMs": 2494,
-      "startMs": 1522,
-      "text": "为我加油"
+      "endMs": 1550,
+      "startMs": 1425,
+      "text": "我"
     },
     {
-      "endMs": 3278,
-      "startMs": 3125,
+      "endMs": 1744,
+      "startMs": 1550,
+      "text": "会"
+    },
+    {
+      "endMs": 2203,
+      "startMs": 1758,
+      "text": "拍球"
+    },
+    {
+      "endMs": 2397,
+      "startMs": 2203,
+      "text": "了"
+    },
+    {
+      "endMs": 3181,
+      "startMs": 3028,
       "text": "你"
     },
     {
-      "endMs": 3472,
-      "startMs": 3278,
+      "endMs": 3375,
+      "startMs": 3181,
       "text": "想"
     },
     {
-      "endMs": 3625,
-      "startMs": 3486,
+      "endMs": 3528,
+      "startMs": 3389,
       "text": "和"
     },
     {
-      "endMs": 4000,
-      "startMs": 3639,
+      "endMs": 3903,
+      "startMs": 3542,
       "text": "爸爸"
     },
     {
-      "endMs": 4403,
-      "startMs": 4028,
+      "endMs": 4306,
+      "startMs": 3931,
       "text": "一起"
     },
     {
-      "endMs": 4611,
-      "startMs": 4417,
+      "endMs": 4514,
+      "startMs": 4319,
       "text": "做"
     },
     {
-      "endMs": 5069,
-      "startMs": 4611,
+      "endMs": 4972,
+      "startMs": 4514,
       "text": "什么"
     }
   ],
@@ -4180,68 +4195,73 @@
   ],
   "sentences/bao-hug": [
     {
-      "endMs": 286,
+      "endMs": 383,
       "startMs": 106,
-      "text": "我"
-    },
-    {
-      "endMs": 453,
-      "startMs": 286,
-      "text": "给"
-    },
-    {
-      "endMs": 911,
-      "startMs": 467,
-      "text": "回家"
-    },
-    {
-      "endMs": 1008,
-      "startMs": 911,
-      "text": "的"
-    },
-    {
-      "endMs": 1411,
-      "startMs": 1022,
       "text": "妈妈"
     },
     {
-      "endMs": 1661,
-      "startMs": 1439,
-      "text": "一个"
+      "endMs": 897,
+      "startMs": 397,
+      "text": "回家"
     },
     {
-      "endMs": 2203,
-      "startMs": 1675,
-      "text": "抱抱"
+      "endMs": 1133,
+      "startMs": 897,
+      "text": "了"
     },
     {
-      "endMs": 3000,
-      "startMs": 2847,
+      "endMs": 1508,
+      "startMs": 1397,
+      "text": "我"
+    },
+    {
+      "endMs": 1758,
+      "startMs": 1522,
+      "text": "跑"
+    },
+    {
+      "endMs": 2008,
+      "startMs": 1758,
+      "text": "过去"
+    },
+    {
+      "endMs": 2439,
+      "startMs": 2036,
+      "text": "抱住"
+    },
+    {
+      "endMs": 2717,
+      "startMs": 2439,
+      "text": "她"
+    },
+    {
+      "endMs": 3500,
+      "startMs": 3347,
       "text": "你"
     },
     {
-      "endMs": 3208,
-      "startMs": 3000,
+      "endMs": 3708,
+      "startMs": 3500,
       "text": "想"
     },
     {
-      "endMs": 3403,
-      "startMs": 3222,
+      "endMs": 3903,
+      "startMs": 3722,
       "text": "给"
     },
     {
-      "endMs": 3639,
-      "startMs": 3403,
+      "endMs": 4139,
+      "startMs": 3903,
       "text": "谁"
     },
     {
-      "endMs": 3861,
-      "startMs": 3653,
+      "endMs": 4361,
+      "startMs": 4153,
       "text": "一个"
     },
     {
-      "endMs": 4389,
-      "startMs": 3875,
+      "endMs": 4889,
+      "startMs": 4375,
       "text": "抱抱"
     }
   ],
@@ -4592,63 +4612,58 @@
   ],
   "sentences/biao": [
     {
-      "endMs": 425,
+      "endMs": 481,
       "startMs": 106,
       "text": "爸爸"
     },
     {
-      "endMs": 522,
-      "startMs": 425,
+      "endMs": 578,
+      "startMs": 481,
       "text": "的"
     },
     {
-      "endMs": 1161,
-      "startMs": 536,
+      "endMs": 1064,
+      "startMs": 592,
       "text": "手表"
     },
     {
-      "endMs": 1425,
-      "startMs": 1272,
-      "text": "有"
+      "endMs": 1244,
+      "startMs": 1092,
+      "text": "是"
     },
     {
-      "endMs": 1731,
-      "startMs": 1425,
-      "text": "一块"
-    },
-    {
-      "endMs": 1953,
-      "startMs": 1758,
+      "endMs": 1578,
+      "startMs": 1244,
       "text": "圆"
     },
     {
-      "endMs": 2564,
-      "startMs": 1953,
-      "text": "表盘"
+      "endMs": 1814,
+      "startMs": 1578,
+      "text": "的"
     },
     {
-      "endMs": 3347,
-      "startMs": 3194,
+      "endMs": 2597,
+      "startMs": 2444,
       "text": "你"
     },
     {
-      "endMs": 3542,
-      "startMs": 3347,
+      "endMs": 2792,
+      "startMs": 2597,
       "text": "想"
     },
     {
-      "endMs": 3681,
-      "startMs": 3542,
+      "endMs": 2931,
+      "startMs": 2792,
       "text": "给"
     },
     {
-      "endMs": 4319,
-      "startMs": 3694,
+      "endMs": 3569,
+      "startMs": 2944,
       "text": "表盘画"
     },
     {
-      "endMs": 4792,
-      "startMs": 4333,
+      "endMs": 4042,
+      "startMs": 3583,
       "text": "什么"
     }
   ],
@@ -4847,66 +4862,56 @@
     {
       "endMs": 592,
       "startMs": 106,
-      "text": "菜园"
-    },
-    {
-      "endMs": 703,
-      "startMs": 592,
-      "text": "里"
-    },
-    {
-      "endMs": 814,
-      "startMs": 703,
-      "text": "的"
-    },
-    {
-      "endMs": 1272,
-      "startMs": 842,
       "text": "青菜"
     },
     {
-      "endMs": 1883,
-      "startMs": 1286,
-      "text": "叶子"
-    },
-    {
-      "endMs": 2633,
-      "startMs": 1994,
-      "text": "绿油油"
-    },
-    {
-      "endMs": 2883,
-      "startMs": 2633,
+      "endMs": 675,
+      "startMs": 592,
       "text": "的"
     },
     {
-      "endMs": 3667,
-      "startMs": 3514,
+      "endMs": 1286,
+      "startMs": 689,
+      "text": "叶子"
+    },
+    {
+      "endMs": 2036,
+      "startMs": 1397,
+      "text": "绿油油"
+    },
+    {
+      "endMs": 2300,
+      "startMs": 2036,
+      "text": "的"
+    },
+    {
+      "endMs": 3083,
+      "startMs": 2931,
       "text": "你"
     },
     {
-      "endMs": 3889,
-      "startMs": 3667,
+      "endMs": 3306,
+      "startMs": 3083,
       "text": "想"
     },
     {
-      "endMs": 4042,
-      "startMs": 3889,
+      "endMs": 3458,
+      "startMs": 3306,
       "text": "给"
     },
     {
-      "endMs": 4667,
-      "startMs": 4056,
+      "endMs": 4083,
+      "startMs": 3472,
       "text": "菜叶画"
     },
     {
-      "endMs": 4944,
-      "startMs": 4681,
+      "endMs": 4361,
+      "startMs": 4097,
       "text": "什么"
     },
     {
-      "endMs": 5556,
-      "startMs": 4958,
+      "endMs": 4972,
+      "startMs": 4375,
       "text": "颜色"
     }
   ],
@@ -4979,78 +4984,68 @@
   ],
   "sentences/cha": [
     {
-      "endMs": 592,
+      "endMs": 272,
       "startMs": 106,
-      "text": "茶杯"
+      "text": "我"
     },
     {
-      "endMs": 717,
-      "startMs": 592,
-      "text": "里"
-    },
-    {
-      "endMs": 814,
-      "startMs": 717,
-      "text": "的"
-    },
-    {
-      "endMs": 1286,
-      "startMs": 828,
-      "text": "茶水"
-    },
-    {
-      "endMs": 1758,
-      "startMs": 1314,
-      "text": "放凉"
-    },
-    {
-      "endMs": 2092,
-      "startMs": 1758,
-      "text": "后"
-    },
-    {
-      "endMs": 2411,
-      "startMs": 2203,
-      "text": "才"
-    },
-    {
-      "endMs": 2800,
-      "startMs": 2425,
-      "text": "适合"
-    },
-    {
-      "endMs": 3425,
-      "startMs": 2814,
-      "text": "端起"
-    },
-    {
-      "endMs": 4208,
-      "startMs": 4069,
-      "text": "你"
-    },
-    {
-      "endMs": 4542,
-      "startMs": 4208,
+      "endMs": 633,
+      "startMs": 272,
       "text": "闻到"
     },
     {
-      "endMs": 5153,
-      "startMs": 4556,
+      "endMs": 800,
+      "startMs": 647,
+      "text": "一"
+    },
+    {
+      "endMs": 967,
+      "startMs": 800,
+      "text": "股"
+    },
+    {
+      "endMs": 1411,
+      "startMs": 994,
+      "text": "淡淡"
+    },
+    {
+      "endMs": 1494,
+      "startMs": 1411,
+      "text": "的"
+    },
+    {
+      "endMs": 2106,
+      "startMs": 1508,
+      "text": "茶香"
+    },
+    {
+      "endMs": 2889,
+      "startMs": 2750,
+      "text": "你"
+    },
+    {
+      "endMs": 3222,
+      "startMs": 2889,
+      "text": "闻到"
+    },
+    {
+      "endMs": 3833,
+      "startMs": 3236,
       "text": "茶叶"
     },
     {
-      "endMs": 5333,
-      "startMs": 5181,
+      "endMs": 4014,
+      "startMs": 3861,
       "text": "是"
     },
     {
-      "endMs": 5583,
-      "startMs": 5333,
+      "endMs": 4264,
+      "startMs": 4014,
       "text": "什么"
     },
     {
-      "endMs": 6125,
-      "startMs": 5597,
+      "endMs": 4806,
+      "startMs": 4278,
       "text": "味道"
     }
   ],
@@ -5180,73 +5175,78 @@
   ],
   "sentences/che": [
     {
-      "endMs": 494,
+      "endMs": 314,
       "startMs": 106,
-      "text": "汽车"
+      "text": "车"
     },
     {
-      "endMs": 731,
-      "startMs": 508,
+      "endMs": 508,
+      "startMs": 314,
       "text": "停"
     },
     {
-      "endMs": 953,
-      "startMs": 731,
+      "endMs": 772,
+      "startMs": 522,
       "text": "稳"
     },
     {
-      "endMs": 1272,
-      "startMs": 953,
-      "text": "后"
+      "endMs": 1050,
+      "startMs": 772,
+      "text": "了"
     },
     {
-      "endMs": 1717,
-      "startMs": 1494,
+      "endMs": 1564,
+      "startMs": 1342,
       "text": "我们"
     },
     {
+      "endMs": 1758,
+      "startMs": 1578,
+      "text": "才"
+    },
+    {
       "endMs": 1911,
-      "startMs": 1717,
+      "startMs": 1758,
       "text": "从"
     },
     {
-      "endMs": 2314,
+      "endMs": 2300,
       "startMs": 1939,
       "text": "后门"
     },
     {
-      "endMs": 2911,
-      "startMs": 2328,
-      "text": "下车"
+      "endMs": 2842,
+      "startMs": 2314,
+      "text": "下去"
     },
     {
-      "endMs": 3722,
-      "startMs": 3556,
+      "endMs": 3639,
+      "startMs": 3472,
       "text": "你"
     },
     {
-      "endMs": 3972,
-      "startMs": 3736,
+      "endMs": 3889,
+      "startMs": 3653,
       "text": "最"
     },
     {
-      "endMs": 4333,
-      "startMs": 3972,
+      "endMs": 4250,
+      "startMs": 3889,
       "text": "喜欢"
     },
     {
-      "endMs": 4833,
-      "startMs": 4361,
+      "endMs": 4750,
+      "startMs": 4278,
       "text": "什么样"
     },
     {
-      "endMs": 4944,
-      "startMs": 4833,
+      "endMs": 4861,
+      "startMs": 4750,
       "text": "的"
     },
     {
-      "endMs": 5347,
-      "startMs": 4944,
+      "endMs": 5264,
+      "startMs": 4861,
       "text": "车"
     }
   ],
@@ -5309,93 +5309,83 @@
   ],
   "sentences/chi": [
     {
-      "endMs": 578,
+      "endMs": 606,
       "startMs": 106,
       "text": "吃饭"
     },
     {
-      "endMs": 828,
-      "startMs": 578,
+      "endMs": 1008,
+      "startMs": 606,
       "text": "前"
     },
     {
-      "endMs": 967,
-      "startMs": 856,
+      "endMs": 1356,
+      "startMs": 1231,
       "text": "我"
     },
     {
-      "endMs": 1189,
-      "startMs": 967,
+      "endMs": 1564,
+      "startMs": 1356,
       "text": "先"
     },
     {
-      "endMs": 1772,
-      "startMs": 1203,
-      "text": "洗手"
+      "endMs": 1967,
+      "startMs": 1578,
+      "text": "把手"
     },
     {
-      "endMs": 2189,
-      "startMs": 2008,
-      "text": "坐"
+      "endMs": 2203,
+      "startMs": 1994,
+      "text": "洗"
     },
     {
-      "endMs": 2397,
-      "startMs": 2189,
-      "text": "好"
+      "endMs": 2717,
+      "startMs": 2203,
+      "text": "干净"
     },
     {
-      "endMs": 2619,
-      "startMs": 2411,
-      "text": "再"
-    },
-    {
-      "endMs": 2967,
-      "startMs": 2619,
-      "text": "吃"
-    },
-    {
-      "endMs": 3750,
-      "startMs": 3597,
+      "endMs": 3500,
+      "startMs": 3347,
       "text": "你"
     },
     {
-      "endMs": 4208,
-      "startMs": 3764,
+      "endMs": 3958,
+      "startMs": 3514,
       "text": "吃饭"
     },
     {
-      "endMs": 4611,
-      "startMs": 4208,
+      "endMs": 4361,
+      "startMs": 3958,
       "text": "时"
     },
     {
-      "endMs": 4917,
-      "startMs": 4708,
+      "endMs": 4667,
+      "startMs": 4458,
       "text": "想"
     },
     {
-      "endMs": 5153,
-      "startMs": 4931,
+      "endMs": 4903,
+      "startMs": 4681,
       "text": "先"
     },
     {
-      "endMs": 5292,
-      "startMs": 5153,
+      "endMs": 5042,
+      "startMs": 4903,
       "text": "吃"
     },
     {
-      "endMs": 5500,
-      "startMs": 5306,
+      "endMs": 5250,
+      "startMs": 5056,
       "text": "哪"
     },
     {
-      "endMs": 5653,
-      "startMs": 5500,
+      "endMs": 5403,
+      "startMs": 5250,
       "text": "道"
     },
     {
-      "endMs": 6014,
-      "startMs": 5653,
+      "endMs": 5764,
+      "startMs": 5403,
       "text": "菜"
     }
   ],
@@ -6090,76 +6080,61 @@
     {
       "endMs": 550,
       "startMs": 106,
-      "text": "早餐"
-    },
-    {
-      "endMs": 661,
-      "startMs": 550,
-      "text": "的"
-    },
-    {
-      "endMs": 1050,
-      "startMs": 675,
-      "text": "鸡蛋"
-    },
-    {
-      "endMs": 1481,
-      "startMs": 1078,
       "text": "切开"
     },
     {
-      "endMs": 1842,
-      "startMs": 1481,
-      "text": "后"
+      "endMs": 1050,
+      "startMs": 564,
+      "text": "鸡蛋"
     },
     {
-      "endMs": 2314,
-      "startMs": 1953,
-      "text": "露出"
+      "endMs": 1661,
+      "startMs": 1369,
+      "text": "里面"
+    },
+    {
+      "endMs": 1828,
+      "startMs": 1675,
+      "text": "是"
+    },
+    {
+      "endMs": 2606,
+      "startMs": 1842,
+      "text": "金黄色"
     },
     {
       "endMs": 2814,
-      "startMs": 2342,
-      "text": "金黄"
-    },
-    {
-      "endMs": 2911,
-      "startMs": 2814,
+      "startMs": 2606,
       "text": "的"
     },
     {
-      "endMs": 3536,
-      "startMs": 2925,
-      "text": "蛋黄"
-    },
-    {
-      "endMs": 4333,
-      "startMs": 4181,
+      "endMs": 3597,
+      "startMs": 3444,
       "text": "你"
     },
     {
-      "endMs": 4528,
-      "startMs": 4333,
+      "endMs": 3792,
+      "startMs": 3597,
       "text": "想"
     },
     {
-      "endMs": 4708,
-      "startMs": 4542,
+      "endMs": 3972,
+      "startMs": 3806,
       "text": "把"
     },
     {
-      "endMs": 5333,
-      "startMs": 4708,
+      "endMs": 4597,
+      "startMs": 3972,
       "text": "蛋壳画"
     },
     {
-      "endMs": 5569,
-      "startMs": 5347,
+      "endMs": 4833,
+      "startMs": 4611,
       "text": "成"
     },
     {
-      "endMs": 6042,
-      "startMs": 5569,
+      "endMs": 5306,
+      "startMs": 4833,
       "text": "什么"
     }
   ],
@@ -6247,140 +6222,140 @@
   ],
   "sentences/deng": [
     {
-      "endMs": 550,
+      "endMs": 369,
       "startMs": 106,
+      "text": "小"
+    },
+    {
+      "endMs": 842,
+      "startMs": 369,
       "text": "台灯"
     },
     {
-      "endMs": 939,
-      "startMs": 564,
-      "text": "发出"
+      "endMs": 1244,
+      "startMs": 869,
+      "text": "照亮"
     },
     {
-      "endMs": 1411,
-      "startMs": 967,
-      "text": "柔和"
+      "endMs": 1328,
+      "startMs": 1244,
+      "text": "了"
     },
     {
-      "endMs": 1508,
-      "startMs": 1411,
+      "endMs": 1467,
+      "startMs": 1342,
+      "text": "我"
+    },
+    {
+      "endMs": 1564,
+      "startMs": 1467,
       "text": "的"
     },
     {
-      "endMs": 2036,
-      "startMs": 1522,
-      "text": "灯光"
-    },
-    {
-      "endMs": 2606,
-      "startMs": 2272,
-      "text": "照着"
-    },
-    {
-      "endMs": 3161,
-      "startMs": 2619,
+      "endMs": 2106,
+      "startMs": 1578,
       "text": "绘本"
     },
     {
-      "endMs": 3958,
-      "startMs": 3806,
+      "endMs": 2903,
+      "startMs": 2750,
       "text": "你"
     },
     {
-      "endMs": 4153,
-      "startMs": 3958,
+      "endMs": 3097,
+      "startMs": 2903,
       "text": "想"
     },
     {
-      "endMs": 4292,
-      "startMs": 4153,
+      "endMs": 3236,
+      "startMs": 3097,
       "text": "把"
     },
     {
-      "endMs": 4819,
-      "startMs": 4306,
+      "endMs": 3764,
+      "startMs": 3250,
       "text": "灯笼"
     },
     {
-      "endMs": 5208,
-      "startMs": 4847,
+      "endMs": 4153,
+      "startMs": 3792,
       "text": "画成"
     },
     {
-      "endMs": 5486,
-      "startMs": 5236,
+      "endMs": 4431,
+      "startMs": 4181,
       "text": "什么"
     },
     {
-      "endMs": 6097,
-      "startMs": 5500,
+      "endMs": 5042,
+      "startMs": 4444,
       "text": "颜色"
     }
   ],
   "sentences/di": [
     {
-      "endMs": 397,
+      "endMs": 369,
       "startMs": 106,
-      "text": "弟弟"
+      "text": "小"
     },
     {
       "endMs": 578,
-      "startMs": 425,
-      "text": "把"
+      "startMs": 369,
+      "text": "熊"
     },
     {
-      "endMs": 1050,
-      "startMs": 592,
-      "text": "小球"
+      "endMs": 1133,
+      "startMs": 578,
+      "text": "兄弟"
     },
     {
-      "endMs": 1467,
-      "startMs": 1050,
-      "text": "滚到"
+      "endMs": 1425,
+      "startMs": 1244,
+      "text": "在"
     },
     {
-      "endMs": 1592,
-      "startMs": 1481,
-      "text": "我"
+      "endMs": 1842,
+      "startMs": 1439,
+      "text": "草地"
     },
     {
-      "endMs": 1689,
-      "startMs": 1592,
-      "text": "的"
+      "endMs": 2050,
+      "startMs": 1842,
+      "text": "上"
     },
     {
-      "endMs": 2300,
-      "startMs": 1703,
-      "text": "脚边"
+      "endMs": 2703,
+      "startMs": 2064,
+      "text": "滚球"
     },
     {
-      "endMs": 3111,
-      "startMs": 2944,
+      "endMs": 3514,
+      "startMs": 3347,
       "text": "你"
     },
     {
-      "endMs": 3306,
-      "startMs": 3111,
+      "endMs": 3708,
+      "startMs": 3514,
       "text": "想"
     },
     {
-      "endMs": 3472,
-      "startMs": 3319,
+      "endMs": 3875,
+      "startMs": 3722,
       "text": "和"
     },
     {
-      "endMs": 3806,
-      "startMs": 3486,
+      "endMs": 4208,
+      "startMs": 3889,
       "text": "弟弟"
     },
     {
-      "endMs": 4208,
-      "startMs": 3833,
+      "endMs": 4611,
+      "startMs": 4236,
       "text": "怎样"
     },
     {
-      "endMs": 4778,
-      "startMs": 4222,
+      "endMs": 5181,
+      "startMs": 4625,
       "text": "合作"
     }
   ],
@@ -7622,68 +7597,63 @@
   ],
   "sentences/feng": [
     {
-      "endMs": 731,
+      "endMs": 717,
       "startMs": 106,
       "text": "一阵风"
     },
     {
-      "endMs": 1008,
-      "startMs": 744,
+      "endMs": 994,
+      "startMs": 731,
       "text": "吹"
     },
     {
-      "endMs": 1286,
-      "startMs": 1008,
+      "endMs": 1258,
+      "startMs": 994,
       "text": "来"
     },
     {
-      "endMs": 1994,
-      "startMs": 1564,
-      "text": "风车"
+      "endMs": 1953,
+      "startMs": 1494,
+      "text": "纸船"
     },
     {
       "endMs": 2231,
-      "startMs": 2022,
-      "text": "转"
+      "startMs": 1967,
+      "text": "动"
     },
     {
-      "endMs": 2328,
+      "endMs": 2467,
       "startMs": 2231,
-      "text": "得"
+      "text": "了"
     },
     {
-      "endMs": 2911,
-      "startMs": 2342,
-      "text": "飞快"
-    },
-    {
-      "endMs": 3694,
-      "startMs": 3556,
+      "endMs": 3236,
+      "startMs": 3097,
       "text": "你"
     },
     {
-      "endMs": 3931,
-      "startMs": 3708,
+      "endMs": 3472,
+      "startMs": 3250,
       "text": "想"
     },
     {
-      "endMs": 4111,
-      "startMs": 3931,
+      "endMs": 3653,
+      "startMs": 3472,
       "text": "让"
     },
     {
-      "endMs": 4542,
-      "startMs": 4125,
+      "endMs": 4083,
+      "startMs": 3667,
       "text": "风车"
     },
     {
-      "endMs": 5000,
-      "startMs": 4569,
+      "endMs": 4542,
+      "startMs": 4111,
       "text": "怎样"
     },
     {
-      "endMs": 5319,
-      "startMs": 5000,
+      "endMs": 4861,
+      "startMs": 4542,
       "text": "转"
     }
   ],
@@ -7818,135 +7788,145 @@
   ],
   "sentences/gao": [
     {
-      "endMs": 536,
+      "endMs": 592,
       "startMs": 106,
-      "text": "高高"
-    },
-    {
-      "endMs": 647,
-      "startMs": 536,
-      "text": "的"
-    },
-    {
-      "endMs": 1217,
-      "startMs": 661,
       "text": "风筝"
     },
     {
-      "endMs": 1536,
-      "startMs": 1314,
+      "endMs": 800,
+      "startMs": 606,
       "text": "飞"
     },
     {
-      "endMs": 1703,
-      "startMs": 1536,
-      "text": "在"
+      "endMs": 911,
+      "startMs": 800,
+      "text": "得"
     },
     {
-      "endMs": 2675,
-      "startMs": 1731,
-      "text": "蓝色天空"
+      "endMs": 1078,
+      "startMs": 939,
+      "text": "比"
     },
     {
-      "endMs": 2897,
-      "startMs": 2675,
-      "text": "里"
+      "endMs": 1467,
+      "startMs": 1092,
+      "text": "屋顶"
     },
     {
-      "endMs": 3708,
-      "startMs": 3528,
+      "endMs": 1744,
+      "startMs": 1481,
+      "text": "还"
+    },
+    {
+      "endMs": 2078,
+      "startMs": 1744,
+      "text": "高"
+    },
+    {
+      "endMs": 2875,
+      "startMs": 2708,
       "text": "你"
     },
     {
-      "endMs": 3917,
-      "startMs": 3708,
+      "endMs": 3069,
+      "startMs": 2875,
       "text": "见"
     },
     {
-      "endMs": 4028,
-      "startMs": 3917,
+      "endMs": 3181,
+      "startMs": 3069,
       "text": "过"
     },
     {
-      "endMs": 4319,
-      "startMs": 4056,
-      "text": "什么"
+      "endMs": 3583,
+      "startMs": 3194,
+      "text": "哪些"
     },
     {
-      "endMs": 4569,
-      "startMs": 4333,
+      "endMs": 3819,
+      "startMs": 3611,
       "text": "很"
     },
     {
-      "endMs": 4917,
-      "startMs": 4569,
+      "endMs": 4014,
+      "startMs": 3819,
       "text": "高"
+    },
+    {
+      "endMs": 4111,
+      "startMs": 4014,
+      "text": "的"
+    },
+    {
+      "endMs": 4639,
+      "startMs": 4125,
+      "text": "东西"
     }
   ],
   "sentences/ge": [
     {
-      "endMs": 606,
+      "endMs": 425,
       "startMs": 106,
-      "text": "哥哥"
+      "text": "哥"
     },
     {
-      "endMs": 758,
-      "startMs": 619,
+      "endMs": 869,
+      "startMs": 717,
+      "text": "快"
+    },
+    {
+      "endMs": 1008,
+      "startMs": 883,
       "text": "把"
     },
     {
-      "endMs": 1203,
-      "startMs": 772,
-      "text": "红色"
+      "endMs": 1175,
+      "startMs": 1008,
+      "text": "球"
     },
     {
-      "endMs": 1564,
-      "startMs": 1217,
-      "text": "积木"
+      "endMs": 1467,
+      "startMs": 1203,
+      "text": "传"
     },
     {
-      "endMs": 1967,
-      "startMs": 1592,
-      "text": "递给"
+      "endMs": 1619,
+      "startMs": 1467,
+      "text": "给"
     },
     {
-      "endMs": 2106,
-      "startMs": 1967,
-      "text": "了"
-    },
-    {
-      "endMs": 2453,
-      "startMs": 2106,
+      "endMs": 1939,
+      "startMs": 1619,
       "text": "我"
     },
     {
-      "endMs": 3250,
-      "startMs": 3083,
+      "endMs": 2736,
+      "startMs": 2569,
       "text": "你"
     },
     {
-      "endMs": 3458,
-      "startMs": 3250,
+      "endMs": 2944,
+      "startMs": 2736,
       "text": "想"
     },
     {
-      "endMs": 3625,
-      "startMs": 3472,
+      "endMs": 3111,
+      "startMs": 2958,
       "text": "和"
     },
     {
-      "endMs": 3986,
-      "startMs": 3639,
+      "endMs": 3472,
+      "startMs": 3125,
       "text": "哥哥"
     },
     {
-      "endMs": 4222,
-      "startMs": 4014,
+      "endMs": 3708,
+      "startMs": 3500,
       "text": "玩"
     },
     {
-      "endMs": 4694,
-      "startMs": 4222,
+      "endMs": 4181,
+      "startMs": 3708,
       "text": "什么"
     }
   ],
@@ -8344,53 +8324,53 @@
       "text": "乌龟"
     },
     {
-      "endMs": 967,
+      "endMs": 981,
       "startMs": 494,
       "text": "把头"
     },
     {
-      "endMs": 1439,
-      "startMs": 994,
+      "endMs": 1411,
+      "startMs": 1008,
       "text": "慢慢"
     },
     {
-      "endMs": 1883,
-      "startMs": 1453,
+      "endMs": 1842,
+      "startMs": 1425,
       "text": "缩进"
     },
     {
-      "endMs": 2119,
-      "startMs": 1883,
-      "text": "龟"
-    },
-    {
-      "endMs": 2536,
-      "startMs": 2119,
+      "endMs": 2161,
+      "startMs": 1842,
       "text": "壳"
     },
     {
-      "endMs": 3333,
-      "startMs": 3167,
+      "endMs": 2439,
+      "startMs": 2161,
+      "text": "里"
+    },
+    {
+      "endMs": 3236,
+      "startMs": 3069,
       "text": "你"
     },
     {
-      "endMs": 3528,
-      "startMs": 3333,
+      "endMs": 3431,
+      "startMs": 3236,
       "text": "想"
     },
     {
-      "endMs": 3694,
-      "startMs": 3542,
+      "endMs": 3597,
+      "startMs": 3444,
       "text": "和"
     },
     {
-      "endMs": 4111,
-      "startMs": 3708,
+      "endMs": 4014,
+      "startMs": 3611,
       "text": "乌龟"
     },
     {
-      "endMs": 4764,
-      "startMs": 4139,
+      "endMs": 4667,
+      "startMs": 4042,
       "text": "比什么"
     }
   ],
@@ -9118,63 +9098,63 @@
   ],
   "sentences/hu-fox": [
     {
-      "endMs": 744,
+      "endMs": 564,
       "startMs": 106,
       "text": "狐狸"
     },
     {
-      "endMs": 1008,
-      "startMs": 842,
-      "text": "用"
+      "endMs": 744,
+      "startMs": 592,
+      "text": "把"
     },
     {
-      "endMs": 1467,
-      "startMs": 1022,
-      "text": "蓬松"
+      "endMs": 1356,
+      "startMs": 758,
+      "text": "大尾巴"
     },
     {
       "endMs": 1564,
-      "startMs": 1467,
-      "text": "的"
+      "startMs": 1383,
+      "text": "盖"
     },
     {
-      "endMs": 1939,
-      "startMs": 1578,
-      "text": "狐尾"
+      "endMs": 1717,
+      "startMs": 1564,
+      "text": "在"
     },
     {
-      "endMs": 2522,
-      "startMs": 1953,
-      "text": "挡风"
+      "endMs": 2356,
+      "startMs": 1731,
+      "text": "身上"
     },
     {
-      "endMs": 3319,
-      "startMs": 3167,
+      "endMs": 3153,
+      "startMs": 3000,
       "text": "你"
     },
     {
-      "endMs": 3722,
-      "startMs": 3333,
+      "endMs": 3556,
+      "startMs": 3167,
       "text": "喜欢"
     },
     {
-      "endMs": 4097,
-      "startMs": 3750,
+      "endMs": 3931,
+      "startMs": 3583,
       "text": "狐狸"
     },
     {
-      "endMs": 4194,
-      "startMs": 4097,
+      "endMs": 4028,
+      "startMs": 3931,
       "text": "的"
     },
     {
-      "endMs": 4514,
-      "startMs": 4222,
+      "endMs": 4347,
+      "startMs": 4056,
       "text": "什么"
     },
     {
-      "endMs": 5056,
-      "startMs": 4528,
+      "endMs": 4889,
+      "startMs": 4361,
       "text": "地方"
     }
   ],
@@ -9247,165 +9227,170 @@
   ],
   "sentences/hu-tiger": [
     {
-      "endMs": 522,
+      "endMs": 508,
       "startMs": 106,
       "text": "老虎"
     },
     {
-      "endMs": 911,
-      "startMs": 536,
+      "endMs": 1147,
+      "startMs": 522,
       "text": "身上"
     },
     {
-      "endMs": 994,
-      "startMs": 911,
+      "endMs": 1411,
+      "startMs": 1258,
+      "text": "有"
+    },
+    {
+      "endMs": 1536,
+      "startMs": 1411,
+      "text": "一"
+    },
+    {
+      "endMs": 1717,
+      "startMs": 1536,
+      "text": "道"
+    },
+    {
+      "endMs": 1869,
+      "startMs": 1717,
+      "text": "道"
+    },
+    {
+      "endMs": 2314,
+      "startMs": 1897,
+      "text": "黑色"
+    },
+    {
+      "endMs": 2397,
+      "startMs": 2314,
       "text": "的"
     },
     {
-      "endMs": 1217,
-      "startMs": 1008,
-      "text": "虎"
+      "endMs": 2994,
+      "startMs": 2411,
+      "text": "条纹"
     },
     {
-      "endMs": 1564,
-      "startMs": 1217,
-      "text": "纹"
-    },
-    {
-      "endMs": 1842,
-      "startMs": 1675,
-      "text": "一"
-    },
-    {
-      "endMs": 2036,
-      "startMs": 1842,
-      "text": "道"
-    },
-    {
-      "endMs": 2217,
-      "startMs": 2050,
-      "text": "一"
-    },
-    {
-      "endMs": 2508,
-      "startMs": 2217,
-      "text": "道"
-    },
-    {
-      "endMs": 3319,
-      "startMs": 3139,
+      "endMs": 3819,
+      "startMs": 3639,
       "text": "你"
     },
     {
-      "endMs": 3528,
-      "startMs": 3319,
+      "endMs": 4028,
+      "startMs": 3819,
       "text": "见"
     },
     {
-      "endMs": 3639,
-      "startMs": 3528,
+      "endMs": 4139,
+      "startMs": 4028,
       "text": "过"
     },
     {
-      "endMs": 3944,
-      "startMs": 3667,
+      "endMs": 4444,
+      "startMs": 4167,
       "text": "什么"
     },
     {
-      "endMs": 4375,
-      "startMs": 3958,
+      "endMs": 4875,
+      "startMs": 4458,
       "text": "颜色"
     },
     {
-      "endMs": 4458,
-      "startMs": 4375,
+      "endMs": 4958,
+      "startMs": 4875,
       "text": "的"
     },
     {
-      "endMs": 5069,
-      "startMs": 4472,
+      "endMs": 5569,
+      "startMs": 4972,
       "text": "老虎"
     }
   ],
   "sentences/hua": [
     {
-      "endMs": 703,
+      "endMs": 286,
       "startMs": 106,
-      "text": "花园里"
+      "text": "雨"
     },
     {
-      "endMs": 814,
-      "startMs": 703,
-      "text": "的"
+      "endMs": 578,
+      "startMs": 286,
+      "text": "停"
     },
     {
-      "endMs": 1425,
-      "startMs": 828,
-      "text": "花朵"
+      "endMs": 828,
+      "startMs": 578,
+      "text": "了"
     },
     {
-      "endMs": 1731,
-      "startMs": 1536,
-      "text": "被"
+      "endMs": 1578,
+      "startMs": 1189,
+      "text": "花瓣"
     },
     {
-      "endMs": 2175,
-      "startMs": 1744,
-      "text": "雨水"
+      "endMs": 1828,
+      "startMs": 1578,
+      "text": "上"
     },
     {
-      "endMs": 2369,
-      "startMs": 2203,
-      "text": "洗"
+      "endMs": 2036,
+      "startMs": 1856,
+      "text": "挂"
     },
     {
-      "endMs": 2467,
-      "startMs": 2369,
-      "text": "得"
+      "endMs": 2147,
+      "startMs": 2036,
+      "text": "着"
     },
     {
-      "endMs": 3217,
-      "startMs": 2494,
-      "text": "亮晶晶"
+      "endMs": 2397,
+      "startMs": 2161,
+      "text": "小"
     },
     {
-      "endMs": 4014,
-      "startMs": 3861,
+      "endMs": 2967,
+      "startMs": 2397,
+      "text": "水珠"
+    },
+    {
+      "endMs": 3750,
+      "startMs": 3597,
       "text": "你"
     },
     {
-      "endMs": 4236,
-      "startMs": 4028,
+      "endMs": 3972,
+      "startMs": 3764,
       "text": "最"
     },
     {
-      "endMs": 4458,
-      "startMs": 4236,
+      "endMs": 4194,
+      "startMs": 3972,
       "text": "想"
     },
     {
-      "endMs": 4722,
-      "startMs": 4458,
+      "endMs": 4458,
+      "startMs": 4194,
       "text": "画"
     },
     {
-      "endMs": 4958,
-      "startMs": 4750,
+      "endMs": 4694,
+      "startMs": 4486,
       "text": "哪"
     },
     {
-      "endMs": 5083,
-      "startMs": 4958,
+      "endMs": 4819,
+      "startMs": 4694,
       "text": "一"
     },
     {
-      "endMs": 5264,
-      "startMs": 5083,
+      "endMs": 5000,
+      "startMs": 4819,
       "text": "朵"
     },
     {
-      "endMs": 5625,
-      "startMs": 5264,
+      "endMs": 5361,
+      "startMs": 5000,
       "text": "花"
     }
   ],
@@ -9421,58 +9406,58 @@
       "text": "用"
     },
     {
-      "endMs": 869,
-      "startMs": 425,
-      "text": "画笔"
+      "endMs": 981,
+      "startMs": 439,
+      "text": "蓝色"
     },
     {
-      "endMs": 1119,
-      "startMs": 869,
-      "text": "画"
-    },
-    {
-      "endMs": 1189,
-      "startMs": 1119,
-      "text": "了"
-    },
-    {
-      "endMs": 1578,
-      "startMs": 1203,
-      "text": "一片"
+      "endMs": 1272,
+      "startMs": 981,
+      "text": "的"
     },
     {
       "endMs": 1786,
-      "startMs": 1606,
-      "text": "蓝"
+      "startMs": 1383,
+      "text": "笔画"
     },
     {
-      "endMs": 2342,
+      "endMs": 1856,
       "startMs": 1786,
-      "text": "天空"
+      "text": "了"
     },
     {
-      "endMs": 3125,
-      "startMs": 2972,
+      "endMs": 2203,
+      "startMs": 1869,
+      "text": "一片"
+    },
+    {
+      "endMs": 2828,
+      "startMs": 2217,
+      "text": "大海"
+    },
+    {
+      "endMs": 3625,
+      "startMs": 3472,
       "text": "你"
     },
     {
-      "endMs": 3347,
-      "startMs": 3125,
+      "endMs": 3847,
+      "startMs": 3625,
       "text": "想"
     },
     {
-      "endMs": 3569,
-      "startMs": 3347,
+      "endMs": 4069,
+      "startMs": 3847,
       "text": "画"
     },
     {
-      "endMs": 3889,
-      "startMs": 3583,
+      "endMs": 4389,
+      "startMs": 4083,
       "text": "什么"
     },
     {
-      "endMs": 4472,
-      "startMs": 3903,
+      "endMs": 4972,
+      "startMs": 4403,
       "text": "风景"
     }
   ],
@@ -9880,78 +9865,78 @@
   ],
   "sentences/jiao": [
     {
-      "endMs": 258,
+      "endMs": 272,
       "startMs": 106,
       "text": "我"
     },
     {
-      "endMs": 356,
-      "startMs": 258,
-      "text": "的"
+      "endMs": 439,
+      "startMs": 272,
+      "text": "在"
     },
     {
-      "endMs": 1008,
-      "startMs": 369,
-      "text": "小脚"
+      "endMs": 925,
+      "startMs": 453,
+      "text": "沙滩"
     },
     {
-      "endMs": 1369,
-      "startMs": 1133,
-      "text": "踩"
+      "endMs": 1286,
+      "startMs": 925,
+      "text": "上"
     },
     {
-      "endMs": 1522,
-      "startMs": 1369,
-      "text": "出"
+      "endMs": 1814,
+      "startMs": 1397,
+      "text": "留下"
     },
     {
-      "endMs": 1661,
-      "startMs": 1536,
+      "endMs": 1939,
+      "startMs": 1828,
       "text": "一"
     },
     {
-      "endMs": 1883,
-      "startMs": 1661,
+      "endMs": 2161,
+      "startMs": 1939,
       "text": "串"
     },
     {
-      "endMs": 2425,
-      "startMs": 1897,
+      "endMs": 2703,
+      "startMs": 2175,
       "text": "脚印"
     },
     {
-      "endMs": 3208,
-      "startMs": 3069,
+      "endMs": 3472,
+      "startMs": 3333,
       "text": "你"
     },
     {
-      "endMs": 3306,
-      "startMs": 3208,
+      "endMs": 3569,
+      "startMs": 3472,
       "text": "的"
     },
     {
-      "endMs": 3944,
-      "startMs": 3319,
+      "endMs": 4208,
+      "startMs": 3583,
       "text": "小脚"
     },
     {
-      "endMs": 4306,
-      "startMs": 4056,
+      "endMs": 4569,
+      "startMs": 4319,
       "text": "想"
     },
     {
-      "endMs": 4486,
-      "startMs": 4319,
+      "endMs": 4750,
+      "startMs": 4583,
       "text": "走"
     },
     {
-      "endMs": 4639,
-      "startMs": 4486,
+      "endMs": 4903,
+      "startMs": 4750,
       "text": "去"
     },
     {
-      "endMs": 5194,
-      "startMs": 4653,
+      "endMs": 5458,
+      "startMs": 4917,
       "text": "哪里"
     }
   ],
@@ -10081,83 +10066,63 @@
   ],
   "sentences/jie": [
     {
-      "endMs": 606,
+      "endMs": 481,
       "startMs": 106,
-      "text": "姐姐"
-    },
-    {
-      "endMs": 828,
-      "startMs": 619,
-      "text": "教"
+      "text": "姐"
     },
     {
       "endMs": 939,
-      "startMs": 828,
+      "startMs": 758,
+      "text": "教"
+    },
+    {
+      "endMs": 1050,
+      "startMs": 939,
       "text": "我"
     },
     {
-      "endMs": 1106,
-      "startMs": 939,
-      "text": "把"
+      "endMs": 1494,
+      "startMs": 1064,
+      "text": "折纸"
     },
     {
-      "endMs": 1342,
-      "startMs": 1119,
-      "text": "纸"
-    },
-    {
-      "endMs": 1758,
-      "startMs": 1342,
+      "endMs": 1897,
+      "startMs": 1508,
       "text": "飞机"
     },
     {
-      "endMs": 1953,
-      "startMs": 1786,
-      "text": "折"
+      "endMs": 2147,
+      "startMs": 1897,
+      "text": "吧"
     },
     {
-      "endMs": 2050,
-      "startMs": 1953,
-      "text": "得"
-    },
-    {
-      "endMs": 2633,
-      "startMs": 2064,
-      "text": "平平"
-    },
-    {
-      "endMs": 2869,
-      "startMs": 2633,
-      "text": "的"
-    },
-    {
-      "endMs": 3653,
-      "startMs": 3500,
+      "endMs": 2931,
+      "startMs": 2778,
       "text": "你"
     },
     {
-      "endMs": 3889,
-      "startMs": 3667,
+      "endMs": 3167,
+      "startMs": 2944,
       "text": "想"
     },
     {
-      "endMs": 4111,
-      "startMs": 3889,
+      "endMs": 3389,
+      "startMs": 3167,
       "text": "向"
     },
     {
-      "endMs": 4417,
-      "startMs": 4125,
+      "endMs": 3694,
+      "startMs": 3403,
       "text": "姐姐"
     },
     {
-      "endMs": 4681,
-      "startMs": 4444,
+      "endMs": 3958,
+      "startMs": 3722,
       "text": "学"
     },
     {
-      "endMs": 5153,
-      "startMs": 4681,
+      "endMs": 4431,
+      "startMs": 3958,
       "text": "什么"
     }
   ],
@@ -10374,73 +10339,73 @@
   ],
   "sentences/jiu": [
     {
-      "endMs": 550,
+      "endMs": 564,
       "startMs": 106,
-      "text": "九月"
+      "text": "草地"
     },
     {
-      "endMs": 689,
-      "startMs": 550,
-      "text": "的"
+      "endMs": 786,
+      "startMs": 564,
+      "text": "上"
     },
     {
-      "endMs": 1036,
-      "startMs": 689,
-      "text": "风"
+      "endMs": 981,
+      "startMs": 814,
+      "text": "开"
     },
     {
-      "endMs": 1578,
-      "startMs": 1147,
-      "text": "吹动"
-    },
-    {
-      "endMs": 1675,
-      "startMs": 1578,
+      "endMs": 1078,
+      "startMs": 981,
       "text": "了"
     },
     {
-      "endMs": 2022,
-      "startMs": 1703,
-      "text": "九朵"
-    },
-    {
-      "endMs": 2286,
-      "startMs": 2036,
-      "text": "小"
-    },
-    {
-      "endMs": 2647,
-      "startMs": 2286,
-      "text": "花"
-    },
-    {
-      "endMs": 3431,
-      "startMs": 3278,
-      "text": "你"
-    },
-    {
-      "endMs": 3611,
-      "startMs": 3431,
-      "text": "能"
-    },
-    {
-      "endMs": 3819,
-      "startMs": 3625,
-      "text": "数"
-    },
-    {
-      "endMs": 3986,
-      "startMs": 3819,
-      "text": "到"
-    },
-    {
-      "endMs": 4278,
-      "startMs": 4000,
+      "endMs": 1300,
+      "startMs": 1092,
       "text": "九"
     },
     {
-      "endMs": 4597,
-      "startMs": 4278,
+      "endMs": 1439,
+      "startMs": 1300,
+      "text": "朵"
+    },
+    {
+      "endMs": 1703,
+      "startMs": 1453,
+      "text": "小"
+    },
+    {
+      "endMs": 2064,
+      "startMs": 1703,
+      "text": "花"
+    },
+    {
+      "endMs": 2847,
+      "startMs": 2694,
+      "text": "你"
+    },
+    {
+      "endMs": 3028,
+      "startMs": 2847,
+      "text": "能"
+    },
+    {
+      "endMs": 3236,
+      "startMs": 3042,
+      "text": "数"
+    },
+    {
+      "endMs": 3403,
+      "startMs": 3236,
+      "text": "到"
+    },
+    {
+      "endMs": 3694,
+      "startMs": 3417,
+      "text": "九"
+    },
+    {
+      "endMs": 4014,
+      "startMs": 3694,
       "text": "吗"
     }
   ],
@@ -10771,58 +10736,63 @@
   ],
   "sentences/ku": [
     {
-      "endMs": 286,
+      "endMs": 258,
       "startMs": 106,
-      "text": "这"
+      "text": "我"
     },
     {
-      "endMs": 494,
-      "startMs": 286,
-      "text": "条"
+      "endMs": 425,
+      "startMs": 258,
+      "text": "把"
     },
     {
-      "endMs": 1106,
-      "startMs": 508,
+      "endMs": 772,
+      "startMs": 439,
       "text": "裤子"
     },
     {
-      "endMs": 1397,
-      "startMs": 1217,
-      "text": "有"
+      "endMs": 994,
+      "startMs": 786,
+      "text": "叠"
     },
     {
-      "endMs": 1814,
-      "startMs": 1397,
-      "text": "两条"
+      "endMs": 1369,
+      "startMs": 994,
+      "text": "好"
     },
     {
-      "endMs": 2411,
-      "startMs": 1828,
-      "text": "裤腿"
+      "endMs": 2050,
+      "startMs": 1633,
+      "text": "放进"
     },
     {
-      "endMs": 3208,
-      "startMs": 3056,
+      "endMs": 2661,
+      "startMs": 2050,
+      "text": "抽屉"
+    },
+    {
+      "endMs": 3431,
+      "startMs": 3278,
       "text": "你"
     },
     {
-      "endMs": 3597,
-      "startMs": 3222,
+      "endMs": 3819,
+      "startMs": 3444,
       "text": "喜欢"
     },
     {
-      "endMs": 4083,
-      "startMs": 3625,
+      "endMs": 4306,
+      "startMs": 3847,
       "text": "什么样"
     },
     {
-      "endMs": 4181,
-      "startMs": 4083,
+      "endMs": 4403,
+      "startMs": 4306,
       "text": "的"
     },
     {
-      "endMs": 4764,
-      "startMs": 4194,
+      "endMs": 4986,
+      "startMs": 4417,
       "text": "裤子"
     }
   ],
@@ -10972,63 +10942,58 @@
   ],
   "sentences/kuai-fast": [
     {
-      "endMs": 411,
+      "endMs": 397,
       "startMs": 106,
       "text": "小"
     },
     {
-      "endMs": 869,
-      "startMs": 411,
+      "endMs": 842,
+      "startMs": 397,
       "text": "火车"
     },
     {
-      "endMs": 1328,
-      "startMs": 897,
-      "text": "快快"
-    },
-    {
-      "endMs": 1425,
-      "startMs": 1328,
-      "text": "地"
-    },
-    {
-      "endMs": 1633,
-      "startMs": 1453,
+      "endMs": 1050,
+      "startMs": 869,
       "text": "开"
     },
     {
-      "endMs": 1744,
-      "startMs": 1633,
-      "text": "过"
-    },
-    {
-      "endMs": 2397,
-      "startMs": 1758,
-      "text": "小桥"
-    },
-    {
-      "endMs": 3431,
-      "startMs": 3042,
-      "text": "什么"
-    },
-    {
-      "endMs": 3778,
-      "startMs": 3444,
-      "text": "东西"
-    },
-    {
-      "endMs": 4014,
-      "startMs": 3806,
-      "text": "跑"
-    },
-    {
-      "endMs": 4125,
-      "startMs": 4014,
+      "endMs": 1147,
+      "startMs": 1050,
       "text": "得"
     },
     {
-      "endMs": 4486,
-      "startMs": 4125,
+      "endMs": 1411,
+      "startMs": 1161,
+      "text": "真"
+    },
+    {
+      "endMs": 1786,
+      "startMs": 1411,
+      "text": "快"
+    },
+    {
+      "endMs": 2806,
+      "startMs": 2417,
+      "text": "什么"
+    },
+    {
+      "endMs": 3153,
+      "startMs": 2819,
+      "text": "东西"
+    },
+    {
+      "endMs": 3389,
+      "startMs": 3181,
+      "text": "跑"
+    },
+    {
+      "endMs": 3500,
+      "startMs": 3389,
+      "text": "得"
+    },
+    {
+      "endMs": 3861,
+      "startMs": 3500,
       "text": "快"
     }
   ],
@@ -11815,88 +11780,78 @@
   ],
   "sentences/liu": [
     {
-      "endMs": 481,
+      "endMs": 606,
       "startMs": 106,
-      "text": "六月"
+      "text": "窗台"
     },
     {
-      "endMs": 578,
-      "startMs": 481,
-      "text": "的"
-    },
-    {
-      "endMs": 1203,
-      "startMs": 592,
-      "text": "阳光"
-    },
-    {
-      "endMs": 1522,
-      "startMs": 1314,
-      "text": "照"
-    },
-    {
-      "endMs": 1675,
-      "startMs": 1522,
-      "text": "在"
-    },
-    {
-      "endMs": 1883,
-      "startMs": 1703,
-      "text": "六"
-    },
-    {
-      "endMs": 1953,
-      "startMs": 1883,
-      "text": "个"
-    },
-    {
-      "endMs": 2175,
-      "startMs": 1967,
-      "text": "小"
-    },
-    {
-      "endMs": 2592,
-      "startMs": 2175,
-      "text": "花盆"
-    },
-    {
-      "endMs": 2911,
-      "startMs": 2592,
+      "endMs": 897,
+      "startMs": 606,
       "text": "上"
     },
     {
-      "endMs": 3681,
-      "startMs": 3542,
-      "text": "你"
+      "endMs": 1106,
+      "startMs": 925,
+      "text": "摆"
     },
     {
-      "endMs": 3847,
-      "startMs": 3681,
-      "text": "能"
+      "endMs": 1217,
+      "startMs": 1106,
+      "text": "着"
     },
     {
-      "endMs": 4250,
-      "startMs": 3861,
-      "text": "找出"
-    },
-    {
-      "endMs": 4472,
-      "startMs": 4278,
+      "endMs": 1425,
+      "startMs": 1244,
       "text": "六"
     },
     {
-      "endMs": 4556,
-      "startMs": 4472,
+      "endMs": 1494,
+      "startMs": 1425,
       "text": "个"
     },
     {
-      "endMs": 5056,
-      "startMs": 4569,
+      "endMs": 1717,
+      "startMs": 1508,
+      "text": "小"
+    },
+    {
+      "endMs": 2328,
+      "startMs": 1717,
+      "text": "花盆"
+    },
+    {
+      "endMs": 3097,
+      "startMs": 2958,
+      "text": "你"
+    },
+    {
+      "endMs": 3264,
+      "startMs": 3097,
+      "text": "能"
+    },
+    {
+      "endMs": 3667,
+      "startMs": 3278,
+      "text": "找出"
+    },
+    {
+      "endMs": 3889,
+      "startMs": 3694,
+      "text": "六"
+    },
+    {
+      "endMs": 3972,
+      "startMs": 3889,
+      "text": "个"
+    },
+    {
+      "endMs": 4472,
+      "startMs": 3986,
       "text": "圆形"
     },
     {
-      "endMs": 5333,
-      "startMs": 5056,
+      "endMs": 4750,
+      "startMs": 4472,
       "text": "吗"
     }
   ],
@@ -12150,254 +12105,244 @@
   ],
   "sentences/ma": [
     {
-      "endMs": 619,
+      "endMs": 744,
       "startMs": 106,
       "text": "小马"
     },
     {
-      "endMs": 1314,
-      "startMs": 647,
-      "text": "甩甩马"
+      "endMs": 1022,
+      "startMs": 772,
+      "text": "甩"
     },
     {
-      "endMs": 1619,
-      "startMs": 1314,
-      "text": "尾"
+      "endMs": 1147,
+      "startMs": 1022,
+      "text": "着"
     },
     {
-      "endMs": 2328,
-      "startMs": 1897,
-      "text": "快乐"
+      "endMs": 1494,
+      "startMs": 1161,
+      "text": "尾巴"
     },
     {
-      "endMs": 2425,
-      "startMs": 2328,
-      "text": "地"
-    },
-    {
-      "endMs": 2675,
-      "startMs": 2453,
+      "endMs": 1744,
+      "startMs": 1522,
       "text": "跑"
     },
     {
-      "endMs": 3425,
-      "startMs": 2675,
+      "endMs": 2494,
+      "startMs": 1744,
       "text": "过草地"
     },
     {
-      "endMs": 4222,
-      "startMs": 4069,
+      "endMs": 3292,
+      "startMs": 3139,
       "text": "你"
     },
     {
-      "endMs": 4417,
-      "startMs": 4222,
+      "endMs": 3486,
+      "startMs": 3292,
       "text": "想"
     },
     {
-      "endMs": 4556,
-      "startMs": 4417,
+      "endMs": 3625,
+      "startMs": 3486,
       "text": "给"
     },
     {
-      "endMs": 4792,
-      "startMs": 4569,
+      "endMs": 3861,
+      "startMs": 3639,
       "text": "小"
     },
     {
-      "endMs": 5194,
-      "startMs": 4792,
+      "endMs": 4264,
+      "startMs": 3861,
       "text": "马画"
     },
     {
-      "endMs": 5667,
-      "startMs": 5208,
+      "endMs": 4736,
+      "startMs": 4278,
       "text": "什么"
     }
   ],
   "sentences/ma-parent": [
     {
-      "endMs": 717,
+      "endMs": 383,
       "startMs": 106,
-      "text": "妈妈和我"
+      "text": "妈"
     },
     {
-      "endMs": 1383,
-      "startMs": 731,
+      "endMs": 994,
+      "startMs": 772,
+      "text": "我们"
+    },
+    {
+      "endMs": 1564,
+      "startMs": 1008,
       "text": "一起"
     },
     {
-      "endMs": 1661,
-      "startMs": 1494,
-      "text": "把"
+      "endMs": 2189,
+      "startMs": 1661,
+      "text": "收玩具"
     },
     {
-      "endMs": 2064,
-      "startMs": 1675,
-      "text": "玩具"
+      "endMs": 2439,
+      "startMs": 2189,
+      "text": "吧"
     },
     {
-      "endMs": 2286,
-      "startMs": 2092,
-      "text": "收"
-    },
-    {
-      "endMs": 2453,
-      "startMs": 2286,
-      "text": "进"
-    },
-    {
-      "endMs": 3050,
-      "startMs": 2467,
-      "text": "箱子"
-    },
-    {
-      "endMs": 3847,
-      "startMs": 3694,
+      "endMs": 3222,
+      "startMs": 3069,
       "text": "你"
     },
     {
-      "endMs": 4069,
-      "startMs": 3847,
+      "endMs": 3444,
+      "startMs": 3222,
       "text": "想"
     },
     {
-      "endMs": 4222,
-      "startMs": 4083,
+      "endMs": 3597,
+      "startMs": 3458,
       "text": "对"
     },
     {
-      "endMs": 4625,
-      "startMs": 4236,
+      "endMs": 4000,
+      "startMs": 3611,
       "text": "妈妈"
     },
     {
-      "endMs": 4875,
-      "startMs": 4639,
+      "endMs": 4250,
+      "startMs": 4014,
       "text": "说"
     },
     {
-      "endMs": 5361,
-      "startMs": 4875,
+      "endMs": 4736,
+      "startMs": 4250,
       "text": "什么"
     }
   ],
   "sentences/mai": [
     {
-      "endMs": 383,
+      "endMs": 356,
       "startMs": 106,
       "text": "风"
     },
     {
-      "endMs": 564,
-      "startMs": 383,
+      "endMs": 606,
+      "startMs": 356,
       "text": "吹"
     },
     {
-      "endMs": 703,
-      "startMs": 564,
+      "endMs": 925,
+      "startMs": 606,
       "text": "过"
     },
     {
-      "endMs": 1369,
-      "startMs": 717,
-      "text": "麦田"
-    },
-    {
-      "endMs": 2078,
-      "startMs": 1619,
+      "endMs": 1619,
+      "startMs": 1203,
       "text": "麦穗"
     },
     {
-      "endMs": 2481,
-      "startMs": 2106,
-      "text": "轻轻"
+      "endMs": 1869,
+      "startMs": 1647,
+      "text": "摇"
     },
     {
-      "endMs": 3036,
-      "startMs": 2494,
-      "text": "摇摆"
+      "endMs": 1981,
+      "startMs": 1869,
+      "text": "了"
     },
     {
-      "endMs": 3847,
-      "startMs": 3681,
+      "endMs": 2425,
+      "startMs": 1994,
+      "text": "起来"
+    },
+    {
+      "endMs": 3236,
+      "startMs": 3069,
       "text": "你"
     },
     {
-      "endMs": 4056,
-      "startMs": 3847,
+      "endMs": 3444,
+      "startMs": 3236,
       "text": "见"
     },
     {
-      "endMs": 4181,
-      "startMs": 4056,
+      "endMs": 3569,
+      "startMs": 3444,
       "text": "过"
     },
     {
-      "endMs": 4653,
-      "startMs": 4208,
+      "endMs": 4042,
+      "startMs": 3597,
       "text": "金黄"
     },
     {
-      "endMs": 4750,
-      "startMs": 4653,
+      "endMs": 4139,
+      "startMs": 4042,
       "text": "的"
     },
     {
-      "endMs": 5194,
-      "startMs": 4764,
+      "endMs": 4583,
+      "startMs": 4153,
       "text": "麦子"
     },
     {
-      "endMs": 5500,
-      "startMs": 5194,
+      "endMs": 4889,
+      "startMs": 4583,
       "text": "吗"
     }
   ],
   "sentences/man": [
     {
-      "endMs": 369,
+      "endMs": 508,
       "startMs": 106,
+      "text": "地上"
+    },
+    {
+      "endMs": 731,
+      "startMs": 522,
+      "text": "有"
+    },
+    {
+      "endMs": 1119,
+      "startMs": 731,
+      "text": "水"
+    },
+    {
+      "endMs": 1606,
+      "startMs": 1369,
       "text": "我们"
     },
     {
-      "endMs": 856,
-      "startMs": 383,
-      "text": "慢慢"
+      "endMs": 2064,
+      "startMs": 1619,
+      "text": "走慢"
     },
     {
-      "endMs": 1175,
-      "startMs": 856,
-      "text": "走"
+      "endMs": 2481,
+      "startMs": 2078,
+      "text": "一点"
     },
     {
-      "endMs": 1856,
-      "startMs": 1453,
-      "text": "仔细"
-    },
-    {
-      "endMs": 2397,
-      "startMs": 1869,
-      "text": "看路"
-    },
-    {
-      "endMs": 3750,
-      "startMs": 3028,
+      "endMs": 3847,
+      "startMs": 3125,
       "text": "什么时候"
     },
     {
-      "endMs": 3931,
-      "startMs": 3778,
+      "endMs": 4028,
+      "startMs": 3875,
       "text": "要"
     },
     {
-      "endMs": 4194,
-      "startMs": 3944,
+      "endMs": 4292,
+      "startMs": 4042,
       "text": "慢"
     },
     {
-      "endMs": 4653,
-      "startMs": 4194,
+      "endMs": 4750,
+      "startMs": 4292,
       "text": "一点"
     }
   ],
@@ -12614,78 +12559,63 @@
   ],
   "sentences/mei": [
     {
-      "endMs": 425,
+      "endMs": 383,
       "startMs": 106,
-      "text": "妹妹"
+      "text": "小"
     },
     {
-      "endMs": 606,
-      "startMs": 453,
-      "text": "把"
+      "endMs": 578,
+      "startMs": 383,
+      "text": "猫"
     },
     {
-      "endMs": 772,
-      "startMs": 619,
-      "text": "一"
+      "endMs": 1175,
+      "startMs": 592,
+      "text": "姐妹"
     },
     {
-      "endMs": 925,
-      "startMs": 772,
-      "text": "朵"
+      "endMs": 1633,
+      "startMs": 1272,
+      "text": "一起"
     },
     {
-      "endMs": 1119,
-      "startMs": 939,
-      "text": "梅"
-    },
-    {
-      "endMs": 1689,
-      "startMs": 1119,
-      "text": "花画"
-    },
-    {
-      "endMs": 2036,
-      "startMs": 1814,
-      "text": "成"
-    },
-    {
-      "endMs": 2119,
-      "startMs": 2036,
-      "text": "了"
-    },
-    {
-      "endMs": 2744,
-      "startMs": 2133,
-      "text": "红色"
-    },
-    {
-      "endMs": 3556,
-      "startMs": 3389,
-      "text": "你"
-    },
-    {
-      "endMs": 3778,
-      "startMs": 3556,
-      "text": "想"
-    },
-    {
-      "endMs": 3931,
-      "startMs": 3778,
-      "text": "和"
-    },
-    {
-      "endMs": 4319,
-      "startMs": 3944,
-      "text": "妹妹"
-    },
-    {
-      "endMs": 4583,
-      "startMs": 4347,
+      "endMs": 1856,
+      "startMs": 1647,
       "text": "画"
     },
     {
-      "endMs": 5069,
-      "startMs": 4583,
+      "endMs": 2397,
+      "startMs": 1856,
+      "text": "梅花"
+    },
+    {
+      "endMs": 3194,
+      "startMs": 3028,
+      "text": "你"
+    },
+    {
+      "endMs": 3417,
+      "startMs": 3194,
+      "text": "想"
+    },
+    {
+      "endMs": 3569,
+      "startMs": 3417,
+      "text": "和"
+    },
+    {
+      "endMs": 3958,
+      "startMs": 3583,
+      "text": "妹妹"
+    },
+    {
+      "endMs": 4222,
+      "startMs": 3986,
+      "text": "画"
+    },
+    {
+      "endMs": 4708,
+      "startMs": 4222,
       "text": "什么"
     }
   ],
@@ -13026,73 +12956,68 @@
       "text": "我"
     },
     {
-      "endMs": 425,
+      "endMs": 453,
       "startMs": 244,
       "text": "用"
     },
     {
-      "endMs": 981,
-      "startMs": 439,
+      "endMs": 925,
+      "startMs": 467,
       "text": "积木"
     },
     {
-      "endMs": 1286,
-      "startMs": 1092,
+      "endMs": 1147,
+      "startMs": 953,
       "text": "搭"
     },
     {
-      "endMs": 1356,
-      "startMs": 1286,
+      "endMs": 1217,
+      "startMs": 1147,
       "text": "了"
     },
     {
-      "endMs": 1494,
-      "startMs": 1369,
+      "endMs": 1356,
+      "startMs": 1231,
       "text": "一"
     },
     {
-      "endMs": 1633,
-      "startMs": 1494,
+      "endMs": 1494,
+      "startMs": 1356,
       "text": "座"
     },
     {
-      "endMs": 1897,
-      "startMs": 1661,
-      "text": "小"
+      "endMs": 2203,
+      "startMs": 1508,
+      "text": "小桥"
     },
     {
-      "endMs": 2494,
-      "startMs": 1897,
-      "text": "木桥"
-    },
-    {
-      "endMs": 3264,
-      "startMs": 3111,
+      "endMs": 2986,
+      "startMs": 2833,
       "text": "你"
     },
     {
-      "endMs": 3486,
-      "startMs": 3264,
+      "endMs": 3208,
+      "startMs": 2986,
       "text": "想"
     },
     {
-      "endMs": 3667,
-      "startMs": 3486,
+      "endMs": 3389,
+      "startMs": 3208,
       "text": "用"
     },
     {
-      "endMs": 4014,
-      "startMs": 3681,
+      "endMs": 3736,
+      "startMs": 3403,
       "text": "积木"
     },
     {
-      "endMs": 4222,
-      "startMs": 4042,
+      "endMs": 3944,
+      "startMs": 3764,
       "text": "搭"
     },
     {
-      "endMs": 4694,
-      "startMs": 4222,
+      "endMs": 4417,
+      "startMs": 3944,
       "text": "什么"
     }
   ],
@@ -13319,89 +13244,69 @@
   ],
   "sentences/nai": [
     {
-      "endMs": 411,
+      "endMs": 258,
       "startMs": 106,
-      "text": "奶奶"
-    },
-    {
-      "endMs": 675,
-      "startMs": 425,
-      "text": "陪"
-    },
-    {
-      "endMs": 1036,
-      "startMs": 675,
       "text": "我"
     },
     {
-      "endMs": 1314,
-      "startMs": 1147,
-      "text": "在"
+      "endMs": 425,
+      "startMs": 258,
+      "text": "把"
     },
     {
-      "endMs": 1800,
-      "startMs": 1328,
-      "text": "窗边"
+      "endMs": 911,
+      "startMs": 439,
+      "text": "牛奶"
     },
     {
-      "endMs": 1981,
-      "startMs": 1800,
-      "text": "读"
+      "endMs": 1286,
+      "startMs": 911,
+      "text": "倒进"
     },
     {
-      "endMs": 2064,
-      "startMs": 1981,
-      "text": "了"
+      "endMs": 1536,
+      "startMs": 1314,
+      "text": "小"
     },
     {
-      "endMs": 2411,
-      "startMs": 2078,
-      "text": "一本"
+      "endMs": 1953,
+      "startMs": 1536,
+      "text": "杯子"
     },
     {
-      "endMs": 2800,
-      "startMs": 2411,
-      "text": "书"
+      "endMs": 2189,
+      "startMs": 1953,
+      "text": "里"
     },
     {
-      "endMs": 3583,
-      "startMs": 3417,
+      "endMs": 2958,
+      "startMs": 2806,
       "text": "你"
     },
     {
-      "endMs": 3792,
-      "startMs": 3583,
-      "text": "想"
+      "endMs": 3375,
+      "startMs": 2972,
+      "text": "喜欢"
     },
     {
-      "endMs": 3931,
-      "startMs": 3792,
-      "text": "和"
+      "endMs": 3556,
+      "startMs": 3403,
+      "text": "用"
     },
     {
-      "endMs": 4278,
-      "startMs": 3944,
-      "text": "奶奶"
+      "endMs": 3889,
+      "startMs": 3569,
+      "text": "什么"
     },
     {
-      "endMs": 4486,
-      "startMs": 4306,
-      "text": "读"
+      "endMs": 4222,
+      "startMs": 3903,
+      "text": "杯子"
     },
     {
-      "endMs": 4667,
-      "startMs": 4486,
-      "text": "哪"
-    },
-    {
-      "endMs": 4889,
-      "startMs": 4681,
-      "text": "本"
-    },
-    {
-      "endMs": 5292,
-      "startMs": 4889,
-      "text": "书"
+      "endMs": 4792,
+      "startMs": 4236,
+      "text": "喝奶"
     }
   ],
   "sentences/nan": [
@@ -13979,63 +13884,58 @@
       "text": "在"
     },
     {
-      "endMs": 883,
+      "endMs": 939,
       "startMs": 467,
       "text": "操场"
     },
     {
-      "endMs": 1314,
-      "startMs": 897,
-      "text": "跑道"
-    },
-    {
-      "endMs": 1661,
-      "startMs": 1314,
+      "endMs": 1175,
+      "startMs": 939,
       "text": "上"
     },
     {
-      "endMs": 2147,
-      "startMs": 1772,
+      "endMs": 1578,
+      "startMs": 1203,
       "text": "慢慢"
     },
     {
-      "endMs": 2772,
-      "startMs": 2161,
+      "endMs": 2217,
+      "startMs": 1592,
       "text": "跑步"
     },
     {
-      "endMs": 3528,
-      "startMs": 3403,
+      "endMs": 2972,
+      "startMs": 2847,
       "text": "你"
     },
     {
-      "endMs": 3875,
-      "startMs": 3542,
+      "endMs": 3319,
+      "startMs": 2986,
       "text": "跑步"
     },
     {
-      "endMs": 4292,
-      "startMs": 3875,
+      "endMs": 3736,
+      "startMs": 3319,
       "text": "时"
     },
     {
-      "endMs": 4792,
-      "startMs": 4389,
+      "endMs": 4236,
+      "startMs": 3833,
       "text": "身体"
     },
     {
-      "endMs": 4958,
-      "startMs": 4806,
+      "endMs": 4403,
+      "startMs": 4250,
       "text": "有"
     },
     {
-      "endMs": 5181,
-      "startMs": 4958,
+      "endMs": 4625,
+      "startMs": 4403,
       "text": "什么"
     },
     {
-      "endMs": 5792,
-      "startMs": 5194,
+      "endMs": 5236,
+      "startMs": 4639,
       "text": "感觉"
     }
   ],
@@ -14897,68 +14797,63 @@
   ],
   "sentences/qing-light": [
     {
-      "endMs": 633,
+      "endMs": 286,
       "startMs": 106,
-      "text": "小鸟"
+      "text": "一"
     },
     {
-      "endMs": 1092,
-      "startMs": 661,
-      "text": "轻轻"
+      "endMs": 453,
+      "startMs": 286,
+      "text": "根"
     },
     {
-      "endMs": 1203,
-      "startMs": 1092,
-      "text": "地"
+      "endMs": 800,
+      "startMs": 467,
+      "text": "羽毛"
     },
     {
-      "endMs": 1383,
-      "startMs": 1231,
-      "text": "落"
+      "endMs": 1036,
+      "startMs": 828,
+      "text": "真"
     },
     {
-      "endMs": 1550,
-      "startMs": 1383,
-      "text": "在"
+      "endMs": 1300,
+      "startMs": 1036,
+      "text": "轻"
     },
     {
-      "endMs": 2008,
-      "startMs": 1564,
-      "text": "树枝"
+      "endMs": 1647,
+      "startMs": 1300,
+      "text": "呀"
     },
     {
-      "endMs": 2369,
-      "startMs": 2008,
-      "text": "上"
-    },
-    {
-      "endMs": 3375,
-      "startMs": 3000,
+      "endMs": 2653,
+      "startMs": 2278,
       "text": "什么"
     },
     {
-      "endMs": 3736,
-      "startMs": 3389,
+      "endMs": 3014,
+      "startMs": 2667,
       "text": "东西"
     },
     {
-      "endMs": 3931,
-      "startMs": 3764,
+      "endMs": 3208,
+      "startMs": 3042,
       "text": "摸"
     },
     {
-      "endMs": 4208,
-      "startMs": 3931,
+      "endMs": 3486,
+      "startMs": 3208,
       "text": "起来"
     },
     {
-      "endMs": 4458,
-      "startMs": 4222,
+      "endMs": 3736,
+      "startMs": 3500,
       "text": "很"
     },
     {
-      "endMs": 4847,
-      "startMs": 4458,
+      "endMs": 4125,
+      "startMs": 3736,
       "text": "轻"
     }
   ],
@@ -15202,73 +15097,73 @@
   ],
   "sentences/qun": [
     {
-      "endMs": 744,
+      "endMs": 328,
       "startMs": 106,
-      "text": "花裙子"
+      "text": "转"
     },
     {
-      "endMs": 842,
-      "startMs": 744,
-      "text": "的"
+      "endMs": 425,
+      "startMs": 328,
+      "text": "个"
     },
     {
-      "endMs": 1342,
-      "startMs": 856,
-      "text": "裙摆"
+      "endMs": 800,
+      "startMs": 425,
+      "text": "圈"
     },
     {
-      "endMs": 1578,
-      "startMs": 1342,
-      "text": "像"
-    },
-    {
-      "endMs": 1744,
-      "startMs": 1592,
-      "text": "一"
-    },
-    {
-      "endMs": 1925,
-      "startMs": 1744,
-      "text": "朵"
-    },
-    {
-      "endMs": 2300,
-      "startMs": 1925,
-      "text": "花"
-    },
-    {
-      "endMs": 3083,
-      "startMs": 2931,
-      "text": "你"
-    },
-    {
-      "endMs": 3292,
-      "startMs": 3083,
-      "text": "想"
-    },
-    {
-      "endMs": 3444,
-      "startMs": 3292,
-      "text": "给"
-    },
-    {
-      "endMs": 3861,
-      "startMs": 3458,
+      "endMs": 1453,
+      "startMs": 1078,
       "text": "裙子"
     },
     {
-      "endMs": 4111,
-      "startMs": 3889,
+      "endMs": 2231,
+      "startMs": 1481,
+      "text": "像花一样"
+    },
+    {
+      "endMs": 2703,
+      "startMs": 2258,
+      "text": "打开"
+    },
+    {
+      "endMs": 2925,
+      "startMs": 2703,
+      "text": "了"
+    },
+    {
+      "endMs": 3708,
+      "startMs": 3556,
+      "text": "你"
+    },
+    {
+      "endMs": 3917,
+      "startMs": 3708,
+      "text": "想"
+    },
+    {
+      "endMs": 4069,
+      "startMs": 3917,
+      "text": "给"
+    },
+    {
+      "endMs": 4486,
+      "startMs": 4083,
+      "text": "裙子"
+    },
+    {
+      "endMs": 4736,
+      "startMs": 4514,
       "text": "画"
     },
     {
-      "endMs": 4375,
-      "startMs": 4111,
+      "endMs": 5000,
+      "startMs": 4736,
       "text": "什么"
     },
     {
-      "endMs": 4903,
-      "startMs": 4389,
+      "endMs": 5528,
+      "startMs": 5014,
       "text": "图案"
     }
   ],
@@ -16962,63 +16857,73 @@
       "text": "把"
     },
     {
-      "endMs": 800,
+      "endMs": 606,
       "startMs": 453,
-      "text": "喜欢"
+      "text": "读"
     },
     {
-      "endMs": 883,
+      "endMs": 800,
+      "startMs": 606,
+      "text": "完"
+    },
+    {
+      "endMs": 925,
       "startMs": 800,
       "text": "的"
     },
     {
-      "endMs": 1453,
-      "startMs": 897,
-      "text": "书本"
+      "endMs": 1328,
+      "startMs": 925,
+      "text": "书"
     },
     {
-      "endMs": 1953,
-      "startMs": 1550,
-      "text": "放回"
+      "endMs": 1661,
+      "startMs": 1425,
+      "text": "放"
     },
     {
-      "endMs": 2508,
-      "startMs": 1967,
-      "text": "书架"
+      "endMs": 1842,
+      "startMs": 1661,
+      "text": "回"
     },
     {
-      "endMs": 3306,
-      "startMs": 3153,
+      "endMs": 2564,
+      "startMs": 1856,
+      "text": "架子上"
+    },
+    {
+      "endMs": 3361,
+      "startMs": 3208,
       "text": "你"
     },
     {
-      "endMs": 3514,
-      "startMs": 3306,
+      "endMs": 3569,
+      "startMs": 3361,
       "text": "想"
     },
     {
-      "endMs": 3722,
-      "startMs": 3528,
+      "endMs": 3778,
+      "startMs": 3583,
       "text": "从"
     },
     {
-      "endMs": 4167,
-      "startMs": 3750,
+      "endMs": 4222,
+      "startMs": 3806,
       "text": "书本"
     },
     {
-      "endMs": 4319,
-      "startMs": 4167,
+      "endMs": 4375,
+      "startMs": 4222,
       "text": "里"
     },
     {
-      "endMs": 4722,
-      "startMs": 4347,
+      "endMs": 4778,
+      "startMs": 4403,
       "text": "发现"
     },
     {
-      "endMs": 5181,
-      "startMs": 4736,
+      "endMs": 5236,
+      "startMs": 4792,
       "text": "什么"
     }
   ],
@@ -17096,63 +17001,63 @@
       "text": "老鼠"
     },
     {
-      "endMs": 1092,
+      "endMs": 1119,
       "startMs": 897,
       "text": "从"
     },
     {
-      "endMs": 1550,
-      "startMs": 1106,
-      "text": "鼠洞"
+      "endMs": 1300,
+      "startMs": 1119,
+      "text": "洞"
     },
     {
-      "endMs": 1689,
-      "startMs": 1550,
+      "endMs": 1425,
+      "startMs": 1300,
       "text": "里"
     },
     {
-      "endMs": 1939,
-      "startMs": 1717,
+      "endMs": 1661,
+      "startMs": 1453,
       "text": "探"
     },
     {
-      "endMs": 2522,
-      "startMs": 1939,
+      "endMs": 2244,
+      "startMs": 1661,
       "text": "出头"
     },
     {
-      "endMs": 3306,
-      "startMs": 3153,
+      "endMs": 3028,
+      "startMs": 2875,
       "text": "你"
     },
     {
-      "endMs": 3500,
-      "startMs": 3306,
+      "endMs": 3222,
+      "startMs": 3028,
       "text": "想"
     },
     {
-      "endMs": 3639,
-      "startMs": 3500,
+      "endMs": 3361,
+      "startMs": 3222,
       "text": "给"
     },
     {
-      "endMs": 3861,
-      "startMs": 3653,
+      "endMs": 3583,
+      "startMs": 3375,
       "text": "小"
     },
     {
-      "endMs": 4250,
-      "startMs": 3861,
+      "endMs": 3972,
+      "startMs": 3583,
       "text": "老鼠"
     },
     {
-      "endMs": 4486,
-      "startMs": 4278,
+      "endMs": 4208,
+      "startMs": 4000,
       "text": "画"
     },
     {
-      "endMs": 4944,
-      "startMs": 4486,
+      "endMs": 4667,
+      "startMs": 4208,
       "text": "什么"
     }
   ],
@@ -17302,73 +17207,63 @@
   ],
   "sentences/shui": [
     {
-      "endMs": 508,
+      "endMs": 494,
       "startMs": 106,
       "text": "运动"
     },
     {
-      "endMs": 1064,
-      "startMs": 522,
+      "endMs": 1022,
+      "startMs": 508,
       "text": "以后"
     },
     {
-      "endMs": 1411,
-      "startMs": 1286,
+      "endMs": 1369,
+      "startMs": 1231,
       "text": "我"
     },
     {
-      "endMs": 1606,
-      "startMs": 1411,
-      "text": "用"
+      "endMs": 1578,
+      "startMs": 1369,
+      "text": "坐"
     },
     {
-      "endMs": 1911,
-      "startMs": 1633,
-      "text": "自己"
+      "endMs": 1869,
+      "startMs": 1578,
+      "text": "下来"
     },
     {
-      "endMs": 2008,
-      "startMs": 1911,
-      "text": "的"
-    },
-    {
-      "endMs": 2453,
-      "startMs": 2022,
-      "text": "水杯"
-    },
-    {
-      "endMs": 3078,
-      "startMs": 2467,
+      "endMs": 2508,
+      "startMs": 1883,
       "text": "喝水"
     },
     {
-      "endMs": 3861,
-      "startMs": 3708,
+      "endMs": 3292,
+      "startMs": 3139,
       "text": "你"
     },
     {
-      "endMs": 4278,
-      "startMs": 3875,
+      "endMs": 3708,
+      "startMs": 3306,
       "text": "喜欢"
     },
     {
-      "endMs": 4458,
-      "startMs": 4306,
+      "endMs": 3889,
+      "startMs": 3736,
       "text": "用"
     },
     {
-      "endMs": 4792,
-      "startMs": 4472,
+      "endMs": 4222,
+      "startMs": 3903,
       "text": "什么"
     },
     {
-      "endMs": 5125,
-      "startMs": 4806,
+      "endMs": 4556,
+      "startMs": 4236,
       "text": "杯子"
     },
     {
-      "endMs": 5778,
-      "startMs": 5139,
+      "endMs": 5208,
+      "startMs": 4569,
       "text": "喝水"
     }
   ],
@@ -17595,73 +17490,73 @@
   ],
   "sentences/suan": [
     {
-      "endMs": 592,
+      "endMs": 231,
       "startMs": 106,
-      "text": "酸奶"
+      "text": "我"
     },
     {
-      "endMs": 814,
-      "startMs": 606,
-      "text": "喝"
+      "endMs": 453,
+      "startMs": 231,
+      "text": "咬"
     },
     {
-      "endMs": 1092,
-      "startMs": 814,
-      "text": "起来"
+      "endMs": 522,
+      "startMs": 453,
+      "text": "了"
     },
     {
-      "endMs": 1619,
-      "startMs": 1119,
-      "text": "凉凉"
+      "endMs": 842,
+      "startMs": 536,
+      "text": "一口"
     },
     {
-      "endMs": 1842,
+      "endMs": 1356,
+      "startMs": 856,
+      "text": "柠檬"
+    },
+    {
+      "endMs": 1800,
       "startMs": 1619,
-      "text": "的"
+      "text": "好"
     },
     {
-      "endMs": 2286,
-      "startMs": 2147,
-      "text": "有"
-    },
-    {
-      "endMs": 2661,
-      "startMs": 2300,
-      "text": "一点"
-    },
-    {
-      "endMs": 3022,
-      "startMs": 2661,
+      "endMs": 2106,
+      "startMs": 1800,
       "text": "酸"
     },
     {
-      "endMs": 3792,
-      "startMs": 3653,
+      "endMs": 2383,
+      "startMs": 2106,
+      "text": "呀"
+    },
+    {
+      "endMs": 3139,
+      "startMs": 3000,
       "text": "你"
     },
     {
-      "endMs": 3958,
-      "startMs": 3792,
+      "endMs": 3306,
+      "startMs": 3139,
       "text": "还"
     },
     {
-      "endMs": 4528,
-      "startMs": 3972,
+      "endMs": 3875,
+      "startMs": 3319,
       "text": "知道"
     },
     {
-      "endMs": 5028,
-      "startMs": 4639,
+      "endMs": 4375,
+      "startMs": 3986,
       "text": "哪些"
     },
     {
-      "endMs": 5375,
-      "startMs": 5056,
+      "endMs": 4722,
+      "startMs": 4403,
       "text": "酸味"
     },
     {
-      "endMs": 5944,
-      "startMs": 5389,
+      "endMs": 5292,
+      "startMs": 4736,
       "text": "食物"
     }
   ],
@@ -18603,73 +18498,68 @@
   ],
   "sentences/tu-rabbit": [
     {
-      "endMs": 439,
+      "endMs": 453,
       "startMs": 106,
       "text": "兔子"
     },
     {
-      "endMs": 925,
-      "startMs": 453,
+      "endMs": 911,
+      "startMs": 481,
       "text": "竖起"
     },
     {
-      "endMs": 1425,
-      "startMs": 953,
-      "text": "长长"
+      "endMs": 1161,
+      "startMs": 925,
+      "text": "长"
     },
     {
       "endMs": 1522,
-      "startMs": 1425,
-      "text": "的"
+      "startMs": 1161,
+      "text": "耳朵"
     },
     {
-      "endMs": 1911,
-      "startMs": 1536,
-      "text": "兔耳"
-    },
-    {
-      "endMs": 2133,
-      "startMs": 1939,
+      "endMs": 1744,
+      "startMs": 1550,
       "text": "听"
     },
     {
-      "endMs": 2647,
-      "startMs": 2133,
+      "endMs": 2286,
+      "startMs": 1744,
       "text": "声音"
     },
     {
-      "endMs": 3472,
-      "startMs": 3278,
+      "endMs": 3111,
+      "startMs": 2917,
       "text": "你"
     },
     {
-      "endMs": 4014,
-      "startMs": 3472,
+      "endMs": 3653,
+      "startMs": 3111,
       "text": "觉得"
     },
     {
-      "endMs": 4486,
-      "startMs": 4139,
+      "endMs": 4125,
+      "startMs": 3778,
       "text": "兔子"
     },
     {
-      "endMs": 4736,
-      "startMs": 4514,
+      "endMs": 4375,
+      "startMs": 4153,
       "text": "最"
     },
     {
-      "endMs": 5069,
-      "startMs": 4736,
+      "endMs": 4708,
+      "startMs": 4375,
       "text": "喜欢"
     },
     {
-      "endMs": 5250,
-      "startMs": 5083,
+      "endMs": 4889,
+      "startMs": 4722,
       "text": "吃"
     },
     {
-      "endMs": 5681,
-      "startMs": 5250,
+      "endMs": 5319,
+      "startMs": 4889,
       "text": "什么"
     }
   ],
@@ -19350,73 +19240,63 @@
   ],
   "sentences/wen": [
     {
-      "endMs": 425,
+      "endMs": 286,
       "startMs": 106,
-      "text": "遇到"
+      "text": "我"
     },
     {
-      "endMs": 619,
-      "startMs": 453,
-      "text": "不"
+      "endMs": 1050,
+      "startMs": 286,
+      "text": "举起手"
     },
     {
-      "endMs": 994,
-      "startMs": 619,
-      "text": "明白"
-    },
-    {
-      "endMs": 1092,
-      "startMs": 994,
-      "text": "的"
-    },
-    {
-      "endMs": 1633,
-      "startMs": 1106,
-      "text": "地方"
-    },
-    {
-      "endMs": 2050,
-      "startMs": 1744,
-      "text": "可以"
-    },
-    {
-      "endMs": 2314,
-      "startMs": 2064,
+      "endMs": 1522,
+      "startMs": 1383,
       "text": "问"
     },
     {
-      "endMs": 2467,
-      "startMs": 2314,
-      "text": "一"
+      "endMs": 2133,
+      "startMs": 1536,
+      "text": "老师"
     },
     {
-      "endMs": 2731,
-      "startMs": 2467,
-      "text": "问"
+      "endMs": 2592,
+      "startMs": 2231,
+      "text": "月亮"
     },
     {
-      "endMs": 3542,
-      "startMs": 3361,
+      "endMs": 2744,
+      "startMs": 2606,
+      "text": "在"
+    },
+    {
+      "endMs": 3231,
+      "startMs": 2758,
+      "text": "哪里"
+    },
+    {
+      "endMs": 4042,
+      "startMs": 3861,
       "text": "你"
     },
     {
-      "endMs": 3931,
-      "startMs": 3542,
+      "endMs": 4431,
+      "startMs": 4042,
       "text": "今天"
     },
     {
-      "endMs": 4167,
-      "startMs": 3958,
+      "endMs": 4667,
+      "startMs": 4458,
       "text": "想"
     },
     {
-      "endMs": 4347,
-      "startMs": 4167,
+      "endMs": 4847,
+      "startMs": 4667,
       "text": "问"
     },
     {
-      "endMs": 4819,
-      "startMs": 4361,
+      "endMs": 5319,
+      "startMs": 4861,
       "text": "什么"
     }
   ],
@@ -19876,68 +19756,83 @@
   ],
   "sentences/xiang": [
     {
-      "endMs": 647,
+      "endMs": 550,
       "startMs": 106,
       "text": "大象"
     },
     {
-      "endMs": 856,
-      "startMs": 675,
+      "endMs": 717,
+      "startMs": 578,
       "text": "用"
     },
     {
-      "endMs": 1369,
-      "startMs": 883,
-      "text": "长长"
+      "endMs": 981,
+      "startMs": 717,
+      "text": "长"
     },
     {
-      "endMs": 1453,
-      "startMs": 1369,
-      "text": "的"
+      "endMs": 1522,
+      "startMs": 981,
+      "text": "鼻子"
     },
     {
-      "endMs": 1717,
-      "startMs": 1481,
-      "text": "象"
+      "endMs": 1842,
+      "startMs": 1633,
+      "text": "把"
     },
     {
-      "endMs": 1856,
-      "startMs": 1717,
-      "text": "鼻"
+      "endMs": 2106,
+      "startMs": 1842,
+      "text": "水"
     },
     {
-      "endMs": 2481,
-      "startMs": 1869,
-      "text": "喝水"
+      "endMs": 2369,
+      "startMs": 2133,
+      "text": "送"
     },
     {
-      "endMs": 3278,
-      "startMs": 3125,
+      "endMs": 2550,
+      "startMs": 2369,
+      "text": "进"
+    },
+    {
+      "endMs": 2828,
+      "startMs": 2564,
+      "text": "嘴"
+    },
+    {
+      "endMs": 3092,
+      "startMs": 2828,
+      "text": "里"
+    },
+    {
+      "endMs": 3861,
+      "startMs": 3708,
       "text": "你"
     },
     {
-      "endMs": 3472,
-      "startMs": 3278,
+      "endMs": 4056,
+      "startMs": 3861,
       "text": "想"
     },
     {
-      "endMs": 3653,
-      "startMs": 3486,
+      "endMs": 4236,
+      "startMs": 4069,
       "text": "用"
     },
     {
-      "endMs": 4125,
-      "startMs": 3653,
+      "endMs": 4708,
+      "startMs": 4236,
       "text": "象鼻"
     },
     {
-      "endMs": 4347,
-      "startMs": 4153,
+      "endMs": 4931,
+      "startMs": 4736,
       "text": "做"
     },
     {
-      "endMs": 4806,
-      "startMs": 4347,
+      "endMs": 5389,
+      "startMs": 4931,
       "text": "什么"
     }
   ],
@@ -20407,73 +20302,58 @@
       "text": "听完"
     },
     {
-      "endMs": 1064,
+      "endMs": 1050,
       "startMs": 508,
       "text": "故事"
     },
     {
-      "endMs": 1481,
-      "startMs": 1342,
+      "endMs": 1397,
+      "startMs": 1286,
       "text": "我"
     },
     {
       "endMs": 1578,
-      "startMs": 1481,
-      "text": "的"
-    },
-    {
-      "endMs": 2092,
-      "startMs": 1592,
-      "text": "心情"
-    },
-    {
-      "endMs": 2383,
-      "startMs": 2119,
-      "text": "变得"
-    },
-    {
-      "endMs": 2592,
-      "startMs": 2397,
+      "startMs": 1397,
       "text": "很"
     },
     {
-      "endMs": 3161,
-      "startMs": 2592,
+      "endMs": 2161,
+      "startMs": 1592,
       "text": "开心"
     },
     {
-      "endMs": 4181,
-      "startMs": 3792,
+      "endMs": 3250,
+      "startMs": 2792,
       "text": "今天"
     },
     {
-      "endMs": 4472,
-      "startMs": 4208,
+      "endMs": 3444,
+      "startMs": 3278,
+      "text": "有"
+    },
+    {
+      "endMs": 3694,
+      "startMs": 3444,
       "text": "什么"
     },
     {
-      "endMs": 4875,
-      "startMs": 4472,
+      "endMs": 3847,
+      "startMs": 3708,
       "text": "事"
     },
     {
-      "endMs": 5153,
-      "startMs": 4972,
+      "endMs": 4056,
+      "startMs": 3875,
       "text": "让"
     },
     {
-      "endMs": 5250,
-      "startMs": 5153,
+      "endMs": 4153,
+      "startMs": 4056,
       "text": "你"
     },
     {
-      "endMs": 5542,
-      "startMs": 5264,
-      "text": "心里"
-    },
-    {
-      "endMs": 6097,
-      "startMs": 5556,
+      "endMs": 4750,
+      "startMs": 4167,
       "text": "开心"
     }
   ],
@@ -20556,73 +20436,83 @@
   ],
   "sentences/xing": [
     {
-      "endMs": 564,
+      "endMs": 578,
       "startMs": 106,
       "text": "夜空"
     },
     {
-      "endMs": 717,
-      "startMs": 564,
+      "endMs": 883,
+      "startMs": 578,
       "text": "中"
     },
     {
-      "endMs": 814,
-      "startMs": 717,
+      "endMs": 1064,
+      "startMs": 911,
+      "text": "有"
+    },
+    {
+      "endMs": 1189,
+      "startMs": 1064,
+      "text": "一"
+    },
+    {
+      "endMs": 1383,
+      "startMs": 1189,
+      "text": "颗"
+    },
+    {
+      "endMs": 1647,
+      "startMs": 1411,
+      "text": "很"
+    },
+    {
+      "endMs": 1897,
+      "startMs": 1647,
+      "text": "亮"
+    },
+    {
+      "endMs": 1994,
+      "startMs": 1897,
       "text": "的"
     },
     {
-      "endMs": 1481,
-      "startMs": 828,
-      "text": "星星"
+      "endMs": 2342,
+      "startMs": 1994,
+      "text": "星"
     },
     {
-      "endMs": 2481,
-      "startMs": 1592,
-      "text": "一闪一闪"
-    },
-    {
-      "endMs": 2578,
-      "startMs": 2481,
-      "text": "地"
-    },
-    {
-      "endMs": 3147,
-      "startMs": 2592,
-      "text": "发亮"
-    },
-    {
-      "endMs": 3944,
-      "startMs": 3792,
+      "endMs": 3125,
+      "startMs": 2972,
       "text": "你"
     },
     {
-      "endMs": 4167,
-      "startMs": 3944,
+      "endMs": 3347,
+      "startMs": 3125,
       "text": "想"
     },
     {
-      "endMs": 4319,
-      "startMs": 4167,
+      "endMs": 3500,
+      "startMs": 3347,
       "text": "给"
     },
     {
-      "endMs": 4944,
-      "startMs": 4333,
+      "endMs": 4125,
+      "startMs": 3514,
       "text": "星星"
     },
     {
-      "endMs": 5444,
-      "startMs": 5056,
+      "endMs": 4625,
+      "startMs": 4236,
       "text": "连成"
     },
     {
-      "endMs": 5736,
-      "startMs": 5472,
+      "endMs": 4917,
+      "startMs": 4653,
       "text": "什么"
     },
     {
-      "endMs": 6236,
-      "startMs": 5750,
+      "endMs": 5417,
+      "startMs": 4931,
       "text": "图案"
     }
   ],
@@ -20839,68 +20729,63 @@
   ],
   "sentences/ya": [
     {
-      "endMs": 758,
+      "endMs": 606,
       "startMs": 106,
-      "text": "睡前"
+      "text": "睡觉"
     },
     {
-      "endMs": 869,
-      "startMs": 758,
+      "endMs": 1022,
+      "startMs": 606,
+      "text": "前"
+    },
+    {
+      "endMs": 1425,
+      "startMs": 1272,
       "text": "我"
     },
     {
-      "endMs": 1050,
-      "startMs": 883,
-      "text": "用"
-    },
-    {
-      "endMs": 1606,
-      "startMs": 1050,
-      "text": "牙刷"
-    },
-    {
-      "endMs": 1772,
-      "startMs": 1633,
+      "endMs": 1578,
+      "startMs": 1425,
       "text": "把"
     },
     {
-      "endMs": 2161,
-      "startMs": 1786,
+      "endMs": 1981,
+      "startMs": 1592,
       "text": "牙齿"
     },
     {
-      "endMs": 2369,
-      "startMs": 2161,
+      "endMs": 2203,
+      "startMs": 1981,
       "text": "刷"
     },
     {
-      "endMs": 2925,
-      "startMs": 2383,
+      "endMs": 2744,
+      "startMs": 2217,
       "text": "干净"
     },
     {
-      "endMs": 3736,
-      "startMs": 3569,
+      "endMs": 3556,
+      "startMs": 3389,
       "text": "你"
     },
     {
-      "endMs": 3917,
-      "startMs": 3736,
+      "endMs": 3736,
+      "startMs": 3556,
       "text": "会"
     },
     {
-      "endMs": 4347,
-      "startMs": 3931,
+      "endMs": 4167,
+      "startMs": 3750,
       "text": "怎样"
     },
     {
-      "endMs": 4667,
-      "startMs": 4375,
+      "endMs": 4486,
+      "startMs": 4194,
       "text": "照顾"
     },
     {
-      "endMs": 5319,
-      "startMs": 4681,
+      "endMs": 5139,
+      "startMs": 4500,
       "text": "牙齿"
     }
   ],
@@ -21159,135 +21044,125 @@
       "text": "羊"
     },
     {
-      "endMs": 981,
+      "endMs": 1036,
       "startMs": 606,
       "text": "身上"
     },
     {
-      "endMs": 1064,
-      "startMs": 981,
+      "endMs": 1119,
+      "startMs": 1036,
       "text": "的"
     },
     {
-      "endMs": 1675,
-      "startMs": 1078,
-      "text": "羊毛"
+      "endMs": 2078,
+      "startMs": 1147,
+      "text": "毛软绵绵"
     },
     {
-      "endMs": 2036,
-      "startMs": 1786,
-      "text": "看"
+      "endMs": 2328,
+      "startMs": 2078,
+      "text": "的"
     },
     {
-      "endMs": 2314,
-      "startMs": 2036,
-      "text": "起来"
-    },
-    {
-      "endMs": 3147,
-      "startMs": 2342,
-      "text": "软绵绵"
-    },
-    {
-      "endMs": 3958,
-      "startMs": 3792,
+      "endMs": 3125,
+      "startMs": 2958,
       "text": "你"
     },
     {
-      "endMs": 4167,
-      "startMs": 3958,
+      "endMs": 3333,
+      "startMs": 3125,
       "text": "想"
     },
     {
-      "endMs": 4319,
-      "startMs": 4181,
+      "endMs": 3486,
+      "startMs": 3347,
       "text": "和"
     },
     {
-      "endMs": 4972,
-      "startMs": 4333,
+      "endMs": 4139,
+      "startMs": 3500,
       "text": "小羊说"
     },
     {
-      "endMs": 5444,
-      "startMs": 4986,
+      "endMs": 4611,
+      "startMs": 4153,
       "text": "什么"
     }
   ],
   "sentences/ye": [
     {
-      "endMs": 411,
+      "endMs": 300,
       "startMs": 106,
-      "text": "爷爷"
+      "text": "爷"
     },
     {
-      "endMs": 564,
-      "startMs": 425,
-      "text": "给"
+      "endMs": 536,
+      "startMs": 300,
+      "text": "孙"
     },
     {
-      "endMs": 689,
-      "startMs": 564,
-      "text": "我"
+      "endMs": 856,
+      "startMs": 536,
+      "text": "俩"
     },
     {
-      "endMs": 911,
-      "startMs": 703,
+      "endMs": 1078,
+      "startMs": 883,
+      "text": "坐"
+    },
+    {
+      "endMs": 1244,
+      "startMs": 1078,
+      "text": "在"
+    },
+    {
+      "endMs": 1467,
+      "startMs": 1258,
+      "text": "树"
+    },
+    {
+      "endMs": 1689,
+      "startMs": 1467,
+      "text": "下"
+    },
+    {
+      "endMs": 1953,
+      "startMs": 1717,
       "text": "讲"
     },
     {
-      "endMs": 981,
-      "startMs": 911,
-      "text": "了"
-    },
-    {
-      "endMs": 1314,
-      "startMs": 994,
-      "text": "一段"
-    },
-    {
-      "endMs": 1786,
-      "startMs": 1342,
-      "text": "有趣"
-    },
-    {
-      "endMs": 1897,
-      "startMs": 1786,
-      "text": "的"
-    },
-    {
-      "endMs": 2467,
-      "startMs": 1911,
+      "endMs": 2564,
+      "startMs": 1967,
       "text": "故事"
     },
     {
-      "endMs": 3278,
-      "startMs": 3111,
+      "endMs": 3375,
+      "startMs": 3208,
       "text": "你"
     },
     {
-      "endMs": 3500,
-      "startMs": 3278,
+      "endMs": 3597,
+      "startMs": 3375,
       "text": "想"
     },
     {
-      "endMs": 3639,
-      "startMs": 3500,
+      "endMs": 3736,
+      "startMs": 3597,
       "text": "和"
     },
     {
-      "endMs": 4000,
-      "startMs": 3653,
+      "endMs": 4097,
+      "startMs": 3750,
       "text": "爷爷"
     },
     {
-      "endMs": 4208,
-      "startMs": 4028,
+      "endMs": 4306,
+      "startMs": 4125,
       "text": "做"
     },
     {
-      "endMs": 4667,
-      "startMs": 4208,
+      "endMs": 4764,
+      "startMs": 4306,
       "text": "什么"
     }
   ],
@@ -21397,83 +21272,68 @@
   ],
   "sentences/yi": [
     {
-      "endMs": 356,
+      "endMs": 592,
       "startMs": 106,
-      "text": "我们"
+      "text": "树枝"
     },
     {
-      "endMs": 869,
-      "startMs": 369,
-      "text": "一起"
+      "endMs": 897,
+      "startMs": 592,
+      "text": "上"
     },
     {
-      "endMs": 1106,
-      "startMs": 883,
-      "text": "数"
+      "endMs": 1133,
+      "startMs": 925,
+      "text": "停"
     },
     {
-      "endMs": 1231,
-      "startMs": 1106,
-      "text": "一"
+      "endMs": 1217,
+      "startMs": 1133,
+      "text": "着"
     },
     {
       "endMs": 1369,
       "startMs": 1231,
+      "text": "一"
+    },
+    {
+      "endMs": 1508,
+      "startMs": 1369,
       "text": "只"
     },
     {
-      "endMs": 2008,
-      "startMs": 1383,
+      "endMs": 2175,
+      "startMs": 1522,
       "text": "小鸟"
     },
     {
-      "endMs": 2272,
-      "startMs": 2119,
-      "text": "和"
-    },
-    {
-      "endMs": 2522,
-      "startMs": 2286,
-      "text": "两"
-    },
-    {
-      "endMs": 2703,
-      "startMs": 2522,
-      "text": "朵"
-    },
-    {
-      "endMs": 3064,
-      "startMs": 2703,
-      "text": "花"
-    },
-    {
-      "endMs": 3833,
-      "startMs": 3694,
+      "endMs": 2958,
+      "startMs": 2819,
       "text": "你"
     },
     {
-      "endMs": 4069,
-      "startMs": 3847,
+      "endMs": 3194,
+      "startMs": 2972,
       "text": "想"
     },
     {
-      "endMs": 4264,
-      "startMs": 4069,
+      "endMs": 3389,
+      "startMs": 3194,
       "text": "选"
     },
     {
-      "endMs": 4500,
-      "startMs": 4292,
+      "endMs": 3625,
+      "startMs": 3417,
       "text": "哪"
     },
     {
-      "endMs": 4708,
-      "startMs": 4500,
+      "endMs": 3833,
+      "startMs": 3625,
       "text": "一个"
     },
     {
-      "endMs": 5292,
-      "startMs": 4722,
+      "endMs": 4417,
+      "startMs": 3847,
       "text": "玩具"
     }
   ],
@@ -21732,73 +21592,68 @@
   ],
   "sentences/ying": [
     {
-      "endMs": 592,
+      "endMs": 314,
       "startMs": 106,
-      "text": "木积木"
+      "text": "这"
     },
     {
-      "endMs": 828,
-      "startMs": 619,
-      "text": "硬"
+      "endMs": 494,
+      "startMs": 314,
+      "text": "块"
     },
     {
-      "endMs": 1133,
-      "startMs": 828,
-      "text": "硬"
+      "endMs": 939,
+      "startMs": 508,
+      "text": "积木"
     },
     {
-      "endMs": 1369,
-      "startMs": 1133,
-      "text": "的"
-    },
-    {
-      "endMs": 1953,
-      "startMs": 1647,
-      "text": "不能"
-    },
-    {
-      "endMs": 2328,
-      "startMs": 1967,
-      "text": "用力"
-    },
-    {
-      "endMs": 2619,
-      "startMs": 2342,
-      "text": "敲"
-    },
-    {
-      "endMs": 2911,
-      "startMs": 2619,
-      "text": "人"
-    },
-    {
-      "endMs": 3681,
-      "startMs": 3542,
-      "text": "你"
-    },
-    {
-      "endMs": 3875,
-      "startMs": 3681,
-      "text": "还"
-    },
-    {
-      "endMs": 4083,
-      "startMs": 3889,
+      "endMs": 1161,
+      "startMs": 967,
       "text": "摸"
     },
     {
-      "endMs": 4236,
-      "startMs": 4083,
+      "endMs": 1439,
+      "startMs": 1161,
+      "text": "起来"
+    },
+    {
+      "endMs": 1717,
+      "startMs": 1453,
+      "text": "很"
+    },
+    {
+      "endMs": 2036,
+      "startMs": 1717,
+      "text": "硬"
+    },
+    {
+      "endMs": 2806,
+      "startMs": 2667,
+      "text": "你"
+    },
+    {
+      "endMs": 3000,
+      "startMs": 2806,
+      "text": "还"
+    },
+    {
+      "endMs": 3208,
+      "startMs": 3014,
+      "text": "摸"
+    },
+    {
+      "endMs": 3361,
+      "startMs": 3208,
       "text": "过"
     },
     {
-      "endMs": 4542,
-      "startMs": 4250,
+      "endMs": 3667,
+      "startMs": 3375,
       "text": "什么"
     },
     {
-      "endMs": 5319,
-      "startMs": 4556,
+      "endMs": 4444,
+      "startMs": 3681,
       "text": "硬东西"
     }
   ],
@@ -22042,160 +21897,145 @@
   ],
   "sentences/yu": [
     {
-      "endMs": 411,
+      "endMs": 564,
       "startMs": 106,
-      "text": "鱼儿"
+      "text": "小鱼"
     },
     {
-      "endMs": 619,
-      "startMs": 439,
+      "endMs": 772,
+      "startMs": 592,
       "text": "摆"
     },
     {
-      "endMs": 744,
-      "startMs": 619,
+      "endMs": 897,
+      "startMs": 772,
       "text": "着"
     },
     {
-      "endMs": 1314,
-      "startMs": 758,
-      "text": "鱼尾"
+      "endMs": 1439,
+      "startMs": 911,
+      "text": "尾巴"
     },
     {
-      "endMs": 1786,
-      "startMs": 1619,
-      "text": "在"
+      "endMs": 2092,
+      "startMs": 1717,
+      "text": "游进"
     },
     {
-      "endMs": 2231,
-      "startMs": 1800,
+      "endMs": 2175,
+      "startMs": 2092,
+      "text": "了"
+    },
+    {
+      "endMs": 2731,
+      "startMs": 2189,
       "text": "水草"
     },
     {
-      "endMs": 2494,
-      "startMs": 2231,
-      "text": "间"
+      "endMs": 2967,
+      "startMs": 2731,
+      "text": "里"
     },
     {
-      "endMs": 2689,
-      "startMs": 2522,
-      "text": "游"
-    },
-    {
-      "endMs": 2856,
-      "startMs": 2689,
-      "text": "来"
-    },
-    {
-      "endMs": 3106,
-      "startMs": 2869,
-      "text": "游"
-    },
-    {
-      "endMs": 3467,
-      "startMs": 3106,
-      "text": "去"
-    },
-    {
-      "endMs": 4250,
-      "startMs": 4097,
+      "endMs": 3750,
+      "startMs": 3597,
       "text": "你"
     },
     {
-      "endMs": 4431,
-      "startMs": 4250,
+      "endMs": 3931,
+      "startMs": 3750,
       "text": "想"
     },
     {
-      "endMs": 4611,
-      "startMs": 4444,
+      "endMs": 4111,
+      "startMs": 3944,
       "text": "给"
     },
     {
-      "endMs": 4958,
-      "startMs": 4611,
+      "endMs": 4458,
+      "startMs": 4111,
       "text": "鱼儿"
     },
     {
-      "endMs": 5208,
-      "startMs": 4986,
+      "endMs": 4708,
+      "startMs": 4486,
       "text": "画"
     },
     {
-      "endMs": 5444,
-      "startMs": 5208,
+      "endMs": 4944,
+      "startMs": 4708,
       "text": "什么"
     },
     {
-      "endMs": 6042,
-      "startMs": 5458,
+      "endMs": 5542,
+      "startMs": 4958,
       "text": "颜色"
     }
   ],
   "sentences/yu-rain": [
     {
-      "endMs": 717,
+      "endMs": 592,
       "startMs": 106,
-      "text": "雨水"
+      "text": "小雨"
     },
     {
-      "endMs": 897,
-      "startMs": 744,
+      "endMs": 758,
+      "startMs": 619,
       "text": "落"
     },
     {
-      "endMs": 1064,
-      "startMs": 897,
+      "endMs": 911,
+      "startMs": 758,
       "text": "在"
     },
     {
-      "endMs": 1536,
-      "startMs": 1078,
-      "text": "雨伞"
+      "endMs": 1217,
+      "startMs": 925,
+      "text": "伞"
     },
     {
-      "endMs": 1856,
-      "startMs": 1536,
+      "endMs": 1536,
+      "startMs": 1217,
       "text": "上"
     },
     {
-      "endMs": 2453,
-      "startMs": 2106,
-      "text": "发出"
+      "endMs": 2272,
+      "startMs": 1800,
+      "text": "沙沙"
     },
     {
-      "endMs": 3217,
-      "startMs": 2481,
-      "text": "沙沙声"
+      "endMs": 2647,
+      "startMs": 2272,
+      "text": "响"
     },
     {
-      "endMs": 4319,
-      "startMs": 3847,
+      "endMs": 3750,
+      "startMs": 3278,
       "text": "下雨"
     },
     {
-      "endMs": 4722,
-      "startMs": 4319,
+      "endMs": 4153,
+      "startMs": 3750,
       "text": "时"
     },
     {
-      "endMs": 4931,
-      "startMs": 4819,
+      "endMs": 4361,
+      "startMs": 4250,
       "text": "你"
     },
     {
-      "endMs": 5125,
-      "startMs": 4931,
+      "endMs": 4556,
+      "startMs": 4361,
       "text": "想"
     },
     {
-      "endMs": 5361,
-      "startMs": 5139,
+      "endMs": 4792,
+      "startMs": 4569,
       "text": "穿"
     },
     {
-      "endMs": 5792,
-      "startMs": 5361,
+      "endMs": 5222,
+      "startMs": 4792,
       "text": "什么"
     }
   ],
@@ -22310,63 +22150,53 @@
   ],
   "sentences/yuan-round": [
     {
-      "endMs": 550,
+      "endMs": 1231,
       "startMs": 106,
-      "text": "圆圆"
+      "text": "今晚的月亮"
     },
     {
-      "endMs": 661,
-      "startMs": 550,
-      "text": "的"
+      "endMs": 1564,
+      "startMs": 1342,
+      "text": "像"
     },
     {
-      "endMs": 1272,
-      "startMs": 675,
-      "text": "月亮"
+      "endMs": 1633,
+      "startMs": 1564,
+      "text": "个"
     },
     {
-      "endMs": 1606,
-      "startMs": 1383,
-      "text": "挂"
+      "endMs": 1842,
+      "startMs": 1647,
+      "text": "大"
     },
     {
-      "endMs": 1772,
-      "startMs": 1606,
-      "text": "在"
+      "endMs": 2494,
+      "startMs": 1842,
+      "text": "圆盘"
     },
     {
-      "endMs": 2272,
-      "startMs": 1786,
-      "text": "夜空"
-    },
-    {
-      "endMs": 2550,
-      "startMs": 2272,
-      "text": "中"
-    },
-    {
-      "endMs": 3319,
-      "startMs": 3181,
+      "endMs": 3264,
+      "startMs": 3125,
       "text": "你"
     },
     {
-      "endMs": 3472,
-      "startMs": 3319,
+      "endMs": 3417,
+      "startMs": 3264,
       "text": "能"
     },
     {
-      "endMs": 3847,
-      "startMs": 3486,
+      "endMs": 3792,
+      "startMs": 3431,
       "text": "找到"
     },
     {
-      "endMs": 4292,
-      "startMs": 3875,
+      "endMs": 4236,
+      "startMs": 3819,
       "text": "哪些"
     },
     {
-      "endMs": 4972,
-      "startMs": 4306,
+      "endMs": 4917,
+      "startMs": 4250,
       "text": "圆形"
     }
   ],
@@ -22923,63 +22753,58 @@
       "text": "我"
     },
     {
-      "endMs": 411,
+      "endMs": 425,
       "startMs": 244,
       "text": "用"
     },
     {
-      "endMs": 1022,
-      "startMs": 425,
+      "endMs": 911,
+      "startMs": 439,
       "text": "手指"
     },
     {
-      "endMs": 1411,
-      "startMs": 1050,
-      "text": "指向"
+      "endMs": 1106,
+      "startMs": 939,
+      "text": "在"
     },
     {
-      "endMs": 1883,
-      "startMs": 1439,
-      "text": "窗外"
+      "endMs": 1703,
+      "startMs": 1119,
+      "text": "沙地上"
     },
     {
-      "endMs": 1967,
-      "startMs": 1883,
-      "text": "的"
+      "endMs": 2300,
+      "startMs": 1717,
+      "text": "画圈"
     },
     {
-      "endMs": 2481,
-      "startMs": 1981,
-      "text": "月亮"
-    },
-    {
-      "endMs": 3278,
-      "startMs": 3125,
+      "endMs": 3083,
+      "startMs": 2931,
       "text": "你"
     },
     {
-      "endMs": 3403,
-      "startMs": 3278,
+      "endMs": 3208,
+      "startMs": 3083,
       "text": "的"
     },
     {
-      "endMs": 3681,
-      "startMs": 3417,
+      "endMs": 3486,
+      "startMs": 3222,
       "text": "手"
     },
     {
-      "endMs": 4111,
-      "startMs": 3681,
+      "endMs": 3917,
+      "startMs": 3486,
       "text": "指想"
     },
     {
-      "endMs": 4528,
-      "startMs": 4125,
+      "endMs": 4333,
+      "startMs": 3931,
       "text": "指向"
     },
     {
-      "endMs": 5111,
-      "startMs": 4542,
+      "endMs": 4917,
+      "startMs": 4347,
       "text": "哪里"
     }
   ],
@@ -23181,68 +23006,73 @@
   ],
   "sentences/zhu": [
     {
-      "endMs": 619,
+      "endMs": 592,
       "startMs": 106,
       "text": "熊猫"
     },
     {
-      "endMs": 828,
-      "startMs": 647,
-      "text": "坐"
+      "endMs": 800,
+      "startMs": 619,
+      "text": "抱"
     },
     {
-      "endMs": 994,
-      "startMs": 828,
-      "text": "在"
+      "endMs": 939,
+      "startMs": 800,
+      "text": "着"
     },
     {
-      "endMs": 1731,
-      "startMs": 1008,
-      "text": "竹林边"
+      "endMs": 1550,
+      "startMs": 953,
+      "text": "竹子"
     },
     {
-      "endMs": 2217,
-      "startMs": 1842,
-      "text": "慢慢"
-    },
-    {
-      "endMs": 2467,
-      "startMs": 2231,
+      "endMs": 1856,
+      "startMs": 1661,
       "text": "吃"
     },
     {
-      "endMs": 3050,
-      "startMs": 2467,
-      "text": "竹子"
+      "endMs": 1967,
+      "startMs": 1856,
+      "text": "得"
     },
     {
-      "endMs": 3847,
-      "startMs": 3681,
+      "endMs": 2217,
+      "startMs": 1981,
+      "text": "真"
+    },
+    {
+      "endMs": 2578,
+      "startMs": 2217,
+      "text": "香"
+    },
+    {
+      "endMs": 3375,
+      "startMs": 3208,
       "text": "你"
     },
     {
-      "endMs": 4042,
-      "startMs": 3847,
+      "endMs": 3569,
+      "startMs": 3375,
       "text": "想"
     },
     {
-      "endMs": 4264,
-      "startMs": 4056,
+      "endMs": 3792,
+      "startMs": 3583,
       "text": "用"
     },
     {
-      "endMs": 4653,
-      "startMs": 4264,
+      "endMs": 4181,
+      "startMs": 3792,
       "text": "竹子"
     },
     {
-      "endMs": 4875,
-      "startMs": 4681,
+      "endMs": 4403,
+      "startMs": 4208,
       "text": "做"
     },
     {
-      "endMs": 5347,
-      "startMs": 4875,
+      "endMs": 4875,
+      "startMs": 4403,
       "text": "什么"
     }
   ],

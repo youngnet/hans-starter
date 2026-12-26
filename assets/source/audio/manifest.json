@@ -10552,64 +10552,79 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/ba.wav": {
-      "fingerprint": "161ba794a2b6a78bb22287cd5cfbd20a5708c5d23228c9b45c428ec473d5bd9e",
+      "fingerprint": "9bb3c982633c38c1f0e308760021212b4b7dba0f9e0a2560ffc8dd49278bbda8",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "70ed71a51fdf2bc7e35fb9eb2f62710be0020931c930b14b68fe6d3e0253dae6",
+      "sha256": "2cd2805fc6595a795ab756a1d624eee66e484c951b4f5a482de14f51d38b8057",
       "timings": [
         {
-          "endMs": 425,
+          "endMs": 369,
           "startMs": 106,
-          "text": "爸爸"
+          "text": "爸"
         },
         {
-          "endMs": 619,
-          "startMs": 453,
-          "text": "拍"
+          "endMs": 842,
+          "startMs": 675,
+          "text": "快"
         },
         {
-          "endMs": 1244,
-          "startMs": 633,
-          "text": "拍手"
+          "endMs": 1161,
+          "startMs": 842,
+          "text": "看"
         },
         {
-          "endMs": 2494,
-          "startMs": 1522,
-          "text": "为我加油"
+          "endMs": 1550,
+          "startMs": 1425,
+          "text": "我"
         },
         {
-          "endMs": 3278,
-          "startMs": 3125,
+          "endMs": 1744,
+          "startMs": 1550,
+          "text": "会"
+        },
+        {
+          "endMs": 2203,
+          "startMs": 1758,
+          "text": "拍球"
+        },
+        {
+          "endMs": 2397,
+          "startMs": 2203,
+          "text": "了"
+        },
+        {
+          "endMs": 3181,
+          "startMs": 3028,
           "text": "你"
         },
         {
-          "endMs": 3472,
-          "startMs": 3278,
+          "endMs": 3375,
+          "startMs": 3181,
           "text": "想"
         },
         {
-          "endMs": 3625,
-          "startMs": 3486,
+          "endMs": 3528,
+          "startMs": 3389,
           "text": "和"
         },
         {
-          "endMs": 4000,
-          "startMs": 3639,
+          "endMs": 3903,
+          "startMs": 3542,
           "text": "爸爸"
         },
         {
-          "endMs": 4403,
-          "startMs": 4028,
+          "endMs": 4306,
+          "startMs": 3931,
           "text": "一起"
         },
         {
-          "endMs": 4611,
-          "startMs": 4417,
+          "endMs": 4514,
+          "startMs": 4319,
           "text": "做"
         },
         {
-          "endMs": 5069,
-          "startMs": 4611,
+          "endMs": 4972,
+          "startMs": 4514,
           "text": "什么"
         }
       ],
@@ -10843,74 +10858,79 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/bao-hug.wav": {
-      "fingerprint": "268d907867d608f2d37466804a229ffdc212c957214a7c8362239e2eeafae816",
+      "fingerprint": "8c9649b7a8a246a3fb28301215f82b66159354ed97f83192e1f80b7d62193936",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "913e52b41fe3a0c0471184af61c1db557acbc9602449bbd1fc5399d7a2539282",
+      "sha256": "1f173ac3b2d81607476041bf43c6c6c2c9a3130a7b7bdeadc5320cdb34df0a50",
       "timings": [
         {
-          "endMs": 286,
+          "endMs": 383,
           "startMs": 106,
-          "text": "我"
-        },
-        {
-          "endMs": 453,
-          "startMs": 286,
-          "text": "给"
-        },
-        {
-          "endMs": 911,
-          "startMs": 467,
-          "text": "回家"
-        },
-        {
-          "endMs": 1008,
-          "startMs": 911,
-          "text": "的"
-        },
-        {
-          "endMs": 1411,
-          "startMs": 1022,
           "text": "妈妈"
         },
         {
-          "endMs": 1661,
-          "startMs": 1439,
-          "text": "一个"
+          "endMs": 897,
+          "startMs": 397,
+          "text": "回家"
         },
         {
-          "endMs": 2203,
-          "startMs": 1675,
-          "text": "抱抱"
+          "endMs": 1133,
+          "startMs": 897,
+          "text": "了"
         },
         {
-          "endMs": 3000,
-          "startMs": 2847,
+          "endMs": 1508,
+          "startMs": 1397,
+          "text": "我"
+        },
+        {
+          "endMs": 1758,
+          "startMs": 1522,
+          "text": "跑"
+        },
+        {
+          "endMs": 2008,
+          "startMs": 1758,
+          "text": "过去"
+        },
+        {
+          "endMs": 2439,
+          "startMs": 2036,
+          "text": "抱住"
+        },
+        {
+          "endMs": 2717,
+          "startMs": 2439,
+          "text": "她"
+        },
+        {
+          "endMs": 3500,
+          "startMs": 3347,
           "text": "你"
         },
         {
-          "endMs": 3208,
-          "startMs": 3000,
+          "endMs": 3708,
+          "startMs": 3500,
           "text": "想"
         },
         {
-          "endMs": 3403,
-          "startMs": 3222,
+          "endMs": 3903,
+          "startMs": 3722,
           "text": "给"
         },
         {
-          "endMs": 3639,
-          "startMs": 3403,
+          "endMs": 4139,
+          "startMs": 3903,
           "text": "谁"
         },
         {
-          "endMs": 3861,
-          "startMs": 3653,
+          "endMs": 4361,
+          "startMs": 4153,
           "text": "一个"
         },
         {
-          "endMs": 4389,
-          "startMs": 3875,
+          "endMs": 4889,
+          "startMs": 4375,
           "text": "抱抱"
         }
       ],
@@ -11361,69 +11381,64 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/biao.wav": {
-      "fingerprint": "fa9d158427b544df5411b1a8297d18a7a21bfc71dd89b94f9872a6a67247b310",
+      "fingerprint": "5bff65dc0828c820e0d784643e24ff2f4772582585596835d92e275fe152ff1e",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "53594f6e8025b7f7688c6e190cc7b31fbeed776f0b3be38cf1555f9fe6c1eab8",
+      "sha256": "92eb92effb0f8bfec8ce74706b4a213f2e28e27d577d6a03d3e108fba7327343",
       "timings": [
         {
-          "endMs": 425,
+          "endMs": 481,
           "startMs": 106,
           "text": "爸爸"
         },
         {
-          "endMs": 522,
-          "startMs": 425,
+          "endMs": 578,
+          "startMs": 481,
           "text": "的"
         },
         {
-          "endMs": 1161,
-          "startMs": 536,
+          "endMs": 1064,
+          "startMs": 592,
           "text": "手表"
         },
         {
-          "endMs": 1425,
-          "startMs": 1272,
-          "text": "有"
+          "endMs": 1244,
+          "startMs": 1092,
+          "text": "是"
         },
         {
-          "endMs": 1731,
-          "startMs": 1425,
-          "text": "一块"
-        },
-        {
-          "endMs": 1953,
-          "startMs": 1758,
+          "endMs": 1578,
+          "startMs": 1244,
           "text": "圆"
         },
         {
-          "endMs": 2564,
-          "startMs": 1953,
-          "text": "表盘"
+          "endMs": 1814,
+          "startMs": 1578,
+          "text": "的"
         },
         {
-          "endMs": 3347,
-          "startMs": 3194,
+          "endMs": 2597,
+          "startMs": 2444,
           "text": "你"
         },
         {
-          "endMs": 3542,
-          "startMs": 3347,
+          "endMs": 2792,
+          "startMs": 2597,
           "text": "想"
         },
         {
-          "endMs": 3681,
-          "startMs": 3542,
+          "endMs": 2931,
+          "startMs": 2792,
           "text": "给"
         },
         {
-          "endMs": 4319,
-          "startMs": 3694,
+          "endMs": 3569,
+          "startMs": 2944,
           "text": "表盘画"
         },
         {
-          "endMs": 4792,
-          "startMs": 4333,
+          "endMs": 4042,
+          "startMs": 3583,
           "text": "什么"
         }
       ],
@@ -11642,74 +11657,64 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/cai.wav": {
-      "fingerprint": "c986ef9f504c39f7db6c4c79da9e5b4515dd7df4d05f8c70f3b48273e303c20e",
+      "fingerprint": "174154923167953bfa2e07a7cdc8d16f1fc109d1da2c756ed73d4d319c07371f",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "1f92a402ecd43965922dc345d6276407b05267ee4a44b63579caf11c8010d9a3",
+      "sha256": "ad07018e33cde6e73f943a2f785e868c6c654a404acf1be662ea79b0c77dd49e",
       "timings": [
         {
           "endMs": 592,
           "startMs": 106,
-          "text": "菜园"
-        },
-        {
-          "endMs": 703,
-          "startMs": 592,
-          "text": "里"
-        },
-        {
-          "endMs": 814,
-          "startMs": 703,
-          "text": "的"
-        },
-        {
-          "endMs": 1272,
-          "startMs": 842,
           "text": "青菜"
         },
         {
-          "endMs": 1883,
-          "startMs": 1286,
-          "text": "叶子"
-        },
-        {
-          "endMs": 2633,
-          "startMs": 1994,
-          "text": "绿油油"
-        },
-        {
-          "endMs": 2883,
-          "startMs": 2633,
+          "endMs": 675,
+          "startMs": 592,
           "text": "的"
         },
         {
-          "endMs": 3667,
-          "startMs": 3514,
+          "endMs": 1286,
+          "startMs": 689,
+          "text": "叶子"
+        },
+        {
+          "endMs": 2036,
+          "startMs": 1397,
+          "text": "绿油油"
+        },
+        {
+          "endMs": 2300,
+          "startMs": 2036,
+          "text": "的"
+        },
+        {
+          "endMs": 3083,
+          "startMs": 2931,
           "text": "你"
         },
         {
-          "endMs": 3889,
-          "startMs": 3667,
+          "endMs": 3306,
+          "startMs": 3083,
           "text": "想"
         },
         {
-          "endMs": 4042,
-          "startMs": 3889,
+          "endMs": 3458,
+          "startMs": 3306,
           "text": "给"
         },
         {
-          "endMs": 4667,
-          "startMs": 4056,
+          "endMs": 4083,
+          "startMs": 3472,
           "text": "菜叶画"
         },
         {
-          "endMs": 4944,
-          "startMs": 4681,
+          "endMs": 4361,
+          "startMs": 4097,
           "text": "什么"
         },
         {
-          "endMs": 5556,
-          "startMs": 4958,
+          "endMs": 4972,
+          "startMs": 4375,
           "text": "颜色"
         }
       ],
@@ -11790,84 +11795,74 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/cha.wav": {
-      "fingerprint": "30e70223d77338f364d3d1a1a727a235e88963be02e7ae08672dd6c51128ede0",
+      "fingerprint": "515fb720accd27a1992d576dad35db22f62e97522bd8831189222e9591b85544",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "110b03f71e7dabae8caa9363460d6f8903ff6a2549a8c8f5b4d665ee8c3e0c92",
+      "sha256": "ca34010da309667ae968450425409c55b7942b069ae2d2f328b18c992b3bd59b",
       "timings": [
         {
-          "endMs": 592,
+          "endMs": 272,
           "startMs": 106,
-          "text": "茶杯"
+          "text": "我"
         },
         {
-          "endMs": 717,
-          "startMs": 592,
-          "text": "里"
-        },
-        {
-          "endMs": 814,
-          "startMs": 717,
-          "text": "的"
-        },
-        {
-          "endMs": 1286,
-          "startMs": 828,
-          "text": "茶水"
-        },
-        {
-          "endMs": 1758,
-          "startMs": 1314,
-          "text": "放凉"
-        },
-        {
-          "endMs": 2092,
-          "startMs": 1758,
-          "text": "后"
-        },
-        {
-          "endMs": 2411,
-          "startMs": 2203,
-          "text": "才"
-        },
-        {
-          "endMs": 2800,
-          "startMs": 2425,
-          "text": "适合"
-        },
-        {
-          "endMs": 3425,
-          "startMs": 2814,
-          "text": "端起"
-        },
-        {
-          "endMs": 4208,
-          "startMs": 4069,
-          "text": "你"
-        },
-        {
-          "endMs": 4542,
-          "startMs": 4208,
+          "endMs": 633,
+          "startMs": 272,
           "text": "闻到"
         },
         {
-          "endMs": 5153,
-          "startMs": 4556,
+          "endMs": 800,
+          "startMs": 647,
+          "text": "一"
+        },
+        {
+          "endMs": 967,
+          "startMs": 800,
+          "text": "股"
+        },
+        {
+          "endMs": 1411,
+          "startMs": 994,
+          "text": "淡淡"
+        },
+        {
+          "endMs": 1494,
+          "startMs": 1411,
+          "text": "的"
+        },
+        {
+          "endMs": 2106,
+          "startMs": 1508,
+          "text": "茶香"
+        },
+        {
+          "endMs": 2889,
+          "startMs": 2750,
+          "text": "你"
+        },
+        {
+          "endMs": 3222,
+          "startMs": 2889,
+          "text": "闻到"
+        },
+        {
+          "endMs": 3833,
+          "startMs": 3236,
           "text": "茶叶"
         },
         {
-          "endMs": 5333,
-          "startMs": 5181,
+          "endMs": 4014,
+          "startMs": 3861,
           "text": "是"
         },
         {
-          "endMs": 5583,
-          "startMs": 5333,
+          "endMs": 4264,
+          "startMs": 4014,
           "text": "什么"
         },
         {
-          "endMs": 6125,
-          "startMs": 5597,
+          "endMs": 4806,
+          "startMs": 4278,
           "text": "味道"
         }
       ],
@@ -12012,79 +12007,84 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/che.wav": {
-      "fingerprint": "a73fee1a2a261168e56678ba44701e34e23c209d27ebd8c7f9e7c96ba48c7983",
+      "fingerprint": "f070b323e179745c78536cba7b872c4d2b5632cf72a5a978403b197c927900b9",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "c8a15f73956f826d23230d98bd560c958f1af0eaa87cbc7708d8c7d96cda03bc",
+      "sha256": "61bf4a2fc56d1170d7b3e57facd2206b8d7d90b8f88b22db7da0ac45f5f2e7b1",
       "timings": [
         {
-          "endMs": 494,
+          "endMs": 314,
           "startMs": 106,
-          "text": "汽车"
+          "text": "车"
         },
         {
-          "endMs": 731,
-          "startMs": 508,
+          "endMs": 508,
+          "startMs": 314,
           "text": "停"
         },
         {
-          "endMs": 953,
-          "startMs": 731,
+          "endMs": 772,
+          "startMs": 522,
           "text": "稳"
         },
         {
-          "endMs": 1272,
-          "startMs": 953,
-          "text": "后"
+          "endMs": 1050,
+          "startMs": 772,
+          "text": "了"
         },
         {
-          "endMs": 1717,
-          "startMs": 1494,
+          "endMs": 1564,
+          "startMs": 1342,
           "text": "我们"
         },
         {
+          "endMs": 1758,
+          "startMs": 1578,
+          "text": "才"
+        },
+        {
           "endMs": 1911,
-          "startMs": 1717,
+          "startMs": 1758,
           "text": "从"
         },
         {
-          "endMs": 2314,
+          "endMs": 2300,
           "startMs": 1939,
           "text": "后门"
         },
         {
-          "endMs": 2911,
-          "startMs": 2328,
-          "text": "下车"
+          "endMs": 2842,
+          "startMs": 2314,
+          "text": "下去"
         },
         {
-          "endMs": 3722,
-          "startMs": 3556,
+          "endMs": 3639,
+          "startMs": 3472,
           "text": "你"
         },
         {
-          "endMs": 3972,
-          "startMs": 3736,
+          "endMs": 3889,
+          "startMs": 3653,
           "text": "最"
         },
         {
-          "endMs": 4333,
-          "startMs": 3972,
+          "endMs": 4250,
+          "startMs": 3889,
           "text": "喜欢"
         },
         {
-          "endMs": 4833,
-          "startMs": 4361,
+          "endMs": 4750,
+          "startMs": 4278,
           "text": "什么样"
         },
         {
-          "endMs": 4944,
-          "startMs": 4833,
+          "endMs": 4861,
+          "startMs": 4750,
           "text": "的"
         },
         {
-          "endMs": 5347,
-          "startMs": 4944,
+          "endMs": 5264,
+          "startMs": 4861,
           "text": "车"
         }
       ],
@@ -12229,99 +12229,89 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/chi.wav": {
-      "fingerprint": "ddfa717754ce83be1a781b9463b5c7c2b2bd7cbf17646b614609dd66a9585a47",
+      "fingerprint": "37e4778329ba4f1cac60ff45d1791629b7f67f469773353672a0fb997679c8fd",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "25558950fd3ecf7fa003d80edd9ac111da707930187017013a35d306662c1c85",
+      "sha256": "69d747e484b14318e5320bf4866eca533f5b8bb4a4e8e6ba4b0a4c8091c80dff",
       "timings": [
         {
-          "endMs": 578,
+          "endMs": 606,
           "startMs": 106,
           "text": "吃饭"
         },
         {
-          "endMs": 828,
-          "startMs": 578,
+          "endMs": 1008,
+          "startMs": 606,
           "text": "前"
         },
         {
-          "endMs": 967,
-          "startMs": 856,
+          "endMs": 1356,
+          "startMs": 1231,
           "text": "我"
         },
         {
-          "endMs": 1189,
-          "startMs": 967,
+          "endMs": 1564,
+          "startMs": 1356,
           "text": "先"
         },
         {
-          "endMs": 1772,
-          "startMs": 1203,
-          "text": "洗手"
+          "endMs": 1967,
+          "startMs": 1578,
+          "text": "把手"
         },
         {
-          "endMs": 2189,
-          "startMs": 2008,
-          "text": "坐"
+          "endMs": 2203,
+          "startMs": 1994,
+          "text": "洗"
         },
         {
-          "endMs": 2397,
-          "startMs": 2189,
-          "text": "好"
+          "endMs": 2717,
+          "startMs": 2203,
+          "text": "干净"
         },
         {
-          "endMs": 2619,
-          "startMs": 2411,
-          "text": "再"
-        },
-        {
-          "endMs": 2967,
-          "startMs": 2619,
-          "text": "吃"
-        },
-        {
-          "endMs": 3750,
-          "startMs": 3597,
+          "endMs": 3500,
+          "startMs": 3347,
           "text": "你"
         },
         {
-          "endMs": 4208,
-          "startMs": 3764,
+          "endMs": 3958,
+          "startMs": 3514,
           "text": "吃饭"
         },
         {
-          "endMs": 4611,
-          "startMs": 4208,
+          "endMs": 4361,
+          "startMs": 3958,
           "text": "时"
         },
         {
-          "endMs": 4917,
-          "startMs": 4708,
+          "endMs": 4667,
+          "startMs": 4458,
           "text": "想"
         },
         {
-          "endMs": 5153,
-          "startMs": 4931,
+          "endMs": 4903,
+          "startMs": 4681,
           "text": "先"
         },
         {
-          "endMs": 5292,
-          "startMs": 5153,
+          "endMs": 5042,
+          "startMs": 4903,
           "text": "吃"
         },
         {
-          "endMs": 5500,
-          "startMs": 5306,
+          "endMs": 5250,
+          "startMs": 5056,
           "text": "哪"
         },
         {
-          "endMs": 5653,
-          "startMs": 5500,
+          "endMs": 5403,
+          "startMs": 5250,
           "text": "道"
         },
         {
-          "endMs": 6014,
-          "startMs": 5653,
+          "endMs": 5764,
+          "startMs": 5403,
           "text": "菜"
         }
       ],
@@ -13018,84 +13008,69 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/dan.wav": {
-      "fingerprint": "030aa4313220e92a426fec5bf886ed7e2a099bbb33af75e1bf22d72195d84eb9",
+      "fingerprint": "c8b66bd89aeadad0e57d2e5af9bca87522307d4822274c6da6bc6238bedebd19",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "fcb7e5e483289dcbd42e92631b806ddb400d5149354c914f6098987a71f03b97",
+      "sha256": "ccac7f8dbb8d72252d20bae101a2b7fb0cb128516d864efd2c06a4dd1a4c5c7d",
       "timings": [
         {
           "endMs": 550,
           "startMs": 106,
-          "text": "早餐"
-        },
-        {
-          "endMs": 661,
-          "startMs": 550,
-          "text": "的"
-        },
-        {
-          "endMs": 1050,
-          "startMs": 675,
-          "text": "鸡蛋"
-        },
-        {
-          "endMs": 1481,
-          "startMs": 1078,
           "text": "切开"
         },
         {
-          "endMs": 1842,
-          "startMs": 1481,
-          "text": "后"
+          "endMs": 1050,
+          "startMs": 564,
+          "text": "鸡蛋"
         },
         {
-          "endMs": 2314,
-          "startMs": 1953,
-          "text": "露出"
+          "endMs": 1661,
+          "startMs": 1369,
+          "text": "里面"
+        },
+        {
+          "endMs": 1828,
+          "startMs": 1675,
+          "text": "是"
+        },
+        {
+          "endMs": 2606,
+          "startMs": 1842,
+          "text": "金黄色"
         },
         {
           "endMs": 2814,
-          "startMs": 2342,
-          "text": "金黄"
-        },
-        {
-          "endMs": 2911,
-          "startMs": 2814,
+          "startMs": 2606,
           "text": "的"
         },
         {
-          "endMs": 3536,
-          "startMs": 2925,
-          "text": "蛋黄"
-        },
-        {
-          "endMs": 4333,
-          "startMs": 4181,
+          "endMs": 3597,
+          "startMs": 3444,
           "text": "你"
         },
         {
-          "endMs": 4528,
-          "startMs": 4333,
+          "endMs": 3792,
+          "startMs": 3597,
           "text": "想"
         },
         {
-          "endMs": 4708,
-          "startMs": 4542,
+          "endMs": 3972,
+          "startMs": 3806,
           "text": "把"
         },
         {
-          "endMs": 5333,
-          "startMs": 4708,
+          "endMs": 4597,
+          "startMs": 3972,
           "text": "蛋壳画"
         },
         {
-          "endMs": 5569,
-          "startMs": 5347,
+          "endMs": 4833,
+          "startMs": 4611,
           "text": "成"
         },
         {
-          "endMs": 6042,
-          "startMs": 5569,
+          "endMs": 5306,
+          "startMs": 4833,
           "text": "什么"
         }
       ],
@@ -13191,79 +13166,79 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/deng.wav": {
-      "fingerprint": "bfabbf2c98ab51e3213ae3e3a9f8e23a026abc9ebb2b27c75b42ef9899b6044e",
+      "fingerprint": "de0f020a1227999f0cc18bd09182dc616d4372a83c573169f61f040b03beff21",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "350f4b5dbf94f0eb9ef38e69d178c668d9c47f0bb9a154c3174f812d72b3ed7d",
+      "sha256": "253a7a1676ba1e1086d867b91370dfd872e7daeca3a6cf5f5166f51a813f4e8f",
       "timings": [
         {
-          "endMs": 550,
+          "endMs": 369,
           "startMs": 106,
+          "text": "小"
+        },
+        {
+          "endMs": 842,
+          "startMs": 369,
           "text": "台灯"
         },
         {
-          "endMs": 939,
-          "startMs": 564,
-          "text": "发出"
+          "endMs": 1244,
+          "startMs": 869,
+          "text": "照亮"
         },
         {
-          "endMs": 1411,
-          "startMs": 967,
-          "text": "柔和"
+          "endMs": 1328,
+          "startMs": 1244,
+          "text": "了"
         },
         {
-          "endMs": 1508,
-          "startMs": 1411,
+          "endMs": 1467,
+          "startMs": 1342,
+          "text": "我"
+        },
+        {
+          "endMs": 1564,
+          "startMs": 1467,
           "text": "的"
         },
         {
-          "endMs": 2036,
-          "startMs": 1522,
-          "text": "灯光"
-        },
-        {
-          "endMs": 2606,
-          "startMs": 2272,
-          "text": "照着"
-        },
-        {
-          "endMs": 3161,
-          "startMs": 2619,
+          "endMs": 2106,
+          "startMs": 1578,
           "text": "绘本"
         },
         {
-          "endMs": 3958,
-          "startMs": 3806,
+          "endMs": 2903,
+          "startMs": 2750,
           "text": "你"
         },
         {
-          "endMs": 4153,
-          "startMs": 3958,
+          "endMs": 3097,
+          "startMs": 2903,
           "text": "想"
         },
         {
-          "endMs": 4292,
-          "startMs": 4153,
+          "endMs": 3236,
+          "startMs": 3097,
           "text": "把"
         },
         {
-          "endMs": 4819,
-          "startMs": 4306,
+          "endMs": 3764,
+          "startMs": 3250,
           "text": "灯笼"
         },
         {
-          "endMs": 5208,
-          "startMs": 4847,
+          "endMs": 4153,
+          "startMs": 3792,
           "text": "画成"
         },
         {
-          "endMs": 5486,
-          "startMs": 5236,
+          "endMs": 4431,
+          "startMs": 4181,
           "text": "什么"
         },
         {
-          "endMs": 6097,
-          "startMs": 5500,
+          "endMs": 5042,
+          "startMs": 4444,
           "text": "颜色"
         }
       ],
@@ -13423,74 +13398,74 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/di.wav": {
-      "fingerprint": "7a125bd678310e60fa107dcf89b791df53a72994a87b14329310067cc500804a",
+      "fingerprint": "1add0165c1a847170301fc7e8e85944653bcd2615b5a015e2f865919d2b0828a",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "82d1ac8171aa97fc7a86f6ed7791a0fbb683be5c5ebdb872b95e11ee5c3d22ed",
+      "sha256": "c923b0708057d5f6320c3fe6cafc284252b494ba35965e84d017dd51c51abb3e",
       "timings": [
         {
-          "endMs": 397,
+          "endMs": 369,
           "startMs": 106,
-          "text": "弟弟"
+          "text": "小"
         },
         {
           "endMs": 578,
-          "startMs": 425,
-          "text": "把"
+          "startMs": 369,
+          "text": "熊"
         },
         {
-          "endMs": 1050,
-          "startMs": 592,
-          "text": "小球"
+          "endMs": 1133,
+          "startMs": 578,
+          "text": "兄弟"
         },
         {
-          "endMs": 1467,
-          "startMs": 1050,
-          "text": "滚到"
+          "endMs": 1425,
+          "startMs": 1244,
+          "text": "在"
         },
         {
-          "endMs": 1592,
-          "startMs": 1481,
-          "text": "我"
+          "endMs": 1842,
+          "startMs": 1439,
+          "text": "草地"
         },
         {
-          "endMs": 1689,
-          "startMs": 1592,
-          "text": "的"
+          "endMs": 2050,
+          "startMs": 1842,
+          "text": "上"
         },
         {
-          "endMs": 2300,
-          "startMs": 1703,
-          "text": "脚边"
+          "endMs": 2703,
+          "startMs": 2064,
+          "text": "滚球"
         },
         {
-          "endMs": 3111,
-          "startMs": 2944,
+          "endMs": 3514,
+          "startMs": 3347,
           "text": "你"
         },
         {
-          "endMs": 3306,
-          "startMs": 3111,
+          "endMs": 3708,
+          "startMs": 3514,
           "text": "想"
         },
         {
-          "endMs": 3472,
-          "startMs": 3319,
+          "endMs": 3875,
+          "startMs": 3722,
           "text": "和"
         },
         {
-          "endMs": 3806,
-          "startMs": 3486,
+          "endMs": 4208,
+          "startMs": 3889,
           "text": "弟弟"
         },
         {
-          "endMs": 4208,
-          "startMs": 3833,
+          "endMs": 4611,
+          "startMs": 4236,
           "text": "怎样"
         },
         {
-          "endMs": 4778,
-          "startMs": 4222,
+          "endMs": 5181,
+          "startMs": 4625,
           "text": "合作"
         }
       ],
@@ -14775,74 +14750,69 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/feng.wav": {
-      "fingerprint": "29b1f594f58e65b8c0dfcf4a25ad48b38e79764c078e8898cc655484d51bbed7",
+      "fingerprint": "75df269274dec6bd350db2fd9e996408e9076ba191666268a7519d46b1a4965e",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "23b20cd5f85411798cf37cd77deae4dc5c759b53ea58b9089d83c115ad4eec0c",
+      "sha256": "30cb074ff9f6abce0cba28517a7be845c76eeafde33f18d4ac12b7a41b5a08ea",
       "timings": [
         {
-          "endMs": 731,
+          "endMs": 717,
           "startMs": 106,
           "text": "一阵风"
         },
         {
-          "endMs": 1008,
-          "startMs": 744,
+          "endMs": 994,
+          "startMs": 731,
           "text": "吹"
         },
         {
-          "endMs": 1286,
-          "startMs": 1008,
+          "endMs": 1258,
+          "startMs": 994,
           "text": "来"
         },
         {
-          "endMs": 1994,
-          "startMs": 1564,
-          "text": "风车"
+          "endMs": 1953,
+          "startMs": 1494,
+          "text": "纸船"
         },
         {
           "endMs": 2231,
-          "startMs": 2022,
-          "text": "转"
+          "startMs": 1967,
+          "text": "动"
         },
         {
-          "endMs": 2328,
+          "endMs": 2467,
           "startMs": 2231,
-          "text": "得"
+          "text": "了"
         },
         {
-          "endMs": 2911,
-          "startMs": 2342,
-          "text": "飞快"
-        },
-        {
-          "endMs": 3694,
-          "startMs": 3556,
+          "endMs": 3236,
+          "startMs": 3097,
           "text": "你"
         },
         {
-          "endMs": 3931,
-          "startMs": 3708,
+          "endMs": 3472,
+          "startMs": 3250,
           "text": "想"
         },
         {
-          "endMs": 4111,
-          "startMs": 3931,
+          "endMs": 3653,
+          "startMs": 3472,
           "text": "让"
         },
         {
-          "endMs": 4542,
-          "startMs": 4125,
+          "endMs": 4083,
+          "startMs": 3667,
           "text": "风车"
         },
         {
-          "endMs": 5000,
-          "startMs": 4569,
+          "endMs": 4542,
+          "startMs": 4111,
           "text": "怎样"
         },
         {
-          "endMs": 5319,
-          "startMs": 5000,
+          "endMs": 4861,
+          "startMs": 4542,
           "text": "转"
         }
       ],
@@ -14923,148 +14893,158 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/gao.wav": {
-      "fingerprint": "2c05c10c926aa7275c2f6ba6fd37bfda553f68ce19c3e4d2bb334371ed78fe8e",
+      "fingerprint": "219107e36224cf9579de018189c5923f192968ee6debde130a97aac1c3ec0f1e",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "d939eaa5aace37644512f48d59c312ecd0101d6444f19ce59f9ad381c13019fe",
+      "sha256": "1da273d9e16f7f60a3a7a3a4fbe84c637d47d22f62efb26366460f6d28674033",
       "timings": [
         {
-          "endMs": 536,
+          "endMs": 592,
           "startMs": 106,
-          "text": "高高"
-        },
-        {
-          "endMs": 647,
-          "startMs": 536,
-          "text": "的"
-        },
-        {
-          "endMs": 1217,
-          "startMs": 661,
           "text": "风筝"
         },
         {
-          "endMs": 1536,
-          "startMs": 1314,
+          "endMs": 800,
+          "startMs": 606,
           "text": "飞"
         },
         {
-          "endMs": 1703,
-          "startMs": 1536,
-          "text": "在"
+          "endMs": 911,
+          "startMs": 800,
+          "text": "得"
         },
         {
-          "endMs": 2675,
-          "startMs": 1731,
-          "text": "蓝色天空"
+          "endMs": 1078,
+          "startMs": 939,
+          "text": "比"
         },
         {
-          "endMs": 2897,
-          "startMs": 2675,
-          "text": "里"
+          "endMs": 1467,
+          "startMs": 1092,
+          "text": "屋顶"
         },
         {
-          "endMs": 3708,
-          "startMs": 3528,
+          "endMs": 1744,
+          "startMs": 1481,
+          "text": "还"
+        },
+        {
+          "endMs": 2078,
+          "startMs": 1744,
+          "text": "高"
+        },
+        {
+          "endMs": 2875,
+          "startMs": 2708,
           "text": "你"
         },
         {
-          "endMs": 3917,
-          "startMs": 3708,
+          "endMs": 3069,
+          "startMs": 2875,
           "text": "见"
         },
         {
-          "endMs": 4028,
-          "startMs": 3917,
+          "endMs": 3181,
+          "startMs": 3069,
           "text": "过"
         },
         {
-          "endMs": 4319,
-          "startMs": 4056,
-          "text": "什么"
+          "endMs": 3583,
+          "startMs": 3194,
+          "text": "哪些"
         },
         {
-          "endMs": 4569,
-          "startMs": 4333,
+          "endMs": 3819,
+          "startMs": 3611,
           "text": "很"
         },
         {
-          "endMs": 4917,
-          "startMs": 4569,
+          "endMs": 4014,
+          "startMs": 3819,
           "text": "高"
+        },
+        {
+          "endMs": 4111,
+          "startMs": 4014,
+          "text": "的"
+        },
+        {
+          "endMs": 4639,
+          "startMs": 4125,
+          "text": "东西"
         }
       ],
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/ge.wav": {
-      "fingerprint": "94a67921af1c3226cbbf88692a0e411ad73ee7ad8bb6d7dfea480af739a7a31d",
+      "fingerprint": "031aab231cb681a90cf21d4698b11c86648e1f884863cbcb63e05bfc90622254",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "0bd0f96bd70470bab1c8d96adb5cb2f2347823728c33156e2339a29330ad806e",
+      "sha256": "c0ae8ef41e611e3db2ebefb6f0d610eca1510e66fa094136df29e6a934fbdc08",
       "timings": [
         {
-          "endMs": 606,
+          "endMs": 425,
           "startMs": 106,
-          "text": "哥哥"
+          "text": "哥"
         },
         {
-          "endMs": 758,
-          "startMs": 619,
+          "endMs": 869,
+          "startMs": 717,
+          "text": "快"
+        },
+        {
+          "endMs": 1008,
+          "startMs": 883,
           "text": "把"
         },
         {
-          "endMs": 1203,
-          "startMs": 772,
-          "text": "红色"
+          "endMs": 1175,
+          "startMs": 1008,
+          "text": "球"
         },
         {
-          "endMs": 1564,
-          "startMs": 1217,
-          "text": "积木"
+          "endMs": 1467,
+          "startMs": 1203,
+          "text": "传"
         },
         {
-          "endMs": 1967,
-          "startMs": 1592,
-          "text": "递给"
+          "endMs": 1619,
+          "startMs": 1467,
+          "text": "给"
         },
         {
-          "endMs": 2106,
-          "startMs": 1967,
-          "text": "了"
-        },
-        {
-          "endMs": 2453,
-          "startMs": 2106,
+          "endMs": 1939,
+          "startMs": 1619,
           "text": "我"
         },
         {
-          "endMs": 3250,
-          "startMs": 3083,
+          "endMs": 2736,
+          "startMs": 2569,
           "text": "你"
         },
         {
-          "endMs": 3458,
-          "startMs": 3250,
+          "endMs": 2944,
+          "startMs": 2736,
           "text": "想"
         },
         {
-          "endMs": 3625,
-          "startMs": 3472,
+          "endMs": 3111,
+          "startMs": 2958,
           "text": "和"
         },
         {
-          "endMs": 3986,
-          "startMs": 3639,
+          "endMs": 3472,
+          "startMs": 3125,
           "text": "哥哥"
         },
         {
-          "endMs": 4222,
-          "startMs": 4014,
+          "endMs": 3708,
+          "startMs": 3500,
           "text": "玩"
         },
         {
-          "endMs": 4694,
-          "startMs": 4222,
+          "endMs": 4181,
+          "startMs": 3708,
           "text": "什么"
         }
       ],
@@ -15500,10 +15480,10 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/gui.wav": {
-      "fingerprint": "2e999ec81b931d8b63a11c3635f51973ce9c43f5a250f31324aa07198319055a",
+      "fingerprint": "979531ca98998abb40e7a63522fbda3e345c8e8e77409a83e06dc6b7aa6ff649",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "13b89cd51ded3343c1fc334ecbedea5114f457226de7a4cbffe59500e884464a",
+      "sha256": "9b81396f661046ea36bbf76dca844dd779a196e39e7da8bd2cc7aff6a6e93d7e",
       "timings": [
         {
           "endMs": 481,
@@ -15511,53 +15491,53 @@
           "text": "乌龟"
         },
         {
-          "endMs": 967,
+          "endMs": 981,
           "startMs": 494,
           "text": "把头"
         },
         {
-          "endMs": 1439,
-          "startMs": 994,
+          "endMs": 1411,
+          "startMs": 1008,
           "text": "慢慢"
         },
         {
-          "endMs": 1883,
-          "startMs": 1453,
+          "endMs": 1842,
+          "startMs": 1425,
           "text": "缩进"
         },
         {
-          "endMs": 2119,
-          "startMs": 1883,
-          "text": "龟"
-        },
-        {
-          "endMs": 2536,
-          "startMs": 2119,
+          "endMs": 2161,
+          "startMs": 1842,
           "text": "壳"
         },
         {
-          "endMs": 3333,
-          "startMs": 3167,
+          "endMs": 2439,
+          "startMs": 2161,
+          "text": "里"
+        },
+        {
+          "endMs": 3236,
+          "startMs": 3069,
           "text": "你"
         },
         {
-          "endMs": 3528,
-          "startMs": 3333,
+          "endMs": 3431,
+          "startMs": 3236,
           "text": "想"
         },
         {
-          "endMs": 3694,
-          "startMs": 3542,
+          "endMs": 3597,
+          "startMs": 3444,
           "text": "和"
         },
         {
-          "endMs": 4111,
-          "startMs": 3708,
+          "endMs": 4014,
+          "startMs": 3611,
           "text": "乌龟"
         },
         {
-          "endMs": 4764,
-          "startMs": 4139,
+          "endMs": 4667,
+          "startMs": 4042,
           "text": "比什么"
         }
       ],
@@ -16363,69 +16343,69 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/hu-fox.wav": {
-      "fingerprint": "e922774653fe1ac81c93dbb463876883edb934b5e21f81b7f41b35626427afd6",
+      "fingerprint": "381f8ac311135dc4791cc549829925238461d85505e5c2b90793b64ec9f431c8",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "9c9bad8c623f35d0f2d103d16dd4dd8024e420320e1b42f41d07b70d87100e26",
+      "sha256": "a10e331c68717c43cca4739fa7767d7e585c4686ae597847cce116a5df27dbe9",
       "timings": [
         {
-          "endMs": 744,
+          "endMs": 564,
           "startMs": 106,
           "text": "狐狸"
         },
         {
-          "endMs": 1008,
-          "startMs": 842,
-          "text": "用"
+          "endMs": 744,
+          "startMs": 592,
+          "text": "把"
         },
         {
-          "endMs": 1467,
-          "startMs": 1022,
-          "text": "蓬松"
+          "endMs": 1356,
+          "startMs": 758,
+          "text": "大尾巴"
         },
         {
           "endMs": 1564,
-          "startMs": 1467,
-          "text": "的"
+          "startMs": 1383,
+          "text": "盖"
         },
         {
-          "endMs": 1939,
-          "startMs": 1578,
-          "text": "狐尾"
+          "endMs": 1717,
+          "startMs": 1564,
+          "text": "在"
         },
         {
-          "endMs": 2522,
-          "startMs": 1953,
-          "text": "挡风"
+          "endMs": 2356,
+          "startMs": 1731,
+          "text": "身上"
         },
         {
-          "endMs": 3319,
-          "startMs": 3167,
+          "endMs": 3153,
+          "startMs": 3000,
           "text": "你"
         },
         {
-          "endMs": 3722,
-          "startMs": 3333,
+          "endMs": 3556,
+          "startMs": 3167,
           "text": "喜欢"
         },
         {
-          "endMs": 4097,
-          "startMs": 3750,
+          "endMs": 3931,
+          "startMs": 3583,
           "text": "狐狸"
         },
         {
-          "endMs": 4194,
-          "startMs": 4097,
+          "endMs": 4028,
+          "startMs": 3931,
           "text": "的"
         },
         {
-          "endMs": 4514,
-          "startMs": 4222,
+          "endMs": 4347,
+          "startMs": 4056,
           "text": "什么"
         },
         {
-          "endMs": 5056,
-          "startMs": 4528,
+          "endMs": 4889,
+          "startMs": 4361,
           "text": "地方"
         }
       ],
@@ -16506,99 +16486,99 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/hu-tiger.wav": {
-      "fingerprint": "4944fd93346ad5eb7b88fefbe4f5f795ce659f38dd84d3f5cd2a5e01f453aa6f",
+      "fingerprint": "9a27a482c1312daafbb7b739c59df27ed53d8ca508062af7a8a7c1d76b73b0ee",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "31ec056483f1d6e7db0c1a9c723623d3042cb247daabc25086d8dcde29dc7d5c",
+      "sha256": "899d72940285ab6fc108126a1cbfc832e70ec5475063f78a9ee53cfc3f79707d",
       "timings": [
         {
-          "endMs": 522,
+          "endMs": 508,
           "startMs": 106,
           "text": "老虎"
         },
         {
-          "endMs": 911,
-          "startMs": 536,
+          "endMs": 1147,
+          "startMs": 522,
           "text": "身上"
         },
         {
-          "endMs": 994,
-          "startMs": 911,
+          "endMs": 1411,
+          "startMs": 1258,
+          "text": "有"
+        },
+        {
+          "endMs": 1536,
+          "startMs": 1411,
+          "text": "一"
+        },
+        {
+          "endMs": 1717,
+          "startMs": 1536,
+          "text": "道"
+        },
+        {
+          "endMs": 1869,
+          "startMs": 1717,
+          "text": "道"
+        },
+        {
+          "endMs": 2314,
+          "startMs": 1897,
+          "text": "黑色"
+        },
+        {
+          "endMs": 2397,
+          "startMs": 2314,
           "text": "的"
         },
         {
-          "endMs": 1217,
-          "startMs": 1008,
-          "text": "虎"
+          "endMs": 2994,
+          "startMs": 2411,
+          "text": "条纹"
         },
         {
-          "endMs": 1564,
-          "startMs": 1217,
-          "text": "纹"
-        },
-        {
-          "endMs": 1842,
-          "startMs": 1675,
-          "text": "一"
-        },
-        {
-          "endMs": 2036,
-          "startMs": 1842,
-          "text": "道"
-        },
-        {
-          "endMs": 2217,
-          "startMs": 2050,
-          "text": "一"
-        },
-        {
-          "endMs": 2508,
-          "startMs": 2217,
-          "text": "道"
-        },
-        {
-          "endMs": 3319,
-          "startMs": 3139,
+          "endMs": 3819,
+          "startMs": 3639,
           "text": "你"
         },
         {
-          "endMs": 3528,
-          "startMs": 3319,
+          "endMs": 4028,
+          "startMs": 3819,
           "text": "见"
         },
         {
-          "endMs": 3639,
-          "startMs": 3528,
+          "endMs": 4139,
+          "startMs": 4028,
           "text": "过"
         },
         {
-          "endMs": 3944,
-          "startMs": 3667,
+          "endMs": 4444,
+          "startMs": 4167,
           "text": "什么"
         },
         {
-          "endMs": 4375,
-          "startMs": 3958,
+          "endMs": 4875,
+          "startMs": 4458,
           "text": "颜色"
         },
         {
-          "endMs": 4458,
-          "startMs": 4375,
+          "endMs": 4958,
+          "startMs": 4875,
           "text": "的"
         },
         {
-          "endMs": 5069,
-          "startMs": 4472,
+          "endMs": 5569,
+          "startMs": 4972,
           "text": "老虎"
         }
       ],
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/hua-draw.wav": {
-      "fingerprint": "8041377bb906557eb81fbd1b18c056949d4e8a91b3d344fb2fb7eec81726caf2",
+      "fingerprint": "470d0c6b73a53fe5d21e6b0f2bda72cfb8b70eff05357be82e7e0f7eccc3d859",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "889acbd02437b5ad97ef1580cc863394f091bfef978cb640d0c59a03c9ea939f",
+      "sha256": "123a36e37c517971ad8303a17f98b6aca45d9d2deebb07f3fa3b71d41d932c1e",
       "timings": [
         {
           "endMs": 244,
@@ -16611,147 +16591,152 @@
           "text": "用"
         },
         {
-          "endMs": 869,
-          "startMs": 425,
-          "text": "画笔"
+          "endMs": 981,
+          "startMs": 439,
+          "text": "蓝色"
         },
         {
-          "endMs": 1119,
-          "startMs": 869,
-          "text": "画"
-        },
-        {
-          "endMs": 1189,
-          "startMs": 1119,
-          "text": "了"
-        },
-        {
-          "endMs": 1578,
-          "startMs": 1203,
-          "text": "一片"
+          "endMs": 1272,
+          "startMs": 981,
+          "text": "的"
         },
         {
           "endMs": 1786,
-          "startMs": 1606,
-          "text": "蓝"
+          "startMs": 1383,
+          "text": "笔画"
         },
         {
-          "endMs": 2342,
+          "endMs": 1856,
           "startMs": 1786,
-          "text": "天空"
+          "text": "了"
         },
         {
-          "endMs": 3125,
-          "startMs": 2972,
+          "endMs": 2203,
+          "startMs": 1869,
+          "text": "一片"
+        },
+        {
+          "endMs": 2828,
+          "startMs": 2217,
+          "text": "大海"
+        },
+        {
+          "endMs": 3625,
+          "startMs": 3472,
           "text": "你"
         },
         {
-          "endMs": 3347,
-          "startMs": 3125,
+          "endMs": 3847,
+          "startMs": 3625,
           "text": "想"
         },
         {
-          "endMs": 3569,
-          "startMs": 3347,
+          "endMs": 4069,
+          "startMs": 3847,
           "text": "画"
         },
         {
-          "endMs": 3889,
-          "startMs": 3583,
+          "endMs": 4389,
+          "startMs": 4083,
           "text": "什么"
         },
         {
-          "endMs": 4472,
-          "startMs": 3903,
+          "endMs": 4972,
+          "startMs": 4403,
           "text": "风景"
         }
       ],
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/hua.wav": {
-      "fingerprint": "02c6c1dd49686ee0b6d42eb5e5451be3083fa2248f99292a5ce0630a3a4fe889",
+      "fingerprint": "c9fe5539ce096f4e61344bd23d9b382e04e9c9ce76f322220029243dd1c35761",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "f4f0172c96a4e63e4eb52da170fb9c9d6f97e50c1680ca43a50e1f2b434004c3",
+      "sha256": "d0cb05ccd947ed557f54680ffda4ac4af6a4cc2c909ffb7b126694bbdc1631b1",
       "timings": [
         {
-          "endMs": 703,
+          "endMs": 286,
           "startMs": 106,
-          "text": "花园里"
+          "text": "雨"
         },
         {
-          "endMs": 814,
-          "startMs": 703,
-          "text": "的"
+          "endMs": 578,
+          "startMs": 286,
+          "text": "停"
         },
         {
-          "endMs": 1425,
-          "startMs": 828,
-          "text": "花朵"
+          "endMs": 828,
+          "startMs": 578,
+          "text": "了"
         },
         {
-          "endMs": 1731,
-          "startMs": 1536,
-          "text": "被"
+          "endMs": 1578,
+          "startMs": 1189,
+          "text": "花瓣"
         },
         {
-          "endMs": 2175,
-          "startMs": 1744,
-          "text": "雨水"
+          "endMs": 1828,
+          "startMs": 1578,
+          "text": "上"
         },
         {
-          "endMs": 2369,
-          "startMs": 2203,
-          "text": "洗"
+          "endMs": 2036,
+          "startMs": 1856,
+          "text": "挂"
         },
         {
-          "endMs": 2467,
-          "startMs": 2369,
-          "text": "得"
+          "endMs": 2147,
+          "startMs": 2036,
+          "text": "着"
         },
         {
-          "endMs": 3217,
-          "startMs": 2494,
-          "text": "亮晶晶"
+          "endMs": 2397,
+          "startMs": 2161,
+          "text": "小"
         },
         {
-          "endMs": 4014,
-          "startMs": 3861,
+          "endMs": 2967,
+          "startMs": 2397,
+          "text": "水珠"
+        },
+        {
+          "endMs": 3750,
+          "startMs": 3597,
           "text": "你"
         },
         {
-          "endMs": 4236,
-          "startMs": 4028,
+          "endMs": 3972,
+          "startMs": 3764,
           "text": "最"
         },
         {
-          "endMs": 4458,
-          "startMs": 4236,
+          "endMs": 4194,
+          "startMs": 3972,
           "text": "想"
         },
         {
-          "endMs": 4722,
-          "startMs": 4458,
+          "endMs": 4458,
+          "startMs": 4194,
           "text": "画"
         },
         {
-          "endMs": 4958,
-          "startMs": 4750,
+          "endMs": 4694,
+          "startMs": 4486,
           "text": "哪"
         },
         {
-          "endMs": 5083,
-          "startMs": 4958,
+          "endMs": 4819,
+          "startMs": 4694,
           "text": "一"
         },
         {
-          "endMs": 5264,
-          "startMs": 5083,
+          "endMs": 5000,
+          "startMs": 4819,
           "text": "朵"
         },
         {
-          "endMs": 5625,
-          "startMs": 5264,
+          "endMs": 5361,
+          "startMs": 5000,
           "text": "花"
         }
       ],
@@ -17340,173 +17325,153 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/jiao.wav": {
-      "fingerprint": "71d7827dcf209845947458c9672277546fa646825a8351ad2046c1f2a093eb10",
+      "fingerprint": "37c1f66451638ed77c2359580b99fd2f40fe99caa5a61108e41ef856a70bb937",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "9aa98d2ca1fd4ef9b13e9c7423bfa047fe3770cfcc2c6d1fd2fdcf71afc8f840",
+      "sha256": "a4fa79f3576e2c8c2afa88809af6d9a7891f79857a72648aff6d5278a099c595",
       "timings": [
         {
-          "endMs": 258,
+          "endMs": 272,
           "startMs": 106,
           "text": "我"
         },
         {
-          "endMs": 356,
-          "startMs": 258,
-          "text": "的"
+          "endMs": 439,
+          "startMs": 272,
+          "text": "在"
         },
         {
-          "endMs": 1008,
-          "startMs": 369,
-          "text": "小脚"
+          "endMs": 925,
+          "startMs": 453,
+          "text": "沙滩"
         },
         {
-          "endMs": 1369,
-          "startMs": 1133,
-          "text": "踩"
+          "endMs": 1286,
+          "startMs": 925,
+          "text": "上"
         },
         {
-          "endMs": 1522,
-          "startMs": 1369,
-          "text": "出"
+          "endMs": 1814,
+          "startMs": 1397,
+          "text": "留下"
         },
         {
-          "endMs": 1661,
-          "startMs": 1536,
+          "endMs": 1939,
+          "startMs": 1828,
           "text": "一"
         },
         {
-          "endMs": 1883,
-          "startMs": 1661,
+          "endMs": 2161,
+          "startMs": 1939,
           "text": "串"
         },
         {
-          "endMs": 2425,
-          "startMs": 1897,
+          "endMs": 2703,
+          "startMs": 2175,
           "text": "脚印"
         },
         {
-          "endMs": 3208,
-          "startMs": 3069,
+          "endMs": 3472,
+          "startMs": 3333,
           "text": "你"
         },
         {
-          "endMs": 3306,
-          "startMs": 3208,
+          "endMs": 3569,
+          "startMs": 3472,
           "text": "的"
         },
         {
-          "endMs": 3944,
-          "startMs": 3319,
+          "endMs": 4208,
+          "startMs": 3583,
           "text": "小脚"
         },
         {
-          "endMs": 4306,
-          "startMs": 4056,
+          "endMs": 4569,
+          "startMs": 4319,
           "text": "想"
         },
         {
-          "endMs": 4486,
-          "startMs": 4319,
+          "endMs": 4750,
+          "startMs": 4583,
           "text": "走"
         },
         {
-          "endMs": 4639,
-          "startMs": 4486,
+          "endMs": 4903,
+          "startMs": 4750,
           "text": "去"
         },
         {
-          "endMs": 5194,
-          "startMs": 4653,
+          "endMs": 5458,
+          "startMs": 4917,
           "text": "哪里"
         }
       ],
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/jie.wav": {
-      "fingerprint": "416a362d32bfaec98c38b39eee4338033a77ef5fa5b828bfc12047f683e3d9a8",
+      "fingerprint": "723ceb83fdaa8c7d33153df19b589aa7a398e78568fd3ef96c117e71923d6a19",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "4a8a46a573e61388d939ff90227746ccd8c244496a9b0010a1b55836b34de06c",
+      "sha256": "6a5be4a662b8476d291809f622326aa7c318f20b2b208e77c45d718cdc525e54",
       "timings": [
         {
-          "endMs": 606,
+          "endMs": 481,
           "startMs": 106,
-          "text": "姐姐"
-        },
-        {
-          "endMs": 828,
-          "startMs": 619,
-          "text": "教"
+          "text": "姐"
         },
         {
           "endMs": 939,
-          "startMs": 828,
+          "startMs": 758,
+          "text": "教"
+        },
+        {
+          "endMs": 1050,
+          "startMs": 939,
           "text": "我"
         },
         {
-          "endMs": 1106,
-          "startMs": 939,
-          "text": "把"
+          "endMs": 1494,
+          "startMs": 1064,
+          "text": "折纸"
         },
         {
-          "endMs": 1342,
-          "startMs": 1119,
-          "text": "纸"
-        },
-        {
-          "endMs": 1758,
-          "startMs": 1342,
+          "endMs": 1897,
+          "startMs": 1508,
           "text": "飞机"
         },
         {
-          "endMs": 1953,
-          "startMs": 1786,
-          "text": "折"
+          "endMs": 2147,
+          "startMs": 1897,
+          "text": "吧"
         },
         {
-          "endMs": 2050,
-          "startMs": 1953,
-          "text": "得"
-        },
-        {
-          "endMs": 2633,
-          "startMs": 2064,
-          "text": "平平"
-        },
-        {
-          "endMs": 2869,
-          "startMs": 2633,
-          "text": "的"
-        },
-        {
-          "endMs": 3653,
-          "startMs": 3500,
+          "endMs": 2931,
+          "startMs": 2778,
           "text": "你"
         },
         {
-          "endMs": 3889,
-          "startMs": 3667,
+          "endMs": 3167,
+          "startMs": 2944,
           "text": "想"
         },
         {
-          "endMs": 4111,
-          "startMs": 3889,
+          "endMs": 3389,
+          "startMs": 3167,
           "text": "向"
         },
         {
-          "endMs": 4417,
-          "startMs": 4125,
+          "endMs": 3694,
+          "startMs": 3403,
           "text": "姐姐"
         },
         {
-          "endMs": 4681,
-          "startMs": 4444,
+          "endMs": 3958,
+          "startMs": 3722,
           "text": "学"
         },
         {
-          "endMs": 5153,
-          "startMs": 4681,
+          "endMs": 4431,
+          "startMs": 3958,
           "text": "什么"
         }
       ],
@@ -17814,79 +17779,79 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/jiu.wav": {
-      "fingerprint": "e88affafcaa476bf75ffa356c8973ff087cbf9a498a1eb23fd5418d7ed458988",
+      "fingerprint": "fb957c41ecc60e1ba7584740771b6d7a6a8806edb4f77e9c0278a527336cc509",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "6fa0eb774830321001fd1d331c988f2eab6e33363c5911fa6e71007df7c25447",
+      "sha256": "a7bdd88d9545a4a3aa77585bbc8b554918cacda856cc9842b5b8e56320fc90be",
       "timings": [
         {
-          "endMs": 550,
+          "endMs": 564,
           "startMs": 106,
-          "text": "九月"
+          "text": "草地"
         },
         {
-          "endMs": 689,
-          "startMs": 550,
-          "text": "的"
+          "endMs": 786,
+          "startMs": 564,
+          "text": "上"
         },
         {
-          "endMs": 1036,
-          "startMs": 689,
-          "text": "风"
+          "endMs": 981,
+          "startMs": 814,
+          "text": "开"
         },
         {
-          "endMs": 1578,
-          "startMs": 1147,
-          "text": "吹动"
-        },
-        {
-          "endMs": 1675,
-          "startMs": 1578,
+          "endMs": 1078,
+          "startMs": 981,
           "text": "了"
         },
         {
-          "endMs": 2022,
-          "startMs": 1703,
-          "text": "九朵"
-        },
-        {
-          "endMs": 2286,
-          "startMs": 2036,
-          "text": "小"
-        },
-        {
-          "endMs": 2647,
-          "startMs": 2286,
-          "text": "花"
-        },
-        {
-          "endMs": 3431,
-          "startMs": 3278,
-          "text": "你"
-        },
-        {
-          "endMs": 3611,
-          "startMs": 3431,
-          "text": "能"
-        },
-        {
-          "endMs": 3819,
-          "startMs": 3625,
-          "text": "数"
-        },
-        {
-          "endMs": 3986,
-          "startMs": 3819,
-          "text": "到"
-        },
-        {
-          "endMs": 4278,
-          "startMs": 4000,
+          "endMs": 1300,
+          "startMs": 1092,
           "text": "九"
         },
         {
-          "endMs": 4597,
-          "startMs": 4278,
+          "endMs": 1439,
+          "startMs": 1300,
+          "text": "朵"
+        },
+        {
+          "endMs": 1703,
+          "startMs": 1453,
+          "text": "小"
+        },
+        {
+          "endMs": 2064,
+          "startMs": 1703,
+          "text": "花"
+        },
+        {
+          "endMs": 2847,
+          "startMs": 2694,
+          "text": "你"
+        },
+        {
+          "endMs": 3028,
+          "startMs": 2847,
+          "text": "能"
+        },
+        {
+          "endMs": 3236,
+          "startMs": 3042,
+          "text": "数"
+        },
+        {
+          "endMs": 3403,
+          "startMs": 3236,
+          "text": "到"
+        },
+        {
+          "endMs": 3694,
+          "startMs": 3417,
+          "text": "九"
+        },
+        {
+          "endMs": 4014,
+          "startMs": 3694,
           "text": "吗"
         }
       ],
@@ -18273,64 +18238,69 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/ku.wav": {
-      "fingerprint": "6fb257df0f855dc64b528e75f83741b7ea2f04449234fd8c7356f7abb3e0bdc1",
+      "fingerprint": "960743b0cc69cc4a2dd45159fafda0ccd189ace36ca3ed8cbbf4ad8bc2b08c1e",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "607a8af30e9b5cfe9781b110019efaf02232fc19ee3d0d9f8190f43c64a4803f",
+      "sha256": "becd0361fef92bafc03b98b59b04c001c640bc4960b49d5645dd57e2e5ee756c",
       "timings": [
         {
-          "endMs": 286,
+          "endMs": 258,
           "startMs": 106,
-          "text": "这"
+          "text": "我"
         },
         {
-          "endMs": 494,
-          "startMs": 286,
-          "text": "条"
+          "endMs": 425,
+          "startMs": 258,
+          "text": "把"
         },
         {
-          "endMs": 1106,
-          "startMs": 508,
+          "endMs": 772,
+          "startMs": 439,
           "text": "裤子"
         },
         {
-          "endMs": 1397,
-          "startMs": 1217,
-          "text": "有"
+          "endMs": 994,
+          "startMs": 786,
+          "text": "叠"
         },
         {
-          "endMs": 1814,
-          "startMs": 1397,
-          "text": "两条"
+          "endMs": 1369,
+          "startMs": 994,
+          "text": "好"
         },
         {
-          "endMs": 2411,
-          "startMs": 1828,
-          "text": "裤腿"
+          "endMs": 2050,
+          "startMs": 1633,
+          "text": "放进"
         },
         {
-          "endMs": 3208,
-          "startMs": 3056,
+          "endMs": 2661,
+          "startMs": 2050,
+          "text": "抽屉"
+        },
+        {
+          "endMs": 3431,
+          "startMs": 3278,
           "text": "你"
         },
         {
-          "endMs": 3597,
-          "startMs": 3222,
+          "endMs": 3819,
+          "startMs": 3444,
           "text": "喜欢"
         },
         {
-          "endMs": 4083,
-          "startMs": 3625,
+          "endMs": 4306,
+          "startMs": 3847,
           "text": "什么样"
         },
         {
-          "endMs": 4181,
-          "startMs": 4083,
+          "endMs": 4403,
+          "startMs": 4306,
           "text": "的"
         },
         {
-          "endMs": 4764,
-          "startMs": 4194,
+          "endMs": 4986,
+          "startMs": 4417,
           "text": "裤子"
         }
       ],
@@ -18406,69 +18376,64 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/kuai-fast.wav": {
-      "fingerprint": "9fac4af3b7b010d01d005a5dbb49de8e8accb1cc4540d5237da620e4b0f5a6bb",
+      "fingerprint": "8d40311f72cbc040405674bb330602c27cd1c809d872e6dba1568621fb012f6c",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "2f18506586ec47549d4f3799c8d309137d20202128f1a3ad4bce645a3700a38b",
+      "sha256": "1c2214e77ebb4cffa479ac04d46e029088f57cbea7a4eabd25ecad7968ac4c3b",
       "timings": [
         {
-          "endMs": 411,
+          "endMs": 397,
           "startMs": 106,
           "text": "小"
         },
         {
-          "endMs": 869,
-          "startMs": 411,
+          "endMs": 842,
+          "startMs": 397,
           "text": "火车"
         },
         {
-          "endMs": 1328,
-          "startMs": 897,
-          "text": "快快"
-        },
-        {
-          "endMs": 1425,
-          "startMs": 1328,
-          "text": "地"
-        },
-        {
-          "endMs": 1633,
-          "startMs": 1453,
+          "endMs": 1050,
+          "startMs": 869,
           "text": "开"
         },
         {
-          "endMs": 1744,
-          "startMs": 1633,
-          "text": "过"
-        },
-        {
-          "endMs": 2397,
-          "startMs": 1758,
-          "text": "小桥"
-        },
-        {
-          "endMs": 3431,
-          "startMs": 3042,
-          "text": "什么"
-        },
-        {
-          "endMs": 3778,
-          "startMs": 3444,
-          "text": "东西"
-        },
-        {
-          "endMs": 4014,
-          "startMs": 3806,
-          "text": "跑"
-        },
-        {
-          "endMs": 4125,
-          "startMs": 4014,
+          "endMs": 1147,
+          "startMs": 1050,
           "text": "得"
         },
         {
-          "endMs": 4486,
-          "startMs": 4125,
+          "endMs": 1411,
+          "startMs": 1161,
+          "text": "真"
+        },
+        {
+          "endMs": 1786,
+          "startMs": 1411,
+          "text": "快"
+        },
+        {
+          "endMs": 2806,
+          "startMs": 2417,
+          "text": "什么"
+        },
+        {
+          "endMs": 3153,
+          "startMs": 2819,
+          "text": "东西"
+        },
+        {
+          "endMs": 3389,
+          "startMs": 3181,
+          "text": "跑"
+        },
+        {
+          "endMs": 3500,
+          "startMs": 3389,
+          "text": "得"
+        },
+        {
+          "endMs": 3861,
+          "startMs": 3500,
           "text": "快"
         }
       ],
@@ -19347,94 +19312,84 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/liu.wav": {
-      "fingerprint": "b5daf0bd07ffc70e518d087183dc3dff3e08ab40094135428d7850e01e56a001",
+      "fingerprint": "156ebe284b42cb6100bff3742eec49f7bd339e1a3d49d4e5d3148468cfe84e8e",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "5f69e4999ea571eda9d2337ab94b1ab17579efa487a2009093617b032a767d3b",
+      "sha256": "9fb98cf6905e864c536a09b165e3f4afd9c18af37f8f35a61da4f334357fcc98",
       "timings": [
         {
-          "endMs": 481,
+          "endMs": 606,
           "startMs": 106,
-          "text": "六月"
+          "text": "窗台"
         },
         {
-          "endMs": 578,
-          "startMs": 481,
-          "text": "的"
-        },
-        {
-          "endMs": 1203,
-          "startMs": 592,
-          "text": "阳光"
-        },
-        {
-          "endMs": 1522,
-          "startMs": 1314,
-          "text": "照"
-        },
-        {
-          "endMs": 1675,
-          "startMs": 1522,
-          "text": "在"
-        },
-        {
-          "endMs": 1883,
-          "startMs": 1703,
-          "text": "六"
-        },
-        {
-          "endMs": 1953,
-          "startMs": 1883,
-          "text": "个"
-        },
-        {
-          "endMs": 2175,
-          "startMs": 1967,
-          "text": "小"
-        },
-        {
-          "endMs": 2592,
-          "startMs": 2175,
-          "text": "花盆"
-        },
-        {
-          "endMs": 2911,
-          "startMs": 2592,
+          "endMs": 897,
+          "startMs": 606,
           "text": "上"
         },
         {
-          "endMs": 3681,
-          "startMs": 3542,
-          "text": "你"
+          "endMs": 1106,
+          "startMs": 925,
+          "text": "摆"
         },
         {
-          "endMs": 3847,
-          "startMs": 3681,
-          "text": "能"
+          "endMs": 1217,
+          "startMs": 1106,
+          "text": "着"
         },
         {
-          "endMs": 4250,
-          "startMs": 3861,
-          "text": "找出"
-        },
-        {
-          "endMs": 4472,
-          "startMs": 4278,
+          "endMs": 1425,
+          "startMs": 1244,
           "text": "六"
         },
         {
-          "endMs": 4556,
-          "startMs": 4472,
+          "endMs": 1494,
+          "startMs": 1425,
           "text": "个"
         },
         {
-          "endMs": 5056,
-          "startMs": 4569,
+          "endMs": 1717,
+          "startMs": 1508,
+          "text": "小"
+        },
+        {
+          "endMs": 2328,
+          "startMs": 1717,
+          "text": "花盆"
+        },
+        {
+          "endMs": 3097,
+          "startMs": 2958,
+          "text": "你"
+        },
+        {
+          "endMs": 3264,
+          "startMs": 3097,
+          "text": "能"
+        },
+        {
+          "endMs": 3667,
+          "startMs": 3278,
+          "text": "找出"
+        },
+        {
+          "endMs": 3889,
+          "startMs": 3694,
+          "text": "六"
+        },
+        {
+          "endMs": 3972,
+          "startMs": 3889,
+          "text": "个"
+        },
+        {
+          "endMs": 4472,
+          "startMs": 3986,
           "text": "圆形"
         },
         {
-          "endMs": 5333,
-          "startMs": 5056,
+          "endMs": 4750,
+          "startMs": 4472,
           "text": "吗"
         }
       ],
@@ -19717,281 +19672,271 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/ma-parent.wav": {
-      "fingerprint": "926d96c155ef6163ada44b4809a7015e1267abdf88fb052bec81825751c63d89",
+      "fingerprint": "99999b8b38ffa64641553c804d4d6ad803b7dec5016c8cb0da9e16209a28e8ae",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "03c7705795d5bde5c8446057318da528b9e0bf7379436190f164870574513d3c",
+      "sha256": "097f209167e66d37049e7caf83dba14686a69ea4f57c5f593c7775e7856dce8b",
       "timings": [
         {
-          "endMs": 717,
+          "endMs": 383,
           "startMs": 106,
-          "text": "妈妈和我"
+          "text": "妈"
         },
         {
-          "endMs": 1383,
-          "startMs": 731,
+          "endMs": 994,
+          "startMs": 772,
+          "text": "我们"
+        },
+        {
+          "endMs": 1564,
+          "startMs": 1008,
           "text": "一起"
         },
         {
-          "endMs": 1661,
-          "startMs": 1494,
-          "text": "把"
+          "endMs": 2189,
+          "startMs": 1661,
+          "text": "收玩具"
         },
         {
-          "endMs": 2064,
-          "startMs": 1675,
-          "text": "玩具"
+          "endMs": 2439,
+          "startMs": 2189,
+          "text": "吧"
         },
         {
-          "endMs": 2286,
-          "startMs": 2092,
-          "text": "收"
-        },
-        {
-          "endMs": 2453,
-          "startMs": 2286,
-          "text": "进"
-        },
-        {
-          "endMs": 3050,
-          "startMs": 2467,
-          "text": "箱子"
-        },
-        {
-          "endMs": 3847,
-          "startMs": 3694,
+          "endMs": 3222,
+          "startMs": 3069,
           "text": "你"
         },
         {
-          "endMs": 4069,
-          "startMs": 3847,
+          "endMs": 3444,
+          "startMs": 3222,
           "text": "想"
         },
         {
-          "endMs": 4222,
-          "startMs": 4083,
+          "endMs": 3597,
+          "startMs": 3458,
           "text": "对"
         },
         {
-          "endMs": 4625,
-          "startMs": 4236,
+          "endMs": 4000,
+          "startMs": 3611,
           "text": "妈妈"
         },
         {
-          "endMs": 4875,
-          "startMs": 4639,
+          "endMs": 4250,
+          "startMs": 4014,
           "text": "说"
         },
         {
-          "endMs": 5361,
-          "startMs": 4875,
+          "endMs": 4736,
+          "startMs": 4250,
           "text": "什么"
         }
       ],
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/ma.wav": {
-      "fingerprint": "3321a5dd80f328d877b82da6b9432e8aef622ccc08c14bbeac615427769173ea",
+      "fingerprint": "1b651093fef382608884119ee0cea18df4980edbb41cf1d5ca37035084cd16d2",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "3d25de281b53b59e56e89ddb01d3dc441565d586835174c13a0de991727ab1a3",
+      "sha256": "66e104ddca2e24a8b5d36d31bdf53e472e762e818b6797a412ae397c96a77b78",
       "timings": [
         {
-          "endMs": 619,
+          "endMs": 744,
           "startMs": 106,
           "text": "小马"
         },
         {
-          "endMs": 1314,
-          "startMs": 647,
-          "text": "甩甩马"
+          "endMs": 1022,
+          "startMs": 772,
+          "text": "甩"
         },
         {
-          "endMs": 1619,
-          "startMs": 1314,
-          "text": "尾"
+          "endMs": 1147,
+          "startMs": 1022,
+          "text": "着"
         },
         {
-          "endMs": 2328,
-          "startMs": 1897,
-          "text": "快乐"
+          "endMs": 1494,
+          "startMs": 1161,
+          "text": "尾巴"
         },
         {
-          "endMs": 2425,
-          "startMs": 2328,
-          "text": "地"
-        },
-        {
-          "endMs": 2675,
-          "startMs": 2453,
+          "endMs": 1744,
+          "startMs": 1522,
           "text": "跑"
         },
         {
-          "endMs": 3425,
-          "startMs": 2675,
+          "endMs": 2494,
+          "startMs": 1744,
           "text": "过草地"
         },
         {
-          "endMs": 4222,
-          "startMs": 4069,
+          "endMs": 3292,
+          "startMs": 3139,
           "text": "你"
         },
         {
-          "endMs": 4417,
-          "startMs": 4222,
+          "endMs": 3486,
+          "startMs": 3292,
           "text": "想"
         },
         {
-          "endMs": 4556,
-          "startMs": 4417,
+          "endMs": 3625,
+          "startMs": 3486,
           "text": "给"
         },
         {
-          "endMs": 4792,
-          "startMs": 4569,
+          "endMs": 3861,
+          "startMs": 3639,
           "text": "小"
         },
         {
-          "endMs": 5194,
-          "startMs": 4792,
+          "endMs": 4264,
+          "startMs": 3861,
           "text": "马画"
         },
         {
-          "endMs": 5667,
-          "startMs": 5208,
+          "endMs": 4736,
+          "startMs": 4278,
           "text": "什么"
         }
       ],
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/mai.wav": {
-      "fingerprint": "133160d95423e3b78758eec3e89ffd10273b6b567a97197a65e8618c5e3723da",
+      "fingerprint": "d43e81936ef555315932deb07c7a414e18f7ccf327c2dff0449a6711233890ed",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "0f428be5b9c74568998cb749526fe1d74676ec070d48429d0476be38d95abf61",
+      "sha256": "115bffcc69f97fc2a9e0e0583dceae8eae34a9476026c6d0f57210b58dea4662",
       "timings": [
         {
-          "endMs": 383,
+          "endMs": 356,
           "startMs": 106,
           "text": "风"
         },
         {
-          "endMs": 564,
-          "startMs": 383,
+          "endMs": 606,
+          "startMs": 356,
           "text": "吹"
         },
         {
-          "endMs": 703,
-          "startMs": 564,
+          "endMs": 925,
+          "startMs": 606,
           "text": "过"
         },
         {
-          "endMs": 1369,
-          "startMs": 717,
-          "text": "麦田"
-        },
-        {
-          "endMs": 2078,
-          "startMs": 1619,
+          "endMs": 1619,
+          "startMs": 1203,
           "text": "麦穗"
         },
         {
-          "endMs": 2481,
-          "startMs": 2106,
-          "text": "轻轻"
+          "endMs": 1869,
+          "startMs": 1647,
+          "text": "摇"
         },
         {
-          "endMs": 3036,
-          "startMs": 2494,
-          "text": "摇摆"
+          "endMs": 1981,
+          "startMs": 1869,
+          "text": "了"
         },
         {
-          "endMs": 3847,
-          "startMs": 3681,
+          "endMs": 2425,
+          "startMs": 1994,
+          "text": "起来"
+        },
+        {
+          "endMs": 3236,
+          "startMs": 3069,
           "text": "你"
         },
         {
-          "endMs": 4056,
-          "startMs": 3847,
+          "endMs": 3444,
+          "startMs": 3236,
           "text": "见"
         },
         {
-          "endMs": 4181,
-          "startMs": 4056,
+          "endMs": 3569,
+          "startMs": 3444,
           "text": "过"
         },
         {
-          "endMs": 4653,
-          "startMs": 4208,
+          "endMs": 4042,
+          "startMs": 3597,
           "text": "金黄"
         },
         {
-          "endMs": 4750,
-          "startMs": 4653,
+          "endMs": 4139,
+          "startMs": 4042,
           "text": "的"
         },
         {
-          "endMs": 5194,
-          "startMs": 4764,
+          "endMs": 4583,
+          "startMs": 4153,
           "text": "麦子"
         },
         {
-          "endMs": 5500,
-          "startMs": 5194,
+          "endMs": 4889,
+          "startMs": 4583,
           "text": "吗"
         }
       ],
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/man.wav": {
-      "fingerprint": "f44d25f73363798cdac4635c85c87e6c27ebd94217cb0a386a900348c9ef0b1c",
+      "fingerprint": "dfa8a974fa4139ef622e6c709860e9b5e679462b7bf8ea2a01fd1840de18baf9",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "8424fe7a9be94755995b9dbd6f99c5535808f0188a97e3a4b784db550a8c85a3",
+      "sha256": "75df7d666ca6c691c793ef018025b984cecb4d8e490c096b715614f8b3ea877d",
       "timings": [
         {
-          "endMs": 369,
+          "endMs": 508,
           "startMs": 106,
+          "text": "地上"
+        },
+        {
+          "endMs": 731,
+          "startMs": 522,
+          "text": "有"
+        },
+        {
+          "endMs": 1119,
+          "startMs": 731,
+          "text": "水"
+        },
+        {
+          "endMs": 1606,
+          "startMs": 1369,
           "text": "我们"
         },
         {
-          "endMs": 856,
-          "startMs": 383,
-          "text": "慢慢"
+          "endMs": 2064,
+          "startMs": 1619,
+          "text": "走慢"
         },
         {
-          "endMs": 1175,
-          "startMs": 856,
-          "text": "走"
+          "endMs": 2481,
+          "startMs": 2078,
+          "text": "一点"
         },
         {
-          "endMs": 1856,
-          "startMs": 1453,
-          "text": "仔细"
-        },
-        {
-          "endMs": 2397,
-          "startMs": 1869,
-          "text": "看路"
-        },
-        {
-          "endMs": 3750,
-          "startMs": 3028,
+          "endMs": 3847,
+          "startMs": 3125,
           "text": "什么时候"
         },
         {
-          "endMs": 3931,
-          "startMs": 3778,
+          "endMs": 4028,
+          "startMs": 3875,
           "text": "要"
         },
         {
-          "endMs": 4194,
-          "startMs": 3944,
+          "endMs": 4292,
+          "startMs": 4042,
           "text": "慢"
         },
         {
-          "endMs": 4653,
-          "startMs": 4194,
+          "endMs": 4750,
+          "startMs": 4292,
           "text": "一点"
         }
       ],
@@ -20309,84 +20254,69 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/mei.wav": {
-      "fingerprint": "5d74381564e1d249b61bc24f4392b2d264fd96f0f05ec21d1699447cc6cea5b2",
+      "fingerprint": "9062d3312591be21dcd00d46929f5cd1a89d8973cfe9553b5a2aea9620d63f25",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "54c19ed83aea34730f494273caa021950c94a519c691c600d0209c3dbe78cb41",
+      "sha256": "d7c849467fac1806692aa5590b69b74e0567d87acb24e1069e47ccba396196ce",
       "timings": [
         {
-          "endMs": 425,
+          "endMs": 383,
           "startMs": 106,
-          "text": "妹妹"
+          "text": "小"
         },
         {
-          "endMs": 606,
-          "startMs": 453,
-          "text": "把"
+          "endMs": 578,
+          "startMs": 383,
+          "text": "猫"
         },
         {
-          "endMs": 772,
-          "startMs": 619,
-          "text": "一"
+          "endMs": 1175,
+          "startMs": 592,
+          "text": "姐妹"
         },
         {
-          "endMs": 925,
-          "startMs": 772,
-          "text": "朵"
+          "endMs": 1633,
+          "startMs": 1272,
+          "text": "一起"
         },
         {
-          "endMs": 1119,
-          "startMs": 939,
-          "text": "梅"
-        },
-        {
-          "endMs": 1689,
-          "startMs": 1119,
-          "text": "花画"
-        },
-        {
-          "endMs": 2036,
-          "startMs": 1814,
-          "text": "成"
-        },
-        {
-          "endMs": 2119,
-          "startMs": 2036,
-          "text": "了"
-        },
-        {
-          "endMs": 2744,
-          "startMs": 2133,
-          "text": "红色"
-        },
-        {
-          "endMs": 3556,
-          "startMs": 3389,
-          "text": "你"
-        },
-        {
-          "endMs": 3778,
-          "startMs": 3556,
-          "text": "想"
-        },
-        {
-          "endMs": 3931,
-          "startMs": 3778,
-          "text": "和"
-        },
-        {
-          "endMs": 4319,
-          "startMs": 3944,
-          "text": "妹妹"
-        },
-        {
-          "endMs": 4583,
-          "startMs": 4347,
+          "endMs": 1856,
+          "startMs": 1647,
           "text": "画"
         },
         {
-          "endMs": 5069,
-          "startMs": 4583,
+          "endMs": 2397,
+          "startMs": 1856,
+          "text": "梅花"
+        },
+        {
+          "endMs": 3194,
+          "startMs": 3028,
+          "text": "你"
+        },
+        {
+          "endMs": 3417,
+          "startMs": 3194,
+          "text": "想"
+        },
+        {
+          "endMs": 3569,
+          "startMs": 3417,
+          "text": "和"
+        },
+        {
+          "endMs": 3958,
+          "startMs": 3583,
+          "text": "妹妹"
+        },
+        {
+          "endMs": 4222,
+          "startMs": 3986,
+          "text": "画"
+        },
+        {
+          "endMs": 4708,
+          "startMs": 4222,
           "text": "什么"
         }
       ],
@@ -20837,10 +20767,10 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/mu.wav": {
-      "fingerprint": "f5a63f6b723ed8efb449118f8359b32326a17406ddd6240b45a389b9a2da4a6b",
+      "fingerprint": "0c3d9f2c69440f84a9624947a98a8c8aef5ecb3ab14e643bb5297ea3d62b3f33",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "fed96c79a17dba842dcd6c860af6fb9c534c400912d482bf9213efe2793b0ab5",
+      "sha256": "d88f0943d321ec894b4b2126adb9b3eb5292f058e4195a912b3bc87e1ca1dd07",
       "timings": [
         {
           "endMs": 244,
@@ -20848,73 +20778,68 @@
           "text": "我"
         },
         {
-          "endMs": 425,
+          "endMs": 453,
           "startMs": 244,
           "text": "用"
         },
         {
-          "endMs": 981,
-          "startMs": 439,
+          "endMs": 925,
+          "startMs": 467,
           "text": "积木"
         },
         {
-          "endMs": 1286,
-          "startMs": 1092,
+          "endMs": 1147,
+          "startMs": 953,
           "text": "搭"
         },
         {
-          "endMs": 1356,
-          "startMs": 1286,
+          "endMs": 1217,
+          "startMs": 1147,
           "text": "了"
         },
         {
-          "endMs": 1494,
-          "startMs": 1369,
+          "endMs": 1356,
+          "startMs": 1231,
           "text": "一"
         },
         {
-          "endMs": 1633,
-          "startMs": 1494,
+          "endMs": 1494,
+          "startMs": 1356,
           "text": "座"
         },
         {
-          "endMs": 1897,
-          "startMs": 1661,
-          "text": "小"
+          "endMs": 2203,
+          "startMs": 1508,
+          "text": "小桥"
         },
         {
-          "endMs": 2494,
-          "startMs": 1897,
-          "text": "木桥"
-        },
-        {
-          "endMs": 3264,
-          "startMs": 3111,
+          "endMs": 2986,
+          "startMs": 2833,
           "text": "你"
         },
         {
-          "endMs": 3486,
-          "startMs": 3264,
+          "endMs": 3208,
+          "startMs": 2986,
           "text": "想"
         },
         {
-          "endMs": 3667,
-          "startMs": 3486,
+          "endMs": 3389,
+          "startMs": 3208,
           "text": "用"
         },
         {
-          "endMs": 4014,
-          "startMs": 3681,
+          "endMs": 3736,
+          "startMs": 3403,
           "text": "积木"
         },
         {
-          "endMs": 4222,
-          "startMs": 4042,
+          "endMs": 3944,
+          "startMs": 3764,
           "text": "搭"
         },
         {
-          "endMs": 4694,
-          "startMs": 4222,
+          "endMs": 4417,
+          "startMs": 3944,
           "text": "什么"
         }
       ],
@@ -21005,95 +20930,75 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/nai.wav": {
-      "fingerprint": "27a577e99f3e9bc6e20930354ec6861ffb2895ea42b5da8e266f863f3c20c8d5",
+      "fingerprint": "35c6336e655bb490d375a8a9866cc5229aa86d4e9ebaaa399249c09bd3989062",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "7fd26d51172c98ba113a436990dd3676580a22b0add39361a2a506bfb34d179f",
+      "sha256": "3970bf48069fba75da1ec1aaa0803c57f89c3f4b94a1212f7df185262b32b481",
       "timings": [
         {
-          "endMs": 411,
+          "endMs": 258,
           "startMs": 106,
-          "text": "奶奶"
-        },
-        {
-          "endMs": 675,
-          "startMs": 425,
-          "text": "陪"
-        },
-        {
-          "endMs": 1036,
-          "startMs": 675,
           "text": "我"
         },
         {
-          "endMs": 1314,
-          "startMs": 1147,
-          "text": "在"
+          "endMs": 425,
+          "startMs": 258,
+          "text": "把"
         },
         {
-          "endMs": 1800,
-          "startMs": 1328,
-          "text": "窗边"
+          "endMs": 911,
+          "startMs": 439,
+          "text": "牛奶"
         },
         {
-          "endMs": 1981,
-          "startMs": 1800,
-          "text": "读"
+          "endMs": 1286,
+          "startMs": 911,
+          "text": "倒进"
         },
         {
-          "endMs": 2064,
-          "startMs": 1981,
-          "text": "了"
+          "endMs": 1536,
+          "startMs": 1314,
+          "text": "小"
         },
         {
-          "endMs": 2411,
-          "startMs": 2078,
-          "text": "一本"
+          "endMs": 1953,
+          "startMs": 1536,
+          "text": "杯子"
         },
         {
-          "endMs": 2800,
-          "startMs": 2411,
-          "text": "书"
+          "endMs": 2189,
+          "startMs": 1953,
+          "text": "里"
         },
         {
-          "endMs": 3583,
-          "startMs": 3417,
+          "endMs": 2958,
+          "startMs": 2806,
           "text": "你"
         },
         {
-          "endMs": 3792,
-          "startMs": 3583,
-          "text": "想"
+          "endMs": 3375,
+          "startMs": 2972,
+          "text": "喜欢"
         },
         {
-          "endMs": 3931,
-          "startMs": 3792,
-          "text": "和"
+          "endMs": 3556,
+          "startMs": 3403,
+          "text": "用"
         },
         {
-          "endMs": 4278,
-          "startMs": 3944,
-          "text": "奶奶"
+          "endMs": 3889,
+          "startMs": 3569,
+          "text": "什么"
         },
         {
-          "endMs": 4486,
-          "startMs": 4306,
-          "text": "读"
+          "endMs": 4222,
+          "startMs": 3903,
+          "text": "杯子"
         },
         {
-          "endMs": 4667,
-          "startMs": 4486,
-          "text": "哪"
-        },
-        {
-          "endMs": 4889,
-          "startMs": 4681,
-          "text": "本"
-        },
-        {
-          "endMs": 5292,
-          "startMs": 4889,
-          "text": "书"
+          "endMs": 4792,
+          "startMs": 4236,
+          "text": "喝奶"
         }
       ],
       "voice": "zh-CN-XiaoxiaoNeural"
@@ -21725,10 +21630,10 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/pao.wav": {
-      "fingerprint": "9bbd8d5c6e43def1246dff206e5fc9adcb83e168d9692c669537635005a42726",
+      "fingerprint": "c45c35b59e245302a66e0af2221177da9b165ad28dc8e6680e62422b95dab79d",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "92a15896d3d1cf03852fb61fb4109ba04559f646e319c5dd6ade6c623a87a79c",
+      "sha256": "36ca632f93363a2d43f3e44b0ade155064af6f6b876b9a6b7706c2fc5cf59857",
       "timings": [
         {
           "endMs": 272,
@@ -21741,63 +21646,58 @@
           "text": "在"
         },
         {
-          "endMs": 883,
+          "endMs": 939,
           "startMs": 467,
           "text": "操场"
         },
         {
-          "endMs": 1314,
-          "startMs": 897,
-          "text": "跑道"
-        },
-        {
-          "endMs": 1661,
-          "startMs": 1314,
+          "endMs": 1175,
+          "startMs": 939,
           "text": "上"
         },
         {
-          "endMs": 2147,
-          "startMs": 1772,
+          "endMs": 1578,
+          "startMs": 1203,
           "text": "慢慢"
         },
         {
-          "endMs": 2772,
-          "startMs": 2161,
+          "endMs": 2217,
+          "startMs": 1592,
           "text": "跑步"
         },
         {
-          "endMs": 3528,
-          "startMs": 3403,
+          "endMs": 2972,
+          "startMs": 2847,
           "text": "你"
         },
         {
-          "endMs": 3875,
-          "startMs": 3542,
+          "endMs": 3319,
+          "startMs": 2986,
           "text": "跑步"
         },
         {
-          "endMs": 4292,
-          "startMs": 3875,
+          "endMs": 3736,
+          "startMs": 3319,
           "text": "时"
         },
         {
-          "endMs": 4792,
-          "startMs": 4389,
+          "endMs": 4236,
+          "startMs": 3833,
           "text": "身体"
         },
         {
-          "endMs": 4958,
-          "startMs": 4806,
+          "endMs": 4403,
+          "startMs": 4250,
           "text": "有"
         },
         {
-          "endMs": 5181,
-          "startMs": 4958,
+          "endMs": 4625,
+          "startMs": 4403,
           "text": "什么"
         },
         {
-          "endMs": 5792,
-          "startMs": 5194,
+          "endMs": 5236,
+          "startMs": 4639,
           "text": "感觉"
         }
       ],
@@ -22692,74 +22592,69 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/qing-light.wav": {
-      "fingerprint": "f94274bcae696118fbb9afe214417c8f1c7a5c5023f8ec045e66aeaa962adcab",
+      "fingerprint": "b7a36c67dd37e0555f32834278e043a12f868e0223e6eed2b603a00a78c265a2",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "c5fed944d0caec3f8b0e25f495c388569550ca22b5314b93c70723dfd6428710",
+      "sha256": "06646edea9e7f8ebf6d68a1555d05d6451a98320f6c92ca935f6085e49a96481",
       "timings": [
         {
-          "endMs": 633,
+          "endMs": 286,
           "startMs": 106,
-          "text": "小鸟"
+          "text": "一"
         },
         {
-          "endMs": 1092,
-          "startMs": 661,
-          "text": "轻轻"
+          "endMs": 453,
+          "startMs": 286,
+          "text": "根"
         },
         {
-          "endMs": 1203,
-          "startMs": 1092,
-          "text": "地"
+          "endMs": 800,
+          "startMs": 467,
+          "text": "羽毛"
         },
         {
-          "endMs": 1383,
-          "startMs": 1231,
-          "text": "落"
+          "endMs": 1036,
+          "startMs": 828,
+          "text": "真"
         },
         {
-          "endMs": 1550,
-          "startMs": 1383,
-          "text": "在"
+          "endMs": 1300,
+          "startMs": 1036,
+          "text": "轻"
         },
         {
-          "endMs": 2008,
-          "startMs": 1564,
-          "text": "树枝"
+          "endMs": 1647,
+          "startMs": 1300,
+          "text": "呀"
         },
         {
-          "endMs": 2369,
-          "startMs": 2008,
-          "text": "上"
-        },
-        {
-          "endMs": 3375,
-          "startMs": 3000,
+          "endMs": 2653,
+          "startMs": 2278,
           "text": "什么"
         },
         {
-          "endMs": 3736,
-          "startMs": 3389,
+          "endMs": 3014,
+          "startMs": 2667,
           "text": "东西"
         },
         {
-          "endMs": 3931,
-          "startMs": 3764,
+          "endMs": 3208,
+          "startMs": 3042,
           "text": "摸"
         },
         {
-          "endMs": 4208,
-          "startMs": 3931,
+          "endMs": 3486,
+          "startMs": 3208,
           "text": "起来"
         },
         {
-          "endMs": 4458,
-          "startMs": 4222,
+          "endMs": 3736,
+          "startMs": 3500,
           "text": "很"
         },
         {
-          "endMs": 4847,
-          "startMs": 4458,
+          "endMs": 4125,
+          "startMs": 3736,
           "text": "轻"
         }
       ],
@@ -23091,79 +22986,79 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/qun.wav": {
-      "fingerprint": "176dd31d04a9162a135c5a402b03cc495321cc56a463ae0ff8b91317d194f800",
+      "fingerprint": "8b3aa12ae9342670bd1ce4cf8b13e386d501a0d006424403a9cfd9491583bfb3",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "d75f68b59edcb78a65cde993423a19605d09416b9beaebb2dff14fec8a30e3f7",
+      "sha256": "5641cd2791173efcd43d90a7857920055c618f7e94e1e5576cb861eee7a97a41",
       "timings": [
         {
-          "endMs": 744,
+          "endMs": 328,
           "startMs": 106,
-          "text": "花裙子"
+          "text": "转"
         },
         {
-          "endMs": 842,
-          "startMs": 744,
-          "text": "的"
+          "endMs": 425,
+          "startMs": 328,
+          "text": "个"
         },
         {
-          "endMs": 1342,
-          "startMs": 856,
-          "text": "裙摆"
+          "endMs": 800,
+          "startMs": 425,
+          "text": "圈"
         },
         {
-          "endMs": 1578,
-          "startMs": 1342,
-          "text": "像"
-        },
-        {
-          "endMs": 1744,
-          "startMs": 1592,
-          "text": "一"
-        },
-        {
-          "endMs": 1925,
-          "startMs": 1744,
-          "text": "朵"
-        },
-        {
-          "endMs": 2300,
-          "startMs": 1925,
-          "text": "花"
-        },
-        {
-          "endMs": 3083,
-          "startMs": 2931,
-          "text": "你"
-        },
-        {
-          "endMs": 3292,
-          "startMs": 3083,
-          "text": "想"
-        },
-        {
-          "endMs": 3444,
-          "startMs": 3292,
-          "text": "给"
-        },
-        {
-          "endMs": 3861,
-          "startMs": 3458,
+          "endMs": 1453,
+          "startMs": 1078,
           "text": "裙子"
         },
         {
-          "endMs": 4111,
-          "startMs": 3889,
+          "endMs": 2231,
+          "startMs": 1481,
+          "text": "像花一样"
+        },
+        {
+          "endMs": 2703,
+          "startMs": 2258,
+          "text": "打开"
+        },
+        {
+          "endMs": 2925,
+          "startMs": 2703,
+          "text": "了"
+        },
+        {
+          "endMs": 3708,
+          "startMs": 3556,
+          "text": "你"
+        },
+        {
+          "endMs": 3917,
+          "startMs": 3708,
+          "text": "想"
+        },
+        {
+          "endMs": 4069,
+          "startMs": 3917,
+          "text": "给"
+        },
+        {
+          "endMs": 4486,
+          "startMs": 4083,
+          "text": "裙子"
+        },
+        {
+          "endMs": 4736,
+          "startMs": 4514,
           "text": "画"
         },
         {
-          "endMs": 4375,
-          "startMs": 4111,
+          "endMs": 5000,
+          "startMs": 4736,
           "text": "什么"
         },
         {
-          "endMs": 4903,
-          "startMs": 4389,
+          "endMs": 5528,
+          "startMs": 5014,
           "text": "图案"
         }
       ],
@@ -25085,10 +24980,10 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/shu-rat.wav": {
-      "fingerprint": "5bfc939cc4e64ef6753d3ea7c50ef4b6ec27192f7d30d9d73c9f0bbedf34a8e6",
+      "fingerprint": "a659c906b1b2832d96836470368c3933c67b23c0bd0c63782e8441ae544309b3",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "5ae6af0ea34e0fcd40a78cbf07fc83bd87ff5cc161026a6d7cdc7178659a8e3b",
+      "sha256": "906b549adf0bb752af3db7387c293aed7d7428ac90a80f17b98d580e2f27f307",
       "timings": [
         {
           "endMs": 356,
@@ -25101,63 +24996,63 @@
           "text": "老鼠"
         },
         {
-          "endMs": 1092,
+          "endMs": 1119,
           "startMs": 897,
           "text": "从"
         },
         {
-          "endMs": 1550,
-          "startMs": 1106,
-          "text": "鼠洞"
+          "endMs": 1300,
+          "startMs": 1119,
+          "text": "洞"
         },
         {
-          "endMs": 1689,
-          "startMs": 1550,
+          "endMs": 1425,
+          "startMs": 1300,
           "text": "里"
         },
         {
-          "endMs": 1939,
-          "startMs": 1717,
+          "endMs": 1661,
+          "startMs": 1453,
           "text": "探"
         },
         {
-          "endMs": 2522,
-          "startMs": 1939,
+          "endMs": 2244,
+          "startMs": 1661,
           "text": "出头"
         },
         {
-          "endMs": 3306,
-          "startMs": 3153,
+          "endMs": 3028,
+          "startMs": 2875,
           "text": "你"
         },
         {
-          "endMs": 3500,
-          "startMs": 3306,
+          "endMs": 3222,
+          "startMs": 3028,
           "text": "想"
         },
         {
-          "endMs": 3639,
-          "startMs": 3500,
+          "endMs": 3361,
+          "startMs": 3222,
           "text": "给"
         },
         {
-          "endMs": 3861,
-          "startMs": 3653,
+          "endMs": 3583,
+          "startMs": 3375,
           "text": "小"
         },
         {
-          "endMs": 4250,
-          "startMs": 3861,
+          "endMs": 3972,
+          "startMs": 3583,
           "text": "老鼠"
         },
         {
-          "endMs": 4486,
-          "startMs": 4278,
+          "endMs": 4208,
+          "startMs": 4000,
           "text": "画"
         },
         {
-          "endMs": 4944,
-          "startMs": 4486,
+          "endMs": 4667,
+          "startMs": 4208,
           "text": "什么"
         }
       ],
@@ -25243,10 +25138,10 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/shu.wav": {
-      "fingerprint": "1d40fd16bf44813e32dacfa39d1ce1d73724fd65b436bf1a7c91c32fc371c304",
+      "fingerprint": "532a7405f1f69cd3e4bdf6259f667636f9a4f5d6e6f6cf01649baceaff38f028",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "c60e92df0396f1204f6173789c48ba72886b03367ddc3d9822a58edc3364bec6",
+      "sha256": "41d9ffdadda77c5b28fbe781c138e25b1fd55906b48b660f12a6d574361934ba",
       "timings": [
         {
           "endMs": 258,
@@ -25259,63 +25154,73 @@
           "text": "把"
         },
         {
-          "endMs": 800,
+          "endMs": 606,
           "startMs": 453,
-          "text": "喜欢"
+          "text": "读"
         },
         {
-          "endMs": 883,
+          "endMs": 800,
+          "startMs": 606,
+          "text": "完"
+        },
+        {
+          "endMs": 925,
           "startMs": 800,
           "text": "的"
         },
         {
-          "endMs": 1453,
-          "startMs": 897,
-          "text": "书本"
+          "endMs": 1328,
+          "startMs": 925,
+          "text": "书"
         },
         {
-          "endMs": 1953,
-          "startMs": 1550,
-          "text": "放回"
+          "endMs": 1661,
+          "startMs": 1425,
+          "text": "放"
         },
         {
-          "endMs": 2508,
-          "startMs": 1967,
-          "text": "书架"
+          "endMs": 1842,
+          "startMs": 1661,
+          "text": "回"
         },
         {
-          "endMs": 3306,
-          "startMs": 3153,
+          "endMs": 2564,
+          "startMs": 1856,
+          "text": "架子上"
+        },
+        {
+          "endMs": 3361,
+          "startMs": 3208,
           "text": "你"
         },
         {
-          "endMs": 3514,
-          "startMs": 3306,
+          "endMs": 3569,
+          "startMs": 3361,
           "text": "想"
         },
         {
-          "endMs": 3722,
-          "startMs": 3528,
+          "endMs": 3778,
+          "startMs": 3583,
           "text": "从"
         },
         {
-          "endMs": 4167,
-          "startMs": 3750,
+          "endMs": 4222,
+          "startMs": 3806,
           "text": "书本"
         },
         {
-          "endMs": 4319,
-          "startMs": 4167,
+          "endMs": 4375,
+          "startMs": 4222,
           "text": "里"
         },
         {
-          "endMs": 4722,
-          "startMs": 4347,
+          "endMs": 4778,
+          "startMs": 4403,
           "text": "发现"
         },
         {
-          "endMs": 5181,
-          "startMs": 4736,
+          "endMs": 5236,
+          "startMs": 4792,
           "text": "什么"
         }
       ],
@@ -25475,79 +25380,69 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/shui.wav": {
-      "fingerprint": "406c86740ab9c10b175566188a2b8f0b07c896cd607f8b4377ca00d29b39d581",
+      "fingerprint": "f46dfeba8dfb56de183e480e711af2cc25d8ac5a49b64966dadca0912f912a3e",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "669445c0e0016dd780296c1d1a8989b952a5a59334d6411c1348fa7c8a79022b",
+      "sha256": "98d9683c47dd606f8bc33c8f5675e805c4f6d7b9a41f4222641dd3573aff7d59",
       "timings": [
         {
-          "endMs": 508,
+          "endMs": 494,
           "startMs": 106,
           "text": "运动"
         },
         {
-          "endMs": 1064,
-          "startMs": 522,
+          "endMs": 1022,
+          "startMs": 508,
           "text": "以后"
         },
         {
-          "endMs": 1411,
-          "startMs": 1286,
+          "endMs": 1369,
+          "startMs": 1231,
           "text": "我"
         },
         {
-          "endMs": 1606,
-          "startMs": 1411,
-          "text": "用"
+          "endMs": 1578,
+          "startMs": 1369,
+          "text": "坐"
         },
         {
-          "endMs": 1911,
-          "startMs": 1633,
-          "text": "自己"
+          "endMs": 1869,
+          "startMs": 1578,
+          "text": "下来"
         },
         {
-          "endMs": 2008,
-          "startMs": 1911,
-          "text": "的"
-        },
-        {
-          "endMs": 2453,
-          "startMs": 2022,
-          "text": "水杯"
-        },
-        {
-          "endMs": 3078,
-          "startMs": 2467,
+          "endMs": 2508,
+          "startMs": 1883,
           "text": "喝水"
         },
         {
-          "endMs": 3861,
-          "startMs": 3708,
+          "endMs": 3292,
+          "startMs": 3139,
           "text": "你"
         },
         {
-          "endMs": 4278,
-          "startMs": 3875,
+          "endMs": 3708,
+          "startMs": 3306,
           "text": "喜欢"
         },
         {
-          "endMs": 4458,
-          "startMs": 4306,
+          "endMs": 3889,
+          "startMs": 3736,
           "text": "用"
         },
         {
-          "endMs": 4792,
-          "startMs": 4472,
+          "endMs": 4222,
+          "startMs": 3903,
           "text": "什么"
         },
         {
-          "endMs": 5125,
-          "startMs": 4806,
+          "endMs": 4556,
+          "startMs": 4236,
           "text": "杯子"
         },
         {
-          "endMs": 5778,
-          "startMs": 5139,
+          "endMs": 5208,
+          "startMs": 4569,
           "text": "喝水"
         }
       ],
@@ -25722,79 +25617,79 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/suan.wav": {
-      "fingerprint": "1979f6ef7ac6a2f9b64a38a8e5e700ed2a43e1a71d9bcd946193e839c654d18b",
+      "fingerprint": "280c2c940f0fb1f67e521a8450b3afc342713aaf933e131125888e0d2ec08df5",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "93917c56af98cf626aeb9014f89337f4668b99b64aa5a58a11c4776f62fe2f13",
+      "sha256": "2d41e530dd07926a7b26c8f71487236642ca7b0faad00e86de434b2adef1c85c",
       "timings": [
         {
-          "endMs": 592,
+          "endMs": 231,
           "startMs": 106,
-          "text": "酸奶"
+          "text": "我"
         },
         {
-          "endMs": 814,
-          "startMs": 606,
-          "text": "喝"
+          "endMs": 453,
+          "startMs": 231,
+          "text": "咬"
         },
         {
-          "endMs": 1092,
-          "startMs": 814,
-          "text": "起来"
+          "endMs": 522,
+          "startMs": 453,
+          "text": "了"
         },
         {
-          "endMs": 1619,
-          "startMs": 1119,
-          "text": "凉凉"
+          "endMs": 842,
+          "startMs": 536,
+          "text": "一口"
         },
         {
-          "endMs": 1842,
+          "endMs": 1356,
+          "startMs": 856,
+          "text": "柠檬"
+        },
+        {
+          "endMs": 1800,
           "startMs": 1619,
-          "text": "的"
+          "text": "好"
         },
         {
-          "endMs": 2286,
-          "startMs": 2147,
-          "text": "有"
-        },
-        {
-          "endMs": 2661,
-          "startMs": 2300,
-          "text": "一点"
-        },
-        {
-          "endMs": 3022,
-          "startMs": 2661,
+          "endMs": 2106,
+          "startMs": 1800,
           "text": "酸"
         },
         {
-          "endMs": 3792,
-          "startMs": 3653,
+          "endMs": 2383,
+          "startMs": 2106,
+          "text": "呀"
+        },
+        {
+          "endMs": 3139,
+          "startMs": 3000,
           "text": "你"
         },
         {
-          "endMs": 3958,
-          "startMs": 3792,
+          "endMs": 3306,
+          "startMs": 3139,
           "text": "还"
         },
         {
-          "endMs": 4528,
-          "startMs": 3972,
+          "endMs": 3875,
+          "startMs": 3319,
           "text": "知道"
         },
         {
-          "endMs": 5028,
-          "startMs": 4639,
+          "endMs": 4375,
+          "startMs": 3986,
           "text": "哪些"
         },
         {
-          "endMs": 5375,
-          "startMs": 5056,
+          "endMs": 4722,
+          "startMs": 4403,
           "text": "酸味"
         },
         {
-          "endMs": 5944,
-          "startMs": 5389,
+          "endMs": 5292,
+          "startMs": 4736,
           "text": "食物"
         }
       ],
@@ -26828,79 +26723,74 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/tu-rabbit.wav": {
-      "fingerprint": "db75f1afb35934d1245ca37f85eef67163107bbce52f139f31e646fb037bb790",
+      "fingerprint": "88ec98cc243ed2c86452c57de3fde511bf0cc89beb8a6f7c88879baec1ff66f0",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "2c327049c20d563088595054b6c1dbe228554bd7ef0c38fd6d61994b3acdacee",
+      "sha256": "f74e22d9dd46b56518d9c332dff2ddb7f18c051b93c1128542ddd85cef0f247f",
       "timings": [
         {
-          "endMs": 439,
+          "endMs": 453,
           "startMs": 106,
           "text": "兔子"
         },
         {
-          "endMs": 925,
-          "startMs": 453,
+          "endMs": 911,
+          "startMs": 481,
           "text": "竖起"
         },
         {
-          "endMs": 1425,
-          "startMs": 953,
-          "text": "长长"
+          "endMs": 1161,
+          "startMs": 925,
+          "text": "长"
         },
         {
           "endMs": 1522,
-          "startMs": 1425,
-          "text": "的"
+          "startMs": 1161,
+          "text": "耳朵"
         },
         {
-          "endMs": 1911,
-          "startMs": 1536,
-          "text": "兔耳"
-        },
-        {
-          "endMs": 2133,
-          "startMs": 1939,
+          "endMs": 1744,
+          "startMs": 1550,
           "text": "听"
         },
         {
-          "endMs": 2647,
-          "startMs": 2133,
+          "endMs": 2286,
+          "startMs": 1744,
           "text": "声音"
         },
         {
-          "endMs": 3472,
-          "startMs": 3278,
+          "endMs": 3111,
+          "startMs": 2917,
           "text": "你"
         },
         {
-          "endMs": 4014,
-          "startMs": 3472,
+          "endMs": 3653,
+          "startMs": 3111,
           "text": "觉得"
         },
         {
-          "endMs": 4486,
-          "startMs": 4139,
+          "endMs": 4125,
+          "startMs": 3778,
           "text": "兔子"
         },
         {
-          "endMs": 4736,
-          "startMs": 4514,
+          "endMs": 4375,
+          "startMs": 4153,
           "text": "最"
         },
         {
-          "endMs": 5069,
-          "startMs": 4736,
+          "endMs": 4708,
+          "startMs": 4375,
           "text": "喜欢"
         },
         {
-          "endMs": 5250,
-          "startMs": 5083,
+          "endMs": 4889,
+          "startMs": 4722,
           "text": "吃"
         },
         {
-          "endMs": 5681,
-          "startMs": 5250,
+          "endMs": 5319,
+          "startMs": 4889,
           "text": "什么"
         }
       ],
@@ -27652,79 +27542,69 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/wen.wav": {
-      "fingerprint": "c23721165b1c4a1c089b2f4927e7d214979c17cd6e4f680575dadbe36926dcf8",
+      "fingerprint": "db36188a0ab2dbab3c443b890e2eb204f2207cba9d0f478a8589a00cc11fe8db",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "f01b6b5304f4cb81b15af5fe78123710fd92d10c5ded054bd511397c8d23e650",
+      "sha256": "ce1d4248c77476da1cd727251a3601bc697da1111351afebd682699e0a75f729",
       "timings": [
         {
-          "endMs": 425,
+          "endMs": 286,
           "startMs": 106,
-          "text": "遇到"
+          "text": "我"
         },
         {
-          "endMs": 619,
-          "startMs": 453,
-          "text": "不"
+          "endMs": 1050,
+          "startMs": 286,
+          "text": "举起手"
         },
         {
-          "endMs": 994,
-          "startMs": 619,
-          "text": "明白"
-        },
-        {
-          "endMs": 1092,
-          "startMs": 994,
-          "text": "的"
-        },
-        {
-          "endMs": 1633,
-          "startMs": 1106,
-          "text": "地方"
-        },
-        {
-          "endMs": 2050,
-          "startMs": 1744,
-          "text": "可以"
-        },
-        {
-          "endMs": 2314,
-          "startMs": 2064,
+          "endMs": 1522,
+          "startMs": 1383,
           "text": "问"
         },
         {
-          "endMs": 2467,
-          "startMs": 2314,
-          "text": "一"
+          "endMs": 2133,
+          "startMs": 1536,
+          "text": "老师"
         },
         {
-          "endMs": 2731,
-          "startMs": 2467,
-          "text": "问"
+          "endMs": 2592,
+          "startMs": 2231,
+          "text": "月亮"
         },
         {
-          "endMs": 3542,
-          "startMs": 3361,
+          "endMs": 2744,
+          "startMs": 2606,
+          "text": "在"
+        },
+        {
+          "endMs": 3231,
+          "startMs": 2758,
+          "text": "哪里"
+        },
+        {
+          "endMs": 4042,
+          "startMs": 3861,
           "text": "你"
         },
         {
-          "endMs": 3931,
-          "startMs": 3542,
+          "endMs": 4431,
+          "startMs": 4042,
           "text": "今天"
         },
         {
-          "endMs": 4167,
-          "startMs": 3958,
+          "endMs": 4667,
+          "startMs": 4458,
           "text": "想"
         },
         {
-          "endMs": 4347,
-          "startMs": 4167,
+          "endMs": 4847,
+          "startMs": 4667,
           "text": "问"
         },
         {
-          "endMs": 4819,
-          "startMs": 4361,
+          "endMs": 5319,
+          "startMs": 4861,
           "text": "什么"
         }
       ],
@@ -28298,74 +28178,89 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/xiang.wav": {
-      "fingerprint": "d7c10a12904c74958e9761b0acbd3848d6f1da7c0948a59bca7b888f46665652",
+      "fingerprint": "416fbf0d4cdebf82eb1db48e8c9a22e2ddaf627a5d6e9ff6e539d4cc3cbba0ed",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "8f82c97c8fb68bd77bc02f0cf17aed80f5051b66addcc20c1050a53e138c608d",
+      "sha256": "8e2aa6fb074409d23ccd556ca2d6cd4d277852d0670d49ad50f05ad57791c46e",
       "timings": [
         {
-          "endMs": 647,
+          "endMs": 550,
           "startMs": 106,
           "text": "大象"
         },
         {
-          "endMs": 856,
-          "startMs": 675,
+          "endMs": 717,
+          "startMs": 578,
           "text": "用"
         },
         {
-          "endMs": 1369,
-          "startMs": 883,
-          "text": "长长"
+          "endMs": 981,
+          "startMs": 717,
+          "text": "长"
         },
         {
-          "endMs": 1453,
-          "startMs": 1369,
-          "text": "的"
+          "endMs": 1522,
+          "startMs": 981,
+          "text": "鼻子"
         },
         {
-          "endMs": 1717,
-          "startMs": 1481,
-          "text": "象"
+          "endMs": 1842,
+          "startMs": 1633,
+          "text": "把"
         },
         {
-          "endMs": 1856,
-          "startMs": 1717,
-          "text": "鼻"
+          "endMs": 2106,
+          "startMs": 1842,
+          "text": "水"
         },
         {
-          "endMs": 2481,
-          "startMs": 1869,
-          "text": "喝水"
+          "endMs": 2369,
+          "startMs": 2133,
+          "text": "送"
         },
         {
-          "endMs": 3278,
-          "startMs": 3125,
+          "endMs": 2550,
+          "startMs": 2369,
+          "text": "进"
+        },
+        {
+          "endMs": 2828,
+          "startMs": 2564,
+          "text": "嘴"
+        },
+        {
+          "endMs": 3092,
+          "startMs": 2828,
+          "text": "里"
+        },
+        {
+          "endMs": 3861,
+          "startMs": 3708,
           "text": "你"
         },
         {
-          "endMs": 3472,
-          "startMs": 3278,
+          "endMs": 4056,
+          "startMs": 3861,
           "text": "想"
         },
         {
-          "endMs": 3653,
-          "startMs": 3486,
+          "endMs": 4236,
+          "startMs": 4069,
           "text": "用"
         },
         {
-          "endMs": 4125,
-          "startMs": 3653,
+          "endMs": 4708,
+          "startMs": 4236,
           "text": "象鼻"
         },
         {
-          "endMs": 4347,
-          "startMs": 4153,
+          "endMs": 4931,
+          "startMs": 4736,
           "text": "做"
         },
         {
-          "endMs": 4806,
-          "startMs": 4347,
+          "endMs": 5389,
+          "startMs": 4931,
           "text": "什么"
         }
       ],
@@ -28900,10 +28795,10 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/xin.wav": {
-      "fingerprint": "bd39cb2f64265dfe753439e738bfd262684251a4daf7a9648dd5ce11465a71cd",
+      "fingerprint": "b92a3f3eb3a1be59bd85a6a8653dc6f1bca53de513070e15d7b51bc2fdac8fbe",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "a479736ab115364c4e218b8ad7091c4b1621cdbf719c3c2a0b802863472f80bf",
+      "sha256": "bd2255e243063424ccf63fceb8e533d110e7b1010ced81c7cd9f85b1b7ed72d1",
       "timings": [
         {
           "endMs": 494,
@@ -28911,73 +28806,58 @@
           "text": "听完"
         },
         {
-          "endMs": 1064,
+          "endMs": 1050,
           "startMs": 508,
           "text": "故事"
         },
         {
-          "endMs": 1481,
-          "startMs": 1342,
+          "endMs": 1397,
+          "startMs": 1286,
           "text": "我"
         },
         {
           "endMs": 1578,
-          "startMs": 1481,
-          "text": "的"
-        },
-        {
-          "endMs": 2092,
-          "startMs": 1592,
-          "text": "心情"
-        },
-        {
-          "endMs": 2383,
-          "startMs": 2119,
-          "text": "变得"
-        },
-        {
-          "endMs": 2592,
-          "startMs": 2397,
+          "startMs": 1397,
           "text": "很"
         },
         {
-          "endMs": 3161,
-          "startMs": 2592,
+          "endMs": 2161,
+          "startMs": 1592,
           "text": "开心"
         },
         {
-          "endMs": 4181,
-          "startMs": 3792,
+          "endMs": 3250,
+          "startMs": 2792,
           "text": "今天"
         },
         {
-          "endMs": 4472,
-          "startMs": 4208,
+          "endMs": 3444,
+          "startMs": 3278,
+          "text": "有"
+        },
+        {
+          "endMs": 3694,
+          "startMs": 3444,
           "text": "什么"
         },
         {
-          "endMs": 4875,
-          "startMs": 4472,
+          "endMs": 3847,
+          "startMs": 3708,
           "text": "事"
         },
         {
-          "endMs": 5153,
-          "startMs": 4972,
+          "endMs": 4056,
+          "startMs": 3875,
           "text": "让"
         },
         {
-          "endMs": 5250,
-          "startMs": 5153,
+          "endMs": 4153,
+          "startMs": 4056,
           "text": "你"
         },
         {
-          "endMs": 5542,
-          "startMs": 5264,
-          "text": "心里"
-        },
-        {
-          "endMs": 6097,
-          "startMs": 5556,
+          "endMs": 4750,
+          "startMs": 4167,
           "text": "开心"
         }
       ],
@@ -29063,79 +28943,89 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/xing.wav": {
-      "fingerprint": "9021475052600316aeb2cbf3b6d9c510ee953e79324aa0a24bd46e611124f171",
+      "fingerprint": "56e156595545be7d84b0727a906d68d9a73c69d3f9e46fcb55041304f38230dd",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "5df9098c86b745204dbded40ae583a30b5497225d8fceeb083d15551949ad6af",
+      "sha256": "23ac51208a33907402bb5100bdde40e8169c40e1cd59a3c4acf3d8ecacb93094",
       "timings": [
         {
-          "endMs": 564,
+          "endMs": 578,
           "startMs": 106,
           "text": "夜空"
         },
         {
-          "endMs": 717,
-          "startMs": 564,
+          "endMs": 883,
+          "startMs": 578,
           "text": "中"
         },
         {
-          "endMs": 814,
-          "startMs": 717,
+          "endMs": 1064,
+          "startMs": 911,
+          "text": "有"
+        },
+        {
+          "endMs": 1189,
+          "startMs": 1064,
+          "text": "一"
+        },
+        {
+          "endMs": 1383,
+          "startMs": 1189,
+          "text": "颗"
+        },
+        {
+          "endMs": 1647,
+          "startMs": 1411,
+          "text": "很"
+        },
+        {
+          "endMs": 1897,
+          "startMs": 1647,
+          "text": "亮"
+        },
+        {
+          "endMs": 1994,
+          "startMs": 1897,
           "text": "的"
         },
         {
-          "endMs": 1481,
-          "startMs": 828,
-          "text": "星星"
+          "endMs": 2342,
+          "startMs": 1994,
+          "text": "星"
         },
         {
-          "endMs": 2481,
-          "startMs": 1592,
-          "text": "一闪一闪"
-        },
-        {
-          "endMs": 2578,
-          "startMs": 2481,
-          "text": "地"
-        },
-        {
-          "endMs": 3147,
-          "startMs": 2592,
-          "text": "发亮"
-        },
-        {
-          "endMs": 3944,
-          "startMs": 3792,
+          "endMs": 3125,
+          "startMs": 2972,
           "text": "你"
         },
         {
-          "endMs": 4167,
-          "startMs": 3944,
+          "endMs": 3347,
+          "startMs": 3125,
           "text": "想"
         },
         {
-          "endMs": 4319,
-          "startMs": 4167,
+          "endMs": 3500,
+          "startMs": 3347,
           "text": "给"
         },
         {
-          "endMs": 4944,
-          "startMs": 4333,
+          "endMs": 4125,
+          "startMs": 3514,
           "text": "星星"
         },
         {
-          "endMs": 5444,
-          "startMs": 5056,
+          "endMs": 4625,
+          "startMs": 4236,
           "text": "连成"
         },
         {
-          "endMs": 5736,
-          "startMs": 5472,
+          "endMs": 4917,
+          "startMs": 4653,
           "text": "什么"
         },
         {
-          "endMs": 6236,
-          "startMs": 5750,
+          "endMs": 5417,
+          "startMs": 4931,
           "text": "图案"
         }
       ],
@@ -29433,74 +29323,69 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/ya.wav": {
-      "fingerprint": "2d5ac624b2ed7e82c5f6d7a205f08779c0a485433b1a44e957e8350ab2be740b",
+      "fingerprint": "360f19e30edf9aabdefa0108079cbaf7d64bf1c6d3e86e5e74f5e288ce3770d9",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "e5eeae89aaeb50d34a2b3fa03d8e7fbc14a86650c05d22a0dda2d919e6563e34",
+      "sha256": "1e9988787e19a143df7648c7d9a77154936ceeda42ae08f6fd499b3aa51e1f98",
       "timings": [
         {
-          "endMs": 758,
+          "endMs": 606,
           "startMs": 106,
-          "text": "睡前"
+          "text": "睡觉"
         },
         {
-          "endMs": 869,
-          "startMs": 758,
+          "endMs": 1022,
+          "startMs": 606,
+          "text": "前"
+        },
+        {
+          "endMs": 1425,
+          "startMs": 1272,
           "text": "我"
         },
         {
-          "endMs": 1050,
-          "startMs": 883,
-          "text": "用"
-        },
-        {
-          "endMs": 1606,
-          "startMs": 1050,
-          "text": "牙刷"
-        },
-        {
-          "endMs": 1772,
-          "startMs": 1633,
+          "endMs": 1578,
+          "startMs": 1425,
           "text": "把"
         },
         {
-          "endMs": 2161,
-          "startMs": 1786,
+          "endMs": 1981,
+          "startMs": 1592,
           "text": "牙齿"
         },
         {
-          "endMs": 2369,
-          "startMs": 2161,
+          "endMs": 2203,
+          "startMs": 1981,
           "text": "刷"
         },
         {
-          "endMs": 2925,
-          "startMs": 2383,
+          "endMs": 2744,
+          "startMs": 2217,
           "text": "干净"
         },
         {
-          "endMs": 3736,
-          "startMs": 3569,
+          "endMs": 3556,
+          "startMs": 3389,
           "text": "你"
         },
         {
-          "endMs": 3917,
-          "startMs": 3736,
+          "endMs": 3736,
+          "startMs": 3556,
           "text": "会"
         },
         {
-          "endMs": 4347,
-          "startMs": 3931,
+          "endMs": 4167,
+          "startMs": 3750,
           "text": "怎样"
         },
         {
-          "endMs": 4667,
-          "startMs": 4375,
+          "endMs": 4486,
+          "startMs": 4194,
           "text": "照顾"
         },
         {
-          "endMs": 5319,
-          "startMs": 4681,
+          "endMs": 5139,
+          "startMs": 4500,
           "text": "牙齿"
         }
       ],
@@ -29640,10 +29525,10 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/yang.wav": {
-      "fingerprint": "77e880538f3e0f07c5af59d81eb9a4d3108a7e0415f9ad75269335f849b40e11",
+      "fingerprint": "99f6d76b2548b720985b915adfb054bd7083447aaf1b57d25aeeb8e573d07243",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "7e42e66ae763f1874c3a43564b3fbe393d20993ae363ded4306497deb9961dae",
+      "sha256": "b26621c84f197eb3e26ed6ae3e4999c7447dc67343e3fd0e3de2943b56bc6cbf",
       "timings": [
         {
           "endMs": 383,
@@ -29656,58 +29541,48 @@
           "text": "羊"
         },
         {
-          "endMs": 981,
+          "endMs": 1036,
           "startMs": 606,
           "text": "身上"
         },
         {
-          "endMs": 1064,
-          "startMs": 981,
+          "endMs": 1119,
+          "startMs": 1036,
           "text": "的"
         },
         {
-          "endMs": 1675,
-          "startMs": 1078,
-          "text": "羊毛"
+          "endMs": 2078,
+          "startMs": 1147,
+          "text": "毛软绵绵"
         },
         {
-          "endMs": 2036,
-          "startMs": 1786,
-          "text": "看"
+          "endMs": 2328,
+          "startMs": 2078,
+          "text": "的"
         },
         {
-          "endMs": 2314,
-          "startMs": 2036,
-          "text": "起来"
-        },
-        {
-          "endMs": 3147,
-          "startMs": 2342,
-          "text": "软绵绵"
-        },
-        {
-          "endMs": 3958,
-          "startMs": 3792,
+          "endMs": 3125,
+          "startMs": 2958,
           "text": "你"
         },
         {
-          "endMs": 4167,
-          "startMs": 3958,
+          "endMs": 3333,
+          "startMs": 3125,
           "text": "想"
         },
         {
-          "endMs": 4319,
-          "startMs": 4181,
+          "endMs": 3486,
+          "startMs": 3347,
           "text": "和"
         },
         {
-          "endMs": 4972,
-          "startMs": 4333,
+          "endMs": 4139,
+          "startMs": 3500,
           "text": "小羊说"
         },
         {
-          "endMs": 5444,
-          "startMs": 4986,
+          "endMs": 4611,
+          "startMs": 4153,
           "text": "什么"
         }
       ],
@@ -29832,84 +29707,84 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/ye.wav": {
-      "fingerprint": "38f9760f3e2aa8b05f4fca1d33c1875c66ea559a02f99327771edacc8e7ac34e",
+      "fingerprint": "a6b88fccc243cc316b5e1156a4d3b0b430de14094ac869e122d0e57212044e57",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "9491da98d24dc712830abae67d900e3078039078bee321a71b0cd51ac6b65c1d",
+      "sha256": "49fd4f061a5fefc4b2bba60ef57c6f78381236860c2d84b1aa4d0a8d0acfeb28",
       "timings": [
         {
-          "endMs": 411,
+          "endMs": 300,
           "startMs": 106,
-          "text": "爷爷"
+          "text": "爷"
         },
         {
-          "endMs": 564,
-          "startMs": 425,
-          "text": "给"
+          "endMs": 536,
+          "startMs": 300,
+          "text": "孙"
         },
         {
-          "endMs": 689,
-          "startMs": 564,
-          "text": "我"
+          "endMs": 856,
+          "startMs": 536,
+          "text": "俩"
         },
         {
-          "endMs": 911,
-          "startMs": 703,
+          "endMs": 1078,
+          "startMs": 883,
+          "text": "坐"
+        },
+        {
+          "endMs": 1244,
+          "startMs": 1078,
+          "text": "在"
+        },
+        {
+          "endMs": 1467,
+          "startMs": 1258,
+          "text": "树"
+        },
+        {
+          "endMs": 1689,
+          "startMs": 1467,
+          "text": "下"
+        },
+        {
+          "endMs": 1953,
+          "startMs": 1717,
           "text": "讲"
         },
         {
-          "endMs": 981,
-          "startMs": 911,
-          "text": "了"
-        },
-        {
-          "endMs": 1314,
-          "startMs": 994,
-          "text": "一段"
-        },
-        {
-          "endMs": 1786,
-          "startMs": 1342,
-          "text": "有趣"
-        },
-        {
-          "endMs": 1897,
-          "startMs": 1786,
-          "text": "的"
-        },
-        {
-          "endMs": 2467,
-          "startMs": 1911,
+          "endMs": 2564,
+          "startMs": 1967,
           "text": "故事"
         },
         {
-          "endMs": 3278,
-          "startMs": 3111,
+          "endMs": 3375,
+          "startMs": 3208,
           "text": "你"
         },
         {
-          "endMs": 3500,
-          "startMs": 3278,
+          "endMs": 3597,
+          "startMs": 3375,
           "text": "想"
         },
         {
-          "endMs": 3639,
-          "startMs": 3500,
+          "endMs": 3736,
+          "startMs": 3597,
           "text": "和"
         },
         {
-          "endMs": 4000,
-          "startMs": 3653,
+          "endMs": 4097,
+          "startMs": 3750,
           "text": "爷爷"
         },
         {
-          "endMs": 4208,
-          "startMs": 4028,
+          "endMs": 4306,
+          "startMs": 4125,
           "text": "做"
         },
         {
-          "endMs": 4667,
-          "startMs": 4208,
+          "endMs": 4764,
+          "startMs": 4306,
           "text": "什么"
         }
       ],
@@ -30128,89 +30003,74 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/yi.wav": {
-      "fingerprint": "1917f28d2dbd491b2375a0c79af59b303a6bda05e2efe296ed79b4c4720443a9",
+      "fingerprint": "23c702d385aa579b06a86c75640ae263a3ce35b57f19da13f47e8f48e86546d5",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "bef3c7da63cb41ada78adc94b65aa3cb910ad33dd276ed43901288fc41f46294",
+      "sha256": "1f35cd78e840e5b196b6b5af75e81d70df259faaa1e65533a24e189ac02ed152",
       "timings": [
         {
-          "endMs": 356,
+          "endMs": 592,
           "startMs": 106,
-          "text": "我们"
+          "text": "树枝"
         },
         {
-          "endMs": 869,
-          "startMs": 369,
-          "text": "一起"
+          "endMs": 897,
+          "startMs": 592,
+          "text": "上"
         },
         {
-          "endMs": 1106,
-          "startMs": 883,
-          "text": "数"
+          "endMs": 1133,
+          "startMs": 925,
+          "text": "停"
         },
         {
-          "endMs": 1231,
-          "startMs": 1106,
-          "text": "一"
+          "endMs": 1217,
+          "startMs": 1133,
+          "text": "着"
         },
         {
           "endMs": 1369,
           "startMs": 1231,
+          "text": "一"
+        },
+        {
+          "endMs": 1508,
+          "startMs": 1369,
           "text": "只"
         },
         {
-          "endMs": 2008,
-          "startMs": 1383,
+          "endMs": 2175,
+          "startMs": 1522,
           "text": "小鸟"
         },
         {
-          "endMs": 2272,
-          "startMs": 2119,
-          "text": "和"
-        },
-        {
-          "endMs": 2522,
-          "startMs": 2286,
-          "text": "两"
-        },
-        {
-          "endMs": 2703,
-          "startMs": 2522,
-          "text": "朵"
-        },
-        {
-          "endMs": 3064,
-          "startMs": 2703,
-          "text": "花"
-        },
-        {
-          "endMs": 3833,
-          "startMs": 3694,
+          "endMs": 2958,
+          "startMs": 2819,
           "text": "你"
         },
         {
-          "endMs": 4069,
-          "startMs": 3847,
+          "endMs": 3194,
+          "startMs": 2972,
           "text": "想"
         },
         {
-          "endMs": 4264,
-          "startMs": 4069,
+          "endMs": 3389,
+          "startMs": 3194,
           "text": "选"
         },
         {
-          "endMs": 4500,
-          "startMs": 4292,
+          "endMs": 3625,
+          "startMs": 3417,
           "text": "哪"
         },
         {
-          "endMs": 4708,
-          "startMs": 4500,
+          "endMs": 3833,
+          "startMs": 3625,
           "text": "一个"
         },
         {
-          "endMs": 5292,
-          "startMs": 4722,
+          "endMs": 4417,
+          "startMs": 3847,
           "text": "玩具"
         }
       ],
@@ -30286,79 +30146,74 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/ying.wav": {
-      "fingerprint": "cb0b1d12fadb371f787fcb9b0b361e76dd97e9940b3dc7f243bbdb84f5c833b4",
+      "fingerprint": "65f816decc344e0e262fce341e5533ae525af89aa5cd698a3249c8718621dd54",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "e25a30421e52dcf15b1fe2aab43c9114ab928006532655b6295916458b6c3fa4",
+      "sha256": "3f4c4d6f986327c975622f08a6bbfc3f0ecde1607f77967e55463da004e2d039",
       "timings": [
         {
-          "endMs": 592,
+          "endMs": 314,
           "startMs": 106,
-          "text": "木积木"
+          "text": "这"
         },
         {
-          "endMs": 828,
-          "startMs": 619,
-          "text": "硬"
+          "endMs": 494,
+          "startMs": 314,
+          "text": "块"
         },
         {
-          "endMs": 1133,
-          "startMs": 828,
-          "text": "硬"
+          "endMs": 939,
+          "startMs": 508,
+          "text": "积木"
         },
         {
-          "endMs": 1369,
-          "startMs": 1133,
-          "text": "的"
-        },
-        {
-          "endMs": 1953,
-          "startMs": 1647,
-          "text": "不能"
-        },
-        {
-          "endMs": 2328,
-          "startMs": 1967,
-          "text": "用力"
-        },
-        {
-          "endMs": 2619,
-          "startMs": 2342,
-          "text": "敲"
-        },
-        {
-          "endMs": 2911,
-          "startMs": 2619,
-          "text": "人"
-        },
-        {
-          "endMs": 3681,
-          "startMs": 3542,
-          "text": "你"
-        },
-        {
-          "endMs": 3875,
-          "startMs": 3681,
-          "text": "还"
-        },
-        {
-          "endMs": 4083,
-          "startMs": 3889,
+          "endMs": 1161,
+          "startMs": 967,
           "text": "摸"
         },
         {
-          "endMs": 4236,
-          "startMs": 4083,
+          "endMs": 1439,
+          "startMs": 1161,
+          "text": "起来"
+        },
+        {
+          "endMs": 1717,
+          "startMs": 1453,
+          "text": "很"
+        },
+        {
+          "endMs": 2036,
+          "startMs": 1717,
+          "text": "硬"
+        },
+        {
+          "endMs": 2806,
+          "startMs": 2667,
+          "text": "你"
+        },
+        {
+          "endMs": 3000,
+          "startMs": 2806,
+          "text": "还"
+        },
+        {
+          "endMs": 3208,
+          "startMs": 3014,
+          "text": "摸"
+        },
+        {
+          "endMs": 3361,
+          "startMs": 3208,
           "text": "过"
         },
         {
-          "endMs": 4542,
-          "startMs": 4250,
+          "endMs": 3667,
+          "startMs": 3375,
           "text": "什么"
         },
         {
-          "endMs": 5319,
-          "startMs": 4556,
+          "endMs": 4444,
+          "startMs": 3681,
           "text": "硬东西"
         }
       ],
@@ -30631,173 +30486,158 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/yu-rain.wav": {
-      "fingerprint": "0a8d938f84abe239ec22d152594fccfc57470699a1b1d26141c122e06bf4451d",
+      "fingerprint": "890af98dcaed9dd2c779db57bc272141b137f99d2ac7dcf01f0e6115e1cb6ec3",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "5544bd8fbd267b5c4a8a113c05828ece202ba777cd4e33c5cb6fc21ca7c515ca",
+      "sha256": "857d9e9b368629abf3a6f703ebd81aacddaee093c8aa970a5e7c738e34441d87",
       "timings": [
         {
-          "endMs": 717,
+          "endMs": 592,
           "startMs": 106,
-          "text": "雨水"
+          "text": "小雨"
         },
         {
-          "endMs": 897,
-          "startMs": 744,
+          "endMs": 758,
+          "startMs": 619,
           "text": "落"
         },
         {
-          "endMs": 1064,
-          "startMs": 897,
+          "endMs": 911,
+          "startMs": 758,
           "text": "在"
         },
         {
-          "endMs": 1536,
-          "startMs": 1078,
-          "text": "雨伞"
+          "endMs": 1217,
+          "startMs": 925,
+          "text": "伞"
         },
         {
-          "endMs": 1856,
-          "startMs": 1536,
+          "endMs": 1536,
+          "startMs": 1217,
           "text": "上"
         },
         {
-          "endMs": 2453,
-          "startMs": 2106,
-          "text": "发出"
+          "endMs": 2272,
+          "startMs": 1800,
+          "text": "沙沙"
         },
         {
-          "endMs": 3217,
-          "startMs": 2481,
-          "text": "沙沙声"
+          "endMs": 2647,
+          "startMs": 2272,
+          "text": "响"
         },
         {
-          "endMs": 4319,
-          "startMs": 3847,
+          "endMs": 3750,
+          "startMs": 3278,
           "text": "下雨"
         },
         {
-          "endMs": 4722,
-          "startMs": 4319,
+          "endMs": 4153,
+          "startMs": 3750,
           "text": "时"
         },
         {
-          "endMs": 4931,
-          "startMs": 4819,
+          "endMs": 4361,
+          "startMs": 4250,
           "text": "你"
         },
         {
-          "endMs": 5125,
-          "startMs": 4931,
+          "endMs": 4556,
+          "startMs": 4361,
           "text": "想"
         },
         {
-          "endMs": 5361,
-          "startMs": 5139,
+          "endMs": 4792,
+          "startMs": 4569,
           "text": "穿"
         },
         {
-          "endMs": 5792,
-          "startMs": 5361,
+          "endMs": 5222,
+          "startMs": 4792,
           "text": "什么"
         }
       ],
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/yu.wav": {
-      "fingerprint": "ee56da2997ecc8f97275c52efc3d61efac761808a83b93b3fe55605b96191079",
+      "fingerprint": "999d1a2b732008d5eae044a9def16bb752c827f999fde4233faf37a9fb2cc573",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "598729825834919ef04f65c6c5380af781e9a78ac79afd472372f75b0e725118",
+      "sha256": "65d8163e64b972c3800bb24b9b93c03a8f4a8e35b32b40d5b57bf98e5b663aa6",
       "timings": [
         {
-          "endMs": 411,
+          "endMs": 564,
           "startMs": 106,
-          "text": "鱼儿"
+          "text": "小鱼"
         },
         {
-          "endMs": 619,
-          "startMs": 439,
+          "endMs": 772,
+          "startMs": 592,
           "text": "摆"
         },
         {
-          "endMs": 744,
-          "startMs": 619,
+          "endMs": 897,
+          "startMs": 772,
           "text": "着"
         },
         {
-          "endMs": 1314,
-          "startMs": 758,
-          "text": "鱼尾"
+          "endMs": 1439,
+          "startMs": 911,
+          "text": "尾巴"
         },
         {
-          "endMs": 1786,
-          "startMs": 1619,
-          "text": "在"
+          "endMs": 2092,
+          "startMs": 1717,
+          "text": "游进"
         },
         {
-          "endMs": 2231,
-          "startMs": 1800,
+          "endMs": 2175,
+          "startMs": 2092,
+          "text": "了"
+        },
+        {
+          "endMs": 2731,
+          "startMs": 2189,
           "text": "水草"
         },
         {
-          "endMs": 2494,
-          "startMs": 2231,
-          "text": "间"
+          "endMs": 2967,
+          "startMs": 2731,
+          "text": "里"
         },
         {
-          "endMs": 2689,
-          "startMs": 2522,
-          "text": "游"
-        },
-        {
-          "endMs": 2856,
-          "startMs": 2689,
-          "text": "来"
-        },
-        {
-          "endMs": 3106,
-          "startMs": 2869,
-          "text": "游"
-        },
-        {
-          "endMs": 3467,
-          "startMs": 3106,
-          "text": "去"
-        },
-        {
-          "endMs": 4250,
-          "startMs": 4097,
+          "endMs": 3750,
+          "startMs": 3597,
           "text": "你"
         },
         {
-          "endMs": 4431,
-          "startMs": 4250,
+          "endMs": 3931,
+          "startMs": 3750,
           "text": "想"
         },
         {
-          "endMs": 4611,
-          "startMs": 4444,
+          "endMs": 4111,
+          "startMs": 3944,
           "text": "给"
         },
         {
-          "endMs": 4958,
-          "startMs": 4611,
+          "endMs": 4458,
+          "startMs": 4111,
           "text": "鱼儿"
         },
         {
-          "endMs": 5208,
-          "startMs": 4986,
+          "endMs": 4708,
+          "startMs": 4486,
           "text": "画"
         },
         {
-          "endMs": 5444,
-          "startMs": 5208,
+          "endMs": 4944,
+          "startMs": 4708,
           "text": "什么"
         },
         {
-          "endMs": 6042,
-          "startMs": 5458,
+          "endMs": 5542,
+          "startMs": 4958,
           "text": "颜色"
         }
       ],
@@ -30858,69 +30698,59 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/yuan-round.wav": {
-      "fingerprint": "48eabdc9af6b7e71dc3f3fe2c929b7c55ec0c18cd666fac6e997596547117be5",
+      "fingerprint": "298446b4093cb86a53b61336fbb205c398497c48415767c81bb97b556b607eb1",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "0001fceba56bfd5e6b368c25f9383a935285c9702f82bfc735bd26efa23e9ece",
+      "sha256": "0fe7eb7df480d4215eea1c449dc346268e4c01b1c37ec44d0251f0031de12371",
       "timings": [
         {
-          "endMs": 550,
+          "endMs": 1231,
           "startMs": 106,
-          "text": "圆圆"
+          "text": "今晚的月亮"
         },
         {
-          "endMs": 661,
-          "startMs": 550,
-          "text": "的"
+          "endMs": 1564,
+          "startMs": 1342,
+          "text": "像"
         },
         {
-          "endMs": 1272,
-          "startMs": 675,
-          "text": "月亮"
+          "endMs": 1633,
+          "startMs": 1564,
+          "text": "个"
         },
         {
-          "endMs": 1606,
-          "startMs": 1383,
-          "text": "挂"
+          "endMs": 1842,
+          "startMs": 1647,
+          "text": "大"
         },
         {
-          "endMs": 1772,
-          "startMs": 1606,
-          "text": "在"
+          "endMs": 2494,
+          "startMs": 1842,
+          "text": "圆盘"
         },
         {
-          "endMs": 2272,
-          "startMs": 1786,
-          "text": "夜空"
-        },
-        {
-          "endMs": 2550,
-          "startMs": 2272,
-          "text": "中"
-        },
-        {
-          "endMs": 3319,
-          "startMs": 3181,
+          "endMs": 3264,
+          "startMs": 3125,
           "text": "你"
         },
         {
-          "endMs": 3472,
-          "startMs": 3319,
+          "endMs": 3417,
+          "startMs": 3264,
           "text": "能"
         },
         {
-          "endMs": 3847,
-          "startMs": 3486,
+          "endMs": 3792,
+          "startMs": 3431,
           "text": "找到"
         },
         {
-          "endMs": 4292,
-          "startMs": 3875,
+          "endMs": 4236,
+          "startMs": 3819,
           "text": "哪些"
         },
         {
-          "endMs": 4972,
-          "startMs": 4306,
+          "endMs": 4917,
+          "startMs": 4250,
           "text": "圆形"
         }
       ],
@@ -31519,10 +31349,10 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/zhi-finger.wav": {
-      "fingerprint": "b7ba2d072a65c2a7d7ac67170156568da97017f6b097299adf1e2035d22947ca",
+      "fingerprint": "657ec106f7624d0ee777614eccd380c278e485f015b1633a7d8ded680a45bb80",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "ee7318c26f7db2baf98bc1043c7621e287d66ee7efa8cd55113c1676015cf783",
+      "sha256": "68c370e6f8143c1f7fce3154e6e30a208630d708e32bae7ce7a2d22d86eafc00",
       "timings": [
         {
           "endMs": 244,
@@ -31530,63 +31360,58 @@
           "text": "我"
         },
         {
-          "endMs": 411,
+          "endMs": 425,
           "startMs": 244,
           "text": "用"
         },
         {
-          "endMs": 1022,
-          "startMs": 425,
+          "endMs": 911,
+          "startMs": 439,
           "text": "手指"
         },
         {
-          "endMs": 1411,
-          "startMs": 1050,
-          "text": "指向"
+          "endMs": 1106,
+          "startMs": 939,
+          "text": "在"
         },
         {
-          "endMs": 1883,
-          "startMs": 1439,
-          "text": "窗外"
+          "endMs": 1703,
+          "startMs": 1119,
+          "text": "沙地上"
         },
         {
-          "endMs": 1967,
-          "startMs": 1883,
-          "text": "的"
+          "endMs": 2300,
+          "startMs": 1717,
+          "text": "画圈"
         },
         {
-          "endMs": 2481,
-          "startMs": 1981,
-          "text": "月亮"
-        },
-        {
-          "endMs": 3278,
-          "startMs": 3125,
+          "endMs": 3083,
+          "startMs": 2931,
           "text": "你"
         },
         {
-          "endMs": 3403,
-          "startMs": 3278,
+          "endMs": 3208,
+          "startMs": 3083,
           "text": "的"
         },
         {
-          "endMs": 3681,
-          "startMs": 3417,
+          "endMs": 3486,
+          "startMs": 3222,
           "text": "手"
         },
         {
-          "endMs": 4111,
-          "startMs": 3681,
+          "endMs": 3917,
+          "startMs": 3486,
           "text": "指想"
         },
         {
-          "endMs": 4528,
-          "startMs": 4125,
+          "endMs": 4333,
+          "startMs": 3931,
           "text": "指向"
         },
         {
-          "endMs": 5111,
-          "startMs": 4542,
+          "endMs": 4917,
+          "startMs": 4347,
           "text": "哪里"
         }
       ],
@@ -31968,74 +31793,79 @@
       "voice": "zh-CN-XiaoxiaoNeural"
     },
     "sentences/zhu.wav": {
-      "fingerprint": "7c640e64f759f5d30cf24f205aa46ad9210bbf07aee93f3ff606470eb83900bb",
+      "fingerprint": "cbf3fa38dd1e06d92288cb1adb17f170dd9bfd81d0663a8f94d0a809c1d639c6",
       "rate": "-10%",
       "role": "narrator",
-      "sha256": "1907180aa3e3317aa234ac1207371f9478ae126564bdf928b23ddee3d99dd325",
+      "sha256": "96441f1271604f94478df91ad04d5ac2660ea4d703b38c4e94f54a537cf49c2e",
       "timings": [
         {
-          "endMs": 619,
+          "endMs": 592,
           "startMs": 106,
           "text": "熊猫"
         },
         {
-          "endMs": 828,
-          "startMs": 647,
-          "text": "坐"
+          "endMs": 800,
+          "startMs": 619,
+          "text": "抱"
         },
         {
-          "endMs": 994,
-          "startMs": 828,
-          "text": "在"
+          "endMs": 939,
+          "startMs": 800,
+          "text": "着"
         },
         {
-          "endMs": 1731,
-          "startMs": 1008,
-          "text": "竹林边"
+          "endMs": 1550,
+          "startMs": 953,
+          "text": "竹子"
         },
         {
-          "endMs": 2217,
-          "startMs": 1842,
-          "text": "慢慢"
-        },
-        {
-          "endMs": 2467,
-          "startMs": 2231,
+          "endMs": 1856,
+          "startMs": 1661,
           "text": "吃"
         },
         {
-          "endMs": 3050,
-          "startMs": 2467,
-          "text": "竹子"
+          "endMs": 1967,
+          "startMs": 1856,
+          "text": "得"
         },
         {
-          "endMs": 3847,
-          "startMs": 3681,
+          "endMs": 2217,
+          "startMs": 1981,
+          "text": "真"
+        },
+        {
+          "endMs": 2578,
+          "startMs": 2217,
+          "text": "香"
+        },
+        {
+          "endMs": 3375,
+          "startMs": 3208,
           "text": "你"
         },
         {
-          "endMs": 4042,
-          "startMs": 3847,
+          "endMs": 3569,
+          "startMs": 3375,
           "text": "想"
         },
         {
-          "endMs": 4264,
-          "startMs": 4056,
+          "endMs": 3792,
+          "startMs": 3583,
           "text": "用"
         },
         {
-          "endMs": 4653,
-          "startMs": 4264,
+          "endMs": 4181,
+          "startMs": 3792,
           "text": "竹子"
         },
         {
-          "endMs": 4875,
-          "startMs": 4681,
+          "endMs": 4403,
+          "startMs": 4208,
           "text": "做"
         },
         {
-          "endMs": 5347,
-          "startMs": 4875,
+          "endMs": 4875,
+          "startMs": 4403,
           "text": "什么"
         }
       ],
@@ -37633,7 +37463,7 @@
     "narrator": "-10%",
     "rabbit": "-5%"
   },
-  "revision": "3152ed195918a50f",
+  "revision": "dd75e5c2231d7ab3",
   "voice": "zh-CN-XiaoxiaoNeural",
   "voices": {
     "narrator": "zh-CN-XiaoxiaoNeural",

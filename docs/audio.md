@@ -4,7 +4,7 @@
 
 ## 资源构成
 
-本次发布批次为 `e91f6583ad447bfe`。1,670 段主音频和 806 个独立词语共占约 31.98 MiB。发布格式为单声道 44.1 kHz AAC/M4A，目标码率 36 kbps。300 个词语连读 WAV 仅用于生成点读切片，保留在源目录中。
+本次发布批次为 `f24f5f69ad3e4667`。1,670 段主音频和 806 个独立词语共占约 31.90 MiB。发布格式为单声道 44.1 kHz AAC/M4A，目标码率 36 kbps。300 个词语连读 WAV 仅用于生成点读切片，保留在源目录中。
 
 | 相对 public/audio/ 的路径 | 数量 | 用途 |
 | --- | ---: | --- |
@@ -47,7 +47,7 @@ python3 -B scripts/compress-audio.py
 
 ## 播放和高亮
 
-`src/media/audioEngine.ts` 统一管理读音和逐字高亮，互动采样由 `src/media/effects.ts` 播放。`playSequence` 让初见讲解、玩法引导和题目串行播放，默认间隔 260 毫秒。新播放、静音、暂停或退出会取消整组及待播间隔。只有目标音开始才算听到题目。教学发音失败时可由家长陪读，提示或静音完成的题目按辅助记录。
+`src/media/audioEngine.ts` 统一管理读音和逐字高亮，互动采样由 `src/media/effects.ts` 播放。`playSequence` 让初见讲解、玩法引导和题目串行播放，默认间隔 260 毫秒。听音辨字的引导或重试接目标字时使用 100 毫秒。发布脚本只对 `guides/listen` 和 `guides/retry` 的编码副本裁剪连续尾部静音，保留 200 毫秒余量，实际裁剪量记录在清单的 `trimEndMs` 中。新播放、静音、暂停或退出会取消整组及待播间隔。只有目标音开始才算听到题目。教学发音失败时可由家长陪读，提示或静音完成的题目按辅助记录。
 
 播放例句时按主题读取 `public/audio/timings/sentences/{theme}.json`，播放绘本时按书读取 `public/audio/timings/books/{id}.json`。共 40 份，同一组复用请求，失败后下次点读重试。完整的 `assets/source/audio-timings.json` 保留给发布校验和浏览器测试，不进入应用脚本。
 

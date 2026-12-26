@@ -1941,11 +1941,12 @@
       "sourceSha256": "1d66f77cbc0293d984b3f2b0b91f758cff08919ac3b1ca9835c113692946d1e2"
     },
     "guides/listen.m4a": {
-      "duration": 3.84,
+      "duration": 3.14,
       "fingerprint": "96f414ea646a8be0ca5969ae476195a4b2500b7c762d8666ffd51186249700c5",
       "role": "rabbit",
-      "sha256": "78da06cc82777a79cc96d3fda75ab438e31ad28c922d0d003f8a10ccbfc090cd",
-      "sourceSha256": "43072acf535617e19bdf0f52747e649f0a78b8b45d6c73721aabdfc256149d7d"
+      "sha256": "5a634f8c17861074563d86c15758243483d612e769aff742cbf7f46928aa4692",
+      "sourceSha256": "43072acf535617e19bdf0f52747e649f0a78b8b45d6c73721aabdfc256149d7d",
+      "trimEndMs": 700
     },
     "guides/living-chuang.m4a": {
       "duration": 6.912,
@@ -2368,11 +2369,12 @@
       "sourceSha256": "d633f087087916ba7886f547a9a80c7523bdb09adb3ccc1a6d2704bb211804d0"
     },
     "guides/retry.m4a": {
-      "duration": 2.784,
+      "duration": 2.084,
       "fingerprint": "dd00a9c52dc6d3ca287604cfb7526419250615a086da3d0756f9ffceaebd9d9f",
       "role": "rabbit",
-      "sha256": "e150e07ef78ea25ebe99876dfda7a3e2420ccc157b71fe010411c99a37b0503c",
-      "sourceSha256": "dd03513ab2e4f753b7b1a70d0b4eba5861d5082b79a74ef6737245095f466bc9"
+      "sha256": "84b8773ea5e974b345326b118beaa7f7eed3ef6560c7c4b57c35a0913c01ab83",
+      "sourceSha256": "dd03513ab2e4f753b7b1a70d0b4eba5861d5082b79a74ef6737245095f466bc9",
+      "trimEndMs": 700
     },
     "guides/scene.m4a": {
       "duration": 8.832,
@@ -6694,11 +6696,11 @@
       "sourceSha256": "de794b50128ecee96caf7162de79f7ea66a78f13ec48f7580a0a352490db5b71"
     },
     "sentences/ba.m4a": {
-      "duration": 5.688,
-      "fingerprint": "161ba794a2b6a78bb22287cd5cfbd20a5708c5d23228c9b45c428ec473d5bd9e",
+      "duration": 5.592,
+      "fingerprint": "9bb3c982633c38c1f0e308760021212b4b7dba0f9e0a2560ffc8dd49278bbda8",
       "role": "narrator",
-      "sha256": "6472fed26e3b475458a4451420b06e6dadedea2f365361326cee20c3623fb7e8",
-      "sourceSha256": "70ed71a51fdf2bc7e35fb9eb2f62710be0020931c930b14b68fe6d3e0253dae6"
+      "sha256": "03cb0bdc5c3700f7268bbc5f99c5c36b240333c38ea9d222ee7922a40744dfdc",
+      "sourceSha256": "2cd2805fc6595a795ab756a1d624eee66e484c951b4f5a482de14f51d38b8057"
     },
     "sentences/bai.m4a": {
       "duration": 4.752,
@@ -6722,11 +6724,11 @@
       "sourceSha256": "f985311d6edda359609b0836e6247f256ed8be9051ee35bbd24b2280cdb7e875"
     },
     "sentences/bao-hug.m4a": {
-      "duration": 5.04,
-      "fingerprint": "268d907867d608f2d37466804a229ffdc212c957214a7c8362239e2eeafae816",
+      "duration": 5.544,
+      "fingerprint": "8c9649b7a8a246a3fb28301215f82b66159354ed97f83192e1f80b7d62193936",
       "role": "narrator",
-      "sha256": "6708f8329e9fc049bd2137a07cae0b08f57fc8c8fee0eef0b68af71da53e8b00",
-      "sourceSha256": "913e52b41fe3a0c0471184af61c1db557acbc9602449bbd1fc5399d7a2539282"
+      "sha256": "06eaf795c728dc988afdde804f3fb8b4b07668d78f3e9a63789f51641834b933",
+      "sourceSha256": "1f173ac3b2d81607476041bf43c6c6c2c9a3130a7b7bdeadc5320cdb34df0a50"
     },
     "sentences/bao.m4a": {
       "duration": 5.04,
@@ -6771,11 +6773,11 @@
       "sourceSha256": "6b316f06cd2f0d45e035ba7beb3e02c3fc4bff1e7839d7e707790d503116e421"
     },
     "sentences/biao.m4a": {
-      "duration": 5.424,
-      "fingerprint": "fa9d158427b544df5411b1a8297d18a7a21bfc71dd89b94f9872a6a67247b310",
+      "duration": 4.68,
+      "fingerprint": "5bff65dc0828c820e0d784643e24ff2f4772582585596835d92e275fe152ff1e",
       "role": "narrator",
-      "sha256": "c5bcb7a1c6837d31f851e4e908583d2d2b6ce1463f1db66cc414823929553c13",
-      "sourceSha256": "53594f6e8025b7f7688c6e190cc7b31fbeed776f0b3be38cf1555f9fe6c1eab8"
+      "sha256": "f108715b64e87a256410be954a972778c670d8af35f5c0cca49aaa633e091d5d",
+      "sourceSha256": "92eb92effb0f8bfec8ce74706b4a213f2e28e27d577d6a03d3e108fba7327343"
     },
     "sentences/bing-cookie.m4a": {
       "duration": 5.808,
@@ -6799,11 +6801,11 @@
       "sourceSha256": "a7e847db41b077c249d7d30985c05dd4d1a76f31c4f70b55787a1be5f64e1022"
     },
     "sentences/cai.m4a": {
-      "duration": 6.192,
-      "fingerprint": "c986ef9f504c39f7db6c4c79da9e5b4515dd7df4d05f8c70f3b48273e303c20e",
+      "duration": 5.616,
+      "fingerprint": "174154923167953bfa2e07a7cdc8d16f1fc109d1da2c756ed73d4d319c07371f",
       "role": "narrator",
-      "sha256": "977daefcd9cee15eda6edfc7351f03a78e9e1de98f21a0ec6b809a939c5f1930",
-      "sourceSha256": "1f92a402ecd43965922dc345d6276407b05267ee4a44b63579caf11c8010d9a3"
+      "sha256": "b5ea4bfb8725b1f1949d516f3e84b445788cc62ac4324b19fa63ea11228c5e64",
+      "sourceSha256": "ad07018e33cde6e73f943a2f785e868c6c654a404acf1be662ea79b0c77dd49e"
     },
     "sentences/cao.m4a": {
       "duration": 6.336,
@@ -6813,11 +6815,11 @@
       "sourceSha256": "b302d3dfa7c8200db185271efe79ba3fb483649ddecf121a0482eca7b2ff7342"
     },
     "sentences/cha.m4a": {
-      "duration": 6.768,
-      "fingerprint": "30e70223d77338f364d3d1a1a727a235e88963be02e7ae08672dd6c51128ede0",
+      "duration": 5.448,
+      "fingerprint": "515fb720accd27a1992d576dad35db22f62e97522bd8831189222e9591b85544",
       "role": "narrator",
-      "sha256": "7edf9f8ba1e84bd90ff9c649d3334ba876e5941cd0a5bfe1cc3aa2321f74794d",
-      "sourceSha256": "110b03f71e7dabae8caa9363460d6f8903ff6a2549a8c8f5b4d665ee8c3e0c92"
+      "sha256": "d02386d7b411ac8072702d53e9bed2e4068e787129e5b8a60888811d1613fb64",
+      "sourceSha256": "ca34010da309667ae968450425409c55b7942b069ae2d2f328b18c992b3bd59b"
     },
     "sentences/chang-long.m4a": {
       "duration": 5.136,
@@ -6834,11 +6836,11 @@
       "sourceSha256": "b9f5c064fc766957a3db831a5ea35a4653abda43944dc12438cc0856d19518dd"
     },
     "sentences/che.m4a": {
-      "duration": 5.976,
-      "fingerprint": "a73fee1a2a261168e56678ba44701e34e23c209d27ebd8c7f9e7c96ba48c7983",
+      "duration": 5.904,
+      "fingerprint": "f070b323e179745c78536cba7b872c4d2b5632cf72a5a978403b197c927900b9",
       "role": "narrator",
-      "sha256": "2d73b02cd52ddbfcb668a6373fba930cfe37308b813fd9672e169febe151c6f9",
-      "sourceSha256": "c8a15f73956f826d23230d98bd560c958f1af0eaa87cbc7708d8c7d96cda03bc"
+      "sha256": "f2849c981cd17c3bd91cd90521dd8b59eac376a1061dbbfd0d6652c3dccb926e",
+      "sourceSha256": "61bf4a2fc56d1170d7b3e57facd2206b8d7d90b8f88b22db7da0ac45f5f2e7b1"
     },
     "sentences/cheng.m4a": {
       "duration": 5.4,
@@ -6855,11 +6857,11 @@
       "sourceSha256": "391baa54bac85d9eee60761204c0b02a9df49839a8883d3bcd3a07ae05a8df83"
     },
     "sentences/chi.m4a": {
-      "duration": 6.648,
-      "fingerprint": "ddfa717754ce83be1a781b9463b5c7c2b2bd7cbf17646b614609dd66a9585a47",
+      "duration": 6.384,
+      "fingerprint": "37e4778329ba4f1cac60ff45d1791629b7f67f469773353672a0fb997679c8fd",
       "role": "narrator",
-      "sha256": "faa1e6b634ac926b96d2cb7f328e19be3a33db9adfc343c69b3a5fd338ab0c97",
-      "sourceSha256": "25558950fd3ecf7fa003d80edd9ac111da707930187017013a35d306662c1c85"
+      "sha256": "1e67dd70715e11d6baad6d79e8aaa23f3619a5996f472c1799f9c80efa4400d2",
+      "sourceSha256": "69d747e484b14318e5320bf4866eca533f5b8bb4a4e8e6ba4b0a4c8091c80dff"
     },
     "sentences/chong.m4a": {
       "duration": 6.216,
@@ -6932,11 +6934,11 @@
       "sourceSha256": "e146767d392de76221c4bef0d022401004548cd4560163d7389ff544c693c5cf"
     },
     "sentences/dan.m4a": {
-      "duration": 6.672,
-      "fingerprint": "030aa4313220e92a426fec5bf886ed7e2a099bbb33af75e1bf22d72195d84eb9",
+      "duration": 5.928,
+      "fingerprint": "c8b66bd89aeadad0e57d2e5af9bca87522307d4822274c6da6bc6238bedebd19",
       "role": "narrator",
-      "sha256": "6be527e00cd2992166a6fd0829f585282172b336ede7e273dfc88cbd6788e34b",
-      "sourceSha256": "fcb7e5e483289dcbd42e92631b806ddb400d5149354c914f6098987a71f03b97"
+      "sha256": "dc5f74fea1df9400f8d50dac3ee86d542451319eb274227d0c32f5e7df416d98",
+      "sourceSha256": "ccac7f8dbb8d72252d20bae101a2b7fb0cb128516d864efd2c06a4dd1a4c5c7d"
     },
     "sentences/dao.m4a": {
       "duration": 5.904,
@@ -6946,11 +6948,11 @@
       "sourceSha256": "dee5e2ce9b3a627ab3b16e670d42d78f2fbd0c32cb5f28bcd5e2f7d928f40b73"
     },
     "sentences/deng.m4a": {
-      "duration": 6.744,
-      "fingerprint": "bfabbf2c98ab51e3213ae3e3a9f8e23a026abc9ebb2b27c75b42ef9899b6044e",
+      "duration": 5.688,
+      "fingerprint": "de0f020a1227999f0cc18bd09182dc616d4372a83c573169f61f040b03beff21",
       "role": "narrator",
-      "sha256": "b7431bbe155bb0599f01ddb459e08d356e31c35701ef5995b175a0219fb719c3",
-      "sourceSha256": "350f4b5dbf94f0eb9ef38e69d178c668d9c47f0bb9a154c3174f812d72b3ed7d"
+      "sha256": "a29cbcfeb01b3b5bec442f28baebf8a2581be68046de724301ae34a20d3225fc",
+      "sourceSha256": "253a7a1676ba1e1086d867b91370dfd872e7daeca3a6cf5f5166f51a813f4e8f"
     },
     "sentences/di-earth.m4a": {
       "duration": 5.616,
@@ -6967,11 +6969,11 @@
       "sourceSha256": "f17c7f6cff4d4072471da185856189dbf3b98c906601223784f890198e2bb4db"
     },
     "sentences/di.m4a": {
-      "duration": 5.424,
-      "fingerprint": "7a125bd678310e60fa107dcf89b791df53a72994a87b14329310067cc500804a",
+      "duration": 5.832,
+      "fingerprint": "1add0165c1a847170301fc7e8e85944653bcd2615b5a015e2f865919d2b0828a",
       "role": "narrator",
-      "sha256": "7c0197886da0f1e9d10d4bb056f4614ef5c99753a6f173af978732eb4b53d954",
-      "sourceSha256": "82d1ac8171aa97fc7a86f6ed7791a0fbb683be5c5ebdb872b95e11ee5c3d22ed"
+      "sha256": "dcedc5fd27e0c7080eee3acc688734307fbe62bdecc71b615bbe98972db99f22",
+      "sourceSha256": "c923b0708057d5f6320c3fe6cafc284252b494ba35965e84d017dd51c51abb3e"
     },
     "sentences/dian-shop.m4a": {
       "duration": 5.472,
@@ -7093,11 +7095,11 @@
       "sourceSha256": "28fae09c741f74044e6d8b58164c6ca61da709cff4ff5d9f01d90d130d913198"
     },
     "sentences/feng.m4a": {
-      "duration": 5.952,
-      "fingerprint": "29b1f594f58e65b8c0dfcf4a25ad48b38e79764c078e8898cc655484d51bbed7",
+      "duration": 5.496,
+      "fingerprint": "75df269274dec6bd350db2fd9e996408e9076ba191666268a7519d46b1a4965e",
       "role": "narrator",
-      "sha256": "8f28c92d76425171c4b458081e4e8693a4aa88551aba02bad26f615f544b8b6a",
-      "sourceSha256": "23b20cd5f85411798cf37cd77deae4dc5c759b53ea58b9089d83c115ad4eec0c"
+      "sha256": "c8abd99d9c230026a7bbd4b851ef49812d06715fd1a2e616ad70381fb308dfd6",
+      "sourceSha256": "30cb074ff9f6abce0cba28517a7be845c76eeafde33f18d4ac12b7a41b5a08ea"
     },
     "sentences/fu.m4a": {
       "duration": 5.616,
@@ -7107,18 +7109,18 @@
       "sourceSha256": "4d5bf9ae070d096662ebbcd21b2d54b0cae3487f93ed1d447e70242697ae3ac4"
     },
     "sentences/gao.m4a": {
-      "duration": 5.544,
-      "fingerprint": "2c05c10c926aa7275c2f6ba6fd37bfda553f68ce19c3e4d2bb334371ed78fe8e",
+      "duration": 5.28,
+      "fingerprint": "219107e36224cf9579de018189c5923f192968ee6debde130a97aac1c3ec0f1e",
       "role": "narrator",
-      "sha256": "d809ebb16dc7a5d763879a31e64451e61461d0fe62e8a14d55864759035c04a0",
-      "sourceSha256": "d939eaa5aace37644512f48d59c312ecd0101d6444f19ce59f9ad381c13019fe"
+      "sha256": "3a619ab42cc51b991d7d376ad7a5ed8c7afaa9cac1d5ed04d059cf92f94310e7",
+      "sourceSha256": "1da273d9e16f7f60a3a7a3a4fbe84c637d47d22f62efb26366460f6d28674033"
     },
     "sentences/ge.m4a": {
-      "duration": 5.328,
-      "fingerprint": "94a67921af1c3226cbbf88692a0e411ad73ee7ad8bb6d7dfea480af739a7a31d",
+      "duration": 4.8,
+      "fingerprint": "031aab231cb681a90cf21d4698b11c86648e1f884863cbcb63e05bfc90622254",
       "role": "narrator",
-      "sha256": "9040493d603fc99831e184e0c08056abc93d9760cfbb16b377a5347a6aea0b5e",
-      "sourceSha256": "0bd0f96bd70470bab1c8d96adb5cb2f2347823728c33156e2339a29330ad806e"
+      "sha256": "88dd4e7a142270ba53e3503f5df12bac013b5e613f32e8ec973f38def0012640",
+      "sourceSha256": "c0ae8ef41e611e3db2ebefb6f0d610eca1510e66fa094136df29e6a934fbdc08"
     },
     "sentences/gei.m4a": {
       "duration": 4.56,
@@ -7163,11 +7165,11 @@
       "sourceSha256": "22410961b0bd1a6209a42e433355593d816e7c46d9f9a27a71e5d01354decfda"
     },
     "sentences/gui.m4a": {
-      "duration": 5.4,
-      "fingerprint": "2e999ec81b931d8b63a11c3635f51973ce9c43f5a250f31324aa07198319055a",
+      "duration": 5.304,
+      "fingerprint": "979531ca98998abb40e7a63522fbda3e345c8e8e77409a83e06dc6b7aa6ff649",
       "role": "narrator",
-      "sha256": "a93143a29d0d3a178cd66fbdddc0ae0f95b828d7431f46cc0f6f7c5526913b05",
-      "sourceSha256": "13b89cd51ded3343c1fc334ecbedea5114f457226de7a4cbffe59500e884464a"
+      "sha256": "8b40b626763f05584418e55a3499a1a2f5e92008579b0feaa4cc64650820ff38",
+      "sourceSha256": "9b81396f661046ea36bbf76dca844dd779a196e39e7da8bd2cc7aff6a6e93d7e"
     },
     "sentences/guo.m4a": {
       "duration": 6.24,
@@ -7247,11 +7249,11 @@
       "sourceSha256": "f61712df2543341b1c518bc1c29ced97e126d92622575d77de4290468e53b76e"
     },
     "sentences/hu-fox.m4a": {
-      "duration": 5.688,
-      "fingerprint": "e922774653fe1ac81c93dbb463876883edb934b5e21f81b7f41b35626427afd6",
+      "duration": 5.544,
+      "fingerprint": "381f8ac311135dc4791cc549829925238461d85505e5c2b90793b64ec9f431c8",
       "role": "narrator",
-      "sha256": "f28c8552471f7630b8a03b0bf385b0eb8a9dbba74802c30faeed293dc7f3ece9",
-      "sourceSha256": "9c9bad8c623f35d0f2d103d16dd4dd8024e420320e1b42f41d07b70d87100e26"
+      "sha256": "d6b27932686d17a95406b534b9b66183019e25ecc8fd1f1cbb760f1962c187ba",
+      "sourceSha256": "a10e331c68717c43cca4739fa7767d7e585c4686ae597847cce116a5df27dbe9"
     },
     "sentences/hu-lake.m4a": {
       "duration": 6.624,
@@ -7261,25 +7263,25 @@
       "sourceSha256": "6ed0a73154ac7f701996757c0f3662785dd1a85717c198f1a0d7f344f7b3dd4e"
     },
     "sentences/hu-tiger.m4a": {
-      "duration": 5.712,
-      "fingerprint": "4944fd93346ad5eb7b88fefbe4f5f795ce659f38dd84d3f5cd2a5e01f453aa6f",
+      "duration": 6.216,
+      "fingerprint": "9a27a482c1312daafbb7b739c59df27ed53d8ca508062af7a8a7c1d76b73b0ee",
       "role": "narrator",
-      "sha256": "31027d9da6dc124f81dea3b202a3972349192597f82b6b718a0ec2c3c264893a",
-      "sourceSha256": "31ec056483f1d6e7db0c1a9c723623d3042cb247daabc25086d8dcde29dc7d5c"
+      "sha256": "3b48433e31249bfcac9becb98c764c585f36567e7873781bad851c6c0117f5a9",
+      "sourceSha256": "899d72940285ab6fc108126a1cbfc832e70ec5475063f78a9ee53cfc3f79707d"
     },
     "sentences/hua-draw.m4a": {
-      "duration": 5.112,
-      "fingerprint": "8041377bb906557eb81fbd1b18c056949d4e8a91b3d344fb2fb7eec81726caf2",
+      "duration": 5.616,
+      "fingerprint": "470d0c6b73a53fe5d21e6b0f2bda72cfb8b70eff05357be82e7e0f7eccc3d859",
       "role": "narrator",
-      "sha256": "24136b337ad04114327d5378a165b0f1fb7e37f734390d7194dc238475a231e8",
-      "sourceSha256": "889acbd02437b5ad97ef1580cc863394f091bfef978cb640d0c59a03c9ea939f"
+      "sha256": "42ccb4a39fe8adee88f7fc99fbd2d32d4576f09b0aa1bc18b3641956f51c3d60",
+      "sourceSha256": "123a36e37c517971ad8303a17f98b6aca45d9d2deebb07f3fa3b71d41d932c1e"
     },
     "sentences/hua.m4a": {
-      "duration": 6.264,
-      "fingerprint": "02c6c1dd49686ee0b6d42eb5e5451be3083fa2248f99292a5ce0630a3a4fe889",
+      "duration": 6.0,
+      "fingerprint": "c9fe5539ce096f4e61344bd23d9b382e04e9c9ce76f322220029243dd1c35761",
       "role": "narrator",
-      "sha256": "c944505d6efcc2a29d89339ce6d59b2a1a9f2b5722b7213f70250cd6d78ed7dc",
-      "sourceSha256": "f4f0172c96a4e63e4eb52da170fb9c9d6f97e50c1680ca43a50e1f2b434004c3"
+      "sha256": "b710747961b7c04137214c2337f274bdfe73e0076fb979185b34c0f393a0713b",
+      "sourceSha256": "d0cb05ccd947ed557f54680ffda4ac4af6a4cc2c909ffb7b126694bbdc1631b1"
     },
     "sentences/huang.m4a": {
       "duration": 5.496,
@@ -7338,18 +7340,18 @@
       "sourceSha256": "46da008a238dd9bcc0c2d139fb5722e4227f2094a1b61de5c7dee7addb39b3a9"
     },
     "sentences/jiao.m4a": {
-      "duration": 5.832,
-      "fingerprint": "71d7827dcf209845947458c9672277546fa646825a8351ad2046c1f2a093eb10",
+      "duration": 6.096,
+      "fingerprint": "37c1f66451638ed77c2359580b99fd2f40fe99caa5a61108e41ef856a70bb937",
       "role": "narrator",
-      "sha256": "68a69ada00e1660fb6782658a659784b4a0b55fcee50ac5d62247644c183dac1",
-      "sourceSha256": "9aa98d2ca1fd4ef9b13e9c7423bfa047fe3770cfcc2c6d1fd2fdcf71afc8f840"
+      "sha256": "b5a1e14d2573d1cb7fb0c667e02bf3203880f9479752ebd0d294fdcae441d569",
+      "sourceSha256": "a4fa79f3576e2c8c2afa88809af6d9a7891f79857a72648aff6d5278a099c595"
     },
     "sentences/jie.m4a": {
-      "duration": 5.784,
-      "fingerprint": "416a362d32bfaec98c38b39eee4338033a77ef5fa5b828bfc12047f683e3d9a8",
+      "duration": 5.064,
+      "fingerprint": "723ceb83fdaa8c7d33153df19b589aa7a398e78568fd3ef96c117e71923d6a19",
       "role": "narrator",
-      "sha256": "c4e8adedd90431133a3237b43fbe0d68052c844d4e8ee74582c74aa0dc4a2fb7",
-      "sourceSha256": "4a8a46a573e61388d939ff90227746ccd8c244496a9b0010a1b55836b34de06c"
+      "sha256": "f1bfb9dfb83dbb2566ad782b98f95afc270dd1c1c6b09b0d7b20e5fb6c2c952c",
+      "sourceSha256": "6a5be4a662b8476d291809f622326aa7c318f20b2b208e77c45d718cdc525e54"
     },
     "sentences/jin-near.m4a": {
       "duration": 5.568,
@@ -7380,11 +7382,11 @@
       "sourceSha256": "1e0739377a24f925b59cf916fb4338943693417544c904a04c5e688af0703b80"
     },
     "sentences/jiu.m4a": {
-      "duration": 5.232,
-      "fingerprint": "e88affafcaa476bf75ffa356c8973ff087cbf9a498a1eb23fd5418d7ed458988",
+      "duration": 4.632,
+      "fingerprint": "fb957c41ecc60e1ba7584740771b6d7a6a8806edb4f77e9c0278a527336cc509",
       "role": "narrator",
-      "sha256": "19d2d1248de8b92b8c458198aef8257af91559d312b66ec72ec476505d62f4ef",
-      "sourceSha256": "6fa0eb774830321001fd1d331c988f2eab6e33363c5911fa6e71007df7c25447"
+      "sha256": "7f1cc0804a0a223aa1e898bcd6b9fe602cf0cab67c84b26d4baa5f711c1fad47",
+      "sourceSha256": "a7bdd88d9545a4a3aa77585bbc8b554918cacda856cc9842b5b8e56320fc90be"
     },
     "sentences/ju.m4a": {
       "duration": 5.472,
@@ -7422,11 +7424,11 @@
       "sourceSha256": "d870880f6254895618d3382c8c838ca96a43c3318135b5c1eb5c74cc85cd1160"
     },
     "sentences/ku.m4a": {
-      "duration": 5.4,
-      "fingerprint": "6fb257df0f855dc64b528e75f83741b7ea2f04449234fd8c7356f7abb3e0bdc1",
+      "duration": 5.64,
+      "fingerprint": "960743b0cc69cc4a2dd45159fafda0ccd189ace36ca3ed8cbbf4ad8bc2b08c1e",
       "role": "narrator",
-      "sha256": "85accfd97fe26db8a002ded12f5781f6fd2308a7018d46c2c325177f6a1b8b40",
-      "sourceSha256": "607a8af30e9b5cfe9781b110019efaf02232fc19ee3d0d9f8190f43c64a4803f"
+      "sha256": "389d910a21ddd5875435584e789522c6ec6611da6241e8b46581da669c8c6613",
+      "sourceSha256": "becd0361fef92bafc03b98b59b04c001c640bc4960b49d5645dd57e2e5ee756c"
     },
     "sentences/kuai-chopsticks.m4a": {
       "duration": 5.64,
@@ -7436,11 +7438,11 @@
       "sourceSha256": "1c55c9b61ecde0e904871e91f32fd449d91480065b7154aded831ab3ef0c683e"
     },
     "sentences/kuai-fast.m4a": {
-      "duration": 5.112,
-      "fingerprint": "9fac4af3b7b010d01d005a5dbb49de8e8accb1cc4540d5237da620e4b0f5a6bb",
+      "duration": 4.488,
+      "fingerprint": "8d40311f72cbc040405674bb330602c27cd1c809d872e6dba1568621fb012f6c",
       "role": "narrator",
-      "sha256": "e351fa91e44c6dec18e2f0e405fbe5c75f0ef17102c27c3dab832b9d4854b556",
-      "sourceSha256": "2f18506586ec47549d4f3799c8d309137d20202128f1a3ad4bce645a3700a38b"
+      "sha256": "46d817d7d83c511634e3ce90703fbaf3470df86327018722bff6b62cd23e0062",
+      "sourceSha256": "1c2214e77ebb4cffa479ac04d46e029088f57cbea7a4eabd25ecad7968ac4c3b"
     },
     "sentences/la.m4a": {
       "duration": 4.8,
@@ -7534,11 +7536,11 @@
       "sourceSha256": "f8e8193e798167ffda8b4a0ed27bc1bddbeb6c3201b663f058d5d5a9067a5d76"
     },
     "sentences/liu.m4a": {
-      "duration": 5.952,
-      "fingerprint": "b5daf0bd07ffc70e518d087183dc3dff3e08ab40094135428d7850e01e56a001",
+      "duration": 5.376,
+      "fingerprint": "156ebe284b42cb6100bff3742eec49f7bd339e1a3d49d4e5d3148468cfe84e8e",
       "role": "narrator",
-      "sha256": "d7ec28e4601a787dcd6f8eedfe921f25bb73b8b6759bf29eeb5be2ac3668b788",
-      "sourceSha256": "5f69e4999ea571eda9d2337ab94b1ab17579efa487a2009093617b032a767d3b"
+      "sha256": "34d48b7420a7a86693b35729538cef0a1fd4ea23a93293f80cf51d1c643748ea",
+      "sourceSha256": "9fb98cf6905e864c536a09b165e3f4afd9c18af37f8f35a61da4f334357fcc98"
     },
     "sentences/lu-road.m4a": {
       "duration": 5.184,
@@ -7569,32 +7571,32 @@
       "sourceSha256": "fe70cfa01f10df3fd2aa436aa58fa4fe64540495b9c2a98a27541e92275dd8e1"
     },
     "sentences/ma-parent.m4a": {
-      "duration": 6.0,
-      "fingerprint": "926d96c155ef6163ada44b4809a7015e1267abdf88fb052bec81825751c63d89",
+      "duration": 5.376,
+      "fingerprint": "99999b8b38ffa64641553c804d4d6ad803b7dec5016c8cb0da9e16209a28e8ae",
       "role": "narrator",
-      "sha256": "d591e50a1af0f47d0a657d8413bae1ad2021b489e7c56757421c70f6f2536527",
-      "sourceSha256": "03c7705795d5bde5c8446057318da528b9e0bf7379436190f164870574513d3c"
+      "sha256": "01da4aa0c21da756501106713374427f23f840ad3b6db2cc6d6c688007b21d17",
+      "sourceSha256": "097f209167e66d37049e7caf83dba14686a69ea4f57c5f593c7775e7856dce8b"
     },
     "sentences/ma.m4a": {
-      "duration": 6.312,
-      "fingerprint": "3321a5dd80f328d877b82da6b9432e8aef622ccc08c14bbeac615427769173ea",
+      "duration": 5.376,
+      "fingerprint": "1b651093fef382608884119ee0cea18df4980edbb41cf1d5ca37035084cd16d2",
       "role": "narrator",
-      "sha256": "3a46c91ab344c5c8cd8dbe2935b4235353afd201bdb1411efba585996efb368b",
-      "sourceSha256": "3d25de281b53b59e56e89ddb01d3dc441565d586835174c13a0de991727ab1a3"
+      "sha256": "4d36fc123b7a23dd42768e6725d74ce19f86d2e9c0055e41644a3a531071e2b9",
+      "sourceSha256": "66e104ddca2e24a8b5d36d31bdf53e472e762e818b6797a412ae397c96a77b78"
     },
     "sentences/mai.m4a": {
-      "duration": 6.12,
-      "fingerprint": "133160d95423e3b78758eec3e89ffd10273b6b567a97197a65e8618c5e3723da",
+      "duration": 5.52,
+      "fingerprint": "d43e81936ef555315932deb07c7a414e18f7ccf327c2dff0449a6711233890ed",
       "role": "narrator",
-      "sha256": "061ba056863af647bd2d41e947edd629750346cd7c025039a74492979ac4a9d4",
-      "sourceSha256": "0f428be5b9c74568998cb749526fe1d74676ec070d48429d0476be38d95abf61"
+      "sha256": "1349309b3fabd3977963561ff17fed257b03747bdfb61c19a4e64043e03d0dc5",
+      "sourceSha256": "115bffcc69f97fc2a9e0e0583dceae8eae34a9476026c6d0f57210b58dea4662"
     },
     "sentences/man.m4a": {
-      "duration": 5.28,
-      "fingerprint": "f44d25f73363798cdac4635c85c87e6c27ebd94217cb0a386a900348c9ef0b1c",
+      "duration": 5.376,
+      "fingerprint": "dfa8a974fa4139ef622e6c709860e9b5e679462b7bf8ea2a01fd1840de18baf9",
       "role": "narrator",
-      "sha256": "93e1d5cae9865e8838fd7ba5dfd3be0cb21b4f3d7afe663796aafe6940417600",
-      "sourceSha256": "8424fe7a9be94755995b9dbd6f99c5535808f0188a97e3a4b784db550a8c85a3"
+      "sha256": "c5dcb47a8e3822d7f659941c25494e7725a4642a98f7a858597c26e0e752d4c0",
+      "sourceSha256": "75df7d666ca6c691c793ef018025b984cecb4d8e490c096b715614f8b3ea877d"
     },
     "sentences/mao-hair.m4a": {
       "duration": 5.208,
@@ -7625,11 +7627,11 @@
       "sourceSha256": "b3638b422aa14307b77abc29c8b9d390ac9236bfdc4c5011eee6a19f7067c778"
     },
     "sentences/mei.m4a": {
-      "duration": 5.688,
-      "fingerprint": "5d74381564e1d249b61bc24f4392b2d264fd96f0f05ec21d1699447cc6cea5b2",
+      "duration": 5.328,
+      "fingerprint": "9062d3312591be21dcd00d46929f5cd1a89d8973cfe9553b5a2aea9620d63f25",
       "role": "narrator",
-      "sha256": "98095919d13798e8a525d34876561303c923e3989aca7210a6d0914543434628",
-      "sourceSha256": "54c19ed83aea34730f494273caa021950c94a519c691c600d0209c3dbe78cb41"
+      "sha256": "c54841d43694fc398bb12aaff63f50f4a43c618041098fe4cb103d85b6b05bc9",
+      "sourceSha256": "d7c849467fac1806692aa5590b69b74e0567d87acb24e1069e47ccba396196ce"
     },
     "sentences/men.m4a": {
       "duration": 6.264,
@@ -7674,11 +7676,11 @@
       "sourceSha256": "857592952fab67c290cf5672c620f715d7aadecb519fe400fe6975c72b47f23c"
     },
     "sentences/mu.m4a": {
-      "duration": 5.328,
-      "fingerprint": "f5a63f6b723ed8efb449118f8359b32326a17406ddd6240b45a389b9a2da4a6b",
+      "duration": 5.04,
+      "fingerprint": "0c3d9f2c69440f84a9624947a98a8c8aef5ecb3ab14e643bb5297ea3d62b3f33",
       "role": "narrator",
-      "sha256": "6b48558c28a0b76c997a157db6919c8b02e46a0c318e253e2538cfcb0d1e47d3",
-      "sourceSha256": "fed96c79a17dba842dcd6c860af6fb9c534c400912d482bf9213efe2793b0ab5"
+      "sha256": "aee0b30f9d32b0d8be0474082d44b8fe71875fa0117f8b16a6087ad4e22b4b8b",
+      "sourceSha256": "d88f0943d321ec894b4b2126adb9b3eb5292f058e4195a912b3bc87e1ca1dd07"
     },
     "sentences/na.m4a": {
       "duration": 4.848,
@@ -7688,11 +7690,11 @@
       "sourceSha256": "186283288574031d86d5fce39157f4633b65ed9f488f5188059ebbca6782de4e"
     },
     "sentences/nai.m4a": {
-      "duration": 5.928,
-      "fingerprint": "27a577e99f3e9bc6e20930354ec6861ffb2895ea42b5da8e266f863f3c20c8d5",
+      "duration": 5.424,
+      "fingerprint": "35c6336e655bb490d375a8a9866cc5229aa86d4e9ebaaa399249c09bd3989062",
       "role": "narrator",
-      "sha256": "d6c656a1d0551fbd64e057d4ef445664a6173bb677821ff6ff7546d98424d8e1",
-      "sourceSha256": "7fd26d51172c98ba113a436990dd3676580a22b0add39361a2a506bfb34d179f"
+      "sha256": "9d1522270b736fe2a4758d592b0e6bda0b65e655b4f6ae0635e639472e4dd6b6",
+      "sourceSha256": "3970bf48069fba75da1ec1aaa0803c57f89c3f4b94a1212f7df185262b32b481"
     },
     "sentences/nan.m4a": {
       "duration": 5.304,
@@ -7758,11 +7760,11 @@
       "sourceSha256": "457033fff6907760b58af614a6b02199696f9dd18fd54ff62c0f1ac763ede2dc"
     },
     "sentences/pao.m4a": {
-      "duration": 6.432,
-      "fingerprint": "9bbd8d5c6e43def1246dff206e5fc9adcb83e168d9692c669537635005a42726",
+      "duration": 5.88,
+      "fingerprint": "c45c35b59e245302a66e0af2221177da9b165ad28dc8e6680e62422b95dab79d",
       "role": "narrator",
-      "sha256": "910e0a81029cb0b39812812061df6180b0804e70cbe9f1e53a9fa31b5a582354",
-      "sourceSha256": "92a15896d3d1cf03852fb61fb4109ba04559f646e319c5dd6ade6c623a87a79c"
+      "sha256": "a1e4585726d1a3ae231f32160b1d12bb948602d58e95d730a70bc867b3a63eb3",
+      "sourceSha256": "36ca632f93363a2d43f3e44b0ade155064af6f6b876b9a6b7706c2fc5cf59857"
     },
     "sentences/peng.m4a": {
       "duration": 5.4,
@@ -7849,11 +7851,11 @@
       "sourceSha256": "631fd2e9411069de8a0d75b6a73f3001342b074440add2aeab1a88178e9b1a73"
     },
     "sentences/qing-light.m4a": {
-      "duration": 5.472,
-      "fingerprint": "f94274bcae696118fbb9afe214417c8f1c7a5c5023f8ec045e66aeaa962adcab",
+      "duration": 4.752,
+      "fingerprint": "b7a36c67dd37e0555f32834278e043a12f868e0223e6eed2b603a00a78c265a2",
       "role": "narrator",
-      "sha256": "46fd55debf8c3dceb7c00162b012bc358fc3f6eee926c87f7f47f9622a800a56",
-      "sourceSha256": "c5fed944d0caec3f8b0e25f495c388569550ca22b5314b93c70723dfd6428710"
+      "sha256": "b2935fc8a3e0a3e0ff539c020d8ac16cea51c69eae43bec6e78b969fe8081506",
+      "sourceSha256": "06646edea9e7f8ebf6d68a1555d05d6451a98320f6c92ca935f6085e49a96481"
     },
     "sentences/qing.m4a": {
       "duration": 4.632,
@@ -7891,11 +7893,11 @@
       "sourceSha256": "17b4a947d4de3c31576787ec1cbf0e390e762565bcf99139e5368c69902d7a94"
     },
     "sentences/qun.m4a": {
-      "duration": 5.544,
-      "fingerprint": "176dd31d04a9162a135c5a402b03cc495321cc56a463ae0ff8b91317d194f800",
+      "duration": 6.168,
+      "fingerprint": "8b3aa12ae9342670bd1ce4cf8b13e386d501a0d006424403a9cfd9491583bfb3",
       "role": "narrator",
-      "sha256": "f718f049e0c97d04353acd44bd9e153037642d944d7f3f637c6e98f77a001f83",
-      "sourceSha256": "d75f68b59edcb78a65cde993423a19605d09416b9beaebb2dff14fec8a30e3f7"
+      "sha256": "5d47e50296d28f05e1601aa3e135cfbf19fc241782ff4a40d47294c72795d7ca",
+      "sourceSha256": "5641cd2791173efcd43d90a7857920055c618f7e94e1e5576cb861eee7a97a41"
     },
     "sentences/re.m4a": {
       "duration": 6.264,
@@ -8073,11 +8075,11 @@
       "sourceSha256": "e7f32b3cb4a7c39706882b29a95b52feab4c82fcdce41b9623bc73b4709acfc7"
     },
     "sentences/shu-rat.m4a": {
-      "duration": 5.568,
-      "fingerprint": "5bfc939cc4e64ef6753d3ea7c50ef4b6ec27192f7d30d9d73c9f0bbedf34a8e6",
+      "duration": 5.304,
+      "fingerprint": "a659c906b1b2832d96836470368c3933c67b23c0bd0c63782e8441ae544309b3",
       "role": "narrator",
-      "sha256": "c26ac3b33d46b2bddffd2e4d9723547820afa042963899dcc67695407679b4c4",
-      "sourceSha256": "5ae6af0ea34e0fcd40a78cbf07fc83bd87ff5cc161026a6d7cdc7178659a8e3b"
+      "sha256": "64c83b001e0279b6b6532adba104ca3fee4ee8b11c12c5b935bd0ab456fbc2a2",
+      "sourceSha256": "906b549adf0bb752af3db7387c293aed7d7428ac90a80f17b98d580e2f27f307"
     },
     "sentences/shu-tree.m4a": {
       "duration": 5.664,
@@ -8087,11 +8089,11 @@
       "sourceSha256": "f726e618ac34efcf58be8092e56dca2c0660ef707132af2746fc9ad6bb240c2a"
     },
     "sentences/shu.m4a": {
-      "duration": 5.832,
-      "fingerprint": "1d40fd16bf44813e32dacfa39d1ce1d73724fd65b436bf1a7c91c32fc371c304",
+      "duration": 5.88,
+      "fingerprint": "532a7405f1f69cd3e4bdf6259f667636f9a4f5d6e6f6cf01649baceaff38f028",
       "role": "narrator",
-      "sha256": "8ada69356fb9e2841976df7b21c5223968bc7bda74c62e04b457814803bd109b",
-      "sourceSha256": "c60e92df0396f1204f6173789c48ba72886b03367ddc3d9822a58edc3364bec6"
+      "sha256": "2db2e6728a13f2b06c415065b3317e761e2f7fc06ef64ee436ce672377c5ca30",
+      "sourceSha256": "41d9ffdadda77c5b28fbe781c138e25b1fd55906b48b660f12a6d574361934ba"
     },
     "sentences/shuang.m4a": {
       "duration": 6.12,
@@ -8108,11 +8110,11 @@
       "sourceSha256": "38dfcfdb2b2396cad06bb1f9c146f30cbcac154548bf8d9820e2058487356201"
     },
     "sentences/shui.m4a": {
-      "duration": 6.408,
-      "fingerprint": "406c86740ab9c10b175566188a2b8f0b07c896cd607f8b4377ca00d29b39d581",
+      "duration": 5.832,
+      "fingerprint": "f46dfeba8dfb56de183e480e711af2cc25d8ac5a49b64966dadca0912f912a3e",
       "role": "narrator",
-      "sha256": "84f640f70ed91b50e8c9a30bb7f3b190fe1564ec5a9d61fb28a371411d7c0e87",
-      "sourceSha256": "669445c0e0016dd780296c1d1a8989b952a5a59334d6411c1348fa7c8a79022b"
+      "sha256": "8d34f380ba5dda023c735a7d481584ec3c5bf94d50dca64079389d73e6c618db",
+      "sourceSha256": "98d9683c47dd606f8bc33c8f5675e805c4f6d7b9a41f4222641dd3573aff7d59"
     },
     "sentences/shuo.m4a": {
       "duration": 6.48,
@@ -8129,11 +8131,11 @@
       "sourceSha256": "cfd9578752cd0ae5c58338131ecb8bb2ece26d4548fd268c169e9b7312e8dc25"
     },
     "sentences/suan.m4a": {
-      "duration": 6.576,
-      "fingerprint": "1979f6ef7ac6a2f9b64a38a8e5e700ed2a43e1a71d9bcd946193e839c654d18b",
+      "duration": 5.928,
+      "fingerprint": "280c2c940f0fb1f67e521a8450b3afc342713aaf933e131125888e0d2ec08df5",
       "role": "narrator",
-      "sha256": "c2a98b8c3c64b1be56de68708d0bee9dd8f41522f6f9ddb685683548ffbf53ef",
-      "sourceSha256": "93917c56af98cf626aeb9014f89337f4668b99b64aa5a58a11c4776f62fe2f13"
+      "sha256": "526385f0e8080072148c885b1018be9fff03f506c4d023845f5dd3559c3d866f",
+      "sourceSha256": "2d41e530dd07926a7b26c8f71487236642ca7b0faad00e86de434b2adef1c85c"
     },
     "sentences/sun.m4a": {
       "duration": 5.568,
@@ -8227,11 +8229,11 @@
       "sourceSha256": "8e0b097bf4962075c698fcc3969739e9647665d90bd753765d22b67fb6a31865"
     },
     "sentences/tu-rabbit.m4a": {
-      "duration": 6.312,
-      "fingerprint": "db75f1afb35934d1245ca37f85eef67163107bbce52f139f31e646fb037bb790",
+      "duration": 5.952,
+      "fingerprint": "88ec98cc243ed2c86452c57de3fde511bf0cc89beb8a6f7c88879baec1ff66f0",
       "role": "narrator",
-      "sha256": "31a6c5a94be00e6bfc244389d1538a671f9ea79c8367d254c9562e466ba5c7a0",
-      "sourceSha256": "2c327049c20d563088595054b6c1dbe228554bd7ef0c38fd6d61994b3acdacee"
+      "sha256": "41aa710015c3f6ae259fea1032456a0e3a4c976df387f0288fa38010c9bf482a",
+      "sourceSha256": "f74e22d9dd46b56518d9c332dff2ddb7f18c051b93c1128542ddd85cef0f247f"
     },
     "sentences/tu-soil.m4a": {
       "duration": 6.84,
@@ -8304,11 +8306,11 @@
       "sourceSha256": "d95fd9fb00c76b951898b36307188b9ba3cfd55f48a0263d472af7cafa7d2298"
     },
     "sentences/wen.m4a": {
-      "duration": 5.472,
-      "fingerprint": "c23721165b1c4a1c089b2f4927e7d214979c17cd6e4f680575dadbe36926dcf8",
+      "duration": 5.952,
+      "fingerprint": "db36188a0ab2dbab3c443b890e2eb204f2207cba9d0f478a8589a00cc11fe8db",
       "role": "narrator",
-      "sha256": "18bae6bf30cd73695b1b7b88da07122bc7ca2fec83d3ec28796a0039b15700ac",
-      "sourceSha256": "f01b6b5304f4cb81b15af5fe78123710fd92d10c5ded054bd511397c8d23e650"
+      "sha256": "927202269c552c988e89cc5c1c1592fd6d1dc5035c01543be6c935039965b637",
+      "sourceSha256": "ce1d4248c77476da1cd727251a3601bc697da1111351afebd682699e0a75f729"
     },
     "sentences/wo.m4a": {
       "duration": 5.712,
@@ -8367,11 +8369,11 @@
       "sourceSha256": "68b52e6d24db45b401e1d0a678c656f3573b7510b7ee2d902ed5f8d5432e4f3e"
     },
     "sentences/xiang.m4a": {
-      "duration": 5.424,
-      "fingerprint": "d7c10a12904c74958e9761b0acbd3848d6f1da7c0948a59bca7b888f46665652",
+      "duration": 6.024,
+      "fingerprint": "416fbf0d4cdebf82eb1db48e8c9a22e2ddaf627a5d6e9ff6e539d4cc3cbba0ed",
       "role": "narrator",
-      "sha256": "057bf35c2894ff54aad70030fb535dfa38a4df95b8ed8e9dd079c10f2568b4ae",
-      "sourceSha256": "8f82c97c8fb68bd77bc02f0cf17aed80f5051b66addcc20c1050a53e138c608d"
+      "sha256": "7faeb7123602020507b7def3ddde859e9fdc2570cc37f8f2181f416bafea0a01",
+      "sourceSha256": "8e2aa6fb074409d23ccd556ca2d6cd4d277852d0670d49ad50f05ad57791c46e"
     },
     "sentences/xiao-laugh.m4a": {
       "duration": 5.808,
@@ -8423,11 +8425,11 @@
       "sourceSha256": "cc5f167764d78dff74c7d5da807a2b98c1076f7bb35f2b648f1240538e2d1b8a"
     },
     "sentences/xin.m4a": {
-      "duration": 6.744,
-      "fingerprint": "bd39cb2f64265dfe753439e738bfd262684251a4daf7a9648dd5ce11465a71cd",
+      "duration": 5.4,
+      "fingerprint": "b92a3f3eb3a1be59bd85a6a8653dc6f1bca53de513070e15d7b51bc2fdac8fbe",
       "role": "narrator",
-      "sha256": "445cf0e11c50e9abb46b1ed9a1571c566eabf7c9a6c3959902e3683063c72a0a",
-      "sourceSha256": "a479736ab115364c4e218b8ad7091c4b1621cdbf719c3c2a0b802863472f80bf"
+      "sha256": "7dc052b2fa76e868656e21b7b580b26af0146233ae517e602da8145e651ff72f",
+      "sourceSha256": "bd2255e243063424ccf63fceb8e533d110e7b1010ced81c7cd9f85b1b7ed72d1"
     },
     "sentences/xing-awake.m4a": {
       "duration": 5.736,
@@ -8437,11 +8439,11 @@
       "sourceSha256": "71a8e0e625cb5a99371380cdcf689bb3ab9608118df32b2b7d0739bee28fa181"
     },
     "sentences/xing.m4a": {
-      "duration": 6.888,
-      "fingerprint": "9021475052600316aeb2cbf3b6d9c510ee953e79324aa0a24bd46e611124f171",
+      "duration": 6.072,
+      "fingerprint": "56e156595545be7d84b0727a906d68d9a73c69d3f9e46fcb55041304f38230dd",
       "role": "narrator",
-      "sha256": "a1c643c7a3f11f371edb89bb14a616896ec8eed60ebc1aa0ccb9e9c663491983",
-      "sourceSha256": "5df9098c86b745204dbded40ae583a30b5497225d8fceeb083d15551949ad6af"
+      "sha256": "f6fde0267ff8367fdd85c9f1a63383a9579597db7424417c7a831d22fb6ccade",
+      "sourceSha256": "23ac51208a33907402bb5100bdde40e8169c40e1cd59a3c4acf3d8ecacb93094"
     },
     "sentences/xiong.m4a": {
       "duration": 5.136,
@@ -8472,11 +8474,11 @@
       "sourceSha256": "9e669cb26fc454362f35cddead1c78918b869a4e72850356a201cfeb7941bd0c"
     },
     "sentences/ya.m4a": {
-      "duration": 5.952,
-      "fingerprint": "2d5ac624b2ed7e82c5f6d7a205f08779c0a485433b1a44e957e8350ab2be740b",
+      "duration": 5.784,
+      "fingerprint": "360f19e30edf9aabdefa0108079cbaf7d64bf1c6d3e86e5e74f5e288ce3770d9",
       "role": "narrator",
-      "sha256": "2940d721933196f88cfd50edd669a0308506db545f4e2d5c1a3a1150e8a18985",
-      "sourceSha256": "e5eeae89aaeb50d34a2b3fa03d8e7fbc14a86650c05d22a0dda2d919e6563e34"
+      "sha256": "79db5f12099e76632509ff7d10b89950e080f112e5c6f12589164715fc3c3831",
+      "sourceSha256": "1e9988787e19a143df7648c7d9a77154936ceeda42ae08f6fd499b3aa51e1f98"
     },
     "sentences/yan-salt.m4a": {
       "duration": 4.944,
@@ -8493,11 +8495,11 @@
       "sourceSha256": "1e3f808db1347be52cd63ff5d1510ccebc4db0197dfbf7d842d6afa2e42d2111"
     },
     "sentences/yang.m4a": {
-      "duration": 6.096,
-      "fingerprint": "77e880538f3e0f07c5af59d81eb9a4d3108a7e0415f9ad75269335f849b40e11",
+      "duration": 5.256,
+      "fingerprint": "99f6d76b2548b720985b915adfb054bd7083447aaf1b57d25aeeb8e573d07243",
       "role": "narrator",
-      "sha256": "bbc018666981b2880ecd623416bb1006e39314289c6e488bab5f0f42f65a1072",
-      "sourceSha256": "7e42e66ae763f1874c3a43564b3fbe393d20993ae363ded4306497deb9961dae"
+      "sha256": "941c3d058dad681d75152132d9f2115e229ec544dded693bf6eec76e1bfdcd8b",
+      "sourceSha256": "b26621c84f197eb3e26ed6ae3e4999c7447dc67343e3fd0e3de2943b56bc6cbf"
     },
     "sentences/ye-leaf.m4a": {
       "duration": 5.904,
@@ -8514,11 +8516,11 @@
       "sourceSha256": "1bf2fb86378f146c5539a0b2f18a8488b5e9b4f548a7d89f64b8101635bfd8ea"
     },
     "sentences/ye.m4a": {
-      "duration": 5.304,
-      "fingerprint": "38f9760f3e2aa8b05f4fca1d33c1875c66ea559a02f99327771edacc8e7ac34e",
+      "duration": 5.4,
+      "fingerprint": "a6b88fccc243cc316b5e1156a4d3b0b430de14094ac869e122d0e57212044e57",
       "role": "narrator",
-      "sha256": "ac97127cac701400f0a745ca6ab51e3211352f6b656677bf3a99965c69777809",
-      "sourceSha256": "9491da98d24dc712830abae67d900e3078039078bee321a71b0cd51ac6b65c1d"
+      "sha256": "15d595d39b72219b458a056305161c463c975850b22b95299e771042b51787ce",
+      "sourceSha256": "49fd4f061a5fefc4b2bba60ef57c6f78381236860c2d84b1aa4d0a8d0acfeb28"
     },
     "sentences/yi-ant.m4a": {
       "duration": 5.64,
@@ -8542,11 +8544,11 @@
       "sourceSha256": "6f4187798990902b9b0ce2874b05febae01d4250fc78d83ce33846ea474180e2"
     },
     "sentences/yi.m4a": {
-      "duration": 5.928,
-      "fingerprint": "1917f28d2dbd491b2375a0c79af59b303a6bda05e2efe296ed79b4c4720443a9",
+      "duration": 5.064,
+      "fingerprint": "23c702d385aa579b06a86c75640ae263a3ce35b57f19da13f47e8f48e86546d5",
       "role": "narrator",
-      "sha256": "f3fe6cee46c88d6e88773796f5c89a6d480a143c556c93e6c1989a0e46fbfb05",
-      "sourceSha256": "bef3c7da63cb41ada78adc94b65aa3cb910ad33dd276ed43901288fc41f46294"
+      "sha256": "9d785ffb6c57cd6b2a8cbf0b2f03bea1b9f9ebb6b23959bac14fe9db292b81d5",
+      "sourceSha256": "1f35cd78e840e5b196b6b5af75e81d70df259faaa1e65533a24e189ac02ed152"
     },
     "sentences/yin.m4a": {
       "duration": 5.328,
@@ -8556,11 +8558,11 @@
       "sourceSha256": "e8899561a9d5278f542e8cc2064d4f4688cef59ad1874d0e61f0eeb987a76f78"
     },
     "sentences/ying.m4a": {
-      "duration": 5.952,
-      "fingerprint": "cb0b1d12fadb371f787fcb9b0b361e76dd97e9940b3dc7f243bbdb84f5c833b4",
+      "duration": 5.064,
+      "fingerprint": "65f816decc344e0e262fce341e5533ae525af89aa5cd698a3249c8718621dd54",
       "role": "narrator",
-      "sha256": "b29a2570b72424294e5997539627c9fc5161de5ebb18d8e9f5b98af6d18a7ac3",
-      "sourceSha256": "e25a30421e52dcf15b1fe2aab43c9114ab928006532655b6295916458b6c3fa4"
+      "sha256": "634d6c23defcafd8d6437c5abac54509ea8e9f0ab689be697e7befd3596f6364",
+      "sourceSha256": "3f4c4d6f986327c975622f08a6bbfc3f0ecde1607f77967e55463da004e2d039"
     },
     "sentences/you-friend.m4a": {
       "duration": 5.112,
@@ -8591,18 +8593,18 @@
       "sourceSha256": "eeca351c4b19a48c5d5fe6268fe9a983d4a439b07eb4774a29344266ec2ed0ad"
     },
     "sentences/yu-rain.m4a": {
-      "duration": 6.432,
-      "fingerprint": "0a8d938f84abe239ec22d152594fccfc57470699a1b1d26141c122e06bf4451d",
+      "duration": 5.856,
+      "fingerprint": "890af98dcaed9dd2c779db57bc272141b137f99d2ac7dcf01f0e6115e1cb6ec3",
       "role": "narrator",
-      "sha256": "454ba0d71a36eea025ea24c7c74e8be518e227a687f3fe116b10042444902193",
-      "sourceSha256": "5544bd8fbd267b5c4a8a113c05828ece202ba777cd4e33c5cb6fc21ca7c515ca"
+      "sha256": "0ba5dc5dea94b6cfbb32bc1325ce8d360da83a35b9dbbb9bcfbce769121c5e26",
+      "sourceSha256": "857d9e9b368629abf3a6f703ebd81aacddaee093c8aa970a5e7c738e34441d87"
     },
     "sentences/yu.m4a": {
-      "duration": 6.696,
-      "fingerprint": "ee56da2997ecc8f97275c52efc3d61efac761808a83b93b3fe55605b96191079",
+      "duration": 6.192,
+      "fingerprint": "999d1a2b732008d5eae044a9def16bb752c827f999fde4233faf37a9fb2cc573",
       "role": "narrator",
-      "sha256": "0546f94123bbecc6a514d1b284f237f5c4439ad5e5e2d440c73089c4fa24721e",
-      "sourceSha256": "598729825834919ef04f65c6c5380af781e9a78ac79afd472372f75b0e725118"
+      "sha256": "89d02479af7a43bf8fd02342597d0d7a51ccab973a1b036760d88cac8007b003",
+      "sourceSha256": "65d8163e64b972c3800bb24b9b93c03a8f4a8e35b32b40d5b57bf98e5b663aa6"
     },
     "sentences/yuan-far.m4a": {
       "duration": 4.776,
@@ -8612,11 +8614,11 @@
       "sourceSha256": "a9f660b24f6bdda0566c5d1ca808d882bac68ee2b94ed20dab51dbb7cef9cee4"
     },
     "sentences/yuan-round.m4a": {
-      "duration": 5.616,
-      "fingerprint": "48eabdc9af6b7e71dc3f3fe2c929b7c55ec0c18cd666fac6e997596547117be5",
+      "duration": 5.568,
+      "fingerprint": "298446b4093cb86a53b61336fbb205c398497c48415767c81bb97b556b607eb1",
       "role": "narrator",
-      "sha256": "11e7223ff7ec2fd0395d6d7936567c61198349ea8283ed0353f5ee0bf9f890e6",
-      "sourceSha256": "0001fceba56bfd5e6b368c25f9383a935285c9702f82bfc735bd26efa23e9ece"
+      "sha256": "730329e4a1eda12dd8afe9d10bf143f20d835445591646ecb8a63c6324b30361",
+      "sourceSha256": "0fe7eb7df480d4215eea1c449dc346268e4c01b1c37ec44d0251f0031de12371"
     },
     "sentences/yuan.m4a": {
       "duration": 5.568,
@@ -8675,11 +8677,11 @@
       "sourceSha256": "5494ef392bd7889d5db342722f30a3c30540d0424366d9b7aa7a8aeabd0dc5e9"
     },
     "sentences/zhi-finger.m4a": {
-      "duration": 5.76,
-      "fingerprint": "b7ba2d072a65c2a7d7ac67170156568da97017f6b097299adf1e2035d22947ca",
+      "duration": 5.568,
+      "fingerprint": "657ec106f7624d0ee777614eccd380c278e485f015b1633a7d8ded680a45bb80",
       "role": "narrator",
-      "sha256": "74f03f197d1183cd5048b31ca9d5be343c57779a103faf79418f8afc49fe4fcc",
-      "sourceSha256": "ee7318c26f7db2baf98bc1043c7621e287d66ee7efa8cd55113c1676015cf783"
+      "sha256": "ab96d2d4657ba49a55c16c01e8ac381f96747bec1dc3df2de8b6d1ddf3d06499",
+      "sourceSha256": "68c370e6f8143c1f7fce3154e6e30a208630d708e32bae7ce7a2d22d86eafc00"
     },
     "sentences/zhi.m4a": {
       "duration": 5.472,
@@ -8717,11 +8719,11 @@
       "sourceSha256": "4b1747de8491f7d8e776944f5b9a7eb7cfda3986afd9eab69ff0a3a36f18e08b"
     },
     "sentences/zhu.m4a": {
-      "duration": 5.976,
-      "fingerprint": "7c640e64f759f5d30cf24f205aa46ad9210bbf07aee93f3ff606470eb83900bb",
+      "duration": 5.496,
+      "fingerprint": "cbf3fa38dd1e06d92288cb1adb17f170dd9bfd81d0663a8f94d0a809c1d639c6",
       "role": "narrator",
-      "sha256": "5c2bd5d3a0ff95dd159894f41abce7fd6435d20e17fa2c459a26b0a25d8eca1f",
-      "sourceSha256": "1907180aa3e3317aa234ac1207371f9478ae126564bdf928b23ddee3d99dd325"
+      "sha256": "c96372408d2e684143d47484bbb349a1b3bb235257e69e2dbfddd9d9ce840dbb",
+      "sourceSha256": "96441f1271604f94478df91ad04d5ac2660ea4d703b38c4e94f54a537cf49c2e"
     },
     "sentences/zhuo.m4a": {
       "duration": 5.856,
@@ -11701,7 +11703,7 @@
     "narrator": "-10%",
     "rabbit": "-5%"
   },
-  "revision": "e91f6583ad447bfe",
+  "revision": "f24f5f69ad3e4667",
   "voice": "zh-CN-XiaoxiaoNeural",
   "voices": {
     "narrator": "zh-CN-XiaoxiaoNeural",

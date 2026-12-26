@@ -37,6 +37,7 @@ export default function Session({
       items={items}
       compare={session.compare}
       mode={session.mode}
+      readFirstReview={session.originPage === "home"}
       learning={snapshot.learning}
       settings={snapshot.settings}
       newBook={books.find(

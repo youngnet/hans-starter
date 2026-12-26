@@ -9,7 +9,7 @@ describe("基础 300 字课程", () => {
       expect(c.words.length, c.id).toBeLessThanOrEqual(3);
       expect(new Set(c.words).size, c.id).toBe(c.words.length);
       for (const word of c.words) expect(word, c.id).toContain(c.char);
-      expect(c.sentence, c.id).toContain(c.char);
+      expect([...c.sentence].filter((ch) => ch === c.char), c.id).toHaveLength(1);
       for (const text of [c.question, c.shapeHint, c.parentTip]) {
         expect(text.trim().length, c.id).toBeGreaterThan(5);
       }

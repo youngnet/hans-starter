@@ -198,7 +198,7 @@ export function RoundBadges({
   return (
     <>
       <div className="round-badges" role="group" aria-label="本轮徽章">
-        {earned.map((id) => {
+        {earned.map((id, i) => {
           const { tier } = badges[id]!;
           const name = badgeDefinitions[id].title;
           return (
@@ -209,7 +209,7 @@ export function RoundBadges({
               onClick={() => select(id)}
             >
               <span className="round-medal" data-tier={tier}>
-                <RewardBurst />
+                {i === 0 && <RewardBurst />}
                 <BadgeMedal id={id} />
               </span>
               <strong>{name}</strong>

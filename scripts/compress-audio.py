@@ -609,6 +609,19 @@ def _write_timing_groups(root: Path, staging: Path, timings: dict) -> None:
         path.write_text(json.dumps(values, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + "\n")
 
 
+def _guide_trim_ms(path: Path) -> int:
+    """只裁末尾连续的低能量帧，给尾音保留 200 ms，不动源录音。"""
+    with wave.open(str(path), "rb") as audio:
+        frame = audio.getframerate() // 100
+        end = audio.getnframes()
+        for quiet in range(end // frame):
+            audio.setpos(end - (quiet + 1) * frame)
+            samples = struct.unpack(f"<{frame}h", audio.readframes(frame))
+            if sum(x * x for x in samples) > frame * 32768**2 * 1e-4:
+                return max(0, quiet * 10 - 200)
+    return 0
+
+
 def publish(root: Path, converter: Callable[[Path, Path], None] = convert_clip) -> dict:
     recover_directory_transaction(root / "public/audio", root / "src/data/audio-revision.json")
     specs = clip_specs_by_name(root)
@@ -628,19 +641,24 @@ def publish(root: Path, converter: Callable[[Path, Path], None] = convert_clip) 
             destination = staging / published_name
             old = cached.get(published_name, {})
             current = output / published_name
+            trim = _guide_trim_ms(source_path) if name in ("guides/listen.wav", "guides/retry.wav") else 0
+            with wave.open(str(source_path), "rb") as audio:
+                rate = audio.getframerate()
+                frames = audio.getnframes() - trim * rate // 1000
+                expected_duration = frames / rate
             if (isinstance(old, dict) and old.get("sourceSha256") == clips[name]["sha256"]
+                    and old.get("trimEndMs", 0) == trim
                     and current.is_file() and old.get("sha256") == digest(current.read_bytes())):
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(current, destination)
+            elif trim:
+                shortened = Path(temp_dir) / name
+                _write_segment_wav(source_path, shortened, 0, frames)
+                converter(shortened, destination)
             else:
                 converter(source_path, destination)
             if not valid_m4a(destination):
                 raise RuntimeError(f"压缩 M4A 校验失败：{published_name}")
-            source_duration = wave.open(str(source_path), "rb")
-            try:
-                expected_duration = source_duration.getnframes() / source_duration.getframerate()
-            finally:
-                source_duration.close()
             actual_duration = duration_seconds(destination)
             if actual_duration <= 0 or abs(actual_duration - expected_duration) > max(0.1, expected_duration * 0.05):
                 raise RuntimeError(f"压缩 M4A 时长校验失败：{published_name}")
@@ -653,6 +671,8 @@ def publish(root: Path, converter: Callable[[Path, Path], None] = convert_clip) 
                 "duration": round(actual_duration, 3),
             }
             spec = specs[name]
+            if trim:
+                revision_entries[published_name]["trimEndMs"] = trim
             revision_entries[published_name]["role"] = spec.role
             if index % 50 == 0 or index == len(main_clips):
                 print(f"已压缩并校验 {index}/{len(main_clips)}", flush=True)

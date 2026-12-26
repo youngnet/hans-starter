@@ -107,6 +107,9 @@ it("本轮只展示新增和升级的徽章，点开详情后可回到原来的�
   );
   expect(screen.queryByRole("dialog")).toBeNull();
   expect(screen.queryByText("小小探索家")).toBeNull();
+  expect(document.querySelectorAll(".round-medal .reward-burst")).toHaveLength(
+    1,
+  );
   expect(button("查看萤火虫画家")).toBeTruthy();
   const medal = button(/查看公园寻宝/);
   medal.focus();

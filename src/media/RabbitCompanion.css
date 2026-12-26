@@ -59,7 +59,7 @@
   animation: rabbit-tilt 3.6s ease-in-out infinite;
 }
 .rabbit-companion[data-mood="wave"] [data-bone="free"] {
-  animation: rabbit-wave 0.6s ease-in-out 4;
+  animation: rabbit-wave 0.6s ease-in-out 3;
 }
 .rabbit-companion[data-mood="happy"] [data-bone="arm"] {
   animation: rabbit-cheer 0.74s ease-in-out 2;
@@ -110,10 +110,10 @@
   }
 }
 .rabbit-companion:is([data-mood="walk"], [data-mood="happy"]) .rabbit-pose {
-  animation: rabbit-hop 0.74s ease-in-out 2;
+  animation: rabbit-hop 0.74s ease-in-out;
 }
 .rabbit-companion[data-mood="wave"] .rabbit-pose {
-  animation: rabbit-hello 1.2s ease-in-out 2;
+  animation: rabbit-hello 1.8s ease-in-out;
 }
 .rabbit-companion[data-mood="pour"] .rabbit-pose {
   animation: rabbit-water 1.6s ease-in-out 2;
@@ -129,12 +129,12 @@
 }
 @keyframes rabbit-hop {
   44% {
-    transform: translateY(-6%) rotate(3deg);
+    transform: translateY(-5%) rotate(2deg);
   }
 }
 @keyframes rabbit-hello {
   50% {
-    transform: rotate(-5deg);
+    transform: rotate(-3deg);
   }
 }
 @keyframes rabbit-water {

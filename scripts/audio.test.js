@@ -50,6 +50,17 @@ const contextualCharacters = new Set([
   "校",
 ]);
 const digest = (value) => createHash("sha256").update(value).digest("hex");
+it("听音和重试引导仅在发布时收短尾部静音", () => {
+  const { clips } = JSON.parse(
+    readFileSync("public/audio/manifest.json", "utf8"),
+  );
+  for (const id of ["listen", "retry"]) {
+    const clip = clips[`guides/${id}.m4a`];
+    expect(clip.trimEndMs).toBeGreaterThan(600);
+    expect(clip.trimEndMs).toBeLessThan(800);
+    expect(clip.duration).toBeCloseTo(id === "listen" ? 3.14 : 2.09, 1);
+  }
+});
 const spokenIntro = (item) =>
   contextualCharacters.has(item.char)
     ? `${item.word}。`

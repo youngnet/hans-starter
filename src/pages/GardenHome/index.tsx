@@ -281,25 +281,9 @@ export default function GardenHome({
                 <GardenStar />
               )}
             </button>
-            <button className="garden-park" onClick={startPark}>
-              <Flower weight="duotone" size={26} />
-              {parkLabel}
-            </button>
           </>
         )}
       </div>
-      {booksAllowed && (
-        <button
-          className={
-            "garden-mail garden-object" +
-            (unread && !resting ? " has-post" : "")
-          }
-          onClick={openBooks}
-          aria-label={unread ? "新绘本寄到啦！" : "绘本信箱"}
-        >
-          <Mailbox unread={!!unread && !resting} />
-        </button>
-      )}
       {resting ? (
         <button
           className="garden-bunny sleeping"
@@ -319,16 +303,34 @@ export default function GardenHome({
           <RabbitCompanion mood={waving ? "wave" : "idle"} />
         </button>
       )}
-      {!resting && due.length > 0 && (
-        <button
-          className="garden-apple garden-object"
-          onClick={() => start(due.slice(0, 3), "apple")}
-          aria-label="帮小兔摘苹果"
-        >
-          <AppleBasket />
-        </button>
-      )}
       <div className="garden-play">
+        {booksAllowed && (
+          <button
+            className={
+              "garden-mail garden-object" +
+              (unread && !resting ? " has-post" : "")
+            }
+            onClick={openBooks}
+            aria-label={unread ? "新绘本寄到啦！" : "绘本信箱"}
+          >
+            <Mailbox unread={!!unread && !resting} />
+          </button>
+        )}
+        {!resting && due.length > 0 && (
+          <button
+            className="garden-apple garden-object"
+            onClick={() => start(due.slice(0, 3), "apple")}
+            aria-label="帮小兔摘苹果"
+          >
+            <AppleBasket />
+          </button>
+        )}
+        {!resting && (
+          <button className="garden-park" onClick={startPark}>
+            <Flower weight="duotone" size={26} />
+            {parkLabel}
+          </button>
+        )}
         {!resting && (
           <button
             className="garden-object"
