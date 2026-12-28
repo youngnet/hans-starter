@@ -1,5 +1,22 @@
 type ListenResult =
-  "heard" | "quiet" | "denied" | "unavailable" | "cancelled" | "timeout";
+  | "heard"
+  | "quiet"
+  | "denied"
+  | "unavailable"
+  | "cancelled"
+  | "timeout";
+
+// 无法检查既有授权的平台保持自读，儿童页不尝试用采集来探测权限。
+export async function microphoneGranted() {
+  try {
+    const status = await navigator.permissions.query({
+      name: "microphone" as PermissionName,
+    });
+    return status.state === "granted";
+  } catch {
+    return false;
+  }
+}
 
 // 只连接到分析器，不连接扬声器。每次采样复用同一块缓冲区，仅向界面提供音量。
 export function listenForVoice(

@@ -6,6 +6,8 @@ import {
   useRef,
   useState,
 } from "react";
+import { useRabbitHelp } from "../activities/useRabbitHelp";
+import { WorldQuestion } from "./WorldQuestion";
 import RabbitCompanion from "../media/RabbitCompanion";
 import {
   ArrowLeft,
@@ -32,7 +34,6 @@ import {
   feedback,
   speakCharacter,
   speakGuide,
-  speakStory,
   stopAudio,
 } from "../media/audioEngine";
 import { ParkGame } from "./engine/ParkGame";
@@ -63,8 +64,8 @@ export function WorldActivity({
   const [paused, setPaused] = useState(false);
   const [pressed, setPressed] = useState(false);
   const [notice, setNotice] = useState("");
-  const [showHint, setShowHint] = useState(false);
-  const [audioBusy, setAudioBusy] = useState(false);
+  const questionHelp = useRef<(() => void) | null>(null);
+  const [moving, setMoving] = useState(false);
   const request = useRef(0);
   const eventHandler = useRef(onEvent);
   eventHandler.current = onEvent;
@@ -73,20 +74,26 @@ export function WorldActivity({
     () =>
       window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false,
   );
-  const options = useMemo(() => {
-    const alternative =
-      task.alternative ??
-      tasks[(session.taskIndex + 1) % tasks.length]?.characterId;
-    const distractor = byId.get(alternative);
-    const choices =
-      distractor && distractor.id !== item.id ? [item, distractor] : [item];
-    return Math.random() < 0.5 ? choices : choices.reverse();
-  }, [item, task.alternative, tasks, session.taskIndex]);
+  const alternative = byId.get(
+    task.alternative ??
+      tasks[(session.taskIndex + 1) % tasks.length].characterId,
+  )!;
+  const phase = session.phase;
+  const help = useRabbitHelp({
+    active: !paused && !moving && phase !== "quiz",
+    action: phase + session.taskIndex,
+    onHelp(level, requested) {
+      if (level === 2 || requested) void guide();
+    },
+  });
+  const focus =
+    "button primary" +
+    (help.level || !settings.sound ? " rabbit-focus" : "") +
+    (help.level >= 2 ? " rabbit-point" : "");
 
   const cancelAudio = useCallback(() => {
     request.current += 1;
     stopAudio();
-    setAudioBusy(false);
   }, []);
   const previousPhase = useRef(session.phase);
   useEffect(() => {
@@ -104,18 +111,14 @@ export function WorldActivity({
   }, [cancelAudio]);
 
   useLayoutEffect(() => {
-    cancelAudio();
     setNotice("");
-    setShowHint(false);
-    if (session.phase === "quiz") {
-      eventHandler.current({ type: "cancel-audio" });
-      if (!settings.sound) eventHandler.current({ type: "help" });
-    }
+    setMoving(false);
+    if (!paused && phase !== "quiz" && settings.sound) void guide();
     return () => {
-      request.current += 1;
+      request.current++;
       stopAudio();
     };
-  }, [session.phase, session.taskIndex, settings.sound, cancelAudio]);
+  }, [phase, session.taskIndex, paused, settings.sound]);
 
   useEffect(() => {
     const media = window.matchMedia?.("(prefers-reduced-motion: reduce)");
@@ -134,45 +137,6 @@ export function WorldActivity({
 
   const home = useActivity(paused, pause);
 
-  async function play(explanation = false) {
-    if (pausedRef.current) return;
-    cancelAudio();
-    if (session.phase === "quiz") onEvent({ type: "cancel-audio" });
-    if (explanation && session.phase === "quiz") {
-      onEvent({ type: "help" });
-      setShowHint(true);
-    }
-    if (!settings.sound) {
-      if (session.phase === "quiz") onEvent({ type: "help" });
-      setNotice(`声音关着，请和家人一起读：${item.char}。`);
-      return;
-    }
-    const token = ++request.current;
-    setAudioBusy(true);
-    setNotice("");
-    let played = false;
-    try {
-      played = await (explanation
-        ? speakStory(item.id)
-        : speakCharacter(item.id));
-    } catch {
-      played = false;
-    }
-    if (request.current !== token || pausedRef.current) return;
-    setAudioBusy(false);
-    if (played) {
-      if (session.phase === "quiz" && !explanation) onEvent({ type: "heard" });
-      setNotice(
-        session.phase === "quiz"
-          ? "听到了，选一个字吧。"
-          : "再听一次，也可以慢慢读。",
-      );
-    } else {
-      if (session.phase === "quiz") onEvent({ type: "help" });
-      setNotice(`声音暂时放不了，请和家人一起读：${item.char}。`);
-    }
-  }
-
   function send(event: ParkEvent) {
     if (pausedRef.current) return;
     cancelAudio();
@@ -183,32 +147,36 @@ export function WorldActivity({
     onEvent({ type: "cancel-audio" });
     onExit();
   }
-  function hint() {
-    if (pausedRef.current) return;
-    onEvent({ type: "help" });
-    setShowHint(true);
-  }
   function resume() {
     pausedRef.current = false;
     setPaused(false);
   }
   async function guide() {
-    if (pausedRef.current) return;
-    cancelAudio();
-    if (!settings.sound) {
-      setNotice("声音关着，可以请家人读一读任务。");
+    if (
+      pausedRef.current ||
+      !settings.sound ||
+      phase === "reward" ||
+      phase === "complete" ||
+      phase === "quiz"
+    )
       return;
-    }
     const token = ++request.current;
-    const id = session.phase === "intro" ? scene.introGuide : task.guide;
-    let played = false;
-    try {
-      played = await speakGuide(id);
-    } catch {
-      played = false;
-    }
+    const played = await (
+      phase === "card"
+        ? speakCharacter(item.id)
+        : speakGuide(phase === "intro" ? scene.introGuide : task.guide)
+    ).catch(() => false);
     if (request.current === token && !played)
-      setNotice("声音暂时放不了，可以请家人读一读任务。");
+      setNotice("看亮起来的地方，点一点。");
+  }
+  function askRabbit() {
+    if (phase === "quiz") questionHelp.current?.();
+    else help.request();
+  }
+  function replay() {
+    help.reset();
+    if (settings.sound) void guide();
+    else help.request();
   }
 
   const rewarding = session.phase === "reward" || session.phase === "complete";
@@ -220,12 +188,20 @@ export function WorldActivity({
         <button className="world-back" aria-label="返回花园" onClick={pause}>
           <ArrowLeft size={21} />
         </button>
-        <div className="world-location">
-          <Leaf size={18} weight="fill" />
+        <button
+          className="world-location"
+          aria-label="小兔帮忙"
+          onClick={askRabbit}
+        >
+          <RabbitCompanion
+            className="world-helper"
+            mood={help.level ? "wave" : "idle"}
+            paused={paused}
+          />
           <span>{scene.name}</span>
           <span className="world-location-divider">/</span>
           <span>{scene.entry}</span>
-        </div>
+        </button>
         <div className="world-toolbar-actions">
           <button className="world-pause" aria-label="暂停" onClick={pause}>
             <Pause size={21} weight="fill" />
@@ -270,7 +246,7 @@ export function WorldActivity({
             <button
               className="world-task-voice"
               aria-label="听任务"
-              onClick={() => void guide()}
+              onClick={replay}
             >
               <SpeakerHigh size={26} weight="duotone" />
             </button>
@@ -285,6 +261,12 @@ export function WorldActivity({
           >
             <ParkGame
               sceneId={sceneId}
+              helpLevel={help.level}
+              onMove={(active) => {
+                help.reset();
+                setMoving(active);
+              }}
+              onHelp={askRabbit}
               task={task.id}
               completed={
                 session.phase === "reward" || session.phase === "complete"
@@ -303,17 +285,11 @@ export function WorldActivity({
             <span className="world-kicker">小兔的探险日记</span>
             <h1>{scene.intro}</h1>
             <p>{scene.summary}</p>
-            <button
-              className="button primary"
-              onClick={() => send({ type: "start" })}
-            >
+            <button className={focus} onClick={() => send({ type: "start" })}>
               一起出发
               <ArrowRight size={22} />
             </button>
-            <button
-              className="text-button world-guide"
-              onClick={() => void guide()}
-            >
+            <button className="text-button world-guide" onClick={replay}>
               <SpeakerHigh size={19} />
               听怎么玩
             </button>
@@ -338,14 +314,11 @@ export function WorldActivity({
             <h1>{task.completion}</h1>
             <p>{item.meaning}</p>
             <div className="world-card-actions">
-              <button className="button secondary" onClick={() => void play()}>
+              <button className="button secondary" onClick={replay}>
                 <SpeakerHigh size={22} />
                 听一听
               </button>
-              <button
-                className="button primary"
-                onClick={() => send({ type: "quiz" })}
-              >
+              <button className={focus} onClick={() => send({ type: "quiz" })}>
                 认一认这个字
                 <ArrowRight size={21} />
               </button>
@@ -357,71 +330,17 @@ export function WorldActivity({
         )}
 
         {session.phase === "quiz" && (
-          <section className="world-quiz" aria-label="听音认字">
-            <span className="world-kicker">把小发现记在心里</span>
-            <h1>听一听，选一个字。</h1>
-            <p>点小喇叭，再选你听到的字。</p>
-            <button
-              className="world-listen"
-              aria-label="听题目"
-              disabled={paused || session.answered}
-              onClick={() => void play()}
-            >
-              <SpeakerHigh size={34} weight="duotone" />
-              <span>{audioBusy ? "正在播放…" : "听题目"}</span>
-            </button>
-            <div className="world-answers">
-              {options.map((option) => (
-                <button
-                  key={option.id}
-                  className={`world-answer ${session.answered && option.id === item.id ? "is-correct" : ""}`}
-                  aria-label={`选字${option.char}`}
-                  disabled={paused || session.answered}
-                  onClick={() => send({ type: "answer", id: option.id })}
-                >
-                  {option.char}
-                  {session.answered && option.id === item.id && (
-                    <Check size={24} />
-                  )}
-                </button>
-              ))}
-            </div>
-            <div className="world-quiz-feedback" role="status">
-              {session.answered ? (
-                <p>找到啦，继续和小兔一起玩。</p>
-              ) : session.retried ? (
-                <p>再听一听，慢慢找。可以请家人帮忙。</p>
-              ) : (
-                <p>
-                  {notice ||
-                    (!settings.sound
-                      ? `声音关着，请和家人一起读：${item.char}。`
-                      : "听不清楚，可以再听一次。")}
-                </p>
-              )}
-            </div>
-            {showHint && (
-              <div className="world-hint">
-                <CharacterPicture item={item} />
-                <span>
-                  和家人一起读：<strong>{item.char}</strong>，{item.word}。
-                </span>
-              </div>
-            )}
-            {session.answered ? (
-              <button
-                className="button primary"
-                onClick={() => send({ type: "next" })}
-              >
-                继续探险
-                <ArrowRight size={21} />
-              </button>
-            ) : (
-              <button className="text-button" onClick={hint}>
-                请小兔帮帮忙
-              </button>
-            )}
-          </section>
+          <WorldQuestion
+            key={task.id}
+            item={item}
+            alternative={alternative}
+            paused={paused}
+            session={session}
+            sound={settings.sound}
+            effects={settings.sound && !!settings.enableSfx}
+            helpButton={questionHelp}
+            send={onEvent}
+          />
         )}
 
         {rewarding && (
@@ -450,7 +369,7 @@ export function WorldActivity({
             </div>
             {session.phase === "reward" ? (
               <button
-                className="button primary"
+                className={focus}
                 onClick={() => {
                   setPressed(true);
                   send({ type: "claim" });
@@ -461,7 +380,7 @@ export function WorldActivity({
               </button>
             ) : (
               <>
-                <button className="button primary" onClick={leave}>
+                <button className={focus} onClick={leave}>
                   玩好了
                   <Check size={21} />
                 </button>

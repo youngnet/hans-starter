@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>小兔的星灯岛</title>
+    <style>
+      html,
+      body,
+      canvas {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        overflow: hidden;
+        touch-action: none;
+        outline: none;
+        background: #faf6ea;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas
+      id="game"
+      tabindex="0"
+      aria-label="点地面走动，点动物和物品认汉字"
+    ></canvas>
+    <script src="godot.js"></script>
+    <script>
+      // 仅连接同源的宿主元素。退出时整个 iframe 连同引擎一起销毁。
+      function send(type, value) {
+        window.frameElement?.dispatchEvent(
+          new CustomEvent("adventure", { detail: { type, value } }),
+        );
+      }
+      window.HanziAdventure = { send };
+      const failed = () => send("failed");
+      const canvas = document.getElementById("game");
+      window.addEventListener("unhandledrejection", failed);
+      canvas.addEventListener("webglcontextlost", failed);
+      if (
+        !window.Engine ||
+        !window.WebAssembly ||
+        !Engine.isWebGLAvailable(2)
+      ) {
+        failed();
+      } else {
+        // 在高像素密度的平板上限制渲染开销，保持画布和触点比例一致。
+        function resize() {
+          const ratio = Math.min(
+            window.devicePixelRatio || 1,
+            2,
+            1920 / Math.max(innerWidth, innerHeight, 1),
+          );
+          canvas.width = Math.max(1, Math.round(innerWidth * ratio));
+          canvas.height = Math.max(1, Math.round(innerHeight * ratio));
+        }
+        resize();
+        window.addEventListener("resize", resize);
+        // Godot 4.5.1 的 GLES3 渲染器把全局着色器数组长度固定为 256。
+        // 部分 WebView 会将整块数组计入片元变量上限。此场景没有自定义
+        // 全局变量，只在低上限的游戏画布上缩小数组，保留引擎的上下文参数。
+        const getContext = canvas.getContext.bind(canvas);
+        canvas.getContext = function (type, options) {
+          const gl = getContext(type, options);
+          if (gl && type === "webgl2") {
+            delete canvas.getContext;
+            if (gl.getParameter(gl.MAX_FRAGMENT_UNIFORM_VECTORS) < 512) {
+              const compile = gl.shaderSource.bind(gl);
+              gl.shaderSource = (shader, source) =>
+                compile(
+                  shader,
+                  source.replace(
+                    "#define MAX_GLOBAL_SHADER_UNIFORMS 256",
+                    "#define MAX_GLOBAL_SHADER_UNIFORMS 16",
+                  ),
+                );
+            }
+          }
+          return gl;
+        };
+        const engine = new Engine({
+          canvas,
+          canvasResizePolicy: 0,
+          executable: "godot",
+          mainPack: "game.pck",
+          args: ["--audio-driver", "Dummy"],
+          focusCanvas: false,
+          persistentPaths: [],
+          onPrintError(message) {
+            console.error(message);
+            if (
+              String(message).includes(
+                "CanvasShaderGLES3: Program linking failed",
+              )
+            )
+              failed();
+          },
+          onExit: failed,
+        });
+        engine.startGame().catch(failed);
+      }
+    </script>
+  </body>
+</html>

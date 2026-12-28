@@ -1,0 +1,963 @@
+.adventure {
+  --ink: #593b38;
+  --edge: #724639;
+  --sand: #ffedbb;
+  --mint: #267669;
+  --lip: 0 3px 0 #a76033, 0 5px 0 #623f36, 0 7px 10px #49311f33;
+  --inset: inset 0 3px #fff9de, inset 0 -3px #efbe73;
+  --top: max(14px, env(safe-area-inset-top));
+  --side: max(14px, env(safe-area-inset-left), env(safe-area-inset-right));
+  --bottom: max(19px, env(safe-area-inset-bottom));
+  --pad: clamp(46px, 5.3vw, 60px);
+  --gap: clamp(7px, 1.2vw, 14px);
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  isolation: isolate;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  background: #73d2d9;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.adventure iframe,
+.isle-hud,
+.isle-loading {
+  position: absolute;
+  inset: 0;
+  border: none;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+.isle-safe {
+  position: absolute;
+  inset: calc(var(--top) + var(--pad) + 14px) var(--side)
+    calc(var(--bottom) + 90px);
+  pointer-events: none;
+}
+.isle-hud {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--top) var(--side) var(--bottom);
+  pointer-events: none;
+}
+.isle-hud button,
+.isle-tools,
+.isle-task {
+  pointer-events: auto;
+}
+.adventure button {
+  font-weight: 750;
+}
+.adventure button:focus-visible {
+  outline: 3px solid #185363;
+  outline-offset: 4px;
+}
+.isle-art {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: var(--art, 44px);
+  aspect-ratio: 1;
+  background-size: 800% 600%;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 0 #623d3d20);
+}
+.isle-top,
+.isle-menu {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  width: 100%;
+}
+.isle-top button,
+.isle-menu button,
+.isle-tools,
+.isle-task,
+.isle-action {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(#fff8d6, var(--sand));
+  border: 2.5px solid var(--edge);
+  border-radius: 16px;
+  min-height: var(--pad);
+  color: var(--ink);
+  box-shadow: var(--inset), var(--lip);
+  padding: 0 15px;
+  font-size: clamp(16px, 1.7vw, 19px);
+  white-space: nowrap;
+}
+.isle-top .isle-pad {
+  padding: 0;
+  width: var(--pad);
+  height: var(--pad);
+  --art: calc(var(--pad) * 0.72);
+  position: relative;
+}
+.isle-top .isle-name {
+  margin-right: auto;
+}
+.isle-top .isle-name svg {
+  color: var(--mint);
+}
+.isle-top .isle-sign {
+  font-size: calc(var(--pad) * 0.52);
+}
+.isle-top .isle-sign[aria-pressed="true"] {
+  background: #7adbb4;
+  color: #254d43;
+  box-shadow:
+    inset 0 3px #ccffcb,
+    inset 0 -3px #46ac8f,
+    var(--lip);
+}
+.isle-log small {
+  position: absolute;
+  top: 80%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #734637;
+  color: #fff6d9;
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.isle-menu {
+  align-items: end;
+}
+.isle-menu button {
+  flex-direction: column;
+  width: clamp(68px, 8.3vw, 96px);
+  min-height: clamp(72px, 8vw, 92px);
+  --art: clamp(42px, 5.3vw, 60px);
+  font-size: clamp(15px, 1.6vw, 18px);
+  padding: 3px 5px 8px;
+  gap: 0;
+  border-radius: 19px;
+}
+.isle-menu button:first-child {
+  margin-right: auto;
+  background: linear-gradient(#ffe899, #ffcd65);
+  box-shadow:
+    inset 0 3px #fffac5,
+    inset 0 -3px #eda64d,
+    var(--lip);
+}
+.isle-menu button:hover .isle-art,
+.isle-cards button:hover .isle-art,
+.isle-album button:hover .isle-art {
+  transform: translateY(-3px);
+}
+.isle-art {
+  transition: transform 0.18s;
+}
+.isle-top button:active,
+.isle-menu button:active,
+.isle-action:active {
+  transform: translateY(3px);
+  box-shadow:
+    var(--inset),
+    0 2px var(--edge);
+}
+.isle-tools,
+.isle-task {
+  min-height: 66px;
+  max-width: 100%;
+  padding: 7px 10px 10px;
+  gap: clamp(5px, 1vw, 16px);
+  border-radius: 20px;
+}
+.isle-tools .isle-action,
+.isle-pick,
+.isle-prompt,
+.isle-tool {
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+  gap: 4px;
+  min-width: 45px;
+  min-height: 46px;
+  --art: 42px;
+}
+.isle-tools .isle-action {
+  min-height: 46px;
+  --art: 29px;
+  margin-bottom: 3px;
+  background: #ffdd83;
+}
+.isle-tool {
+  flex-direction: column;
+  gap: 1px;
+  color: #784336;
+}
+.isle-pick b,
+.isle-prompt b {
+  color: var(--mint);
+  font-size: 32px;
+}
+.isle-prompt {
+  gap: 10px;
+  font-size: 18px;
+}
+.isle-prompt b {
+  font-size: 38px;
+}
+.isle-prompt svg {
+  color: var(--mint);
+}
+.isle-toast {
+  position: absolute;
+  top: calc(var(--top) + var(--pad) + 22px);
+  background: #55362be8;
+  color: #fff9d6;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 8px 15px;
+}
+.isle-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 18px;
+  background: radial-gradient(
+    ellipse at 50% 60%,
+    #fffade 0 23%,
+    #ffecad 61%,
+    #ffdb78 100%
+  );
+}
+.isle-loading > .isle-art,
+.isle-rest .isle-art {
+  --art: 108px;
+}
+.isle-loading h1 {
+  font-size: clamp(22px, 3vw, 30px);
+}
+.isle-loader {
+  display: block;
+  width: 154px;
+  height: 16px;
+  border-radius: 9px;
+  border: 2px solid var(--edge);
+  background: repeating-linear-gradient(
+    125deg,
+    #5bb996 0 12px,
+    #8dd896 12px 24px
+  );
+  animation: island-load 1s linear infinite;
+}
+@keyframes island-load {
+  to {
+    background-position-x: 29.3px;
+  }
+}
+
+/* Field notebook shared by the map, learning cards and gift inventory. */
+.dialog.isle-panel {
+  --cream: #fff8de;
+  width: min(490px, calc(100% - 28px));
+  max-height: calc(100dvh - var(--top) - var(--bottom));
+  background: var(--cream);
+  border: 3px solid var(--edge);
+  color: var(--ink);
+  border-radius: 25px;
+  box-shadow:
+    inset 0 0 0 4px #ffdf9f,
+    0 5px 0 #b57242,
+    0 8px var(--ink),
+    0 20px 70px #33274055;
+  text-align: center;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.isle-panel::backdrop {
+  background: #17304570;
+  backdrop-filter: blur(3px);
+}
+.isle-panel .dialog-inner {
+  padding: 15px 22px 24px;
+}
+.isle-panel .dialog-heading {
+  gap: 4px;
+  margin: 0 0 12px;
+}
+.isle-panel .dialog-heading h2 {
+  font-size: clamp(19px, 2.4vw, 23px);
+  letter-spacing: 1px;
+  font-weight: 800;
+}
+.isle-panel .dialog-heading .icon-button {
+  background: #ffe2a2;
+  min-width: 44px;
+  border: 2px solid #9f6141;
+  box-shadow: inset 0 -3px #edbc70;
+  color: var(--ink);
+}
+.isle-panel .dialog-heading svg {
+  stroke: currentColor;
+  stroke-width: 8;
+}
+.isle-panel .dialog-heading .icon-button:hover {
+  background: #ffd180;
+}
+.isle-panel .dialog-inner > .isle-action {
+  margin-top: 12px;
+}
+.isle-options,
+.isle-rewards,
+.isle-cards,
+.isle-choices,
+.isle-clue,
+.isle-bonus,
+.isle-host,
+.isle-caption,
+.isle-reading,
+.isle-album button,
+.isle-link {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+.isle-options {
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+.isle-action,
+.isle-top .isle-finish {
+  color: #fffdf0;
+  background: #278971;
+  box-shadow:
+    inset 0 3px #69c7a1,
+    inset 0 -3px #17665b,
+    0 3px #573736;
+  min-height: 49px;
+  line-height: 1;
+  --art: 32px;
+}
+.isle-action.plain {
+  background: #ffe7a7;
+  color: var(--ink);
+  box-shadow:
+    inset 0 3px #fffbe0,
+    inset 0 -3px #f3c57b,
+    0 3px #75423e;
+}
+.isle-panel button.isle-link {
+  min-height: 44px;
+  padding: 4px;
+  color: var(--mint);
+  margin: 0 auto -11px;
+}
+.isle-panel .isle-word {
+  font-size: clamp(18px, 2.2vw, 25px);
+  color: #664337;
+  letter-spacing: 1px;
+}
+.isle-panel em {
+  font-style: normal;
+  color: #127460;
+}
+.isle-panel .isle-caption {
+  margin-top: 16px;
+  color: #815539;
+  gap: 5px;
+  font-size: 15px;
+}
+.isle-caption svg,
+.isle-star {
+  color: #efa628;
+}
+.isle-host,
+.isle-clue,
+.isle-reading {
+  width: 100%;
+  padding: 5px 12px;
+  background: #ffedb9;
+  border-radius: 18px;
+  color: var(--mint);
+}
+.isle-host {
+  --art: 86px;
+  gap: 20px;
+}
+.isle-host small {
+  display: block;
+  font-weight: 600;
+  margin-top: 5px;
+  font-size: 16px;
+}
+.isle-clue {
+  --art: clamp(85px, 22vw, 123px);
+  gap: 18px;
+}
+.isle-clue > span:not(.isle-art),
+.isle-clue .isle-word {
+  font-size: clamp(30px, 8vw, 44px);
+  color: var(--ink);
+}
+.isle-clue em {
+  background: #fffdfa;
+  border-radius: 8px;
+  padding: 0 4px;
+  margin: 0 2px;
+  border: 2px dashed #5d9f7a;
+}
+.isle-reading {
+  position: relative;
+  gap: min(5vw, 40px);
+  min-height: 162px;
+  padding: 16px;
+  --art: clamp(108px, 30vw, 160px);
+  background: radial-gradient(ellipse at 24% 62%, #fff8da, #fceab9 57%);
+}
+.isle-reading svg {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+}
+.isle-letter {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+.isle-letter small {
+  font-size: 21px;
+  color: #845041;
+  font-weight: 600;
+}
+.isle-letter b {
+  font-size: clamp(68px, 13vw, 88px);
+  line-height: 1.1;
+}
+.isle-meaning {
+  margin: 14px 0 0;
+  font-size: clamp(16px, 1.6vw, 18px);
+  line-height: 1.5;
+  font-weight: 600;
+}
+.isle-cards,
+.isle-choices {
+  margin-top: 14px;
+}
+.isle-cards button,
+.isle-choices button,
+.isle-album button {
+  border: 2px solid #ae7446;
+  position: relative;
+  background: #fffdf1;
+  border-radius: 16px;
+  box-shadow:
+    inset 0 -3px #ffe5ac,
+    0 3px #cc9659;
+  padding: 5px 3px 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  gap: 4px;
+  --art: clamp(60px, 19vw, 98px);
+}
+.isle-cards button:hover,
+.isle-choices button:hover,
+.isle-album button:hover {
+  background: #fff1c0;
+}
+.isle-choices button {
+  font-size: clamp(42px, 12vw, 62px);
+  max-width: 116px;
+  aspect-ratio: 1;
+  justify-content: center;
+  color: #553c37;
+  line-height: 1;
+}
+.isle-choices .isle-missed {
+  opacity: 0.55;
+}
+.isle-bonus {
+  margin-top: 16px;
+  font-size: clamp(14px, 1.6vw, 17px);
+  gap: 7px;
+}
+.isle-bonus b {
+  color: var(--mint);
+  margin-left: 4px;
+}
+.isle-rewards {
+  padding: 20px 5px;
+  border-radius: 18px;
+  background: repeating-conic-gradient(
+    from 0deg,
+    #ffefbc 0deg 10deg,
+    #ffe7a6 10deg 20deg
+  );
+}
+.isle-rewards button {
+  display: grid;
+  --art: clamp(94px, 25vw, 135px);
+  justify-items: center;
+  gap: 10px;
+}
+.isle-rewards .isle-word {
+  background: #fffbe6;
+  padding: 5px 16px;
+  border-radius: 18px;
+}
+.isle-panel.isle-inventory,
+.isle-panel.isle-book {
+  width: min(650px, calc(100% - 22px));
+}
+.isle-album {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(7px, 1vw, 13px);
+  padding-bottom: 4px;
+}
+.isle-album button {
+  --art: clamp(46px, 10vw, 68px);
+  border-radius: 12px;
+  gap: 2px;
+}
+.isle-album small,
+.isle-album .isle-word {
+  font-size: clamp(13px, 1.8vw, 17px);
+}
+.isle-tick,
+.isle-album button svg {
+  position: absolute;
+  right: 2px;
+  top: 3px;
+  width: 20px;
+  height: 20px;
+  padding: 1px;
+}
+.isle-locked .isle-art {
+  opacity: 0.48;
+}
+.isle-locked svg {
+  color: #8f7358;
+}
+.isle-tick {
+  color: white;
+  background: #26846b;
+  border-radius: 50%;
+}
+.isle-panel.isle-map {
+  width: min(
+    620px,
+    calc(100vw - 24px),
+    max(340px, (100dvh - 128px) * 1.14 + 48px)
+  );
+}
+.isle-chart {
+  position: relative;
+  isolation: isolate;
+  border-radius: 16px;
+  border: 2px solid #764d40;
+  overflow: hidden;
+  background: #58c9d5;
+}
+.isle-chart img {
+  width: 100%;
+  aspect-ratio: 8 / 7;
+  pointer-events: none;
+}
+.isle-chart button {
+  position: absolute;
+  translate: -50% -50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  --art: clamp(46px, 11vw, 79px);
+  gap: 0;
+  padding: 0;
+  color: var(--ink);
+  font-size: clamp(13px, 1.7vw, 17px);
+}
+.isle-chart button .isle-art {
+  background-color: #fff5cd;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 3px #fff7d3,
+    0 0 0 5px var(--edge);
+}
+.isle-chart button[data-zone="fox"] {
+  translate: -50% calc(-50% + 5px);
+}
+.isle-chart button[data-zone="bear"] {
+  translate: -50% calc(-50% - 7px);
+}
+.isle-chart button b {
+  white-space: nowrap;
+  color: white;
+  background: var(--edge);
+  border-radius: 8px;
+  padding: 3px 8px;
+  z-index: 1;
+}
+.isle-chart button[aria-current] b {
+  background: #146c65;
+}
+.isle-chart button:hover .isle-art {
+  transform: scale(1.06);
+}
+.isle-chart button > span:last-child {
+  display: flex;
+  margin-top: -1px;
+  padding: 0 3px;
+  background: var(--edge);
+  border-radius: 0 0 8px 8px;
+}
+.isle-chart svg {
+  color: #b78761;
+}
+.isle-chart svg[data-earned="true"] {
+  color: #ffdb49;
+}
+@media (width < 560px) {
+  .adventure {
+    --side: max(8px, env(safe-area-inset-left), env(safe-area-inset-right));
+    --gap: 6px;
+    --pad: 44px;
+  }
+  .isle-top .isle-name {
+    gap: 4px;
+    padding-inline: 9px;
+  }
+  .isle-menu {
+    padding-inline: 4px;
+  }
+  .isle-menu button {
+    width: clamp(59px, 16vw, 74px);
+  }
+  .isle-tools {
+    padding: 6px 6px 9px;
+    gap: 3px;
+  }
+  .isle-tools .isle-tool {
+    font-size: 13px;
+    padding: 0 4px;
+  }
+  .isle-tools .isle-action {
+    --art: 22px;
+    font-size: 14px;
+    padding: 0 4px;
+  }
+  .isle-pick {
+    --art: 35px;
+    gap: 0;
+    padding: 0 2px;
+  }
+  .isle-tools .isle-pick b {
+    font-size: 22px;
+  }
+  .isle-panel .dialog-inner {
+    padding: 13px 13px 20px;
+  }
+  .isle-panel .isle-action {
+    font-size: 15px;
+    padding: 0 9px;
+    --art: 28px;
+  }
+  .isle-album {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 9px 6px;
+  }
+  .isle-album button {
+    --art: clamp(43px, 14vw, 68px);
+  }
+  .isle-cards,
+  .isle-choices {
+    gap: 6px;
+  }
+  .isle-tick,
+  .isle-album button svg {
+    width: 17px;
+    height: 17px;
+  }
+  .isle-reading {
+    padding: 12px 8px;
+    gap: 16px;
+  }
+  .isle-host {
+    gap: 10px;
+    --art: 70px;
+  }
+  .isle-rewards {
+    gap: 3px;
+  }
+}
+@media (width < 370px) {
+  .isle-pick .isle-art {
+    display: none;
+  }
+  .isle-top .isle-name {
+    padding-inline: 4px;
+  }
+  .isle-chart button {
+    --art: 36px;
+    font-size: 12px;
+  }
+  .isle-chart button b {
+    padding: 3px 5px;
+  }
+  .isle-action {
+    padding: 0 6px;
+  }
+  .isle-clue {
+    gap: 7px;
+  }
+}
+@media (orientation: landscape) and (max-height: 580px) {
+  .adventure {
+    --top: max(8px, env(safe-area-inset-top));
+    --bottom: max(13px, env(safe-area-inset-bottom));
+    --gap: 8px;
+    --pad: 44px;
+  }
+  .isle-top button {
+    font-size: 16px;
+  }
+  .isle-menu button {
+    min-height: 55px;
+    width: 64px;
+    --art: 32px;
+    font-size: 13px;
+    gap: 0;
+    border-radius: 16px;
+  }
+  .isle-tools,
+  .isle-task {
+    padding: 1px 8px 5px;
+    min-height: 54px;
+  }
+  .isle-safe {
+    inset: calc(var(--top) + 46px) var(--side) calc(var(--bottom) + 56px);
+  }
+  .isle-panel .dialog-inner {
+    padding: 8px 16px 13px;
+  }
+  .isle-panel .dialog-heading {
+    margin: 0 0 5px;
+  }
+  .isle-panel .dialog-heading h2 {
+    font-size: 19px;
+  }
+  .isle-host {
+    --art: 52px;
+    padding: 0;
+    gap: 10px;
+  }
+  .isle-host small {
+    font-size: 13px;
+    margin: 0;
+  }
+  .isle-choices,
+  .isle-cards,
+  .isle-options,
+  .isle-panel .isle-caption,
+  .isle-bonus {
+    margin-top: 8px;
+  }
+  .isle-cards button {
+    --art: clamp(45px, 15vh, 70px);
+    padding: 3px 3px 6px;
+  }
+  .isle-choices button {
+    font-size: 40px;
+    max-width: 78px;
+  }
+  .isle-bonus {
+    --art: 32px;
+  }
+  .isle-clue,
+  .isle-rewards button {
+    --art: 19vh;
+    padding-block: 1px;
+  }
+  .isle-reading {
+    --art: clamp(70px, 25vh, 108px);
+    min-height: 90px;
+    padding: 4px;
+    gap: 55px;
+  }
+  .isle-letter {
+    gap: 0;
+  }
+  .isle-letter b {
+    font-size: clamp(44px, 14vh, 60px);
+  }
+  .isle-letter small {
+    font-size: 16px;
+  }
+  .isle-meaning {
+    margin-top: 6px;
+    font-size: 15px;
+  }
+  .isle-panel .isle-action {
+    min-height: 44px;
+    font-size: 15px;
+  }
+  .isle-chart button {
+    --art: clamp(33px, 10vh, 55px);
+    font-size: 12px;
+  }
+  .isle-chart button b {
+    padding: 2px 6px;
+  }
+  .isle-panel.isle-map {
+    width: min(560px, 100dvh * 1.13 - 74px);
+    min-width: 259px;
+  }
+  .isle-album {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .isle-album button {
+    --art: 47px;
+  }
+  .isle-loading,
+  .isle-rest {
+    --art: 70px;
+    gap: 10px;
+  }
+}
+@media (max-height: 450px) and (min-width: 652px) {
+  .adventure:is([data-mode="design"], [data-mode="search"]) .isle-top {
+    justify-content: space-between;
+  }
+  .adventure:not([data-mode="walk"]) .isle-name {
+    display: none;
+  }
+  .adventure:not([data-mode="walk"]) .isle-tools,
+  .adventure:not([data-mode="walk"]) .isle-task {
+    flex-direction: column;
+    align-self: end;
+    gap: 2px;
+    padding: 3px;
+    min-width: 88px;
+    max-width: 96px;
+  }
+  .isle-tools .isle-tool {
+    flex-direction: row;
+    min-height: 42px;
+    font-size: 14px;
+  }
+  .isle-tools .isle-pick {
+    --art: 36px;
+    padding: 0;
+  }
+  .isle-tools .isle-pick b {
+    font-size: 23px;
+  }
+  .isle-tools .isle-action {
+    padding: 0 4px;
+    font-size: 14px;
+  }
+  .isle-prompt {
+    flex-direction: column;
+    font-size: 15px;
+    gap: 4px;
+    padding: 0;
+  }
+  .isle-toast {
+    left: var(--side);
+    top: auto;
+    bottom: var(--bottom);
+    font-size: 14px;
+    max-width: 105px;
+    white-space: normal;
+    text-align: center;
+  }
+  .isle-safe {
+    inset: var(--top) calc(var(--side) + 99px) var(--bottom)
+      calc(var(--side) + 48px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .adventure *,
+  .adventure *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.isle-peek {
+  position: absolute;
+  bottom: calc(var(--bottom) + 14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 2px solid var(--edge);
+  box-shadow: var(--inset), var(--lip);
+  border-radius: 18px;
+  padding: 2px 12px 5px;
+  color: var(--mint);
+  background: #fff7cf;
+  --art: 46px;
+}
+.isle-peek .isle-word {
+  font-size: 26px;
+  color: var(--ink);
+}
+.isle-peek em {
+  color: var(--mint);
+  font-style: normal;
+}
+.isle-tabs {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 14px;
+}
+.isle-tabs button {
+  flex: 1;
+  min-height: 44px;
+  border-radius: 12px;
+  font-size: clamp(13px, 2vw, 17px);
+  color: #7c5138;
+  background: #ffecbe;
+}
+.isle-tabs button[aria-pressed="true"] {
+  color: #fff8e4;
+  background: #287c66;
+}
+.isle-book .dialog-heading,
+.isle-inventory .dialog-heading {
+  position: sticky;
+  top: -2px;
+  z-index: 2;
+  background: #fff8de;
+  box-shadow: 0 6px 10px #fff8de;
+  padding-block: 3px;
+}
+@media (max-width: 710px) {
+  .isle-peek {
+    bottom: calc(var(--bottom) + 95px);
+    --art: 36px;
+  }
+  .isle-peek .isle-word {
+    font-size: 24px;
+  }
+}
+@media (max-width: 710px) and (max-height: 500px) {
+  .isle-peek {
+    left: calc(var(--side) + 80px);
+    bottom: var(--bottom);
+  }
+}

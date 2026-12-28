@@ -149,13 +149,6 @@
   color: var(--twin-ink);
 }
 
-.twin-card-continue {
-  border: 1px solid #ebc575;
-  background: var(--twin-gold);
-  color: #503b19;
-  box-shadow: 0 4px 0 #bd89304d;
-}
-
 .twin-card-actions button:disabled {
   cursor: not-allowed;
   opacity: 0.62;

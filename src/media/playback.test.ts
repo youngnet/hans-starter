@@ -116,3 +116,55 @@ it("引导结束后留出间隔才播目标，只有目标启动才算听到，�
     vi.useRealTimers();
   }
 });
+
+it.each(["startup", "stalled", "long"])(
+  "离线音频看播放进度处理超时，不会把长故事截断或把卡顿当作读完 %s",
+  async (mode) => {
+    vi.useFakeTimers();
+    const onEnded = vi.fn();
+    const onError = vi.fn();
+    const pause = vi.fn();
+    let audio!: Player;
+    class Player {
+      currentTime = 0;
+      ended = false;
+      ontimeupdate?: () => void;
+      onended?: () => void;
+      constructor() {
+        audio = this;
+      }
+      play = () =>
+        mode === "startup" ? new Promise<void>(() => {}) : Promise.resolve();
+      pause = pause;
+    }
+    vi.stubGlobal("Audio", Player);
+    try {
+      const { speechBusy } = await import("./audioEngine");
+      const playback = speakStory("ri", { onEnded, onError });
+      await vi.advanceTimersByTimeAsync(7999);
+      expect(speechBusy()).toBe(true);
+      if (mode === "long") {
+        audio.currentTime = 7;
+        audio.ontimeupdate?.();
+        await vi.advanceTimersByTimeAsync(6000);
+        expect(speechBusy()).toBe(true);
+        audio.ended = true;
+        audio.onended?.();
+        expect(onEnded).toHaveBeenCalledOnce();
+        expect(onError).not.toHaveBeenCalled();
+        expect(pause).not.toHaveBeenCalled();
+      } else {
+        await vi.advanceTimersByTimeAsync(1);
+        expect(onError).toHaveBeenCalledOnce();
+        expect(pause).toHaveBeenCalledOnce();
+        audio.ended = true;
+        audio.onended?.();
+        expect(onEnded).not.toHaveBeenCalled();
+      }
+      expect(await playback).toBe(mode !== "startup");
+      expect(speechBusy()).toBe(false);
+    } finally {
+      vi.useRealTimers();
+    }
+  },
+);

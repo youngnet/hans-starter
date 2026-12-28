@@ -1,10 +1,12 @@
-import { useMemo, useRef, useState, type RefObject } from "react";
+import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { Sparkle, ArrowLeft, ArrowClockwise } from "@phosphor-icons/react";
 import { useFreePlay } from "../../app/ActivityControls";
 import { GardenArt } from "../../media/GardenArt";
 import { Dialog } from "../../components/Dialog";
 import { learnedCount } from "../../domain/books";
-import { feedback } from "../../media/audioEngine";
+import { feedback, speakGuide, stopAudio } from "../../media/audioEngine";
+import RabbitCompanion from "../../media/RabbitCompanion";
+import { useRabbitHelp } from "../useRabbitHelp";
 import type { LearningState } from "../../types";
 import {
   availableRecipes,
@@ -35,17 +37,24 @@ function Piece({
   char,
   onPlace,
   drop,
+  suggested,
+  dragging,
 }: {
   char: string;
   onPlace: (char: string) => void;
   drop: RefObject<HTMLDivElement | null>;
+  suggested: boolean;
+  dragging: (active: boolean) => void;
 }) {
   const drag = useRef<{ x: number; y: number; pointer: number } | null>(null);
   const moved = useRef(false);
   return (
     <button
       type="button"
-      className="magic-workbench-piece"
+      className={
+        "magic-workbench-piece" +
+        (suggested ? " rabbit-focus rabbit-point" : "")
+      }
       aria-label={`积木${char}`}
       onClick={() => {
         if (!moved.current) onPlace(char);
@@ -53,6 +62,7 @@ function Piece({
       }}
       onPointerDown={(event) => {
         if (!event.isPrimary) return;
+        dragging(true);
         drag.current = {
           x: event.clientX,
           y: event.clientY,
@@ -61,6 +71,7 @@ function Piece({
         moved.current = false;
         event.currentTarget.setPointerCapture(event.pointerId);
       }}
+      onLostPointerCapture={() => dragging(false)}
       onPointerMove={(event) => {
         if (drag.current?.pointer !== event.pointerId) return;
         moved.current ||=
@@ -78,10 +89,10 @@ function Piece({
         const box = drop.current?.getBoundingClientRect();
         const droppedOnTable = Boolean(
           box &&
-          event.clientX >= box.left &&
-          event.clientX <= box.right &&
-          event.clientY >= box.top &&
-          event.clientY <= box.bottom,
+            event.clientX >= box.left &&
+            event.clientX <= box.right &&
+            event.clientY >= box.top &&
+            event.clientY <= box.bottom,
         );
         if (moved.current && droppedOnTable) onPlace(char);
         event.currentTarget.style.transform = "";
@@ -122,13 +133,37 @@ export default function MagicWorkbench({
     text: "把两块积木放到木桌上，看看会变成什么字。",
   });
   const [result, setResult] = useState<MagicRecipe>();
-  const resting = useFreePlay(true);
+  const resting = useFreePlay(true, stopAudio);
   const [showDiscoveries, setShowDiscoveries] = useState(false);
   const [reduced] = useState(isReducedMotion);
   const tableRef = useRef<HTMLDivElement>(null);
+  const [dragging, setDragging] = useState(false);
+  const help = useRabbitHelp({
+    active: !showDiscoveries && !result && !dragging,
+    action: placed.join(""),
+    onHelp(level, requested) {
+      if (sound && (level === 2 || requested)) void speakGuide("magic");
+    },
+  });
+  const firstVisit = useRef(!discoveries.length);
+  useEffect(() => {
+    if (sound && firstVisit.current && !document.hidden)
+      void speakGuide("magic");
+    return stopAudio;
+  }, [sound]);
+  const example = available.find(
+    (r) => !placed.length || r.parts.includes(placed[0]),
+  );
+  const hint =
+    !result &&
+    example &&
+    (!discoveries.length || help.level >= 2 || status.tone === "retry");
+  const suggested =
+    hint && example.parts[example.parts[0] === placed[0] ? 1 : 0];
 
   function place(char: string) {
     if (resting && result) return;
+    help.reset();
     const next = result ? [char] : [...placed, char];
     if (result) setResult(undefined);
     if (next.length < 2) {
@@ -138,7 +173,7 @@ export default function MagicWorkbench({
     }
     const match = recipeFor(next);
     if (!match || !available.some((recipe) => recipe.result === match.result)) {
-      setPlaced([]);
+      setPlaced(next.slice(0, 1));
       setStatus({
         tone: "retry",
         text: "这两块还没变身，再试一块别的积木吧。",
@@ -187,7 +222,10 @@ export default function MagicWorkbench({
         <button
           type="button"
           className="magic-workbench-discoveries"
-          onClick={() => setShowDiscoveries(true)}
+          onClick={() => {
+            stopAudio();
+            setShowDiscoveries(true);
+          }}
           aria-label="查看奇遇发现"
         >
           <Sparkle weight="fill" size={20} /> {discoveries.length}
@@ -195,13 +233,29 @@ export default function MagicWorkbench({
       </header>
 
       <section className="magic-workbench-scene" aria-label="木桌组合区">
-        <p
-          className="magic-workbench-instruction"
-          role="status"
-          data-tone={status.tone}
-        >
-          {status.text}
-        </p>
+        <div className="magic-guide">
+          <button
+            type="button"
+            aria-label="小兔帮忙"
+            onClick={help.request}
+            disabled={!!result}
+          >
+            <RabbitCompanion mood={result ? "happy" : "idle"} />
+          </button>
+          <p
+            className="magic-workbench-instruction"
+            role="status"
+            data-tone={status.tone}
+          >
+            {hint && example && status.tone !== "retry" ? (
+              <span className="magic-example">
+                {example.parts.join(" ＋ ")} → {example.result}
+              </span>
+            ) : (
+              status.text
+            )}
+          </p>
+        </div>
         <div className="magic-workbench-table" ref={tableRef}>
           <GardenArt tile={11} sheet="landmarks" className="magic-bird" />
           <div className="magic-workbench-slots" aria-label="已放置积木">
@@ -258,7 +312,17 @@ export default function MagicWorkbench({
           {!result && <p>点一下，或把积木拖到木桌上</p>}
           <div className="magic-workbench-piece-row">
             {pieces.map((char) => (
-              <Piece char={char} key={char} onPlace={place} drop={tableRef} />
+              <Piece
+                char={char}
+                key={char}
+                onPlace={place}
+                drop={tableRef}
+                suggested={suggested === char}
+                dragging={(active) => {
+                  setDragging(active);
+                  if (active) help.reset();
+                }}
+              />
             ))}
           </div>
         </section>

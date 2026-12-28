@@ -68,13 +68,14 @@ async function check(width, height) {
     else assert.deepEqual(await page.evaluate(() => window.animations), []);
   };
   const settled = (selector) =>
-    page
-      .locator(selector)
-      .evaluate((node) =>
-        Promise.all(
-          node.getAnimations({ subtree: true }).map((a) => a.finished),
-        ),
-      );
+    page.locator(selector).evaluate((node) =>
+      Promise.all(
+        node
+          .getAnimations({ subtree: true })
+          .filter((a) => a.effect?.getTiming().iterations !== Infinity)
+          .map((a) => a.finished),
+      ),
+    );
   const shot = async (name) => {
     await page.evaluate(() => document.fonts.ready);
     await page
@@ -169,7 +170,7 @@ async function check(width, height) {
       if (i === 0) {
         await button("玩好了").waitFor();
         assert.equal(await button("解开蝴蝶结").count(), 0);
-      } else assert.equal(await button("玩好了").count(), 0);
+      } else assert(await button("玩好了").isVisible());
       if (i === 1) {
         await tap("解开蝴蝶结");
         await checkMotion("untie");

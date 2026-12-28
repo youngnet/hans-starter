@@ -197,7 +197,7 @@ it("干扰部件不合成，正确拼字只完成一次", () => {
   expect(solved).toHaveBeenCalledOnce();
   expect(screen.getByText("头顶长出小草。")).toBeTruthy();
 });
-it("例句所有同字均遮住，不重复记录误选，补全后再朗读", () => {
+it("例句所有同字均遮住，重播前防抢答，补全后再朗读", async () => {
   render(
     <SentenceFill {...shared} item={{ ...ri, sentence: "日日看日出。" }} />,
   );
@@ -207,6 +207,11 @@ it("例句所有同字均遮住，不重复记录误选，补全后再朗读", (
     .find((b) => b.ariaLabel !== "填入日")!;
   fireEvent.click(wrong);
   fireEvent.click(wrong);
+  expect(button("填入日").hasAttribute("disabled")).toBe(true);
+  tracks.at(-1)!.onended!();
+  await waitFor(() =>
+    expect(button("填入日").hasAttribute("disabled")).toBe(false),
+  );
   click("填入日");
   expect(shared.onAnswer.mock.calls.map((c) => c[0])).toEqual([
     "incorrect",
@@ -365,7 +370,7 @@ it.each([true, false])(
   },
 );
 
-it("开口跟读先听示范，跳过或拒绝麦克风也能继续，跟读不计答题", async () => {
+it("默认跟读听示范后无需授权，读好了或跳过均能回字卡，跟读不计答题", async () => {
   const record = vi.fn();
   const getUserMedia = vi.fn(async () => {
     throw new DOMException("", "NotAllowedError");
@@ -397,19 +402,15 @@ it("开口跟读先听示范，跳过或拒绝麦克风也能继续，跟读不�
     click("开口跟读");
     expect(files.at(-1)).toBe("/audio/hua.m4a");
     expect(getUserMedia).not.toHaveBeenCalled();
-    click("开始跟读");
-    expect(await screen.findByText(/没有麦克风权限/)).toBeTruthy();
-    click("和家人读完了");
-    expect(screen.getByText(/小花开啦/)).toBeTruthy();
-    click("再读一次");
-    expect(getUserMedia).toHaveBeenCalledOnce();
-    expect(button("开始跟读")).toBeTruthy();
-    click("和家人读完了");
-    click("回到字卡");
+    expect(screen.queryByRole("button", { name: "检测音量" })).toBeNull();
+    act(() => tracks.at(-1)!.onended!());
+    expect(screen.getByText(/轮到你啦/)).toBeTruthy();
+    click("读好了");
+    expect(button("听花的读音")).toBeTruthy();
     expect(record).not.toHaveBeenCalled();
     click("开口跟读");
     click("这次跳过");
-    expect(getUserMedia).toHaveBeenCalledOnce();
+    expect(getUserMedia).not.toHaveBeenCalled();
     click("动手玩");
     click("部件化");
     click("继续");
@@ -483,4 +484,415 @@ it("常规轮浇水后按真实阶段逐字点读，不额外结算或写入进�
   expect(screen.getByRole("status").textContent).toContain("声音关着");
   expect(answer).toHaveBeenCalledOnce();
   expect(finish).toHaveBeenCalledOnce();
+});
+
+const advance = (ms: number) =>
+  act(async () => {
+    await vi.advanceTimersByTimeAsync(ms);
+  });
+const endClip = async () => {
+  await act(async () => {
+    tracks.at(-1)!.onended!();
+  });
+};
+
+it("二选一首错后，重播结束停三秒就亮图、样字和光圈，不会替答或重复记错", async () => {
+  vi.useFakeTimers();
+  render(
+    <AudioQuiz {...shared} autoPrompt stage="seed" choices={["ri", "shan"]} />,
+  );
+  await advance(0);
+  click("答案山");
+  expect(button("答案山").hasAttribute("disabled")).toBe(true);
+  await endClip();
+  await advance(100);
+  await advance(4500);
+  expect(screen.queryByLabelText("样字日")).toBeNull();
+  await endClip();
+  await advance(2999);
+  expect(button("答案日").className).not.toContain("suggested");
+  click("答案山");
+  await advance(1);
+  expect(screen.getByLabelText("样字日")).toBeTruthy();
+  expect(button("答案日").className).toContain("suggested");
+  await advance(18000);
+  expect(shared.onSolved).not.toHaveBeenCalled();
+  click("答案日");
+  expect(shared.onAnswer.mock.calls.map(([answer]) => answer)).toEqual([
+    "incorrect",
+    "assisted",
+  ]);
+});
+
+it("无误选时按 5、10、18 秒分级帮助，重播时间不扣，示范不提交答案", async () => {
+  vi.useFakeTimers();
+  render(<AudioQuiz {...shared} autoPrompt stage="seed" />);
+  await advance(0);
+  await endClip();
+  const board = document.querySelector(".journey-options")!;
+  await advance(4999);
+  expect(board.getAttribute("data-help")).toBe("0");
+  await advance(1);
+  expect(board.getAttribute("data-help")).toBe("1");
+  expect(document.querySelector(".suggested")).toBeNull();
+  await advance(5000);
+  expect(board.getAttribute("data-help")).toBe("2");
+  expect(files.at(-1)).toBe("/audio/guides/listen.m4a");
+  await advance(2000);
+  await endClip();
+  await advance(100);
+  await endClip();
+  await advance(7999);
+  expect(screen.queryByLabelText("样字日")).toBeNull();
+  await advance(1);
+  expect(button("答案日").className).toContain("suggested");
+  expect(shared.onAnswer).not.toHaveBeenCalled();
+  const n = files.length;
+  await advance(60000);
+  expect(files.length).toBe(n);
+  click("答案日");
+  expect(shared.onAnswer.mock.calls[0][0]).toBe("assisted");
+});
+
+it.each([false, true])(
+  "点小兔一次只重播，再点才会展示样字，二次求助 %s",
+  async (again) => {
+    vi.useFakeTimers();
+    const ref = { current: null as (() => void) | null };
+    render(<AudioQuiz {...shared} autoPrompt stage="seed" helpButton={ref} />);
+    await advance(0);
+    act(() => ref.current!());
+    await endClip();
+    await advance(100);
+    expect(screen.queryByLabelText("样字日")).toBeNull();
+    if (again) act(() => ref.current!());
+    click("答案日");
+    expect(shared.onAnswer.mock.calls[0][0]).toBe(
+      again ? "assisted" : "independent",
+    );
+  },
+);
+
+it.each(["auto", "word", "pause", "silent", "error"])(
+  "讲解自然结束后才衔接，点读、暂停与无声保留字卡 %s",
+  async (mode) => {
+    vi.useFakeTimers();
+    const onRecord = vi.fn();
+    if (mode === "error") play.mockRejectedValueOnce(new Error("missing"));
+    render(
+      <SessionRunner
+        items={[ri]}
+        learning={createSnapshot().learning}
+        settings={{ ...settings, sound: mode !== "silent" }}
+        onRecord={onRecord}
+        onStrokeComplete={vi.fn()}
+        onEarnBadge={vi.fn()}
+        onExit={vi.fn()}
+        onFinish={vi.fn()}
+      />,
+    );
+    await advance(3500);
+    expect(button("动手玩")).toBeTruthy();
+    if (mode !== "silent" && mode !== "error") await endClip();
+    await advance(1999);
+    if (mode === "word") click("听日历");
+    if (mode === "pause") click("暂停");
+    expect(onRecord).not.toHaveBeenCalled();
+    await advance(50);
+    if (mode === "auto") {
+      expect(button("这次先跳过")).toBeTruthy();
+      expect(onRecord.mock.calls).toEqual([["ri", "exposure"]]);
+    } else {
+      await advance(5000);
+      expect(onRecord).not.toHaveBeenCalled();
+    }
+  },
+);
+
+it("题音未启动时连续点两次小兔，立即释放选择，迟到的声音不恢复独立记录", async () => {
+  vi.useFakeTimers();
+  const ref = { current: null as (() => void) | null };
+  const release: (() => void)[] = [];
+  const pending = () =>
+    new Promise<void>((resolve) => {
+      release.push(resolve);
+    });
+  play.mockImplementationOnce(pending).mockImplementationOnce(pending);
+  render(<AudioQuiz {...shared} autoPrompt stage="seed" helpButton={ref} />);
+  expect(button("答案日").hasAttribute("disabled")).toBe(true);
+  act(() => ref.current!());
+  act(() => ref.current!());
+  expect(button("答案日").hasAttribute("disabled")).toBe(false);
+  expect(screen.getByLabelText("样字日")).toBeTruthy();
+  await act(async () => release.forEach((done) => done()));
+  await advance(10000);
+  expect(shared.onAnswer).not.toHaveBeenCalled();
+  click("答案日");
+  expect(shared.onAnswer.mock.calls[0][0]).toBe("assisted");
+});
+
+it("题音已启动但中途停住也会显示样字，静止画面不自动作答", async () => {
+  vi.useFakeTimers();
+  render(<AudioQuiz {...shared} autoPrompt stage="seed" />);
+  await advance(0);
+  expect(button("答案日").hasAttribute("disabled")).toBe(false);
+  await advance(8000);
+  expect(screen.getByLabelText("样字日")).toBeTruthy();
+  expect(shared.onAnswer).not.toHaveBeenCalled();
+  click("答案日");
+  expect(shared.onAnswer.mock.calls[0][0]).toBe("assisted");
+});
+
+it.each(["dialog", "background"])(
+  "只累计可操作的前台时间，小兔不会在暂停或弹窗中插话 %s",
+  async (mode) => {
+    vi.useFakeTimers();
+    const hidden = vi.spyOn(document, "hidden", "get").mockReturnValue(false);
+    const overlay = document.createElement("dialog");
+    document.body.append(overlay);
+    const block = (value: boolean) =>
+      act(() => {
+        if (mode === "dialog") {
+          if (value) overlay.showModal();
+          else overlay.close();
+          document.dispatchEvent(new Event("garden-dialog"));
+        } else {
+          hidden.mockReturnValue(value);
+          document.dispatchEvent(new Event("visibilitychange"));
+        }
+      });
+    try {
+      render(<AudioQuiz {...shared} autoPrompt stage="seed" />);
+      await advance(0);
+      await endClip();
+      const board = document.querySelector(".journey-options")!;
+      await advance(4900);
+      block(true);
+      await advance(30000);
+      expect(board.getAttribute("data-help")).toBe("0");
+      expect(files).toHaveLength(1);
+      block(false);
+      await advance(100);
+      expect(board.getAttribute("data-help")).toBe("1");
+      expect(shared.onAnswer).not.toHaveBeenCalled();
+    } finally {
+      hidden.mockRestore();
+      overlay.remove();
+    }
+  },
+);
+
+it("双胞胎字依次读完才点亮继续箭头，点读或求助都保留画面，离开时仍播放下一张字卡", async () => {
+  vi.useFakeTimers();
+  const left = ri,
+    right = byId.get("mu-eye")!;
+  render(
+    <SessionRunner
+      items={[shan]}
+      compare={{ left, right }}
+      learning={createSnapshot().learning}
+      settings={{ ...settings, heardGuides: ["twins"] }}
+      onRecord={vi.fn()}
+      onStrokeComplete={vi.fn()}
+      onEarnBadge={vi.fn()}
+      onExit={vi.fn()}
+      onFinish={vi.fn()}
+    />,
+  );
+  await advance(0);
+  expect(files.at(-1)).toBe("/audio/ri.m4a");
+  await endClip();
+  await advance(260);
+  expect(files.at(-1)).toBe("/audio/mu-eye.m4a");
+  expect(button("继续").className).not.toContain("rabbit-focus");
+  await endClip();
+  expect(button("继续").className).toContain("rabbit-focus");
+  click("听日");
+  await endClip();
+  await advance(5500);
+  click("听怎么玩");
+  expect(files.at(-1)).toBe("/audio/guides/twins.m4a");
+  expect(button("继续").className).toContain("rabbit-point");
+  click("继续");
+  expect(screen.getByText("你好，山！")).toBeTruthy();
+  expect(files.at(-1)).toBe("/audio/stories/shan.m4a");
+});
+
+it("答对后主动点读会停在图画反馈，按箭头只前进一次", async () => {
+  vi.useFakeTimers();
+  const onRecord = vi.fn(),
+    onFinish = vi.fn();
+  render(
+    <SessionRunner
+      mode="listen"
+      items={[ri, shan]}
+      settings={{ ...settings, heardGuides: ["listen"] }}
+      learning={createSnapshot().learning}
+      onRecord={onRecord}
+      onStrokeComplete={vi.fn()}
+      onEarnBadge={vi.fn()}
+      onExit={vi.fn()}
+      onFinish={onFinish}
+    />,
+  );
+  await advance(0);
+  click("答案日");
+  await advance(800);
+  click("听题目");
+  await advance(0);
+  await endClip();
+  await advance(4000);
+  expect(screen.getByText("找到了，“日”！")).toBeTruthy();
+  expect(button("继续")).toBeTruthy();
+  click("继续");
+  await advance(0);
+  expect(files.at(-1)).toBe("/audio/shan.m4a");
+  expect(onRecord).toHaveBeenCalledOnce();
+  expect(onFinish).not.toHaveBeenCalled();
+});
+
+it("配对示范先指汉字，孩子点了以后继续指它的图，完成仍记辅助", async () => {
+  vi.useFakeTimers();
+  const onRecord = vi.fn();
+  render(
+    <SessionRunner
+      mode="pair"
+      items={[ri, shan]}
+      settings={{ ...settings, sound: false }}
+      learning={createSnapshot().learning}
+      onRecord={onRecord}
+      onStrokeComplete={vi.fn()}
+      onEarnBadge={vi.fn()}
+      onExit={vi.fn()}
+      onFinish={vi.fn()}
+    />,
+  );
+  click("听怎么玩");
+  click("听怎么玩");
+  expect(button("选择汉字日").className).toContain("rabbit-point");
+  click("选择汉字日");
+  expect(button("配对图片" + ri.word).className).toContain("rabbit-point");
+  expect(onRecord).not.toHaveBeenCalled();
+  click("配对图片" + ri.word);
+  expect(onRecord).toHaveBeenCalledWith("ri", "assisted", expect.anything());
+  expect(button("选择汉字山").className).not.toContain("rabbit-point");
+  expect(button("选择汉字日").hasAttribute("disabled")).toBe(true);
+});
+
+it("按住拼字部件时不计入等待，也不会把求助后的操作算成熟练", async () => {
+  vi.useFakeTimers();
+  const practice = vi.fn(),
+    solved = vi.fn();
+  const ref = { current: null as (() => void) | null };
+  render(
+    <RadicalBuilder
+      item={hua}
+      settings={{ ...settings, sound: false }}
+      effect={vi.fn()}
+      helpButton={ref}
+      onPractice={practice}
+      onSolved={solved}
+    />,
+  );
+  const part = button("部件化");
+  part.setPointerCapture = vi.fn();
+  function pointer(type: string) {
+    const e = new MouseEvent(type, { bubbles: true, button: 0 });
+    Object.defineProperties(e, {
+      isPrimary: { value: true },
+      pointerId: { value: 1 },
+    });
+    fireEvent(part, e);
+  }
+  pointer("pointerdown");
+  await advance(21000);
+  expect(
+    document.querySelector(".radical-builder")?.getAttribute("data-help"),
+  ).toBe("0");
+  expect(practice).not.toHaveBeenCalled();
+  pointer("pointercancel");
+  act(() => ref.current!());
+  act(() => ref.current!());
+  expect(part.className).toContain("suggested");
+  pointer("pointerdown");
+  pointer("pointerup");
+  fireEvent.click(part);
+  expect(solved).toHaveBeenCalledOnce();
+  expect(practice).not.toHaveBeenCalledWith(true);
+});
+
+it.each(["offline", "timeout"])(
+  "笔画数据不可用时给出继续箭头，不自动跳过，也不记描红 %s",
+  async (mode) => {
+    vi.useFakeTimers();
+    const onStrokeComplete = vi.fn(),
+      onRecord = vi.fn();
+    vi.stubGlobal("fetch", (_: string, { signal }: { signal: AbortSignal }) =>
+      mode === "offline"
+        ? Promise.reject(new Error("missing"))
+        : new Promise((_, reject) =>
+            signal.addEventListener("abort", () =>
+              reject(new Error("timeout")),
+            ),
+          ),
+    );
+    render(
+      <SessionRunner
+        items={[ri]}
+        settings={{ ...settings, enableStroke: true, sound: false }}
+        learning={createSnapshot().learning}
+        onRecord={onRecord}
+        onStrokeComplete={onStrokeComplete}
+        onEarnBadge={vi.fn()}
+        onExit={vi.fn()}
+        onFinish={vi.fn()}
+      />,
+    );
+    click("动手玩");
+    await advance(8000);
+    expect(button("这次先跳过").className).toContain("rabbit-point");
+    expect(screen.getByText("点箭头接着玩")).toBeTruthy();
+    await advance(20000);
+    expect(onStrokeComplete).not.toHaveBeenCalled();
+    expect(onRecord.mock.calls).toEqual([["ri", "exposure"]]);
+    click("这次先跳过");
+    expect(screen.getByLabelText("样字日")).toBeTruthy();
+    expect(onStrokeComplete).not.toHaveBeenCalled();
+  },
+);
+it("描红改成点亮后，暂停再继续仍然给点亮的提示", async () => {
+  vi.useFakeTimers();
+  vi.stubGlobal("fetch", async () => ({
+    ok: true,
+    json: async () => ({
+      strokes: ["M0 0L50 10"],
+      medians: [
+        [
+          [0, 100],
+          [50, 110],
+        ],
+      ],
+    }),
+  }));
+  render(
+    <SessionRunner
+      items={[ri]}
+      settings={{ ...settings, enableStroke: true }}
+      learning={createSnapshot().learning}
+      onRecord={vi.fn()}
+      onStrokeComplete={vi.fn()}
+      onEarnBadge={vi.fn()}
+      onExit={vi.fn()}
+      onFinish={vi.fn()}
+    />,
+  );
+  click("动手玩");
+  await advance(0);
+  click("听怎么玩");
+  click("改用点亮");
+  expect(screen.getByText("点亮笔画")).toBeTruthy();
+  click("暂停");
+  click("继续玩");
+  expect(files.at(-1)).toBe("/audio/guides/light.m4a");
+  expect(button("点亮第1笔")).toBeTruthy();
 });

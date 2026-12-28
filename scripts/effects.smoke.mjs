@@ -58,6 +58,15 @@ try {
   await page.goto(process.env.JOURNEY_BASE_URL || "http://127.0.0.1:5173");
   await setupGarden(page);
   await page.waitForFunction((k) => !!localStorage[k], key);
+  // 新花园先以画面引路。孩子的第一次操作才唤醒 Web Audio。
+  assert.equal(requests.length, 0);
+  await Promise.all([
+    page.waitForResponse(
+      (r) => r.url().endsWith("/sfx/garden.wav?v=" + revision) && r.ok(),
+    ),
+    tap("听怎么玩"),
+  ]);
+  assert.equal(requests.length, 1);
   await page.evaluate(
     ([k, ids]) => {
       const save = JSON.parse(localStorage[k]);
@@ -67,7 +76,6 @@ try {
     },
     [key, ids],
   );
-  assert.equal(requests.length, 1); // 首次配置手势预热
   requests.length = 0;
   await page.reload();
   await Promise.all([

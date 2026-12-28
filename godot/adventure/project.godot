@@ -1,0 +1,25 @@
+; 星灯岛
+config_version=5
+
+[application]
+
+config/name="Little Hanzi Garden"
+run/main_scene="res://island.tscn"
+config/features=PackedStringArray("4.5", "GL Compatibility")
+boot_splash/show_image=false
+boot_splash/bg_color=Color(0.98, 0.96, 0.9, 1)
+run/max_fps=30
+
+[display]
+
+window/size/viewport_width=960
+window/size/viewport_height=600
+window/stretch/mode="disabled"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+limits/opengl/max_renderable_lights=4
+limits/opengl/max_lights_per_object=1
+environment/defaults/default_clear_color=Color(0.98, 0.96, 0.9, 1)

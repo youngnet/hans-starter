@@ -14,12 +14,15 @@ import type { CharacterData, LearningState, ThemeId } from "../../types";
 import type { ActivityMode } from "../../types";
 import { practiceItems } from "../../domain/scheduler";
 import { PageHeading, ThemeButtons } from "../PageParts";
+
 export default function Games({
   state,
   gameTheme,
   setGameTheme,
   start,
   startPark,
+  startAdventure,
+  adventure,
   sessions,
   onMagic,
   discoveries,
@@ -31,6 +34,8 @@ export default function Games({
   setGameTheme: (value: ThemeId | "all") => void;
   start: (items: CharacterData[], mode: ActivityMode) => void;
   startPark: (id: SceneId) => void;
+  startAdventure: () => void;
+  adventure: AppSnapshot["adventure"];
   sessions: AppSnapshot["scenes"];
 }) {
   const gameItems = characters.filter(
@@ -48,32 +53,41 @@ export default function Games({
         text="慢慢来，试几次都可以。"
         icon={GameController}
       />
-      <button
-        className="magic-entry"
-        onClick={onMagic}
-        aria-label="汉字积木魔法台"
-      >
-        <span aria-hidden="true">
-          <b>木</b>
-          <b>木</b>
-          <MagicWand size={26} weight="duotone" />
-        </span>
-        <span>
-          汉字积木魔法台
-          <small>
-            {discoveries
-              ? "已收藏 " + discoveries + " 张奇遇发现卡"
-              : "碰一碰，两个字会变成什么？"}
-          </small>
-        </span>
-        <ArrowRight size={23} />
-      </button>
-      <div>
-        <ThemeButtons
-          label="选择练习主题"
-          value={gameTheme}
-          onChange={setGameTheme}
-        />
+      <div className="featured-games">
+        <button
+          className="adventure-entry"
+          onClick={startAdventure}
+          aria-label="家园冒险"
+        >
+          <img alt="" src="/assets/garden/island.png" />
+          <span>
+            家园冒险
+            <small>{adventure.gifts.length
+              ? `星灯岛 · 已收集 ${adventure.gifts.length} / 12 件礼物`
+              : "去星灯岛找朋友，认汉字，布置家园"}</small>
+          </span>
+          <ArrowRight size={23} />
+        </button>
+        <button
+          className="magic-entry"
+          onClick={onMagic}
+          aria-label="汉字积木魔法台"
+        >
+          <span aria-hidden="true">
+            <b>木</b>
+            <b>木</b>
+            <MagicWand size={26} weight="duotone" />
+          </span>
+          <span>
+            汉字积木魔法台
+            <small>
+              {discoveries
+                ? "已收藏 " + discoveries + " 张奇遇发现卡"
+                : "碰一碰，两个字会变成什么？"}
+            </small>
+          </span>
+          <ArrowRight size={23} />
+        </button>
       </div>
       <section className="worlds-list" aria-label="场景探险">
         {sceneIds.map((id) => {
@@ -102,6 +116,13 @@ export default function Games({
           );
         })}
       </section>
+      <div>
+        <ThemeButtons
+          label="选择练习主题"
+          value={gameTheme}
+          onChange={setGameTheme}
+        />
+      </div>
       <div className="games-grid">
         {[
           {

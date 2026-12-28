@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   CaretLeft,
   CaretRight,
@@ -8,6 +8,7 @@ import {
   EnvelopeOpen,
   House,
   MapTrifold,
+  Crosshair,
 } from "@phosphor-icons/react";
 import type { CharacterData, LearningState, ThemeData } from "../../types";
 import {
@@ -37,6 +38,8 @@ const paths = [
 const perPage = 5;
 const x = [26, 58, 72, 42, 26];
 export default function WorldMap({
+  view,
+  remember,
   state,
   start,
   games,
@@ -46,6 +49,8 @@ export default function WorldMap({
   onStamp,
   read,
 }: {
+  view?: { level: number; part: number };
+  remember?: (view: { level: number; part: number }) => void;
   state: LearningState;
   start: (items: Pick<CharacterData, "id">[]) => void;
   games: () => void;
@@ -58,9 +63,25 @@ export default function WorldMap({
   const [theme, setTheme] = useState<ThemeData | null>(null);
   const { completed, current, remaining } = trailProgress(state);
   const here = current ?? stations[stations.length - 1];
-  const [level, setLevel] = useState<number>(here.level);
   const nearby = Math.floor((here.number - 1) / perPage);
-  const [part, setPart] = useState(nearby);
+  const [location, setLocation] = useState(
+    view ?? { level: here.level, part: nearby },
+  );
+  const { level, part } = location;
+  const land = useRef<HTMLDivElement>(null);
+  function show(level: number, part: number) {
+    setLocation({ level, part });
+    remember?.({ level, part });
+  }
+  function locate() {
+    show(here.level, nearby);
+    window.requestAnimationFrame(() => {
+      const current = land.current?.querySelector<HTMLElement>(
+        ".trail-stone.current",
+      );
+      (current ?? land.current)?.scrollIntoView?.({ block: "center" });
+    });
+  }
   const chapter = route.filter((s) => s.level === level);
   const stops = chapter.slice(part * perPage, part * perPage + perPage);
   const end = chapterEnds[level - 1];
@@ -95,6 +116,14 @@ export default function WorldMap({
             <MapTrifold size={31} weight="duotone" />
             探险地图
           </h1>
+          <button
+            className="trail-locate"
+            aria-label="回到小兔身边"
+            onClick={locate}
+          >
+            <Crosshair size={32} weight="bold" />
+            <RabbitCompanion mood="idle" />
+          </button>
           <button className="button secondary" onClick={games}>
             <GameController size={25} weight="duotone" />
             游乐场
@@ -105,10 +134,7 @@ export default function WorldMap({
             <button
               key={ch}
               aria-pressed={level === i + 1}
-              onClick={() => {
-                setLevel(i + 1);
-                setPart(i + 1 === here.level ? nearby : 0);
-              }}
+              onClick={() => show(i + 1, i + 1 === here.level ? nearby : 0)}
             >
               <small>第 {i + 1} 章</small>
               {ch}
@@ -117,6 +143,7 @@ export default function WorldMap({
         </div>
         <div
           className="trail-land"
+          ref={land}
           style={{
             backgroundImage:
               "linear-gradient(#fffceb54,#fff4cc33),url(" +
@@ -214,22 +241,17 @@ export default function WorldMap({
           <button
             aria-label="前一段路"
             disabled={!part}
-            onClick={() => setPart(part - 1)}
+            onClick={() => show(level, part - 1)}
           >
             <CaretLeft size={21} />
           </button>
-          <button
-            onClick={() => {
-              setLevel(here.level);
-              setPart(nearby);
-            }}
-          >
+          <button onClick={locate}>
             已走过 {completed} / {route.length} 站 · 回到小兔身边
           </button>
           <button
             aria-label="后一段路"
             disabled={(part + 1) * perPage >= chapter.length}
-            onClick={() => setPart(part + 1)}
+            onClick={() => show(level, part + 1)}
           >
             <CaretRight size={21} />
           </button>

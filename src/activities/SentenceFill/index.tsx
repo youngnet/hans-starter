@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { CharacterPicture } from "../../components/CharacterPicture";
+import { byId } from "../../domain/curriculum";
 import { quizOptions } from "../../domain/questions";
 import {
   useQuestion,
@@ -11,41 +12,51 @@ import {
 
 export default function SentenceFill(props: ActivityStepProps) {
   const { item } = props;
-  const [choices] = useState(() => quizOptions(item, "bud", 3));
+  const [choices] = useState(
+    () =>
+      props.choices?.map((id) => byId.get(id)!) ?? quizOptions(item, "bud", 3),
+  );
   const line = useRef<HTMLDivElement>(null);
-  const q = useQuestion(props, "sentence");
+  const q = useQuestion(props, "sentence", choices.length);
   return (
     <>
       <h1>哪个字藏起来了？</h1>
       <div className="fill-picture">
         <CharacterPicture item={item} />
       </div>
-      <Listen
-        questionId={q.questionId}
-        label="听完整句子"
-        onClick={() => q.sentence()}
-      >
-        听句子
-      </Listen>
+      {q.sample && !q.solved ? (
+        <strong className="fill-sample" aria-label={"样字" + item.char}>
+          {item.char}
+        </strong>
+      ) : (
+        <Listen questionId={q.questionId} label="听完整句子" onClick={q.replay}>
+          听句子
+        </Listen>
+      )}
       <div className="journey-fill" ref={line}>
         <Sentence
           item={item}
           highlight={q.highlight}
           hidden={!q.solved}
-          onGap={() => q.sentence()}
+          onGap={q.replay}
         />
       </div>
-      <div className="journey-options">
+      <div
+        className="journey-options"
+        data-help={q.solved ? 0 : q.help.level}
+        aria-busy={q.waiting}
+      >
         {choices.map((c) => (
           <Tile
             key={c.id}
             text={c.char}
             drop={line}
+            onHold={q.hold}
             label={"填入" + c.char}
             onPick={() => q.choose(c.id, { sentence: true })}
             wrong={q.wrong.includes(c.id)}
             suggested={q.suggest && c.id === item.id}
-            disabled={q.solved || q.wrong.includes(c.id)}
+            disabled={q.waiting || q.solved || q.wrong.includes(c.id)}
           />
         ))}
       </div>

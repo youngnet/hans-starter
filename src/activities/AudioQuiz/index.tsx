@@ -1,6 +1,7 @@
-import { useImperativeHandle, useState, type Ref } from "react";
+import { useState } from "react";
 import { Image } from "@phosphor-icons/react";
 import { CharacterPicture } from "../../components/CharacterPicture";
+import { byId } from "../../domain/curriculum";
 import { quizOptions } from "../../domain/questions";
 import { useQuestion, Listen, Tile, type ActivityStepProps } from "../shared";
 import type { MasteryStage } from "../../types";
@@ -8,24 +9,22 @@ import type { MasteryStage } from "../../types";
 export function AudioQuiz(
   props: ActivityStepProps & {
     stage: MasteryStage;
-    replayGuide?: Ref<() => void>;
     apple?: { picked: number; total: number };
   },
 ) {
   const { item, settings } = props;
-  const [options] = useState(() =>
-    quizOptions(
-      item,
-      props.stage,
-      settings.pace === "gentle" ? 2 : settings.quizChoices,
-      props.round,
-    ),
+  const [options] = useState(
+    () =>
+      props.choices?.map((id) => byId.get(id)!) ??
+      quizOptions(
+        item,
+        props.stage,
+        settings.pace === "gentle" ? 2 : settings.quizChoices,
+        props.round,
+      ),
   );
-  const [hint, setHint] = useState(!settings.sound);
-  const q = useQuestion(props, "character");
-  useImperativeHandle(props.replayGuide, () => () => {
-    if (!q.solved) q.ask(["guides/listen"]);
-  });
+  const [hint, setHint] = useState(props.saved?.assistance === "picture");
+  const q = useQuestion(props, "character", options.length);
   return (
     <>
       {props.apple && (
@@ -43,29 +42,45 @@ export function AudioQuiz(
           ))}
         </div>
       )}
-      <h1>{props.apple ? "听一听，帮小兔摘苹果" : "你听到了哪个字？"}</h1>
+      <h1>
+        {q.sample
+          ? "找个一样的字"
+          : props.apple
+            ? "听一听，帮小兔摘苹果"
+            : "你听到了哪个字？"}
+      </h1>
       <div className="journey-voice">
-        <Listen
-          questionId={q.questionId}
-          label="听题目"
-          onClick={() => q.ask([], true)}
-        >
-          听一听
-        </Listen>
-        <button
-          className="journey-secondary"
-          onClick={() => {
-            q.helped.current = true;
-            setHint(!hint);
-            props.effect("hint");
-          }}
-        >
-          <Image size={24} />
-          {hint ? "收起图片提示" : "看看图片提示"}
-        </button>
+        {q.sample ? (
+          <div className="rabbit-sample" aria-label={"样字" + item.char}>
+            <CharacterPicture item={item} />
+            <strong>{item.char}</strong>
+          </div>
+        ) : (
+          <>
+            <Listen questionId={q.questionId} label="听题目" onClick={q.replay}>
+              听一听
+            </Listen>
+            <button
+              className={
+                "journey-secondary" +
+                (q.help.level >= 2 ? " rabbit-focus rabbit-point" : "")
+              }
+              onClick={() => {
+                q.help.reset();
+                if (!q.solved) q.hint(false);
+                setHint(!hint);
+                props.effect("hint");
+              }}
+            >
+              <Image size={24} />
+              {hint ? "收起图片提示" : "看看图片提示"}
+            </button>
+          </>
+        )}
       </div>
       <div
         className="journey-options"
+        data-help={q.solved ? 0 : q.help.level}
         data-choices={options.length}
         aria-busy={q.waiting}
       >
@@ -82,7 +97,7 @@ export function AudioQuiz(
         ))}
       </div>
       <div className="quiz-hint-space">
-        {(hint || q.suggest || q.solved || !!q.notice) && (
+        {!q.sample && (hint || q.solved) && (
           <div className="journey-picture-hint">
             <CharacterPicture item={item} />
             <span>{item.word}</span>
@@ -92,7 +107,8 @@ export function AudioQuiz(
       <p role="status" className="journey-hint">
         {q.solved
           ? "找到了，“" + item.char + "”！"
-          : q.notice || (q.retry ? "没关系，再试一次。" : "")}
+          : q.notice ||
+            (q.suggest ? item.word : q.retry ? "没关系，再试一次。" : "")}
       </p>
     </>
   );

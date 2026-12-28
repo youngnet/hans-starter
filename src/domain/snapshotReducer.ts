@@ -1,9 +1,14 @@
 import type { ActivityGuide, BadgeId, LearningEvent } from "../types";
 import { scenes, type SceneId, type ParkEvent } from "../game/contracts";
 import { createParkSession, transitionPark } from "../game/session";
+import {
+  transitionAdventure,
+  type AdventureAction,
+} from "../game/adventure/progress";
 import { unlockBooks } from "./bookProgress";
 import { toggleAccessory, unlockGarden, type AccessoryId } from "./garden";
 import {
+  dayKey,
   finishSession,
   recordSeconds,
   record,
@@ -14,12 +19,20 @@ import {
 import type { TwinPair } from "./questions";
 import { stampStation } from "./trail";
 import type { AppSnapshot } from "./storage";
+import {
+  restoreDaily,
+  updateRound,
+  type DailyTask,
+  type RoundEvent,
+} from "./daily";
 
 export type SnapshotAction = {
   at: number;
 } & (
   | { type: "seconds"; seconds: number }
-  | { type: "guide"; guide: ActivityGuide }
+  | { type: "guide"; guide: ActivityGuide; success: boolean }
+  | { type: "startDaily"; task: DailyTask }
+  | { type: "daily"; id: string; index: number; event: RoundEvent }
   | { type: "replace"; snapshot: AppSnapshot }
   | {
       type: "record";
@@ -31,6 +44,7 @@ export type SnapshotAction = {
   | { type: "twins"; pair: TwinPair }
   | { type: "finish"; ids: string[] }
   | { type: "park"; sceneId: SceneId; event: ParkEvent }
+  | { type: "adventure"; action: AdventureAction }
   | { type: "read"; bookId: string; page: number; finished: boolean }
   | { type: "stamp"; position: number }
   | { type: "wear"; id: AccessoryId }
@@ -92,16 +106,32 @@ function applyAction(
         ...snapshot,
         learning: recordSeconds(learning, action.seconds, at),
       };
-    case "guide":
-      return settings.heardGuides.includes(action.guide)
-        ? snapshot
-        : {
-            ...snapshot,
-            settings: {
-              ...settings,
-              heardGuides: [...settings.heardGuides, action.guide],
-            },
-          };
+    case "startDaily":
+      if (
+        action.task.day !== dayKey(at) ||
+        (snapshot.daily?.day === action.task.day && snapshot.daily.round)
+      )
+        return snapshot;
+      return { ...snapshot, daily: action.task };
+    case "daily":
+      return updateRound(snapshot, action.id, action.index, action.event, at);
+    case "guide": {
+      // 两次成功操作才略过玩法说明。只开始播放、被打断或跳过不算成功。
+      const { guide, success } = action;
+      const familiar = settings.heardGuides.includes(guide);
+      const practice = { ...settings.guidePractice };
+      if (success ? familiar : !familiar && !practice[guide]) return snapshot;
+      const learned = success && practice[guide];
+      if (success && !learned) practice[guide] = 1;
+      else delete practice[guide];
+      const heardGuides = learned
+        ? [...settings.heardGuides, guide]
+        : settings.heardGuides.filter((key) => key !== guide);
+      return {
+        ...snapshot,
+        settings: { ...settings, guidePractice: practice, heardGuides },
+      };
+    }
     case "record":
       return {
         ...snapshot,
@@ -121,6 +151,12 @@ function applyAction(
       return { ...snapshot, learning: finishSession(learning, action.ids, at) };
     case "park":
       return updateScene(snapshot, action);
+    case "adventure": {
+      const adventure = transitionAdventure(snapshot.adventure, action.action);
+      return adventure === snapshot.adventure
+        ? snapshot
+        : { ...snapshot, adventure };
+    }
     case "read": {
       const { bookId, page, finished } = action;
       const entry = snapshot.books[bookId];
@@ -136,6 +172,7 @@ function applyAction(
           [bookId]: {
             ...entry,
             page,
+            lastReadAt: at,
             readCount: entry.readCount + Number(finished),
           },
         },
@@ -153,7 +190,15 @@ function applyAction(
             magicDiscoveries: [...snapshot.magicDiscoveries, action.char],
           };
     case "replace":
-      return action.snapshot;
+      return {
+        ...action.snapshot,
+        daily: restoreDaily(
+          action.snapshot.daily,
+          action.snapshot,
+          undefined,
+          dayKey(at),
+        ),
+      };
   }
 }
 

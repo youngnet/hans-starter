@@ -1,5 +1,6 @@
 import { resolve } from "node:path";
-import { cp, readFile } from "node:fs/promises";
+import { cp, readFile, writeFile } from "node:fs/promises";
+import { unzipSync } from "fflate";
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import type { CharacterData } from "./src/types";
@@ -8,6 +9,7 @@ import type { CharacterData } from "./src/types";
 const homeIcons = new Set([
   "ArrowRight",
   "BookOpen",
+  "House",
   "Leaf",
   "MapTrifold",
   "Plant",
@@ -29,6 +31,23 @@ export default defineConfig({
   plugins: [
     react(),
     {
+      name: "godot-web",
+      // 直接使用随仓库提供的单线程模板。只在启动开发服务或构建时解压。
+      async config(_, { mode, isPreview }) {
+        if (mode === "test" || isPreview) return;
+        const files = unzipSync(
+          await readFile("godot/web_nothreads_release.zip"),
+        );
+        for (const name of [
+          "godot.js",
+          "godot.wasm",
+          "godot.audio.worklet.js",
+          "godot.audio.position.worklet.js",
+        ])
+          await writeFile(resolve("public/adventure", name), files[name]);
+      },
+    },
+    {
       name: "character-catalog",
       // 与完整字库共用源文件，开发、测试和构建均由 Vite 生成索引。
       async load(id) {
@@ -38,9 +57,23 @@ export default defineConfig({
         const rows: CharacterData[] = JSON.parse(
           await readFile(source, "utf8"),
         );
-        return JSON.stringify(
-          rows.map((c) => [c.id, c.char, c.level, c.theme, !!c.radicals]),
+        // 续玩时在首页校验题目，不向浏览器发送整份字库或笔画路径。
+        const catalog = await Promise.all(
+          rows.map(async (c) => {
+            const path = resolve("public/strokes", c.id + ".json");
+            this.addWatchFile(path);
+            const strokes = JSON.parse(await readFile(path, "utf8")).medians.length;
+            return [
+              c.id,
+              c.char,
+              c.level,
+              c.theme,
+              strokes,
+              c.radicals ? [c.radicals.parts, c.radicals.distractor] : null,
+            ];
+          }),
         );
+        return JSON.stringify(catalog);
       },
     },
     {

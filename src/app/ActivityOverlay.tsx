@@ -9,6 +9,7 @@ import type { Overlay } from "./useHashRoute";
 const BedtimePlayer = lazy(() => import("./BedtimePlayer"));
 const Reader = lazy(() => import("../activities/MiniBookReader"));
 const Session = lazy(() => import("./Session"));
+const Adventure = lazy(() => import("../game/adventure/Adventure"));
 const WorldActivity = lazy(() =>
   import("../game/WorldActivity").then((m) => ({ default: m.WorldActivity })),
 );
@@ -69,6 +70,21 @@ export function ActivityOverlay({
           startPage={snapshot.books[overlay.book.id]?.page ?? 0}
           onPage={savePage}
           onComplete={complete}
+          onExit={exit}
+        />
+      );
+    case "adventure":
+      return (
+        <Adventure
+          progress={snapshot.adventure}
+          extra={overlay.extra}
+          fromGames={overlay.originPage === "games"}
+          learning={snapshot.learning}
+          sound={snapshot.settings.sound}
+          pinyin={snapshot.settings.pinyin}
+          enableSfx={snapshot.settings.enableSfx}
+          resting={resting}
+          onAction={actions.adventure}
           onExit={exit}
         />
       );

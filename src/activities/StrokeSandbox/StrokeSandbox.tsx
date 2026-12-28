@@ -6,6 +6,9 @@ import {
   useState,
   type PointerEvent as ReactPointerEvent,
 } from "react";
+import { HandTap, Play } from "@phosphor-icons/react";
+import { speakGuide } from "../../media/audioEngine";
+import { useRabbitHelp, type HelpButton } from "../useRabbitHelp";
 import type { CharacterData } from "../../types";
 import "./StrokeSandbox.css";
 
@@ -19,7 +22,15 @@ type StrokeAsset = {
 
 type StrokeSandboxProps = {
   character: CharacterData;
-  onComplete: () => void;
+  onComplete: (traced: boolean) => void;
+  startAt?: number;
+  switched?: boolean;
+  helpButton?: HelpButton;
+  sound?: boolean;
+  familiar?: boolean;
+  onPractice?: (success: boolean) => void;
+  onProgress?: (count: number, light: boolean) => void;
+  onModeChange?: (mode: "light" | "unavailable") => void;
   onStroke: () => void;
   paused: boolean;
   light?: boolean;
@@ -171,9 +182,20 @@ export default function StrokeSandbox({
   onComplete,
   onStroke,
   paused,
-  light = false,
+  light: lightOnly = false,
   onMiss,
+  startAt = 0,
+  switched,
+  helpButton,
+  sound,
+  familiar,
+  onPractice,
+  onProgress,
+  onModeChange,
 }: StrokeSandboxProps) {
+  const [tapInstead, setTapInstead] = useState(!!switched);
+  const [watching, setWatching] = useState(false);
+  const light = lightOnly || tapInstead;
   const svgRef = useRef<SVGSVGElement>(null);
   const drawing = useRef<{
     pointerId: number;
@@ -189,6 +211,7 @@ export default function StrokeSandbox({
     null,
   );
   const [misses, setMisses] = useState(0);
+  const guidedStroke = useRef(false);
   const [flying, setFlying] = useState(false);
   const completionNotified = useRef(false);
   const [asset, setAsset] = useState<StrokeAsset>(EMPTY_ASSET);
@@ -204,13 +227,20 @@ export default function StrokeSandbox({
     setLoadError(false);
     setAsset(EMPTY_ASSET);
     setCompletedStrokes([]);
+    setTapInstead(!!switched);
+    setWatching(false);
     setFeedback(light ? "点亮萤火虫" : "从萤火虫出发，沿着中间线慢慢写。");
     setInk(null);
     setMisses(0);
     setFlying(false);
     drawing.current = null;
     completionNotified.current = false;
-    fetch(`/strokes/${encodeURIComponent(character.id)}.json`)
+    guidedStroke.current = false;
+    const request = new AbortController();
+    const timeout = window.setTimeout(() => request.abort(), 8000);
+    fetch(`/strokes/${encodeURIComponent(character.id)}.json`, {
+      signal: request.signal,
+    })
       .then((response) => {
         if (!response.ok) throw new Error(`stroke data ${response.status}`);
         return response.json() as Promise<unknown>;
@@ -219,7 +249,9 @@ export default function StrokeSandbox({
         if (!alive) return;
         const nextAsset = normaliseAsset(value);
         setAsset(nextAsset);
-        if (nextAsset.strokes.length === 0) setLoadError(true);
+        if (startAt > 0 && startAt < nextAsset.medians.length)
+          setCompletedStrokes(Array.from({ length: startAt }, (_, i) => i));
+        if (startAt >= nextAsset.strokes.length) setLoadError(true);
       })
       .catch(() => {
         if (alive) {
@@ -228,13 +260,20 @@ export default function StrokeSandbox({
         }
       })
       .finally(() => {
+        window.clearTimeout(timeout);
         if (alive) setLoading(false);
       });
     return () => {
       alive = false;
+      window.clearTimeout(timeout);
+      request.abort();
       drawing.current = null;
     };
-  }, [character.id, light]);
+  }, [character.id, lightOnly, startAt, switched]);
+
+  useEffect(() => {
+    if (!loading && loadError) onModeChange?.("unavailable");
+  }, [loading, loadError, onModeChange]);
 
   const pointFromEvent = useCallback(
     (event: ReactPointerEvent<SVGSVGElement>): Point => {
@@ -257,12 +296,54 @@ export default function StrokeSandbox({
 
   const currentStroke = completedStrokes.length;
   const median = asset.medians[currentStroke];
+  const help = useRabbitHelp({
+    active: !loading && !paused && !!median && !ink && !flying && !watching,
+    action: currentStroke,
+    button: helpButton,
+    onHelp(level) {
+      if (level >= 2) guidedStroke.current = true;
+      if (level >= 2 && !tapInstead) onPractice?.(false);
+      if (level === 2 && sound) void speakGuide(light ? "light" : "stroke");
+    },
+  });
+  const demonstrate = misses >= 2 || help.level === 3;
+  const guideStart = demonstrate || help.level === 2;
+  const showHand =
+    !ink &&
+    !flying &&
+    !paused &&
+    !watching &&
+    (guideStart || (!familiar && currentStroke === 0 && light));
+
+  function assist(auto: boolean) {
+    if (paused || flying || !median) return;
+    drawing.current = null;
+    setInk(null);
+    setMisses(0);
+    setTapInstead(true);
+    onModeChange?.("light");
+    setWatching(auto);
+    setFeedback(auto ? "看小兔写一遍" : "点亮下一笔");
+    help.reset();
+    onPractice?.(false);
+    onProgress?.(currentStroke, true);
+    if (sound && !auto) void speakGuide("light");
+  }
+  useEffect(() => {
+    if (!watching || paused || !median || flying) return;
+    const timer = window.setTimeout(
+      () => setFlying(true),
+      reducedMotion ? 300 : 100,
+    );
+    return () => window.clearTimeout(timer);
+  }, [watching, paused, median, flying, reducedMotion]);
 
   useEffect(() => {
     if (!paused) return;
     drawing.current = null;
     setInk(null);
     setFlying(false);
+    setWatching(false);
   }, [paused]);
 
   function finishStroke() {
@@ -270,12 +351,24 @@ export default function StrokeSandbox({
     setFlying(false);
     if (completionNotified.current || !median || paused) return;
     setCompletedStrokes([...completedStrokes, currentStroke]);
+    if (!tapInstead) onPractice?.(!misses && !guidedStroke.current);
+    guidedStroke.current = false;
+    setMisses(0);
     onStroke();
     if (currentStroke + 1 === asset.medians.length) {
       setFeedback("完成啦！");
       completionNotified.current = true;
-      onComplete();
-    } else setFeedback(light ? "点亮下一笔" : "太棒了，接着写下一笔。");
+      onComplete(!light && !watching);
+    } else {
+      onProgress?.(currentStroke + 1, light);
+      setFeedback(
+        watching
+          ? "看小兔写一遍"
+          : light
+            ? "点亮下一笔"
+            : "太棒了，接着写下一笔。",
+      );
+    }
   }
 
   // 同一根中线同时控制萤火虫飞行和底槽填色。暂停取消尚未落定的一笔。
@@ -291,6 +384,11 @@ export default function StrokeSandbox({
   }, [flying, paused, reducedMotion, character.id]);
 
   function failStroke() {
+    setMisses(misses + 1);
+    if (misses === 1) {
+      if (!tapInstead) onPractice?.(false);
+      onMiss?.();
+    }
     drawing.current = null;
     setInk(null);
     setFeedback(light ? "点点发光的地方" : "再试一次，从萤火虫的位置出发。");
@@ -298,6 +396,7 @@ export default function StrokeSandbox({
   function handlePointerDown(event: ReactPointerEvent<SVGSVGElement>) {
     if (
       drawing.current ||
+      watching ||
       flying ||
       paused ||
       !median ||
@@ -306,13 +405,14 @@ export default function StrokeSandbox({
     )
       return;
     const point = pointFromEvent(event);
-    if (distance(point, median[0]) > START_RADIUS) {
+    help.reset();
+    if (
+      distance(point, median[0]) >
+      (guideStart ? START_RADIUS * 1.3 : START_RADIUS)
+    ) {
       failStroke();
-      setMisses(misses + 1);
-      if (misses === 1) onMiss?.();
       return;
     }
-    setMisses(0);
     if (light) {
       setFlying(true);
       return;
@@ -374,14 +474,29 @@ export default function StrokeSandbox({
     <section
       className="stroke-sandbox"
       aria-label={`${character.char}描红练习`}
+      data-help={help.level}
     >
       <div className="stroke-sandbox-heading">
         <div>
           <h2>{character.char}</h2>
         </div>
         <p className="stroke-sandbox-feedback" aria-live="polite">
-          {paused ? "画板已暂停" : feedback}
+          {paused ? "画板已暂停" : loadError ? "点箭头接着玩" : feedback}
         </p>
+        {median && !watching && !light && guideStart && (
+          <button className="stroke-assist" onClick={() => assist(false)}>
+            <HandTap size={23} weight="duotone" /> 改用点亮
+          </button>
+        )}
+        {median && !watching && asset.medians.length >= 10 && (
+          <button
+            className="stroke-assist"
+            onClick={() => assist(true)}
+            disabled={paused || flying}
+          >
+            <Play size={21} weight="fill" /> 小兔写完
+          </button>
+        )}
       </div>
       <div className="stroke-sandbox-board-wrap">
         {loading && <p className="stroke-sandbox-state">正在准备笔画……</p>}
@@ -393,7 +508,7 @@ export default function StrokeSandbox({
             <span className="stroke-sandbox-fallback-char" aria-hidden="true">
               {character.char}
             </span>
-            <span>这次笔画还没准备好，请稍后再试。</span>
+            <span>这次笔画没准备好，先看看这个字吧。</span>
           </div>
         )}
         {!loading && !loadError && (
@@ -488,27 +603,45 @@ export default function StrokeSandbox({
             )}
             {!finished && asset.medians[currentStroke] && (
               <g
-                key={currentStroke + "-" + flying}
+                key={currentStroke + "-" + flying + "-" + demonstrate}
                 className={
-                  "stroke-sandbox-firefly" + (misses >= 2 ? " show-start" : "")
+                  "stroke-sandbox-firefly" +
+                  (demonstrate || help.level ? " show-start" : "")
                 }
                 aria-hidden="true"
               >
                 <circle
                   cx={median[0][0]}
                   cy={median[0][1]}
-                  r={misses >= 2 ? 84 : 52}
+                  r={guideStart ? 89 : help.level ? 72 : 52}
                 />
                 <circle cx={median[0][0]} cy={median[0][1]} r={light ? 33 : 24}>
-                  {!reducedMotion && !paused && (!light || flying) && (
-                    <animateMotion
-                      dur={light ? "0.62s" : "1.8s"}
-                      repeatCount={light ? 1 : "indefinite"}
-                      fill="freeze"
-                      path={relativeMedianPath(median)}
-                    />
-                  )}
+                  {!reducedMotion &&
+                    !paused &&
+                    (!light || flying || demonstrate) && (
+                      <animateMotion
+                        dur={flying ? "0.62s" : "1.8s"}
+                        repeatCount={flying ? 1 : 2}
+                        fill={flying ? "freeze" : "remove"}
+                        path={relativeMedianPath(median)}
+                      />
+                    )}
                 </circle>
+                {demonstrate && !ink && !flying && (
+                  <path
+                    className="stroke-example"
+                    d={medianPath(median)}
+                    pathLength={1}
+                  />
+                )}
+                {showHand && (
+                  <g
+                    className="stroke-hand"
+                    transform={`translate(${median[0][0]} ${median[0][1]})`}
+                  >
+                    <HandTap x={-76} y={-44} size={170} weight="fill" />
+                  </g>
+                )}
               </g>
             )}
             {paused && (

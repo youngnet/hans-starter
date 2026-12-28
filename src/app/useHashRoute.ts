@@ -9,6 +9,7 @@ import { App as NativeApp } from "@capacitor/app";
 import { Capacitor } from "@capacitor/core";
 import type { Book } from "../domain/books";
 import type { AppSnapshot } from "../domain/storage";
+import type { DailyTask } from "../domain/daily";
 import type { AccessoryId } from "../domain/garden";
 import type { SceneId } from "../game/contracts";
 import type { TwinPair } from "../domain/questions";
@@ -20,6 +21,7 @@ export type Page = (typeof pages)[number];
 export type Overlay =
   | {
       kind: "session";
+      daily?: DailyTask;
       compare?: TwinPair;
       ids: string[];
       mode: ActivityMode;
@@ -28,6 +30,7 @@ export type Overlay =
       originPage: Page;
     }
   | { kind: "park"; sceneId: SceneId; originPage: Page }
+  | { kind: "adventure"; originPage: Page; extra: boolean }
   | { kind: "reader"; book: Book }
   | { kind: "bedtime"; mode: "books" | "rhymes"; originPage: Page }
   | null;
@@ -58,6 +61,8 @@ function useAndroidBack(onBack: (canGoBack: boolean) => void) {
 
 export function useHashRoute(snapshot: AppSnapshot) {
   const returning = useRef<Page | null>(null);
+  const originScroll = useRef(0);
+  const restoreScroll = useRef<number | undefined>(undefined);
   const pause = useRef<(() => void) | null>(null);
   const [page, setPage] = useState(readPage);
   const [overlay, setOverlay] = useState<Overlay>(null);
@@ -76,6 +81,7 @@ export function useHashRoute(snapshot: AppSnapshot) {
   }, [bookStamp]);
 
   const show = useCallback((next: Page, activity: Overlay = null) => {
+    if (activity) originScroll.current = window.scrollY;
     setPage(next);
     setOverlay(activity);
     setDialog(null);
@@ -83,6 +89,12 @@ export function useHashRoute(snapshot: AppSnapshot) {
     stopAudio();
     window.scrollTo({ top: 0 });
   }, []);
+  useLayoutEffect(() => {
+    if (overlay || restoreScroll.current === undefined) return;
+    const top = restoreScroll.current;
+    restoreScroll.current = undefined;
+    window.scrollTo({ top });
+  }, [overlay]);
   useLayoutEffect(() => {
     // Web 使用一条同地址历史接住侧滑。Android 已有原生返回事件。
     const url = window.location.href;
@@ -159,10 +171,12 @@ export function useHashRoute(snapshot: AppSnapshot) {
       items: { id: string }[],
       mode: ActivityMode = "learn",
       compare?: TwinPair,
+      daily?: DailyTask,
     ) => {
       if (!items.length) return;
       show(page, {
         kind: "session",
+        daily,
         ids: (mode === "learn"
           ? items.slice(0, settings.pace === "gentle" ? 2 : 3)
           : items
@@ -182,6 +196,10 @@ export function useHashRoute(snapshot: AppSnapshot) {
     },
     [show, page],
   );
+  const startAdventure = useCallback(
+    (extra = false) => show(page, { kind: "adventure", originPage: page, extra }),
+    [show, page],
+  );
   const read = useCallback(
     (book: Book) => navigate("books", { kind: "reader", book }),
     [navigate],
@@ -190,6 +208,8 @@ export function useHashRoute(snapshot: AppSnapshot) {
     (stamped = false) => {
       if (!overlay) return;
       if (overlay.kind !== "reader") {
+        if (overlay.originPage !== "home")
+          restoreScroll.current = originScroll.current;
         leave(overlay.originPage);
         return;
       }
@@ -231,6 +251,7 @@ export function useHashRoute(snapshot: AppSnapshot) {
     navigate,
     start,
     startPark,
+    startAdventure,
     read,
     exit,
     bookStamp,

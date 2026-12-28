@@ -35,10 +35,9 @@ export function GrowthBed({
             aria-label={"听" + char + "的" + stageNames[stage]}
             onClick={async () => {
               setNotice("");
-              if (!sound)
-                setNotice("声音关着呢，和家人读一读「" + char + "」。");
+              if (!sound) setNotice("声音关着，试试自己读「" + char + "」。");
               else if (!(await speakCharacter(id)))
-                setNotice("和家人读一读「" + char + "」。");
+                setNotice("试试自己读「" + char + "」。");
             }}
           >
             <svg viewBox="0 0 86 112" aria-hidden="true">

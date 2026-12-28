@@ -1,4 +1,10 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+} from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import StrokeSandbox from "./StrokeSandbox";
 import type { CharacterData } from "../../types";
@@ -86,6 +92,7 @@ describe("StrokeSandbox", () => {
   });
 
   afterEach(() => {
+    vi.useRealTimers();
     vi.unstubAllGlobals();
     cleanup();
     vi.restoreAllMocks();
@@ -102,7 +109,10 @@ describe("StrokeSandbox", () => {
     );
 
     expect(await screen.findByRole("img", { name: "日描红画板" })).toBeTruthy();
-    expect(fetch).toHaveBeenCalledWith("/strokes/ri.json");
+    expect(fetch).toHaveBeenCalledWith(
+      "/strokes/ri.json",
+      expect.objectContaining({ signal: expect.any(AbortSignal) }),
+    );
     expect(screen.getByText("从萤火虫出发，沿着中间线慢慢写。")).toBeTruthy();
     expect(screen.getByTestId("stroke-guide-0")).toBeTruthy();
     expect(screen.getByTestId("stroke-median-0")).toBeTruthy();
@@ -213,6 +223,80 @@ describe("StrokeSandbox", () => {
     dispatchPointer(board, "pointerup", [740, 100]);
     expect(stroke).toHaveBeenCalledOnce();
   });
+  it("同一笔两次中断后示范，切换点亮保留已写的笔且不记完整描红", async () => {
+    const done = vi.fn(),
+      miss = vi.fn();
+    render(
+      <StrokeSandbox
+        character={character}
+        paused={false}
+        onStroke={vi.fn()}
+        onComplete={done}
+        onMiss={miss}
+      />,
+    );
+    await screen.findByRole("img", { name: "日描红画板" });
+    drawStroke([
+      [100, 100],
+      [500, 100],
+      [900, 100],
+    ]);
+    drawStroke([[900, 100]]);
+    drawStroke([[900, 100]]);
+    expect(miss).toHaveBeenCalledOnce();
+    expect(document.querySelector(".stroke-example")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "改用点亮" }));
+    expect(
+      document.querySelectorAll(".stroke-sandbox-guide.is-complete"),
+    ).toHaveLength(1);
+    vi.useFakeTimers();
+    fireEvent.click(screen.getByRole("button", { name: "点亮第2笔" }));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(650);
+    });
+    expect(done).toHaveBeenCalledWith(false);
+  });
+
+  it("长字示范须主动开启，续写余笔不发描红记录", async () => {
+    vi.mocked(fetch).mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        strokes: Array(10).fill(data.strokes[0]),
+        medians: Array(10).fill(data.medians[0]),
+      }),
+    } as Response);
+    vi.useFakeTimers();
+    const done = vi.fn();
+    const stroke = vi.fn();
+    render(
+      <StrokeSandbox
+        character={character}
+        paused={false}
+        startAt={8}
+        onStroke={stroke}
+        onComplete={done}
+      />,
+    );
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(0);
+    });
+    for (const ms of [5000, 5000, 8000])
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(ms);
+      });
+    expect(stroke).not.toHaveBeenCalled();
+    expect(
+      document.querySelectorAll(".stroke-sandbox-guide.is-complete"),
+    ).toHaveLength(8);
+    fireEvent.click(screen.getByRole("button", { name: "小兔写完" }));
+    for (const ms of [100, 620, 100, 620])
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(ms);
+      });
+    expect(stroke).toHaveBeenCalledTimes(2);
+    expect(done).toHaveBeenCalledWith(false);
+  });
+
   it("点亮模式只接受当前起点，飞行中连点不会越过笔顺", async () => {
     mockStrokeData();
     const stroke = vi.fn(),

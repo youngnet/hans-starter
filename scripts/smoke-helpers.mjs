@@ -27,10 +27,14 @@ export async function setupGarden(
   page,
   { steady = false, trace = false } = {},
 ) {
-  if (steady) await page.getByRole("button", { name: /稳步认字/ }).click();
-  if (trace) await page.getByRole("button", { name: /手指描红/ }).click();
-  await button(page, "进入花园").click();
   await waitForSave(page, "settings.setupDone", true);
+  if (!steady && !trace) return;
+  await openParents(page);
+  if (steady) await page.getByRole("button", { name: /稳步认字/ }).click();
+  if (trace) await page.getByRole("switch", { name: "萤火虫描红" }).click();
+  await button(page, "设置好了，继续陪伴").click();
+  if (steady) await waitForSave(page, "settings.pace", "steady");
+  if (trace) await waitForSave(page, "settings.enableStroke", true);
 }
 export async function openParents(page) {
   await button(page, "家长专区").click();

@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "test": "vitest run",
+    "adventure:export": "node scripts/export-adventure.mjs",
     "app:sync": "npm run build && cap sync",
     "app:ios": "cap open ios",
     "app:android": "cap open android"
@@ -31,6 +32,7 @@
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "@vitejs/plugin-react": "^4.7.0",
+    "fflate": "^0.8.2",
     "hanzi-writer-data": "^2.0.1",
     "jsdom": "^26.1.0",
     "typescript": "~5.8.3",

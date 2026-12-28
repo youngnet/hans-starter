@@ -53,7 +53,10 @@ export function WardrobeDialog({
   effects: boolean;
   onClose: () => void;
 }) {
-  const [session, setSession] = useState(initialSession);
+  const [session, setSession] = useState(() => {
+    const latest = accessories.find((a) => a.id === wardrobe.unlocked.at(-1));
+    return latest ? { ...initialSession, slot: latest.slot } : initialSession;
+  });
   const { slot, trials, last, pose } = session;
   const { equipped, unlocked } = wardrobe;
   const model = { ...equipped, ...trials };
@@ -170,7 +173,22 @@ export function WardrobeDialog({
                   <small>
                     {selected ? (
                       <>
-                        <Check weight="bold" />
+                        {owned ? (
+                          <Check weight="bold" />
+                        ) : (
+                          <svg
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            aria-hidden="true"
+                          >
+                            <ellipse cx="11" cy="9" rx="7" ry="8" />
+                            <path d="m9 9 3-3m-1 6 3-3m-4 8v5h3v-5" />
+                          </svg>
+                        )}
                         {owned ? "已穿戴" : "试戴中"}
                       </>
                     ) : owned ? (

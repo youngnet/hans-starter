@@ -6,9 +6,9 @@ import {
   speakGuide,
   speakStory,
 } from "../../media/audioEngine";
-import { shuffled } from "../../domain/shuffle";
+import { useRabbitHelp } from "../useRabbitHelp";
 import { Tile, type ActivityStepProps } from "../shared";
-import { getBuilderMeta } from "./builderData";
+import { builderPuzzle, getBuilderMeta } from "./builderData";
 import "./index.css";
 
 const explanations: Record<string, Parameters<typeof speakGuide>[0]> = {
@@ -27,10 +27,23 @@ const explanations: Record<string, Parameters<typeof speakGuide>[0]> = {
 type Props = Pick<
   ActivityStepProps,
   "item" | "onSolved" | "effect" | "settings" | "onMuted"
-> & {
-  /** 0 表示初见；熟悉期按奇偶交替挖空两个部件。 */
-  practiceCount?: number;
-};
+> &
+  Partial<
+    Pick<
+      ActivityStepProps,
+      | "paused"
+      | "onExplore"
+      | "onNarrated"
+      | "helpButton"
+      | "saved"
+      | "choices"
+      | "checkpoint"
+      | "onPractice"
+    >
+  > & {
+    /** 0 表示初见；熟悉期按奇偶交替挖空两个部件。 */
+    practiceCount?: number;
+  };
 
 export default function RadicalBuilder(props: Props) {
   return props.item.radicals ? (
@@ -44,31 +57,57 @@ function Builder({
   effect,
   settings,
   practiceCount = 0,
+  onExplore,
+  onNarrated,
+  helpButton,
+  saved,
+  choices: planned,
+  checkpoint,
+  onPractice,
+  paused,
   radicals,
 }: Props & { radicals: NonNullable<Props["item"]["radicals"]> }) {
-  const { parts, distractor, hint } = radicals;
+  const { parts, hint } = radicals;
   const familiar = practiceCount > 0;
   const meta = getBuilderMeta(item);
-  const missingIndex = familiar
-    ? practiceCount % 2 === 1
-      ? meta.meaningPart
-      : 1 - meta.meaningPart
-    : 1;
-  const target = parts[missingIndex];
-  const choices = useMemo(
-    () =>
-      shuffled(
-        settings.pace === "gentle"
-          ? [target, distractor]
-          : [target, distractor, meta.secondDistractor],
-      ),
-    [distractor, meta.secondDistractor, target, settings.pace],
+  const [{ missingIndex, target, choices }] = useState(() => {
+    const puzzle = builderPuzzle(
+      item,
+      practiceCount,
+      settings.pace === "gentle",
+    );
+    if (
+      planned?.length === puzzle.choices.length &&
+      puzzle.choices.every((c) => planned.includes(c))
+    )
+      return { ...puzzle, choices: planned };
+    return puzzle;
+  });
+  const [wrong, setWrong] = useState<string[]>(
+    saved?.wrong?.filter((c) => c !== target && choices.includes(c)) ?? [],
   );
-  const [wrong, setWrong] = useState<string[]>([]);
-  const [status, setStatus] = useState<"ready" | "retry" | "done">("ready");
+  const [status, setStatus] = useState<"ready" | "retry" | "done">(
+    saved?.assembled ? "done" : wrong.length ? "retry" : "ready",
+  );
   const [helper, setHelper] = useState("");
   const slot = useRef<HTMLSpanElement>(null);
+  const guided = useRef(false);
+  const [holding, setHolding] = useState(false);
   const done = status === "done";
+  const help = useRabbitHelp({
+    active: !paused && !done && !holding,
+    action: wrong.length,
+    button: helpButton,
+    lastChoice: choices.length - wrong.length === 1,
+    onHelp(level) {
+      if (level >= 2) {
+        guided.current = true;
+        onPractice?.(false);
+      }
+      if (level === 2 && settings.sound) void speakGuide("build");
+    },
+  });
+  const example = wrong.length >= 2 || help.level === 3;
   const chosenParts = useMemo(
     () =>
       parts.map((part, index) =>
@@ -78,35 +117,46 @@ function Builder({
   );
 
   function playAudio(play: () => Promise<boolean>, fallback: string) {
+    help.reset();
+    if (done) onExplore?.();
     if (!settings.sound) {
       onMuted?.();
-      setHelper("声音关着，和家人一起读“" + fallback + "”");
+      setHelper("声音关着，看看「" + fallback + "」");
       return;
     }
     void play().then((ok) => {
-      if (!ok) setHelper("请和家人一起读“" + fallback + "”");
+      if (!ok) setHelper("看看「" + fallback + "」");
     });
   }
 
   function pick(part: string) {
-    if (done) return;
+    if (done || paused || wrong.includes(part)) return;
     setHelper("");
     if (part !== target) {
       setWrong([...wrong, part]);
+      checkpoint?.({ type: "wrong", choice: part });
+      onPractice?.(false);
       if (settings.sound) void speakGuide("retry");
       setStatus("retry");
       effect("retry");
       return;
     }
     setStatus("done");
+    onPractice?.(!wrong.length && !guided.current);
     if (settings.sound)
-      void speakGuide(explanations[parts[meta.meaningPart]] ?? "build-done");
+      void speakGuide(explanations[parts[meta.meaningPart]] ?? "build-done", {
+        onEnded: onNarrated,
+      });
     effect("match");
     onSolved();
   }
 
   return (
-    <div className="radical-builder">
+    <div
+      className="radical-builder"
+      data-help={done ? 0 : help.level}
+      onPointerDown={help.reset}
+    >
       <h1>{familiar ? "拼出这个字" : `拼出「${item.char}」`}</h1>
       {familiar && (
         <div className="radical-builder-tools" aria-label="辅助入口">
@@ -130,8 +180,8 @@ function Builder({
             <button
               type="button"
               className="radical-builder-help"
-              aria-label="声音关着，和家人一起读"
-              onClick={() => setHelper(`和家人一起读“${item.char}”`)}
+              aria-label="看样字"
+              onClick={() => setHelper(`找找「${item.char}」少了哪一块`)}
             >
               <SpeakerSlash size={19} />
               静音辅助
@@ -149,7 +199,9 @@ function Builder({
             ref={index === missingIndex ? slot : undefined}
             className={
               index === missingIndex && !done
-                ? "radical-builder-slot is-empty"
+                ? "radical-builder-slot is-empty" +
+                  (wrong.length || help.level ? " rabbit-focus" : "") +
+                  (help.level === 2 ? " rabbit-point" : "")
                 : "radical-builder-slot is-filled"
             }
             aria-label={`${index === 0 ? "第一个" : "第二个"}部件`}
@@ -160,7 +212,7 @@ function Builder({
 
         {done ? (
           <strong className="radical-builder-target">{item.char}</strong>
-        ) : familiar ? null : (
+        ) : familiar && !example ? null : (
           <strong className="radical-builder-target radical-builder-target-hint">
             {item.char}
           </strong>
@@ -185,9 +237,10 @@ function Builder({
             text={part}
             label={`部件${part}`}
             wrong={wrong.includes(part)}
-            suggested={wrong.length >= 2 && !done && part === target}
+            suggested={example && !done && part === target}
             disabled={done || wrong.includes(part)}
             drop={slot}
+            onHold={setHolding}
             onPick={() => pick(part)}
           />
         ))}

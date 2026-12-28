@@ -8,3 +8,9 @@ output/
 android/local.properties
 .venv/
 
+# Godot import cache, shared art and the unpacked Web runtime
+godot/adventure/.godot/
+godot/adventure/shared/
+public/adventure/godot*.js
+public/adventure/godot.wasm
+

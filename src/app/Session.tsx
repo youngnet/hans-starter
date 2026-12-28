@@ -1,4 +1,5 @@
-import { useCallback, useMemo } from "react";
+import { useCallback, useLayoutEffect, useMemo, useState } from "react";
+import { planDailyRound } from "../domain/session";
 import { books, type Book } from "../domain/books";
 import { byId } from "../domain/curriculum";
 import { accessories, type Accessory } from "../domain/garden";
@@ -24,6 +25,22 @@ export default function Session({
     () => session.ids.map((id) => byId.get(id)!),
     [session.ids],
   );
+  // 固定本次打开时的步骤。答对后存档会先行一步，当前页仍要显示答对反馈。
+  const [round] = useState(
+    () =>
+      session.daily &&
+      (session.daily.round ??
+        planDailyRound(
+          Date.now().toString(36) + "-" + Math.random().toString(36).slice(2),
+          items,
+          snapshot.settings,
+          snapshot.learning,
+        )),
+  );
+  useLayoutEffect(() => {
+    if (round && session.daily && !session.daily.round)
+      actions.startDaily({ ...session.daily, round });
+  }, [round, session.daily, actions]);
   const finish = useCallback(
     () => actions.finish(session.ids),
     [actions, session.ids],
@@ -34,6 +51,8 @@ export default function Session({
   );
   return (
     <SessionRunner
+      dailyRound={round}
+      onDaily={actions.daily}
       items={items}
       compare={session.compare}
       mode={session.mode}
@@ -57,7 +76,8 @@ export default function Session({
       onEarnBadge={actions.onEarnBadge}
       onFinish={finish}
       onExit={exit}
-      onGuide={actions.heardGuide}
+      returnToSource={session.originPage !== "home"}
+      onGuide={actions.practiceGuide}
     />
   );
 }

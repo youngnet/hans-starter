@@ -66,6 +66,10 @@ export default function StickerAtlas({
   const cards = characters.filter((c) => c.theme === theme.id);
   const count = Math.ceil(cards.length / perPage);
   const seen = characters.filter((c) => state.progress[c.id]).length;
+  function listen(c: CharacterData) {
+    setHeard(c.id);
+    if (sound) void speakCharacter(c.id);
+  }
   return (
     <div className="album">
       <section className="album-meadow">
@@ -74,16 +78,18 @@ export default function StickerAtlas({
           <p>
             {seen ? "已经种下 " + seen + " 个汉字" : "认识一个字，种下一颗种子"}
           </p>
-          <button
-            className="button secondary"
-            onClick={() => {
-              const radio = document.getElementById("rhythm-radio-title");
-              radio?.focus({ preventScroll: true });
-              radio?.scrollIntoView({ block: "start" });
-            }}
-          >
-            <MusicNotes size={20} weight="fill" /> 小兔留声机
-          </button>
+          {sound && (
+            <button
+              className="button secondary"
+              onClick={() => {
+                const radio = document.getElementById("rhythm-radio-title");
+                radio?.focus({ preventScroll: true });
+                radio?.scrollIntoView({ block: "start" });
+              }}
+            >
+              <MusicNotes size={20} weight="fill" /> 小兔留声机
+            </button>
+          )}
           {due.length > 0 && (
             <button
               className="button primary"
@@ -147,27 +153,30 @@ export default function StickerAtlas({
                 <button
                   className="album-art"
                   aria-label={"听贴纸" + c.char}
-                  onClick={() => {
-                    setHeard(c.id);
-                    if (sound) void speakCharacter(c.id);
-                  }}
+                  onClick={() => listen(c)}
                   onAnimationEnd={() => setHeard("")}
                 >
                   {stage && <Mark size={20} weight="fill" />}
                   <span className={heard === c.id ? "sticker-hop" : ""}>
                     <CharacterPicture item={c} />
                   </span>
-                  <SpeakerHigh size={19} />
+                  {sound && <SpeakerHigh size={19} />}
                 </button>
-                <button
-                  className="album-word"
-                  aria-label={"探索" + c.char}
-                  onClick={() => start([c])}
-                >
-                  <strong>{c.char}</strong>
-                  {pinyin && <span>{c.pinyin}</span>}
-                  <ArrowRight size={15} />
-                </button>
+                <div className="album-word">
+                  <button
+                    aria-label={"点读" + c.char}
+                    onClick={() => listen(c)}
+                  >
+                    <strong>{c.char}</strong>
+                    {pinyin && <span>{c.pinyin}</span>}
+                  </button>
+                  <button
+                    aria-label={"探索" + c.char}
+                    onClick={() => start([c])}
+                  >
+                    <ArrowRight size={24} weight="bold" />
+                  </button>
+                </div>
               </div>
             );
           })}

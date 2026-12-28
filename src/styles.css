@@ -2856,45 +2856,33 @@ svg {
 .quiet-tip .rabbit-companion {
   width: 55px;
 }
-.dialog.setup-garden {
-  width: min(520px, calc(100vw - 24px));
+.gate-home {
+  margin-top: 12px;
 }
-.setup-garden fieldset {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin: 18px 0;
-  border: 0;
-  padding: 0;
+.rabbit-focus {
+  outline: 4px solid #e8a32f;
+  outline-offset: 3px;
 }
-.setup-garden legend {
-  font-weight: 650;
-  margin-bottom: 8px;
+.rabbit-point {
+  position: relative;
 }
-.setup-garden fieldset button {
-  padding: 12px 10px;
-  border-radius: 18px;
-  border: 2px solid #e5e2ce;
-  font-size: 18px;
-  font-weight: 650;
-  background: #fffdf6;
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  gap: 5px;
+.rabbit-point::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  right: 3%;
+  bottom: -18px;
+  width: clamp(36px, 5.5vmin, 54px);
+  aspect-ratio: 68/76;
+  background: url("/assets/garden/tap.svg") center / contain no-repeat;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 2px #63331040);
 }
-.setup-garden fieldset svg {
-  width: 32px;
-  height: 32px;
-  color: #598157;
-}
-.setup-garden fieldset small {
-  font-weight: 400;
-  font-size: 14px;
-  line-height: 1.5;
-}
-.setup-garden [aria-pressed="true"] {
-  background: #e9f3dd;
-  border-color: #578354;
-  color: #285839;
+@media (prefers-reduced-motion: no-preference) {
+  .rabbit-point::after {
+    animation: rabbit-tap 1.35s ease-in-out 2;
+  }
+  @keyframes rabbit-tap {
+    42%, 56% { transform: translate(-4px, -9px) scale(.9); }
+  }
 }

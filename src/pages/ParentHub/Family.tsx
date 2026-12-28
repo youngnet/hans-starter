@@ -5,7 +5,8 @@ import { weeklyReport } from "../../domain/report";
 import { dayKey } from "../../domain/scheduler";
 import { badgeDefinitions } from "../../data/badges";
 import type { TwinPair } from "../../domain/questions";
-import type { BadgeId, LearningState } from "../../types";
+import type { Assistance, BadgeId, LearningState } from "../../types";
+import type { DailyTask } from "../../domain/daily";
 
 export type FamilyProps = {
   profiles: ProfileIndex;
@@ -109,15 +110,35 @@ export function Profiles({ profiles: index, changeProfiles }: FamilyProps) {
   );
 }
 
+const helpDescriptions: Record<Assistance, string> = {
+  retry: "重试后选对了",
+  picture: "看过图片提示后选对了",
+  sample: "看过样字示范后选对了",
+  muted: "在静音下完成了样字配对",
+  unavailable: "因题音播放失败，改用样字配对完成了",
+};
+
 export function Week({
   state,
+  daily,
   compare,
 }: {
   state: LearningState;
+  daily?: DailyTask;
   compare?: (pair: TwinPair) => void;
 }) {
   const week = weeklyReport(state);
   const today = dayKey(Date.now());
+  const task = daily?.day === today ? daily : undefined;
+  const ids = task?.done ?? task?.round?.ids ?? [];
+  const notes = ids.flatMap((id) => {
+    const help = state.progress[id]?.history
+      .filter((event) => event.assistance && dayKey(event.at) === today)
+      .at(-1)?.assistance;
+    return help
+      ? ["「" + byId.get(id)!.char + "」" + helpDescriptions[help] + "。"]
+      : [];
+  });
   const praise = (Object.keys(state.badges) as BadgeId[]).filter((id) => {
     const badge = state.badges[id]!;
     return dayKey(badge.upgradedAt ?? badge.earnedAt) === today;
@@ -136,6 +157,13 @@ export function Week({
           <b>{week.blooms}</b>练过的开花字
         </span>
       </div>
+      {!!ids.length && (
+        <p className="family-daily">
+          今日小任务{task?.done ? "已完成" : "进行中"}，练习
+          {ids.map((id) => "「" + byId.get(id)!.char + "」").join("和")}。
+          {notes.join("")}
+        </p>
+      )}
       {week.pairs.map(({ target, chosen, count }) => {
         const left = byId.get(target)!,
           right = byId.get(chosen)!;

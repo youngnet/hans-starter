@@ -375,6 +375,16 @@ async function check(width, height) {
   await tap("新绘本寄到啦！");
   await btn("月亮下水了，读故事").waitFor();
   await shot("shelf");
+  if (width === 390) {
+    await p.locator(".story-cover:not(.open)").first().tap();
+    await p.getByRole("dialog").waitFor();
+    assert.equal(await p.locator(".journey").count(), 0);
+    await p.waitForFunction(() =>
+      window.events.some((e) => e.includes("/guides/gift-book-")),
+    );
+    await shot("locked");
+    await tap("回书架");
+  }
   await tap("月亮下水了，读故事");
   await p.waitForSelector('[data-highlighted="true"]');
   await shot("read");
@@ -386,6 +396,13 @@ async function check(width, height) {
     ),
     "controls off screen",
   );
+  if (width === 390) {
+    await tap("连续听");
+    await p.getByText("第 2 / 4 页").waitFor({ timeout: 15000 });
+    await p.locator(".mini-book-art").tap({ position: { x: 36, y: 36 } });
+    assert.equal(await btn("连续听").getAttribute("aria-pressed"), "false");
+    await tap("上一页");
+  }
   await tap("自己读");
   await tap("点读字：日");
   await p.waitForFunction(() =>
@@ -393,8 +410,8 @@ async function check(width, height) {
   );
   await tap("点一点日出");
   await tap("下一页");
-  await exitActivity(p, "退出绘本");
-  await p.goto(base + "#books");
+  await tap("退出绘本");
+  await tap("回书架");
   await btn("月亮下水了，接着读").waitFor();
   await p.reload();
   await tap("月亮下水了，接着读");
@@ -423,10 +440,11 @@ async function check(width, height) {
   await tap("继续");
   await p.waitForSelector(".journey-step");
   await exitActivity(p);
-  await tap("和小兔一起玩");
+  await tap("继续玩");
   await p.waitForSelector(".journey-step");
   assert.equal((await state()).learning.confusions.ri["mu-eye"], 2);
   await exitActivity(p);
+  if (width === 390) await toggleSound(p);
   await p.goto(base + "#games");
   await btn("去动物农场").waitFor();
   await shot("worlds");
@@ -445,15 +463,30 @@ async function check(width, height) {
   }
   if (width === 390)
     for (const [id, scene] of Object.entries(scenes)) {
-      if (id === "park") continue;
       await tap(scene.startLabel);
       await btn("一起出发").waitFor();
+      await p.waitForFunction(
+        (key) => window.events.includes("/audio/guides/" + key + ".m4a"),
+        scene.introGuide,
+      );
       assert.equal(await p.locator(".scene-status").isVisible(), false);
       await tap("一起出发");
       for (const [i, t] of Object.values(scene.interactions).entries()) {
         await btn(t.sourceLabel + "物件").waitFor();
+        await p.waitForFunction(
+          (key) => window.events.includes("/audio/guides/" + key + ".m4a"),
+          t.guide,
+        );
+        assert.equal(
+          await btn(t.sourceLabel + "物件").getAttribute("data-guide"),
+          "0",
+        );
         if (!i) await shot(id);
         await tap(t.sourceLabel + "物件");
+        assert.equal(
+          await btn(t.targetLabel + "目标").getAttribute("data-guide"),
+          "0",
+        );
         await tap(t.targetLabel + "目标");
         await btn("认一认这个字").waitFor();
         if (!i) {
@@ -464,13 +497,14 @@ async function check(width, height) {
         }
         await tap("认一认这个字");
         await tap("选字" + characters.find((c) => c.id === t.characterId).char);
-        await tap("继续探险");
       }
       await tap(scene.claim);
       await tap("玩好了");
       await btn(scene.visitLabel).waitFor();
       await waitForSave(p, "scenes." + id + ".phase", "complete");
       assert.equal((await state()).scenes[id].phase, "complete");
+      assert.equal((await state()).daily.round.index, 0);
+      assert(!(await state()).daily.done);
       console.log(id, "OK");
     }
   console.log(width, "mail, read aloud, resume, letter, twin review OK");

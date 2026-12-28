@@ -1,5 +1,11 @@
 import {
   ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  FastForward,
+  Pause,
+  Play,
+  Stamp,
   SpeakerHigh,
   ImageBroken,
   ArrowCounterClockwise,
@@ -73,6 +79,9 @@ function usePageReader(
   setStatus: (status: string) => void,
 ) {
   const [replay, setReplay] = useState(0);
+  const [narration, setNarration] = useState<"reading" | "ended" | "failed">(
+    "reading",
+  );
   const token = useRef(0);
   const completed = useRef(false);
   const completeRef = useRef(onComplete);
@@ -89,6 +98,7 @@ function usePageReader(
     token.current += 1;
     const current = token.current;
     setHighlighted(-1);
+    setNarration("reading");
     if (paused || mode === "self" || !settings.sound) {
       stopAudio();
       return;
@@ -96,6 +106,12 @@ function usePageReader(
 
     const page = book.pages[pageIndex];
     if (!page) return;
+    const failed = () => {
+      if (current !== token.current) return;
+      token.current++;
+      setNarration("failed");
+      setStatus("声音暂时没准备好，看看图，点箭头翻页吧。");
+    };
     void speakBookPage(
       book.id,
       pageIndex,
@@ -104,26 +120,16 @@ function usePageReader(
         if (current === token.current) setHighlighted(index);
       },
       () => {
-        if (
-          current !== token.current ||
-          pageIndex !== book.pages.length - 1 ||
-          completed.current
-        )
-          return;
-        complete();
+        if (current !== token.current) return;
+        setNarration("ended");
+        if (pageIndex === book.pages.length - 1) complete();
       },
+      failed,
     )
       .then((ok) => {
-        if (current !== token.current) return;
-
-        if (!ok) {
-          setStatus("声音暂时没准备好，可以和家人一起读这一页。");
-        }
+        if (!ok) failed();
       })
-      .catch(() => {
-        if (current === token.current)
-          setStatus("声音暂时没准备好，可以和家人一起读这一页。");
-      });
+      .catch(failed);
 
     return () => {
       token.current += 1;
@@ -141,6 +147,7 @@ function usePageReader(
   ]);
 
   return {
+    narration,
     highlighted,
     highlight: setHighlighted,
     complete,
@@ -160,6 +167,7 @@ export function MiniBookReader({
     clampPage(startPage, book.pages.length),
   );
   const [mode, setMode] = useState<ReadingMode>("story");
+  const [continuous, setContinuous] = useState(false);
   const [paused, setPaused] = useState(false);
   const [status, setStatus] = useState(
     settings.sound ? "" : "已静音，点字仍会高亮。",
@@ -172,7 +180,7 @@ export function MiniBookReader({
   const finished = useRef(false);
   const currentPage = book.pages[pageIndex];
 
-  const { highlighted, highlight, repeat, complete } = usePageReader(
+  const { narration, highlighted, highlight, repeat, complete } = usePageReader(
     book,
     pageIndex,
     settings,
@@ -202,7 +210,43 @@ export function MiniBookReader({
     [book.pages.length, onPage, pageIndex, paused, settings.sound],
   );
 
+  const last = pageIndex === book.pages.length - 1;
+  // 默认手动翻页。主动开启连播后也只认本页自然播完，点图、点字或暂停即取消。
+  useEffect(() => {
+    if (!continuous) return;
+    if (
+      !settings.sound ||
+      paused ||
+      mode !== "story" ||
+      narration === "failed" ||
+      last
+    ) {
+      setContinuous(false);
+      return;
+    }
+    if (narration !== "ended") return;
+    const timer = window.setTimeout(() => {
+      if (!document.hidden && !document.querySelector("dialog[open]"))
+        goToPage(pageIndex + 1);
+    }, 1800);
+    return () => window.clearTimeout(timer);
+  }, [
+    continuous,
+    settings.sound,
+    paused,
+    mode,
+    narration,
+    last,
+    goToPage,
+    pageIndex,
+  ]);
+  function manual(event: { target: EventTarget }) {
+    if (continuous && !(event.target as Element).closest(".mini-book-auto"))
+      setContinuous(false);
+  }
+
   const pause = useCallback((message = "绘本已暂停。") => {
+    setContinuous(false);
     stopAudio();
     setPaused(true);
     setStatus(message);
@@ -278,9 +322,11 @@ export function MiniBookReader({
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key === "ArrowRight") {
+      setContinuous(false);
       event.preventDefault();
       goToPage(pageIndex + 1);
     } else if (event.key === "ArrowLeft") {
+      setContinuous(false);
       event.preventDefault();
       goToPage(pageIndex - 1);
     } else if (event.key === "Escape") {
@@ -331,11 +377,14 @@ export function MiniBookReader({
       /[一二三四五六七八九十](?:、[一二三四五六七八九十])+[^\p{Script=Han}]*|\p{Script=Han}+[^\p{Script=Han}]*|[^\p{Script=Han}]+/gu,
     ),
   );
-  const last = pageIndex === book.pages.length - 1;
+  const cue =
+    !paused && (narration !== "reading" || !settings.sound || mode === "self");
 
   return (
     <main
       className={`mini-book-reader${paused ? " is-paused" : ""}`}
+      onPointerDownCapture={manual}
+      onClickCapture={manual}
       onKeyDown={onKeyDown}
       tabIndex={-1}
       aria-label={`${book.title}绘本阅读器`}
@@ -362,21 +411,25 @@ export function MiniBookReader({
             }
             aria-label={paused ? "继续阅读" : "休息一下"}
           >
+            {paused ? (
+              <Play weight="fill" size={20} />
+            ) : (
+              <Pause weight="fill" size={20} />
+            )}
             {paused ? "继续阅读" : "休息一下"}
           </button>
         </div>
       </header>
 
       <div className="mini-book-mode" role="group" aria-label="阅读方式">
-        <span>阅读方式</span>
         <button
           type="button"
-          aria-pressed={mode === "story"}
-          className={mode === "story" ? "is-selected" : ""}
+          aria-pressed={mode === "story" && !continuous}
+          className={mode === "story" && !continuous ? "is-selected" : ""}
           disabled={paused}
           onClick={() => switchMode("story")}
         >
-          听故事
+          <SpeakerHigh weight="fill" size={21} /> 听故事
         </button>
         <button
           type="button"
@@ -385,8 +438,26 @@ export function MiniBookReader({
           disabled={paused}
           onClick={() => switchMode("self")}
         >
-          自己读
+          <BookOpen weight="fill" size={21} /> 自己读
         </button>
+        {settings.sound && !last && (
+          <button
+            type="button"
+            className={"mini-book-auto" + (continuous ? " is-selected" : "")}
+            aria-pressed={continuous}
+            disabled={paused}
+            onClick={() => {
+              setContinuous(!continuous);
+              if (!continuous) {
+                setMode("story");
+                setStatus("听完自动翻页，点点图就停下来。");
+                repeat();
+              } else setStatus("留在这一页。");
+            }}
+          >
+            <FastForward weight="fill" size={21} /> 连续听
+          </button>
+        )}
       </div>
 
       <section className="mini-book-progress" aria-label="阅读进度">
@@ -493,8 +564,7 @@ export function MiniBookReader({
             className="mini-book-repeat"
             disabled={paused}
             onClick={() => {
-              if (!settings.sound)
-                return setStatus("已静音，可以和家人一起读。");
+              if (!settings.sound) return setStatus("已静音，点字也能点亮。");
               setStatus("");
               repeat();
             }}
@@ -512,35 +582,39 @@ export function MiniBookReader({
           onClick={() => goToPage(pageIndex - 1)}
           disabled={pageIndex === 0 || paused}
         >
-          <span aria-hidden="true">‹</span> 上一页
+          <ArrowLeft weight="bold" size={25} /> 上一页
         </button>
         {last ? (
           <button
             type="button"
-            className="mini-book-nav"
+            className="mini-book-nav is-ready"
             disabled={paused}
             onClick={finish}
           >
-            <span aria-hidden="true">盖章 · </span>读完啦
+            <Stamp size={28} weight="duotone" /> 读完啦
           </button>
         ) : (
           <button
             type="button"
-            className="mini-book-nav"
+            className={"mini-book-nav" + (cue ? " is-ready" : "")}
             onClick={() => goToPage(pageIndex + 1)}
             disabled={paused}
           >
-            下一页 <span aria-hidden="true">›</span>
+            下一页 <ArrowRight weight="bold" size={25} />
           </button>
         )}
       </div>
 
       <p className="mini-book-status" role="status" aria-live="polite">
-        {status || "点字听读音，左右滑动翻页"}
+        {status ||
+          (continuous
+            ? "自动翻页中，点图就停下来。"
+            : "点字听读音，左右滑动翻页")}
       </p>
       {confirming && (
         <PauseDialog
           sound={settings.sound}
+          shelf={() => onExit()}
           exit={home ?? (() => onExit())}
           resume={() => {
             setConfirming(false);

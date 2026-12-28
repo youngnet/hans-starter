@@ -21,6 +21,24 @@
   color: #3a6145;
   margin: 0;
 }
+.trail-locate {
+  display: inline-flex;
+  align-items: center;
+  background: #ffefc5;
+  color: #895719;
+  padding: 4px 8px;
+  border-radius: 18px;
+  box-shadow: 0 3px #dfc48a;
+}
+.trail-locate .rabbit-companion { width: 36px; }
+@media (max-width: 430px) {
+  .trail header { gap: 4px; }
+  .trail header .button { padding-inline: 8px; gap: 5px; }
+  .trail h1 { font-size: 21px; }
+  .trail h1 > svg { display: none; }
+  .trail-locate { padding-inline: 4px; }
+  .trail-locate > svg { width: 23px; }
+}
 .trail-chapters {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

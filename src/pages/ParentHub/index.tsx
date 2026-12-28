@@ -13,6 +13,7 @@ import { dueItems, markKnown, stages } from "../../domain/scheduler";
 import { parseBackup, type AppSnapshot } from "../../domain/storage";
 import type { AppSettings, CharacterData } from "../../types";
 import { PrintSheets } from "./PrintSheets";
+import { MicrophoneSetting } from "./MicrophoneSetting";
 import "./parent.css";
 
 const tabs = ["学习与设置", "管理汉字", "本机备份"];
@@ -247,7 +248,9 @@ export default function ParentHub({
     setSelected([]);
   }
   function change<K extends keyof AppSettings>(key: K, value: AppSettings[K]) {
-    onChange({ ...snapshot, settings: { ...settings, [key]: value } });
+    const next = { ...settings, [key]: value };
+    if (!next.enableSpeakAlong) next.enableMicrophone = false;
+    onChange({ ...snapshot, settings: next });
   }
   return (
     <Dialog title="家长工作台" className="parent-hub" onClose={onClose}>
@@ -268,6 +271,7 @@ export default function ParentHub({
           )}
           <Week
             state={learning}
+            daily={snapshot.daily}
             compare={
               extraRound
                 ? undefined
@@ -343,9 +347,15 @@ export default function ParentHub({
                 </button>
               </div>
             ))}
+            {settings.enableSpeakAlong && (
+              <MicrophoneSetting
+                enabled={!!settings.enableMicrophone}
+                change={(enabled) => change("enableMicrophone", enabled)}
+              />
+            )}
           </div>
           <p>
-            跟读开关保存在本机。点「开始跟读」才会申请麦克风，只检测音量，不保存或上传声音，不评判发音。
+            默认可以听示范、自己读。只有家长在这里授权后，孩子才能点麦克风检测音量。仅在本机检测，不录音、不上传，也不评判发音。
           </p>
           <Choices
             title="每日推荐新字上限"
@@ -524,7 +534,12 @@ export default function ParentHub({
           snapshot={snapshot}
           restore={(value) => {
             setSelected([]);
-            onChange(value);
+            // 导入只替换长期记录，不继续另一台设备的题目或沿用它的麦克风开关。
+            onChange({
+              ...value,
+              daily: undefined,
+              settings: { ...value.settings, enableMicrophone: false },
+            });
           }}
         />
       )}

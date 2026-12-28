@@ -1,4 +1,5 @@
 import {
+  act,
   cleanup,
   fireEvent,
   render,
@@ -79,7 +80,11 @@ describe("MiniBookReader", () => {
     audio.speakBookPage.mockImplementation(() => Promise.resolve(true));
   });
 
-  afterEach(() => cleanup());
+  afterEach(() => {
+    cleanup();
+    vi.useRealTimers();
+    Reflect.deleteProperty(document, "visibilityState");
+  });
 
   it("翻页声只在页码变化时响起，并在本页朗读的清理动作之后", () => {
     renderReader();
@@ -153,6 +158,7 @@ describe("MiniBookReader", () => {
       "月亮出来了。",
       expect.any(Function),
       expect.any(Function),
+      expect.any(Function),
     );
   });
 
@@ -172,7 +178,68 @@ describe("MiniBookReader", () => {
       "小兔说晚安。",
       expect.any(Function),
       expect.any(Function),
+      expect.any(Function),
     );
+  });
+
+  it("主动选连续听才在自然播完后翻页，末页不自动退出", () => {
+    vi.useFakeTimers();
+    const onPage = vi.fn(),
+      onExit = vi.fn(),
+      onComplete = vi.fn();
+    renderReader({ onPage, onExit, onComplete });
+    act(() => audio.speakBookPage.mock.calls[0][4]());
+    act(() => vi.advanceTimersByTime(5000));
+    expect(onPage).not.toHaveBeenCalled();
+    expect(
+      screen
+        .getByRole("button", { name: "下一页" })
+        .classList.contains("is-ready"),
+    ).toBe(true);
+    fireEvent.click(screen.getByRole("button", { name: "连续听" }));
+    act(() => audio.speakBookPage.mock.calls.at(-1)![4]());
+    act(() => vi.advanceTimersByTime(1800));
+    expect(onPage).toHaveBeenCalledWith(1);
+    act(() => audio.speakBookPage.mock.calls.at(-1)![4]());
+    act(() => vi.advanceTimersByTime(6000));
+    expect(onComplete).toHaveBeenCalledOnce();
+    expect(onExit).not.toHaveBeenCalled();
+  });
+
+  it.each(["点亮小星星", "点读字：月", "自己读", "休息一下", "点图"])(
+    "连播等待翻页时，%s 立即保留本页",
+    (action) => {
+      vi.useFakeTimers();
+      const onPage = vi.fn();
+      renderReader({ onPage });
+      fireEvent.click(screen.getByRole("button", { name: "连续听" }));
+      act(() => audio.speakBookPage.mock.calls.at(-1)![4]());
+      if (action === "点图") fireEvent.pointerDown(screen.getByRole("img"));
+      else fireEvent.click(screen.getByRole("button", { name: action }));
+      act(() => vi.advanceTimersByTime(3000));
+      expect(onPage).not.toHaveBeenCalled();
+      expect(
+        screen
+          .getByRole("button", { name: "连续听" })
+          .getAttribute("aria-pressed"),
+      ).toBe("false");
+    },
+  );
+
+  it("朗读失败和静音均可逐页读，不会继续连播", () => {
+    vi.useFakeTimers();
+    const onPage = vi.fn();
+    const view = renderReader({ onPage });
+    fireEvent.click(screen.getByRole("button", { name: "连续听" }));
+    const track = audio.speakBookPage.mock.calls.at(-1)!;
+    act(() => track[5]());
+    act(() => track[4]());
+    act(() => vi.advanceTimersByTime(4000));
+    expect(onPage).not.toHaveBeenCalled();
+    expect(screen.getByRole("status").textContent).toContain("点箭头");
+    view.unmount();
+    renderReader({ settings: { ...settings, sound: false } });
+    expect(screen.queryByRole("button", { name: "连续听" })).toBeNull();
   });
 
   it("highlights spoken characters, reads a tapped character, and reports completion once", async () => {

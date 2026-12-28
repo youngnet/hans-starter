@@ -106,11 +106,11 @@ async function test(width, height) {
         .nth(i)
         .waitFor({ state: "attached" });
     }
-    await click("继续");
+    await btn("继续").waitFor({ state: "hidden" });
   }
   try {
     await page.goto(url);
-    await setupGarden(page, { trace: true });
+    await setupGarden(page);
     await btn("和小兔一起玩").waitFor();
     await page.waitForFunction(
       () =>
@@ -139,6 +139,8 @@ async function test(width, height) {
         name,
       );
     }
+    // 家长工作台会按需加载管理用的完整字库，首屏资源应在打开它前测量。
+    await setupGarden(page, { trace: true });
     await play("听怎么玩", "guides/home");
     await page.locator('.garden-bunny [data-mood="wave"] img').waitFor();
     await click("和小兔一起玩");
@@ -173,7 +175,7 @@ async function test(width, height) {
     await shot("morph-end");
     await play("再听小兔讲日的故事", "guides/morph-ri");
     await click("关闭");
-    await play("听怎么玩", "guides/learn");
+    await play("听怎么玩", "guides/stroke");
     await play("听日历", "words/ri-1");
     await play("听例句和问题", "sentences/ri");
     await page.locator(".journey-line .reading").first().waitFor();
@@ -232,7 +234,7 @@ async function test(width, height) {
     await click("玩好了");
     await waitForSave(page, "learning.sessions", 1);
     await page.reload();
-    await btn("和小兔一起玩").waitFor();
+    await btn("再玩一轮").waitFor();
     const saved = await state();
     assert.equal(saved.learning.sessions, 1);
     assert.ok(saved.learning.progress[order[0]].dueAt <= Date.now());
@@ -280,7 +282,9 @@ async function test(width, height) {
     await click("设置好了，继续陪伴");
     await page.reload();
     await btn("和小兔一起玩").waitFor();
-    assert.deepEqual(await state(), saved);
+    const { daily, ...permanent } = saved;
+    assert.equal(daily.done.length, 2);
+    assert.deepEqual(await state(), permanent);
     await shot("grown");
     assert.equal(await page.locator(".growth-bed button").count(), 2);
     await page

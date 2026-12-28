@@ -51,7 +51,12 @@ export function sceneTasks(id: SceneId) {
 export const PARK_TASKS = sceneTasks("park");
 export const PARK_CHARACTER_IDS = PARK_TASKS.map((t) => t.characterId);
 export type ParkPhase =
-  "intro" | "explore" | "card" | "quiz" | "reward" | "complete";
+  | "intro"
+  | "explore"
+  | "card"
+  | "quiz"
+  | "reward"
+  | "complete";
 
 export type ParkSession = {
   version: 1;
@@ -80,6 +85,9 @@ export type ParkRecord = { id: ParkCharacterId; outcome: LearningOutcome };
 export type ParkTransition = { session: ParkSession; records: ParkRecord[] };
 
 export type ParkSceneProps = {
+  helpLevel?: number;
+  onHelp?: () => void;
+  onMove?: (busy: boolean) => void;
   sceneId?: SceneId;
   task: ParkTask;
   completed: boolean;

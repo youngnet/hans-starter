@@ -34,6 +34,10 @@ const outfit = () =>
 
 it("三个部位可一起试戴，换动作保留整套，结束试戴恢复原装", () => {
   const wear = openWardrobe();
+  expect(
+    screen.getByRole("button", { name: "颈饰" }).getAttribute("aria-pressed"),
+  ).toBe("true");
+  tap("头饰");
   tap("试戴星月冠");
   tap("颈饰");
   tap("试戴小黄雨衣");
@@ -50,6 +54,7 @@ it("三个部位可一起试戴，换动作保留整套，结束试戴恢复原�
 
 it("试戴时选回原来的装备不会误卸，其他部位仍可试戴或穿戴", () => {
   const wear = openWardrobe();
+  tap("头饰");
   tap("试戴小花环");
   tap("颈饰");
   tap("试戴蝴蝶结");

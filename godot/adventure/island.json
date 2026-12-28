@@ -1,0 +1,51 @@
+{
+  "plot": { "left": 448, "top": 420, "width": 6, "height": 5, "cellWidth": 64, "cellHeight": 56 },
+  "home": { "name": "小兔家", "x": 640, "y": 582 },
+  "friends": {
+    "fox":  { "name": "风铃坡", "id": "hu-fox", "word": "狐狸", "tile": 21, "x": 640, "y": 174, "spots": [[546,168],[674,103],[737,166]], "gifts": ["mill", "clock", "lamp"], "bonus": "wheel" },
+    "deer": { "name": "松果林", "id": "lu", "word": "小鹿", "tile": 22, "x": 176, "y": 552, "spots": [[103,519],[168,470],[155,643]], "gifts": ["apple", "nest", "bamboo"], "bonus": "pony" },
+    "cat":  { "name": "月牙湾", "id": "mao", "word": "小猫", "tile": 23, "x": 1104, "y": 552, "spots": [[1096,474],[1192,555],[1081,644]], "gifts": ["boat", "fish", "umbrella"], "bonus": "swing" },
+    "bear": { "name": "星光集市", "id": "xiong", "word": "小熊", "tile": 24, "x": 640, "y": 942, "spots": [[548,966],[738,957],[638,1030]], "gifts": ["table", "shelf", "car"], "bonus": "balloon" }
+  },
+  "sights": {
+    "rabbit":  { "tile": 20, "id": "tu-rabbit", "word": "白兔", "hint": "点点背着小包的我" },
+    "bridge":  { "tile": 48, "id": "qiao", "word": "小桥", "hint": "岛和岛之间" },
+    "sea":     { "tile": 49, "id": "hai", "word": "大海", "hint": "蓝色的水面" },
+    "road":    { "tile": 50, "id": "lu-road", "word": "小路", "hint": "黄色的小路" },
+    "grass":   { "tile": 51, "id": "cao", "word": "草地", "hint": "绿色的空地" },
+    "flowers": { "tile": 52, "id": "hua", "word": "花朵", "hint": "风铃坡的小花丛" },
+    "shop":    { "tile": 53, "id": "dian-shop", "word": "商店", "hint": "星光集市的摊位" },
+    "rock":    { "tile": 54, "id": "shi", "word": "石头", "hint": "月牙湾的石头" },
+    "woods":   { "tile": 55, "id": "lin", "word": "树林", "hint": "松果林的树" },
+    "gate":    { "tile": 56, "id": "men", "word": "大门", "hint": "家门口的彩旗" },
+    "leaves":  { "tile": 57, "id": "ye-leaf", "word": "树叶", "hint": "家外面的树" },
+    "dusk":    { "tile": 31, "id": "ye-night", "word": "夜晚", "hint": "把白天变成夜晚" },
+    "day":     { "tile": 30, "id": "ri", "word": "日光", "hint": "把夜晚变成白天" }
+  },
+  "play": {
+    "chair": "坐一坐", "ball": "拍皮球", "mill": "起风啦", "apple": "摇果树", "boat": "坐小船", "car": "开汽车",
+    "wheel": "玩一玩", "pony": "玩一玩", "swing": "玩一玩", "balloon": "玩一玩"
+  },
+  "items": {
+    "cottage":  { "tile": 0,  "id": "fang",         "word": "房子", "size": 2 },
+    "tree":     { "tile": 1,  "id": "shu-tree",     "word": "大树", "size": 1 },
+    "chair":    { "tile": 2,  "id": "yi-chair",     "word": "椅子", "size": 1 },
+    "ball":     { "tile": 3,  "id": "qiu-ball",     "word": "皮球", "size": 1 },
+    "mill":     { "tile": 4,  "id": "feng",         "word": "风车", "size": 2 },
+    "clock":    { "tile": 5,  "id": "zhong",        "word": "时钟", "size": 1 },
+    "lamp":     { "tile": 6,  "id": "deng",         "word": "灯笼", "size": 1 },
+    "wheel":    { "tile": 7,  "id": "xing",         "word": "星星", "size": 2 },
+    "apple":    { "tile": 8,  "id": "guo",          "word": "果树", "size": 1 },
+    "nest":     { "tile": 9,  "id": "niao",         "word": "鸟巢", "size": 1 },
+    "bamboo":   { "tile": 10, "id": "zhu",          "word": "竹子", "size": 1 },
+    "pony":     { "tile": 11, "id": "mu",           "word": "木马", "size": 1 },
+    "boat":     { "tile": 12, "id": "chuan",        "word": "小船", "size": 1 },
+    "fish":     { "tile": 13, "id": "yu",           "word": "鱼缸", "size": 1 },
+    "umbrella": { "tile": 14, "id": "san-umbrella", "word": "雨伞", "size": 1 },
+    "swing":    { "tile": 15, "id": "yue",          "word": "月牙", "size": 1 },
+    "table":    { "tile": 16, "id": "zhuo",         "word": "桌子", "size": 1 },
+    "shelf":    { "tile": 17, "id": "shu",          "word": "书架", "size": 1 },
+    "car":      { "tile": 18, "id": "che",          "word": "汽车", "size": 1 },
+    "balloon":  { "tile": 19, "id": "qi-air",       "word": "气球", "size": 1 }
+  }
+}

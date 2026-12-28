@@ -1,5 +1,6 @@
 import {
   setupGarden,
+  waitForSave,
   exitActivity,
   answerParentQuestion,
 } from "./smoke-helpers.mjs";
@@ -143,7 +144,22 @@ async function check(width, height) {
     );
   await p.goto(url);
   await setupGarden(p);
+  await tap("认识日");
+  await tap("开口跟读");
+  await p.getByText(/轮到你啦/).waitFor();
+  assert.equal(await button("检测音量").count(), 0);
+  assert.equal(await p.evaluate(() => window.streams.length), 0);
+  await shot("self");
+  await tap("读好了");
+  await exitActivity(p);
   await openParents();
+  const permission = p.getByRole("switch", { name: "跟读时允许检测音量" });
+  await permission.tap();
+  await p
+    .locator('button[aria-label="跟读时允许检测音量"][aria-checked="true"]')
+    .waitFor();
+  await waitForSave(p, "settings.enableMicrophone", true);
+  await released();
   await tap("管理汉字");
   await tap("选择花");
   await tap("一起学");
@@ -153,8 +169,9 @@ async function check(width, height) {
   await tap("开口跟读");
   await p.waitForFunction(() => window.played.includes("/audio/hua.m4a"));
   await shot("ready");
-  assert.equal(await p.evaluate(() => window.streams.length), 0);
-  await tap("开始跟读");
+  assert.equal(await p.evaluate(() => window.streams.length), 1);
+  await released();
+  await tap("检测音量");
   await p
     .getByRole("meter")
     .waitFor()
@@ -167,7 +184,7 @@ async function check(width, height) {
       throw e;
     });
   await shot("listening");
-  await button("回到字卡").waitFor();
+  await p.getByText("小花开啦！").waitFor();
   await released();
   await p.waitForFunction(() =>
     window.played.includes("/audio/guides/speak-flower.m4a"),
@@ -179,13 +196,13 @@ async function check(width, height) {
   );
   await shot("heard");
   assert.deepEqual(await snapshot(), initial);
-  await tap("再读一次");
-  assert.equal(await p.evaluate(() => window.streams.length), 1);
-  await tap("开始跟读");
+  await tap("听示范");
+  assert.equal(await p.evaluate(() => window.streams.length), 2);
+  await tap("检测音量");
   await p.getByRole("meter").waitFor();
   await tap("停止跟读");
   await released();
-  await tap("开始跟读");
+  await tap("检测音量");
   await p.getByRole("meter").waitFor();
   await p.evaluate(() => {
     Object.defineProperty(document, "hidden", {
@@ -199,18 +216,17 @@ async function check(width, height) {
   await released();
   await tap("继续玩");
   await button("开口跟读").waitFor();
-  assert.equal(await p.evaluate(() => window.streams.length), 3);
+  assert.equal(await p.evaluate(() => window.streams.length), 4);
   await p.evaluate(() => {
     navigator.mediaDevices.getUserMedia = async () => {
       throw new DOMException("", "NotAllowedError");
     };
   });
   await tap("开口跟读");
-  await tap("开始跟读");
-  await p.getByText(/没有麦克风权限/).waitFor();
+  await tap("检测音量");
+  await p.getByText(/自己读一读，读好了就点勾/).waitFor();
   await shot("denied");
-  await tap("和家人读完了");
-  await tap("回到字卡");
+  await tap("读好了");
   assert.deepEqual(await snapshot(), initial);
   await exitActivity(p);
   await p.evaluate(() => {
@@ -218,19 +234,18 @@ async function check(width, height) {
   });
   async function readAloud(scene, shape) {
     await tap("开口跟读");
-    await tap("开始跟读");
-    await button("回到字卡").waitFor();
-    await released();
+    await tap("检测音量");
     await p.waitForFunction(
       (name) => window.played.includes("/audio/guides/speak-" + name + ".m4a"),
       scene,
     );
+    await released();
     await p
       .locator(".is-alive " + shape)
       .first()
       .waitFor({ state: "attached" });
     await shot(scene);
-    await tap("回到字卡");
+    await tap("读好了");
     await exitActivity(p);
   }
   await tap("认识日");
@@ -255,6 +270,16 @@ async function check(width, height) {
       await readAloud(scene, shape);
     }
   }
+  await tap("认识日");
+  await tap("开口跟读");
+  await button("检测音量").waitFor();
+  await p.context().clearPermissions();
+  const n = await p.evaluate(() => window.streams.length);
+  await tap("检测音量");
+  await p.getByText(/自己读一读，读好了就点勾/).waitFor();
+  assert.equal(await p.evaluate(() => window.streams.length), n);
+  await tap("读好了");
+  await exitActivity(p);
   await openParents();
   await p.getByRole("switch", { name: "开口跟读" }).tap();
   await tap("设置好了，继续陪伴");

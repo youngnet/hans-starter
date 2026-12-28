@@ -7,7 +7,8 @@ declare module "*characters.json?catalog" {
     char: string,
     level: Character["level"],
     theme: Character["theme"],
-    buildable: boolean,
+    strokes: number,
+    parts: [string[], string] | null,
   ][];
   export default rows;
 }

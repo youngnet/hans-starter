@@ -241,7 +241,7 @@
     animation: ink-flow 0.62s linear both;
   }
   .stroke-sandbox-firefly.show-start circle:first-child {
-    animation: stroke-sandbox-glow 0.45s infinite alternate;
+    animation: stroke-sandbox-glow 0.45s 4 alternate;
   }
 }
 @keyframes ink-flow {
@@ -251,4 +251,44 @@
   to {
     stroke-dasharray: 1 1;
   }
+}
+.stroke-sandbox-heading {
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+}
+.stroke-sandbox-feedback { flex: 1; }
+.journey .stroke-assist {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  background: #e3f0d3;
+  color: #31573d;
+  font-weight: 650;
+  border-radius: 22px;
+  padding: 6px 12px;
+}
+.stroke-hand {
+  color: #fdf9de;
+  stroke: #714723;
+  stroke-width: 8;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 3px 3px #43210960);
+}
+.stroke-example {
+  fill: none;
+  stroke: #e29b30;
+  stroke-width: 30;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (max-width: 500px) {
+  .stroke-sandbox-heading:has(.stroke-assist ~ .stroke-assist) .stroke-sandbox-feedback { display: none; }
+  .journey .stroke-assist { font-size: 14px; padding-inline: 9px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stroke-hand > svg { animation: rabbit-tap 1.2s ease-in-out 2; transform-origin: center; }
+  .stroke-example { animation: ink-flow 1.8s linear 2 both; }
 }

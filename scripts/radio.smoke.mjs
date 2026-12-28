@@ -60,7 +60,7 @@ try {
   await page.goto(base + "#garden");
   await setupGarden(page);
   await page.locator(".rhythm-radio").waitFor();
-  assert.equal(await page.locator(".rhythm-radio-card:disabled").count(), 10);
+  assert.equal(await page.locator(".rhythm-radio-card:disabled").count(), 1);
   await page.waitForFunction((k) => !!localStorage[k], key);
   await page.evaluate(
     ([k, songs]) => {
@@ -73,7 +73,11 @@ try {
     [key, rhymes],
   );
   await page.reload();
-  await page.getByRole("button", { name: "小兔留声机" }).tap();
+  await page.locator(".rhythm-radio").scrollIntoViewIfNeeded();
+  assert.equal(
+    await page.getByRole("button", { name: "小兔留声机" }).count(),
+    0,
+  );
   assert(
     await page
       .locator(".rhythm-radio-card-copy > *")
@@ -84,7 +88,12 @@ try {
   await shot("radio");
   await card(rhymes[0].title).tap();
   await tap("静音陪读");
-  await page.getByText(/请家长在工作台开启声音/).waitFor();
+  await page.getByText(/跟着亮起来的字念/).waitFor();
+  await page.locator(".rhythm-radio-lines button").first().tap();
+  assert.equal(
+    await page.locator(".rhythm-radio-lines [aria-pressed=true]").count(),
+    1,
+  );
   await tap("关闭");
   await toggleSound(page);
   await card(rhymes[0].title).tap();

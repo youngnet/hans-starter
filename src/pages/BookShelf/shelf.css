@@ -174,3 +174,50 @@
     bottom: calc(98px + env(safe-area-inset-bottom));
   }
 }
+
+.shelf-first {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 24px);
+  width: min(100%, 560px);
+  padding: 10px 18px 10px 10px;
+  margin: 12px 0 24px;
+  border-radius: 18px;
+  text-align: left;
+  color: #305d3a;
+  background: #e0efcd;
+  box-shadow: 0 4px 0 #bdd4a9;
+  font-weight: 650;
+}
+.shelf-first img {
+  width: clamp(82px, 25vw, 140px);
+  aspect-ratio: 1.45;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.shelf-first span { flex: 1; font-size: 14px; }
+.shelf-first span svg { vertical-align: middle; margin-right: 6px; }
+.shelf-first strong { display: block; margin-top: 4px; font-size: clamp(17px, 3vw, 24px); }
+.cover-art .shelf-lock {
+  display: grid;
+  background: #584932df;
+}
+.book-preview .dialog-inner > img {
+  width: 100%;
+  max-height: 38dvh;
+  object-fit: contain;
+  border-radius: 14px;
+}
+.book-preview .dialog-heading h2 { margin: 0; }
+.book-preview p, .preview-sound, .preview-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.book-preview p svg { flex: none; color: #ad7026; }
+.preview-sound { margin: 0 auto; min-height: 50px; font-weight: 700; }
+.preview-actions .button { flex: 1; padding-inline: 6px; gap: 6px; }
+@media (max-width: 480px) {
+  .book-preview .dialog-inner { padding: 18px; }
+}

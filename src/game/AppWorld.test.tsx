@@ -14,10 +14,15 @@ import { createParkSession } from "./session";
 import { feedback } from "../media/audioEngine";
 
 vi.mock("../media/audioEngine", () => ({
-  speakCharacter: vi.fn().mockResolvedValue(true),
-  speakGuide: vi.fn().mockResolvedValue(true),
-  speakStory: vi.fn().mockResolvedValue(true),
-  speakExploration: vi.fn().mockResolvedValue(true),
+  observePlayback: () => () => {},
+  speechBusy: () => false,
+  currentPlayback: () => 0,
+  audioTimeoutMs: 8000,
+  playSequence: vi.fn(async () => true),
+  speakCharacter: vi.fn(async () => true),
+  speakGuide: vi.fn(async () => true),
+  speakStory: vi.fn(async () => true),
+  speakExploration: vi.fn(async () => true),
   stopAudio: vi.fn(),
   feedback: vi.fn(),
 }));

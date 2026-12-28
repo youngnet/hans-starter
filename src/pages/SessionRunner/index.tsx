@@ -18,32 +18,25 @@ import {
 import {
   ArrowLeft,
   ArrowRight,
-  Check,
+  House,
   Gift,
-  MagicWand,
   Pause,
-  Plant,
-  SpeakerHigh,
   SkipForward,
 } from "@phosphor-icons/react";
 import { motion, MotionConfig } from "motion/react";
-import {
-  type ActivityStepProps,
-  useReading,
-  Sentence,
-} from "../../activities/shared";
-import MorphIntro from "../../activities/MorphIntro";
-import { getMorphStory } from "../../activities/MorphIntro/morphData";
+import type { ActivityStepProps } from "../../activities/shared";
+import { useRabbitHelp } from "../../activities/useRabbitHelp";
+import Encounter from "./Encounter";
+import { byId } from "../../domain/curriculum";
+import type { DailyRound, RoundEvent } from "../../domain/daily";
 import RabbitCompanion, { RabbitOutfit } from "../../media/RabbitCompanion";
 import PictureMatch from "../../activities/PictureMatch";
 import { AudioQuiz } from "../../activities/AudioQuiz";
 import RadicalBuilder from "../../activities/RadicalBuilder";
 import SentenceFill from "../../activities/SentenceFill";
 import StrokeSandbox from "../../activities/StrokeSandbox/StrokeSandbox";
-import { Dialog } from "../../components/Dialog";
 import type { Book } from "../../domain/books";
 import { CompletionReward, RoundBadges } from "../../components/Celebration";
-import { CharacterPicture } from "../../components/CharacterPicture";
 import { GrowthBed } from "../GardenHome/GrowthBed";
 import { planSession } from "../../domain/session";
 import type { Evidence } from "../../domain/scheduler";
@@ -52,9 +45,6 @@ import {
   playSequence,
   type SequenceTrack,
   speakGuide,
-  speakCharacter,
-  speakStory,
-  speakWord,
   stopAudio,
   type Cue,
 } from "../../media/audioEngine";
@@ -78,7 +68,10 @@ type Props = {
   onEarnBadge: (id: BadgeId, at: number) => void;
   onFinish: () => void;
   onExit: () => void;
-  onGuide?: (key: ActivityGuide) => void;
+  returnToSource?: boolean;
+  onGuide?: (key: ActivityGuide, success: boolean) => void;
+  dailyRound?: DailyRound;
+  onDaily?: (id: string, index: number, event: RoundEvent) => void;
   compare?: TwinPair;
   onTwinsReviewed?: (pair: TwinPair) => void;
   mode?: ActivityMode;
@@ -90,134 +83,6 @@ type Props = {
   onWear?: (item: Accessory) => void;
 };
 
-function Encounter(props: ActivityStepProps & { shortReading: boolean }) {
-  const { item, settings, shortReading } = props;
-  const voice = useReading(props);
-  const [selected, setSelected] = useState(-1);
-  const [showMorph, setShowMorph] = useState(false);
-  const story = item.level === 1 && getMorphStory(item.id);
-  useLayoutEffect(() => {
-    if (!settings.sound || props.paused || showMorph || !props.autoPrompt)
-      return;
-    // 讲解音频已经包含读字和例词，避免初见时连续读两遍。
-    void voice.read(
-      () => (shortReading ? speakCharacter(item.id) : speakStory(item.id)),
-      item.word,
-      false,
-      false,
-    );
-  }, [settings.sound, props.paused, props.autoPrompt, item.id, shortReading]);
-  function openMorph() {
-    stopAudio();
-    setShowMorph(true);
-  }
-  const guideKey = ("morph-" + item.id) as Parameters<typeof speakGuide>[0];
-  return (
-    <>
-      <div className="encounter-heading">
-        <RabbitCompanion
-          className="encounter-bunny"
-          mood="idle"
-          paused={showMorph || props.paused}
-        />
-        <h1>你好，{item.char}！</h1>
-        {story && (
-          <button className="encounter-magic invite-magic" onClick={openMorph}>
-            <MagicWand weight="duotone" size={23} />
-            变一变
-          </button>
-        )}
-      </div>
-      {showMorph && story && (
-        <Dialog
-          title={item.char + "的变形故事"}
-          className="morph-dialog"
-          onClose={() => {
-            stopAudio();
-            setShowMorph(false);
-          }}
-        >
-          <MorphIntro
-            item={item}
-            paused={props.paused}
-            pinyin={settings.pinyin}
-            onStory={() =>
-              void voice.read(() => speakGuide(guideKey), story.story)
-            }
-            onChangeStep={() => props.effect("tap")}
-          />
-          {voice.notice && <p role="status">{voice.notice}</p>}
-        </Dialog>
-      )}
-      <div className="journey-spread">
-        <div className="journey-letter">
-          {settings.pinyin && <span>{item.pinyin}</span>}
-          {story && (
-            <button
-              className="letter-morph"
-              aria-label={"看看" + item.char + "怎么变"}
-              onClick={openMorph}
-            >
-              <strong>{item.char}</strong>
-            </button>
-          )}
-          <button
-            className="letter-voice"
-            aria-label={"听" + item.char + "的读音"}
-            onClick={() => voice.read(() => speakCharacter(item.id), item.char)}
-          >
-            {!story && <strong>{item.char}</strong>}
-            <small>
-              <SpeakerHigh weight="fill" size={22} />
-              听读音
-            </small>
-          </button>
-        </div>
-        <button
-          className="journey-picture"
-          aria-label="听图画和解释"
-          onClick={() => voice.read(() => speakStory(item.id), item.meaning)}
-        >
-          <span>
-            <CharacterPicture item={item} />
-          </span>
-          <small>
-            <SpeakerHigh weight="fill" size={22} />
-            {item.word}
-          </small>
-        </button>
-      </div>
-      <h2 className="journey-words-title">词语朋友</h2>
-      <div className="journey-words">
-        {item.words.map((word, i) => (
-          <button
-            key={word}
-            aria-label={"听" + word}
-            className={selected === i ? "picked" : ""}
-            onClick={() => {
-              setSelected(i);
-              void voice.read(() => speakWord(item.id, i), word);
-              props.effect("word");
-            }}
-          >
-            <SpeakerHigh size={19} />
-            {word}
-          </button>
-        ))}
-      </div>
-      <button
-        className="journey-sentence"
-        aria-label="听例句和问题"
-        onClick={() => voice.sentence()}
-      >
-        <SpeakerHigh size={22} />
-        <Sentence item={item} highlight={voice.highlight} />
-      </button>
-      {!showMorph && voice.notice && <p role="status">{voice.notice}</p>}
-    </>
-  );
-}
-
 export default function SessionRunner({
   items,
   learning,
@@ -227,7 +92,10 @@ export default function SessionRunner({
   onStrokeComplete,
   onFinish,
   onExit,
+  returnToSource,
   onGuide,
+  dailyRound,
+  onDaily,
   compare,
   onTwinsReviewed,
   newBook,
@@ -240,31 +108,49 @@ export default function SessionRunner({
 }: Props) {
   const [initial] = useState(learning);
   const badgeMode = mode === "apple" ? "listen" : mode;
-  const [twins, setTwins] = useState(
-    () => compare ?? (mode === "learn" ? nextTwins(learning) : undefined),
-  );
+  const [twins, setTwins] = useState(() => {
+    if (!dailyRound)
+      return compare ?? (mode === "learn" ? nextTwins(learning) : undefined);
+    const ids = dailyRound.twins;
+    return ids
+      ? { left: byId.get(ids[0])!, right: byId.get(ids[1])! }
+      : undefined;
+  });
   const [steps] = useState(() =>
-    mode === "learn"
-      ? planSession(items, settings.pace, initial)
-      : items.map((item) => ({
-          item,
-          kind: mode === "pair" ? ("pair" as const) : ("quiz" as const),
-        })),
+    dailyRound
+      ? dailyRound.steps.map((s) => ({ kind: s.kind, item: byId.get(s.id)! }))
+      : mode === "learn"
+        ? planSession(items, settings.pace, initial)
+        : items.map((item) => ({
+            item,
+            kind: mode === "pair" ? ("pair" as const) : ("quiz" as const),
+          })),
   );
-  const [index, setIndex] = useState(0);
-  const [solved, setSolved] = useState(false);
-  const [extraTrace, setExtraTrace] = useState(false);
+  const [index, setIndex] = useState(dailyRound?.index ?? 0);
+  const planned = dailyRound?.steps[index];
+  const saved = dailyRound?.index === index ? dailyRound.progress : undefined;
+  const checkpoint =
+    dailyRound &&
+    ((event: RoundEvent) => onDaily?.(dailyRound.id, index, event));
+  const [extraTrace, setExtraTrace] = useState(!!saved?.extraTrace);
+  const [strokeMode, setStrokeMode] = useState<
+    "light" | "unavailable" | undefined
+  >(saved?.light ? "light" : undefined);
+  const unavailable = strokeMode === "unavailable";
+  const [solved, setSolved] = useState(!!saved?.assembled && !extraTrace);
+  const [explored, setExplored] = useState(!!saved?.explored);
+  const [narrated, setNarrated] = useState(false);
+  const [inDialog, setInDialog] = useState(false);
   const [paused, setPaused] = useState(false);
   const [quiet, setQuiet] = useState(0);
   const showMuted = () => setQuiet((n) => n + 1);
   const [watered, water] = useState(false);
   const outfit = useContext(RabbitOutfit);
-  const [revealed, reveal] = useState(false);
   const known = useRef(new Set(Object.keys(initial.badges)));
   const advanced = useRef(-1);
   const mistakes = useRef(new Set<string>());
-  const lastTransition = useRef(0);
-  const replayQuizGuide = useRef<(() => void) | null>(null);
+  const lastTransition = useRef(index);
+  const childHelp = useRef<(() => void) | null>(null);
   const step = steps[index];
   const item = step?.item;
   const kind = extraTrace ? "stroke" : step?.kind;
@@ -274,6 +160,7 @@ export default function SessionRunner({
   const suspend = useCallback(() => {
     stopAudio();
     setPaused(true);
+    setNarrated(false);
   }, []);
   const home = useActivity(paused, suspend);
   useLayoutEffect(() => stopAudio, []);
@@ -295,12 +182,13 @@ export default function SessionRunner({
       ? "learn"
       : kind === "quiz"
         ? "listen"
-        : kind === "stroke" && !settings.enableStroke
+        : kind === "stroke" &&
+            (!settings.enableStroke || strokeMode === "light")
           ? "light"
           : kind;
   const beforePrompt: SequenceTrack[] =
     guide !== "learn" && !settings.heardGuides.includes(guide)
-      ? [{ name: "guides/" + guide, onStart: () => onGuide?.(guide) }]
+      ? ["guides/" + guide]
       : [];
   useLayoutEffect(() => {
     if (
@@ -308,18 +196,79 @@ export default function SessionRunner({
       paused ||
       finished ||
       solved ||
+      unavailable ||
       (!twins && (kind === "intro" || kind === "quiz" || kind === "fill"))
     )
       return;
     const targets = twins ? [twins.left.id, twins.right.id] : [item.id];
     void playSequence([...beforePrompt, ...targets]);
     return stopAudio;
-  }, [twins, index, kind, paused, settings.sound]);
+  }, [twins, index, kind, paused, settings.sound, unavailable]);
+  const rabbit = useRabbitHelp({
+    active:
+      !paused &&
+      !inDialog &&
+      (finished ||
+        unavailable ||
+        !!twins ||
+        kind === "intro" ||
+        (solved && (kind !== "quiz" || explored))),
+    action: twins ? "twins" : index + "-" + kind + "-" + watered,
+    onHelp(level, requested) {
+      if (level !== 2 && !requested) return;
+      if (twins) onGuide?.("twins", false);
+      if (!settings.sound) return;
+      if (finished) void speakGuide(watered ? "done" : "water");
+      else if (twins)
+        void playSequence(["guides/twins", twins.left.id, twins.right.id]);
+      else if (kind === "intro")
+        void speakGuide(
+          steps[index + 1]?.kind === "build"
+            ? "build"
+            : settings.enableStroke
+              ? "stroke"
+              : "light",
+        );
+    },
+  });
+  function explore() {
+    if (kind === "intro" && !explored) checkpoint?.({ type: "explore" });
+    setExplored(true);
+    rabbit.reset();
+  }
+  function helpNow() {
+    if (paused) return;
+    if (childHelp.current && !solved && !unavailable) childHelp.current();
+    else {
+      if (!twins && (kind === "intro" || solved)) {
+        if (kind === "intro") checkpoint?.({ type: "explore" });
+        setExplored(true);
+      }
+      rabbit.request();
+    }
+  }
+  // 讲解须自然播完。点读、故事或跟读后保留当前字卡，直到孩子选择箭头。
+  const autoDelay =
+    paused || inDialog || twins || finished || explored
+      ? 0
+      : kind === "quiz" && solved
+        ? 900
+        : kind === "stroke" && solved
+          ? 1200
+          : kind === "intro" && settings.sound && narrated
+            ? 2000
+            : kind === "build" && solved && (narrated || !settings.sound)
+              ? 1800
+              : kind === "fill" && solved && narrated
+                ? 1000
+                : 0;
   useEffect(() => {
-    if (kind !== "quiz" || !solved || paused) return;
-    const timer = window.setTimeout(() => next(), 900);
+    if (!autoDelay) return;
+    const timer = window.setTimeout(() => {
+      if (!document.hidden && !document.querySelector("dialog[open]")) next();
+    }, autoDelay);
     return () => window.clearTimeout(timer);
-  }, [kind, solved, paused, index]);
+  }, [autoDelay, index, kind]);
   // 等上一题清理播放通道后再发声，避免翻页和结算反馈被打断。
   useEffect(() => {
     if (lastTransition.current === index) return;
@@ -347,18 +296,30 @@ export default function SessionRunner({
     if (paused || advanced.current === index) return;
     advanced.current = index;
     stopAudio();
-    if (initial.progress[completedItem.id]) earn("revisit");
-    if (kind === "intro") onRecord(item.id, "exposure");
+    if (checkpoint) {
+      // 答题和最后一笔在成功时已保存；这里只推进手动步骤或跳过。
+      if (
+        kind === "intro" ||
+        kind === "build" ||
+        (kind === "stroke" && !solved)
+      )
+        checkpoint({ type: "next" });
+    } else {
+      if (initial.progress[completedItem.id]) earn("revisit");
+      if (kind === "intro") onRecord(item.id, "exposure");
+    }
+    setExplored(false);
+    setNarrated(false);
     setExtraTrace(false);
+    setStrokeMode(undefined);
     setSolved(false);
     setIndex(index + 1);
-    if (index + 1 === steps.length) {
+    if (!dailyRound && index + 1 === steps.length) {
       earn(badgeMode);
       onFinish();
     }
   }
   if (!step) {
-    const gift = newBook || newAccessory;
     const wearingGift =
       newAccessory && outfit[newAccessory.slot] === newAccessory.id;
     return (
@@ -367,16 +328,25 @@ export default function SessionRunner({
         data-watered={watered}
       >
         {pauseDialog}
-        <RabbitCompanion
-          className={`finish-bunny${wearingGift ? " wearing-gift" : ""}`}
-          mood={watered ? "pour" : "happy"}
-        />
+        <button
+          className="finish-help"
+          aria-label="小兔帮忙"
+          onClick={rabbit.request}
+        >
+          <RabbitCompanion
+            className={`finish-bunny${wearingGift ? " wearing-gift" : ""}`}
+            mood={watered ? "wave" : "happy"}
+            paused={paused}
+          />
+        </button>
         <h1>
           {mode === "apple"
             ? `摘到 ${items.length} 个苹果！`
             : watered
               ? "长大啦！"
-              : "完成啦！"}
+              : dailyRound
+                ? "今日小任务完成啦！"
+                : "完成啦！"}
         </h1>
         <RoundBadges
           before={initial.badges}
@@ -401,9 +371,14 @@ export default function SessionRunner({
         )}
         {!watered && (
           <button
-            className="button secondary water-seeds"
+            className={
+              "button primary water-seeds" +
+              (rabbit.level > 0 ? " rabbit-focus" : "") +
+              (rabbit.level >= 2 ? " rabbit-point" : "")
+            }
             onClick={() => {
               stopAudio();
+              if (settings.sound) void speakGuide("done");
               water(true);
               effect("water");
             }}
@@ -419,28 +394,43 @@ export default function SessionRunner({
             newAccessory={newAccessory}
             onWear={onWear}
             onRead={onRead}
-            onReveal={() => reveal(true)}
             sound={settings.sound}
           />
         )}
-        {watered && (!gift || revealed) && (
-          <>
-            <details className="parent-prompt">
-              <summary>
-                <Plant size={21} aria-hidden="true" /> 和家人一起做
-              </summary>
-              <p>{items[0].parentTip}</p>
-            </details>
-            <button className="button primary" onClick={onExit}>
-              玩好了 <Check size={22} />
-            </button>
-          </>
+        <button
+          className={
+            "button finish-home " +
+            (watered ? "primary" : "secondary") +
+            (watered && rabbit.level ? " rabbit-focus" : "") +
+            (watered && rabbit.level >= 2 ? " rabbit-point" : "")
+          }
+          onClick={onExit}
+        >
+          {returnToSource ? (
+            <ArrowLeft size={28} weight="bold" />
+          ) : (
+            <House size={28} weight="fill" />
+          )}
+          玩好了
+        </button>
+        {returnToSource && home && (
+          <button className="button secondary" onClick={home}>
+            <House size={26} weight="fill" /> 回花园
+          </button>
         )}
       </main>
     );
   }
   const lastResult = initial.progress[item.id]?.lastResult;
   const common: ActivityStepProps = {
+    saved,
+    checkpoint,
+    choices: planned?.choices,
+    helpButton: childHelp,
+    onExplore: explore,
+    onNarrated: () => setNarrated(true),
+    onPractice:
+      guide !== "learn" ? (success) => onGuide?.(guide, success) : undefined,
     item,
     onMuted: showMuted,
     autoPrompt: !twins,
@@ -452,6 +442,11 @@ export default function SessionRunner({
     onEffort: earn,
     onSolved: () => setSolved(true),
     onAnswer: (outcome, evidence) => {
+      if (checkpoint) {
+        if (outcome !== "incorrect")
+          checkpoint({ type: "next", result: outcome });
+        return;
+      }
       if (outcome === "incorrect") mistakes.current.add(item.id);
       onRecord(
         item.id,
@@ -472,7 +467,7 @@ export default function SessionRunner({
           : kind === "pair"
             ? "配一配"
             : kind === "stroke"
-              ? settings.enableStroke
+              ? guide === "stroke"
                 ? "描一描"
                 : "点亮笔画"
               : kind === "build"
@@ -485,10 +480,12 @@ export default function SessionRunner({
         ? "这次先跳过"
         : "继续";
   const ready =
-    kind === "intro" || kind === "stroke" || (solved && kind !== "quiz");
+    kind === "intro" ||
+    kind === "stroke" ||
+    (solved && (kind !== "quiz" || explored));
   return (
     <MotionConfig reducedMotion="user">
-      <main className="journey">
+      <main className="journey" data-help={rabbit.level} data-paused={paused}>
         <header className="journey-bar">
           <button onClick={suspend} aria-label="返回花园">
             <ArrowLeft size={26} />
@@ -496,16 +493,14 @@ export default function SessionRunner({
           <button
             className="journey-guide"
             aria-label="听怎么玩"
-            onClick={() => {
-              if (!settings.sound) showMuted();
-              else if (replayQuizGuide.current) replayQuizGuide.current();
-              else void speakGuide(guide);
-            }}
+            onClick={helpNow}
           >
-            <strong>
-              <SpeakerHigh size={20} weight="fill" />
-              {twins ? "找不同" : label}
-            </strong>
+            <RabbitCompanion
+              className="journey-rabbit"
+              mood={solved ? "happy" : "idle"}
+              paused={paused || inDialog}
+            />
+            <strong>{twins ? "找不同" : label}</strong>
             <span
               className="journey-progress"
               role="progressbar"
@@ -547,9 +542,14 @@ export default function SessionRunner({
             {...twins}
             paused={paused}
             settings={settings}
+            focusContinue={!paused && !rabbit.busy}
+            showHand={rabbit.level >= 2}
+            onExplore={rabbit.reset}
             onContinue={() => {
               earn("twins");
-              onTwinsReviewed?.(twins);
+              onGuide?.("twins", true);
+              if (checkpoint) checkpoint({ type: "twins", pair: twins });
+              else onTwinsReviewed?.(twins);
               setTwins(undefined);
             }}
           />
@@ -558,6 +558,10 @@ export default function SessionRunner({
             <motion.section
               className={"journey-step step-" + kind}
               key={kind === "pair" ? "pair" : index + "-" + kind}
+              onPointerDownCapture={
+                kind === "intro" || solved ? explore : undefined
+              }
+              onClickCapture={kind === "intro" ? explore : undefined}
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ type: "spring", stiffness: 320, damping: 25 }}
@@ -565,6 +569,8 @@ export default function SessionRunner({
               {kind === "pair" && (
                 <PictureMatch
                   items={items}
+                  helpButton={childHelp}
+                  onPractice={common.onPractice}
                   sound={settings.sound}
                   paused={paused}
                   advance={next}
@@ -578,21 +584,30 @@ export default function SessionRunner({
               {kind === "intro" && (
                 <Encounter
                   {...common}
+                  onDialog={setInDialog}
                   autoPrompt={
-                    lastResult !== "independent" ||
-                    (readFirstReview && index === 0)
+                    !explored &&
+                    (!!dailyRound ||
+                      lastResult !== "independent" ||
+                      (readFirstReview && index === 0))
                   }
                   shortReading={
-                    lastResult === "independent" || lastResult === "assisted"
+                    planned?.short ??
+                    (lastResult === "independent" || lastResult === "assisted")
                   }
                 />
               )}
               {kind === "build" && (
                 <RadicalBuilder
                   {...common}
-                  practiceCount={initial.progress[item.id]?.buildCount ?? 0}
+                  practiceCount={
+                    planned?.practice ??
+                    initial.progress[item.id]?.buildCount ??
+                    0
+                  }
                   onSolved={() => {
-                    onBuild?.(item.id);
+                    if (checkpoint) checkpoint({ type: "built" });
+                    else onBuild?.(item.id);
                     setSolved(true);
                   }}
                 />
@@ -601,21 +616,33 @@ export default function SessionRunner({
                 <StrokeSandbox
                   character={item}
                   light={!settings.enableStroke}
+                  startAt={saved?.strokes}
+                  switched={settings.enableStroke && saved?.light}
+                  onModeChange={setStrokeMode}
+                  helpButton={childHelp}
+                  sound={settings.sound}
+                  familiar={settings.heardGuides.includes(
+                    guide === "stroke" ? "stroke" : "light",
+                  )}
+                  onPractice={common.onPractice}
+                  onProgress={(strokes, light) =>
+                    checkpoint?.({ type: "pen", strokes, light })
+                  }
                   onMiss={() => {
                     if (settings.sound) void speakGuide("start-here");
                   }}
                   paused={paused}
                   onStroke={() => effect("stroke")}
-                  onComplete={() => {
+                  onComplete={(traced) => {
                     setSolved(true);
-                    if (settings.enableStroke) onStrokeComplete(item.id);
+                    if (checkpoint) checkpoint({ type: "next", traced });
+                    else if (traced) onStrokeComplete(item.id);
                     effect("trace");
                   }}
                 />
               )}
               {kind === "quiz" && (
                 <AudioQuiz
-                  replayGuide={replayQuizGuide}
                   apple={
                     mode === "apple"
                       ? { picked: index + Number(solved), total: items.length }
@@ -632,12 +659,23 @@ export default function SessionRunner({
               className={"journey-nav" + (kind === "intro" ? " intro-nav" : "")}
             >
               {settings.enableSpeakAlong && !paused && kind === "intro" && (
-                <SpeakAlong key={index} item={item} settings={settings} />
+                <SpeakAlong
+                  key={index}
+                  item={item}
+                  settings={settings}
+                  onDialog={(open) => {
+                    if (open) explore();
+                    setInDialog(open);
+                  }}
+                />
               )}
               {kind === "build" && settings.enableStroke && solved && (
                 <button
                   className="button secondary"
                   onClick={() => {
+                    checkpoint?.({ type: "trace" });
+                    setNarrated(false);
+                    setExplored(false);
                     setExtraTrace(true);
                     setSolved(false);
                   }}
@@ -649,12 +687,21 @@ export default function SessionRunner({
                 <button
                   className={
                     "button " +
-                    (kind === "stroke" && !solved ? "secondary" : "primary")
+                    (kind === "stroke" && !solved && !unavailable
+                      ? "secondary"
+                      : "primary") +
+                    ((kind === "intro" &&
+                      (!settings.sound || narrated || explored)) ||
+                    unavailable ||
+                    rabbit.level
+                      ? " rabbit-focus"
+                      : "") +
+                    (unavailable || rabbit.level >= 2 ? " rabbit-point" : "")
                   }
                   onClick={() => next()}
                 >
                   {nextLabel}
-                  {kind === "stroke" && !solved ? (
+                  {kind === "stroke" && !solved && !unavailable ? (
                     <SkipForward size={23} />
                   ) : (
                     <ArrowRight size={23} />

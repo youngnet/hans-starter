@@ -52,19 +52,25 @@ export default function Radio({
   const activePlaybackId = useRef<number | null>(null);
   const cards = useMemo(
     () =>
-      themes.map((theme) => {
-        const items = characters.filter((c) => c.theme === theme.id);
-        const missing = items.filter(
-          (c) => state.progress[c.id]?.completedAt === undefined,
-        ).length;
-        return {
-          ...rhymeData.find((rhyme) => rhyme.id === theme.id)!,
-          missing,
-          unlocked: state.badges[`theme-${theme.id}`]?.tier === 3,
-        };
-      }),
+      themes
+        .map((theme) => {
+          const items = characters.filter((c) => c.theme === theme.id);
+          const missing = items.filter(
+            (c) => state.progress[c.id]?.completedAt === undefined,
+          ).length;
+          return {
+            ...rhymeData.find((rhyme) => rhyme.id === theme.id)!,
+            missing,
+            unlocked: state.badges[`theme-${theme.id}`]?.tier === 3,
+          };
+        })
+        .sort(
+          (a, b) =>
+            Number(b.unlocked) - Number(a.unlocked) || a.missing - b.missing,
+        ),
     [state],
   );
+  const hasSongs = cards.some((c) => c.unlocked);
 
   function stopPlayback(message = "") {
     const own = activePlaybackId.current === currentPlayback();
@@ -107,7 +113,12 @@ export default function Radio({
 
   function play() {
     if (!selected) return;
-    if (!sound) return setError("静音陪读，请家长在工作台开启声音。");
+    if (!sound) {
+      setLine(null);
+      setPaused(null);
+      setError("声音关着，点一行，跟着亮起来的字念一念。");
+      return;
+    }
     if (line !== null) {
       setPaused(line);
       stopPlayback();
@@ -163,12 +174,20 @@ export default function Radio({
           <h2 id="rhythm-radio-title" tabIndex={-1}>
             小兔留声机
           </h2>
-          <p>集齐一个主题的字，就能听小兔和姐姐念儿歌。</p>
+          <p>
+            {hasSongs
+              ? "选一首儿歌，和小兔一起念。"
+              : "再认识 " +
+                cards[0].missing +
+                " 个" +
+                themeLabels[cards[0].id] +
+                "里的字，就能打开这首儿歌啦。"}
+          </p>
         </div>
         <Sparkle className="rhythm-radio-sparkle" size={24} weight="fill" />
       </div>
       <div className="rhythm-radio-grid">
-        {cards.map((card) => {
+        {(hasSongs ? cards : cards.slice(0, 1)).map((card) => {
           const status =
             themeLabels[card.id] +
             " · " +
@@ -225,7 +244,17 @@ export default function Radio({
                   key={`${index}-${text}`}
                 >
                   <span>{index % 2 === 0 ? "小兔" : "姐姐"}</span>
-                  {text}
+                  {sound ? (
+                    text
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setPaused(index)}
+                      aria-pressed={paused === index}
+                    >
+                      {text}
+                    </button>
+                  )}
                 </li>
               ))}
             </ol>

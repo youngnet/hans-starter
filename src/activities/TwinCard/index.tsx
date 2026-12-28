@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { ArrowRight } from "@phosphor-icons/react";
 
 import { speakCharacter, stopAudio } from "../../media/audioEngine";
 import type { CharacterData, AppSettings } from "../../types";
@@ -18,6 +19,9 @@ export type TwinCardProps = {
   right: CharacterData;
   settings: AppSettings;
   paused: boolean;
+  focusContinue?: boolean;
+  showHand?: boolean;
+  onExplore?: () => void;
   onContinue: () => void;
 };
 
@@ -180,6 +184,9 @@ export default function TwinCard({
   right,
   settings,
   paused,
+  focusContinue,
+  showHand,
+  onExplore,
   onContinue,
 }: TwinCardProps) {
   const [assets, setAssets] = useState<{
@@ -284,6 +291,7 @@ export default function TwinCard({
     <section
       className={"twin-card" + (showDifferences ? " show-differences" : "")}
       aria-label="双胞胎字找不同"
+      onClickCapture={onExplore}
     >
       <div className="twin-card-heading">
         <span className="twin-card-kicker">字形小侦探</span>
@@ -308,12 +316,16 @@ export default function TwinCard({
           {showDifferences ? "收起差异" : "看看差异"}
         </button>
         <button
-          className="twin-card-continue"
+          className={
+            "button primary twin-card-continue" +
+            (focusContinue ? " rabbit-focus" : "") +
+            (showHand ? " rabbit-point" : "")
+          }
           type="button"
           onClick={continueNow}
           disabled={paused}
         >
-          继续
+          继续 <ArrowRight aria-hidden="true" size={23} weight="bold" />
         </button>
       </div>
       {paused && (

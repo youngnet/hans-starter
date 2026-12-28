@@ -1,4 +1,5 @@
 import type { CharacterData } from "../../types";
+import { shuffled } from "../../domain/shuffle";
 
 export type BuilderLayout = "左右" | "上下" | "包围";
 export type BuilderMeta = {
@@ -239,7 +240,13 @@ const distractorPool = [
   "山",
 ];
 
-export function getBuilderMeta(item: CharacterData): BuilderMeta {
+type BuilderItem = Pick<CharacterData, "id" | "char"> & {
+  radicals?: Pick<
+    NonNullable<CharacterData["radicals"]>,
+    "parts" | "distractor"
+  >;
+};
+export function getBuilderMeta(item: BuilderItem): BuilderMeta {
   const parts = item.radicals?.parts ?? [];
   const layout = structures[item.id] ?? "左右";
   const candidate = candidateById[item.id] ?? "口";
@@ -257,4 +264,32 @@ export function getBuilderMeta(item: CharacterData): BuilderMeta {
 
 export function hasCheckedStructure(id: string) {
   return id in structures;
+}
+
+export function builderOptions(
+  item: BuilderItem,
+  count: number,
+  gentle: boolean,
+) {
+  const meta = getBuilderMeta(item);
+  const { parts, distractor } = item.radicals!;
+  const missingIndex = !count
+    ? 1
+    : count % 2
+      ? meta.meaningPart
+      : 1 - meta.meaningPart;
+  const target = parts[missingIndex];
+  const choices = gentle
+    ? [target, distractor]
+    : [target, distractor, meta.secondDistractor];
+  return { missingIndex, target, choices };
+}
+
+export function builderPuzzle(
+  item: CharacterData,
+  count: number,
+  gentle: boolean,
+) {
+  const puzzle = builderOptions(item, count, gentle);
+  return { ...puzzle, choices: shuffled(puzzle.choices) };
 }

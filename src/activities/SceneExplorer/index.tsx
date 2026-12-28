@@ -58,6 +58,9 @@ export type SceneExplorerRenderContext<TAction extends string = string> = {
 };
 
 export type SceneExplorerProps<TAction extends string = string> = {
+  helpLevel?: number;
+  onHelp?: () => void;
+  onMove?: (busy: boolean) => void;
   scene: SceneDefinition<TAction>;
   interaction: string;
   completed: boolean;
@@ -105,6 +108,9 @@ export function SceneExplorer<TAction extends string = string>({
   paused,
   reducedMotion,
   onAction,
+  helpLevel = 0,
+  onHelp,
+  onMove,
   className = "",
   classNamePrefix = "scene",
   renderObject,
@@ -146,6 +152,11 @@ export function SceneExplorer<TAction extends string = string>({
   const [targetReady, setTargetReady] = useState(false);
   const [acting, setActing] = useState(false);
   const [feedback, setFeedback] = useState("");
+  const progress = useRef(onMove);
+  progress.current = onMove;
+  useEffect(() => {
+    progress.current?.(dragging || acting);
+  }, [selected, dragging, acting]);
 
   actionRef.current = onAction;
   pausedRef.current = paused;
@@ -420,6 +431,7 @@ export function SceneExplorer<TAction extends string = string>({
     transform: "translate(-50%, -50%)",
   });
   const renderContext = contextFor();
+  const guiding = !paused && !completed && !dragging && !acting;
   // The rabbit starts in the quiet zone, then walks to the configured safe
   // action point so it can react without covering the source or target.
   const actorPosition = acting
@@ -498,9 +510,19 @@ export function SceneExplorer<TAction extends string = string>({
           </motion.div>
         </div>
         <div className={`${classNamePrefix}-control-row`} aria-label="场景操作">
+          {guiding && onHelp && (
+            <button
+              type="button"
+              aria-label="请场景里的小兔示范"
+              className="scene-rabbit-help"
+              style={positionStyle(actorPosition)}
+              onClick={onHelp}
+            />
+          )}
           <button
             type="button"
             ref={sourceRef}
+            data-guide={guiding && !selected ? helpLevel : undefined}
             className={`${classNamePrefix}-object ${classNamePrefix}-object-${current.source} ${selected ? `${classNamePrefix}-object-selected` : ""}`}
             style={positionStyle(dragPosition ?? source)}
             aria-label={`${current.sourceLabel}物件`}
@@ -513,6 +535,7 @@ export function SceneExplorer<TAction extends string = string>({
           <button
             type="button"
             ref={targetRef}
+            data-guide={guiding && selected ? helpLevel : undefined}
             className={`${classNamePrefix}-target ${classNamePrefix}-target-${interactionId} ${selected ? `${classNamePrefix}-target-active` : ""} ${targetReady ? `${classNamePrefix}-target-ready` : ""}`}
             data-effect={current.effect}
             style={positionStyle(target)}
@@ -523,6 +546,19 @@ export function SceneExplorer<TAction extends string = string>({
             {renderTarget({ ...renderContext, targetId: current.target })}
           </button>
           {renderEffects?.(renderContext)}
+          {guiding && !selected && helpLevel >= 3 && (
+            <svg
+              className="scene-example"
+              aria-hidden="true"
+              viewBox={`0 0 ${width} ${height}`}
+            >
+              <path
+                d={`M${source.x} ${source.y} L${target.x} ${target.y}`}
+                pathLength={1}
+              />
+              <circle cx={target.x} cy={target.y} r={target.radius} />
+            </svg>
+          )}
           {Object.entries(scene.targets).map(([targetId, otherTarget]) => {
             if (targetId === current.target) return null;
             return (

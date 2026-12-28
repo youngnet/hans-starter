@@ -1,5 +1,6 @@
 import type { TwinPair } from "./questions";
 import type {
+  Assistance,
   BadgeId,
   CharacterData,
   CharacterProgress,
@@ -13,6 +14,7 @@ const DAY = 86_400_000;
 export const intervals = [1, 2, 4, 7, 15, 30, 60, 90, 180];
 export const stages: MasteryStage[] = ["seed", "sprout", "bud", "bloom"];
 export type Evidence = {
+  assistance?: Assistance;
   chosenId?: string;
   choices?: number;
   sentence?: boolean;
@@ -165,7 +167,14 @@ export function record(
     lastSeenAt: now,
     history: [
       ...prev.history.slice(-11),
-      { at: now, outcome: result, ...(chosen ? { chosenId: chosen } : {}) },
+      {
+        at: now,
+        outcome: result,
+        ...(chosen ? { chosenId: chosen } : {}),
+        ...(result === "assisted" && evidence.assistance
+          ? { assistance: evidence.assistance }
+          : {}),
+      },
     ],
   };
   if (result === "stroke") item.strokeCompleted = true;

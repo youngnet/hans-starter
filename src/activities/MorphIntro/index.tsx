@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { MagicWand, SpeakerHigh } from "@phosphor-icons/react";
+import { ArrowLeft, MagicWand, SpeakerHigh } from "@phosphor-icons/react";
 import { useReducedMotion } from "motion/react";
 import type { CharacterData } from "../../types";
 import { CharacterPicture } from "../../components/CharacterPicture";
@@ -12,6 +12,7 @@ export type MorphIntroProps = {
   pinyin?: boolean;
   onStory: () => void;
   onChangeStep?: () => void;
+  onReturn?: () => void;
 };
 type Asset = { strokes: string[]; medians: number[][][] };
 
@@ -88,6 +89,7 @@ export default function MorphIntro({
   pinyin = true,
   onStory,
   onChangeStep,
+  onReturn,
 }: MorphIntroProps) {
   const story = getMorphStory(item.id);
   const [asset, setAsset] = useState<Asset | null>();
@@ -288,7 +290,9 @@ export default function MorphIntro({
           听故事
         </button>
         <button
-          className="button primary"
+          className={
+            progress === 1 && onReturn ? "button secondary" : "button primary"
+          }
           disabled={paused}
           onClick={magic}
           aria-label="点击魔法棒推进汉字演变"
@@ -296,6 +300,15 @@ export default function MorphIntro({
           <MagicWand weight="duotone" size={24} />
           {progress === 1 ? "再来一次" : "变一变"}
         </button>
+        {progress === 1 && onReturn && (
+          <button
+            className="button primary"
+            onClick={onReturn}
+            disabled={paused}
+          >
+            <ArrowLeft size={24} weight="bold" /> 回到字卡
+          </button>
+        )}
       </div>
       {asset === null && (
         <p role="status">字形资料暂时没加载，先看标准字也可以。</p>

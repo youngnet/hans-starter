@@ -17,8 +17,10 @@ export function Dialog({
     const dialog = ref.current;
     const before = document.activeElement as HTMLElement | null;
     dialog?.showModal();
+    document.dispatchEvent(new Event("garden-dialog"));
     return () => {
       dialog?.close();
+      document.dispatchEvent(new Event("garden-dialog"));
       if (before?.isConnected) before.focus();
       if (!before?.isConnected || document.activeElement === document.body)
         document.getElementById("main-content")?.focus();

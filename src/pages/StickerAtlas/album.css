@@ -149,6 +149,24 @@
 .album-sticker.waiting .album-word {
   background: #fcf7eb;
 }
+.album-word { gap: 0; }
+.album-word button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+}
+.album-word button:last-child {
+  flex: 0 0 46px;
+  background: #d8ebce;
+  color: #2e5d40;
+}
+.album-word span { font-size: 13px; }
+.album-sticker:has(.sticker-hop) .album-word { background: #ffe4a3; }
 .album-word strong {
   font:
     600 30px/1.25 "Kaiti SC",

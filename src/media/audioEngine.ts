@@ -6,7 +6,7 @@ import { stopEffects } from "./effects";
 export { feedback, type Cue } from "./effects";
 
 export type Timing = { text: string; startMs: number; endMs: number };
-type PlaybackEvents = {
+export type PlaybackEvents = {
   onEnded?: () => void;
   onError?: () => void;
 };
@@ -27,12 +27,15 @@ export function observePlayback(listener: () => void) {
   };
 }
 export const audiblePlayback = () => audibleId;
+// 等待启动和连续播放的间隔也要停下引导计时，不能在两段语音之间插话。
+export const speechBusy = () => !!playing || !!cancelSequence;
 function notifyPlayback(id: number | null, cancelled = false) {
   if (audibleId === id && !cancelled) return;
   audibleId = id;
   for (const fn of observers) fn();
 }
 export const currentPlayback = () => playbackId;
+export const audioTimeoutMs = 8000;
 let detach: (() => void) | undefined;
 
 export function characterAt(
@@ -66,12 +69,13 @@ export function characterAt(
 
 export function stopAudio() {
   playbackId++;
+  const wasBusy = speechBusy();
   cancelSequence?.();
   cancelSequence = undefined;
   // 在 play() 尚未完成时也要通知被抢占的播放器。
-  notifyPlayback(null, !!playing);
   const previous = playing;
   playing = undefined;
+  notifyPlayback(null, wasBusy);
   detach?.();
   detach = undefined;
   if (previous) {
@@ -133,6 +137,7 @@ export function playSequence(
         if (ok) onStart?.();
         if (last) {
           cancelSequence = undefined;
+          if (!playing) notifyPlayback(null, true);
           resolve(ok);
         }
       });
@@ -149,27 +154,63 @@ async function startFile(
     `/audio/${name}.${audioRevision.format}?v=${audioRevision.revision}`,
   );
   playing = audio;
-  const finish = () => {
+  notifyPlayback(null, true);
+  // 部分 WebView 在离线加载或切换音频输出后不会触发 error 或 ended。
+  // 只限制没有任何进度的时间，长故事正常播放时不会被截断。
+  let timeout: number;
+  let position = 0;
+  let failedPlayback = false;
+  let release!: () => void;
+  const stopped = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  let clearHighlight: (() => void) | undefined;
+  detach = () => {
+    window.clearTimeout(timeout);
+    audio.ontimeupdate = null;
+    release();
+    clearHighlight?.();
+  };
+  const finish = (failed = false) => {
     if (playing !== audio) return;
-    notifyPlayback(null);
-    const completed = audio.ended && !audio.error;
+    const completed = !failed && audio.ended && !audio.error;
+    failedPlayback = !completed;
     // 正常结束或加载失败不应递增取消序号，否则听音题会忽略本次结果。
     playing = undefined;
+    notifyPlayback(null, true);
     detach?.();
     detach = undefined;
     if (completed) track?.onEnded?.();
-    else track?.onError?.();
+    else {
+      audio.pause();
+      track?.onError?.();
+    }
   };
-  audio.onended = finish;
+  function watch() {
+    window.clearTimeout(timeout);
+    position = audio.currentTime;
+    timeout = window.setTimeout(() => {
+      if (audio.currentTime > position) watch();
+      else finish(true);
+    }, audioTimeoutMs);
+  }
+  watch();
+  audio.ontimeupdate = () => {
+    if (audio.currentTime > position) watch();
+  };
+  audio.onended = () => finish();
+  audio.onerror = () => finish(true);
 
   try {
-    await audio.play();
-    if (playing !== audio) return true;
+    await Promise.race([audio.play(), stopped]);
+    if (playing !== audio) return !failedPlayback;
     notifyPlayback(playbackId);
-    audio.onerror = finish;
     if (track && "timings" in track && playing === audio) {
-      const boundaries = await track.timings;
-      if (playing !== audio) return true;
+      let boundaries: Timing[] = [];
+      // 时间轴缺失时先按时长高亮，不能让网络请求阻塞已开始的题音。
+      void track.timings.then((cues) => {
+        boundaries = cues;
+      });
       let frame = 0;
       let current = -1;
       const tick = () => {
@@ -187,7 +228,7 @@ async function startFile(
         if (index !== current) track.highlight((current = index));
         frame = requestAnimationFrame(tick);
       };
-      detach = () => {
+      clearHighlight = () => {
         cancelAnimationFrame(frame);
         track.highlight(-1);
       };
@@ -196,8 +237,8 @@ async function startFile(
     return true;
   } catch {
     // 切换、静音或退出主动取消旧请求时，不显示过期的播放失败提示。
-    if (playing !== audio) return true;
-    finish();
+    if (playing !== audio) return !failedPlayback;
+    finish(true);
     return false;
   }
 }
@@ -220,10 +261,11 @@ export function speakBookPage(
   text: string,
   highlight: Track["highlight"],
   onEnded: () => void,
+  onError?: () => void,
 ) {
   const key = "books/" + encodeURIComponent(id) + "-" + page;
   const timings = loadTimings("books", id, key);
-  return playFile(key, { text, timings, highlight, onEnded });
+  return playFile(key, { text, timings, highlight, onEnded, onError });
 }
 export function speakBookLetter(char: string, reading?: string) {
   if (!/^\p{Script=Han}$/u.test(char)) return Promise.resolve(false);
@@ -234,10 +276,12 @@ export function speakBookLetter(char: string, reading?: string) {
   );
 }
 
-export const speakCharacter = (id: string) => playFile(encodeURIComponent(id));
-export const speakStory = (id: string) =>
-  playFile("stories/" + encodeURIComponent(id));
-export const speakGuide = (id: keyof typeof guides) => playFile("guides/" + id);
+export const speakCharacter = (id: string, events?: PlaybackEvents) =>
+  playFile(encodeURIComponent(id), events);
+export const speakStory = (id: string, events?: PlaybackEvents) =>
+  playFile("stories/" + encodeURIComponent(id), events);
+export const speakGuide = (id: keyof typeof guides, events?: PlaybackEvents) =>
+  playFile("guides/" + id, events);
 export const speakWord = (id: string, index: number) =>
   playFile(`words/${encodeURIComponent(id)}-${index}`);
 export function speakExploration(

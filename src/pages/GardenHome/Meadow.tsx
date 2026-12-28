@@ -23,6 +23,7 @@ export function Meadow({
 }) {
   const [play, setPlay] = useState<{ spot: Landmark; seq: number }>();
   const [lit, light] = useState(dusk);
+  const [waves, wave] = useState(0);
   const next = landmarks.find((d) => !decor.includes(d.id));
   const dark = play?.spot.id === "lantern" && !lit;
   function touch(spot: Landmark) {
@@ -37,11 +38,24 @@ export function Meadow({
           "meadow" + (dusk ? " evening" : "") + (resting ? " sleeping" : "")
         }
       >
-        <RabbitCompanion
-          paused={resting}
-          mood={resting ? "idle" : play ? "happy" : "wave"}
-          className="meadow-rabbit"
-        />
+        {!decor.length && !resting ? (
+          <button
+            className={"meadow-rabbit" + (waves ? "" : " rabbit-point")}
+            onClick={() => {
+              wave((n) => n + 1);
+              feedback("pick", effects);
+            }}
+            aria-label="和小兔打招呼"
+          >
+            <RabbitCompanion key={waves} mood={waves ? "wave" : "idle"} />
+          </button>
+        ) : (
+          <RabbitCompanion
+            paused={resting}
+            mood={resting ? "idle" : play ? "happy" : "wave"}
+            className="meadow-rabbit"
+          />
+        )}
         {landmarks.map((d, i) => {
           if (!decor.includes(d.id)) return null;
           const active = play?.spot === d;
@@ -88,7 +102,9 @@ export function Meadow({
             : (play?.spot.text ??
               (decor.length
                 ? "点一点，花园里藏着什么？"
-                : "和小兔一起认字，种下第一丛花。"))}
+                : waves
+                  ? "你好呀！和小兔一起种花吧。"
+                  : "点点小兔，打个招呼吧！"))}
       </div>
       <div className="meadow-growth">
         <GardenArt

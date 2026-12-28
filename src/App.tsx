@@ -7,7 +7,7 @@ import {
   type ProfileIndex,
 } from "./domain/store";
 import { dayKey } from "./domain/scheduler";
-import { Setup } from "./app/Setup";
+import { catalogById } from "./domain/catalog";
 import { AboutDialog } from "./app/AboutDialog";
 import { ActivityControls } from "./app/activityContext";
 import { ActivityOverlay } from "./app/ActivityOverlay";
@@ -68,6 +68,7 @@ function Garden({
     navigate,
     start,
     startPark,
+    startAdventure,
     read,
     exit,
     bookStamp,
@@ -80,6 +81,15 @@ function Garden({
     settings.pace === "gentle" ? 2 : 3,
   );
   const today = dayKey(Date.now());
+  const task =
+    snapshot.daily?.day === today && snapshot.daily.profile === profiles.current
+      ? snapshot.daily
+      : undefined;
+  const resume = task?.round;
+  const displayIds = resume?.ids ?? task?.done;
+  const displayed = displayIds
+    ? displayIds.map((id) => catalogById.get(id)!)
+    : daily;
   const [bonus, grant] = useState("");
   const [playing, setPlaying] = useState(false);
   const hour = new Date().getHours();
@@ -88,6 +98,11 @@ function Garden({
     settings.dailyLimitMinutes !== "unlimited" &&
     (state.days[today]?.seconds ?? 0) >= settings.dailyLimitMinutes * 60;
   const resting = (over || bedtime) && bonus !== today;
+  const expired =
+    overlay?.kind === "session" && overlay.daily && overlay.daily.day !== today;
+  useEffect(() => {
+    if (expired) home();
+  }, [expired, home]);
   const booksAllowed = !over || !settings.limitBooks;
   const page =
     resting && !playing && !(route === "books" && booksAllowed)
@@ -102,6 +117,7 @@ function Garden({
   }, [overlay, page, route, home]);
   const navigation = { resting, booksAllowed };
   const [albumPage, setAlbumPage] = useState(0);
+  const [trailView, setTrailView] = useState<{ level: number; part: number }>();
   const [gardenTheme, setGardenTheme] = useState<ThemeId>("park");
   const [gameTheme, setGameTheme] = useState<ThemeId | "all">("all");
 
@@ -175,7 +191,7 @@ function Garden({
               </p>
             }
           >
-            {overlay ? (
+            {expired ? null : overlay ? (
               <ActivityOverlay
                 resting={resting}
                 booksAllowed={booksAllowed}
@@ -213,7 +229,27 @@ function Garden({
                     bedtime={bedtime}
                     booksAllowed={booksAllowed}
                     state={state}
-                    daily={daily}
+                    daily={displayed}
+                    profile={
+                      profiles.profiles.length > 1
+                        ? profiles.profiles.find(
+                            (p) => p.id === profiles.current,
+                          )
+                        : undefined
+                    }
+                    blocked={!!dialog || background}
+                    status={resume ? "resume" : task?.done ? "done" : "new"}
+                    startDaily={() => {
+                      if (resting) return;
+                      const items = resume ? displayed : daily;
+                      if (!items.length) return explore();
+                      start(
+                        items,
+                        "learn",
+                        undefined,
+                        task ?? { day: today, profile: profiles.current },
+                      );
+                    }}
                     shelf={snapshot.books}
                     due={due}
                     wardrobe={snapshot.wardrobe}
@@ -223,6 +259,7 @@ function Garden({
                     start={start}
                     parkLabel={parkLabel}
                     startPark={openPark}
+                    startAdventure={() => startAdventure(bonus === today)}
                     unread={unread}
                     openBooks={openBooks}
                     sound={settings.sound}
@@ -249,6 +286,8 @@ function Garden({
                 )}
                 {page === "explore" && (
                   <WorldMap
+                    view={trailView}
+                    remember={setTrailView}
                     stamps={snapshot.stamps}
                     onStamp={onStamp}
                     state={state}
@@ -262,6 +301,8 @@ function Garden({
                 {page === "games" && (
                   <Games
                     onMagic={openMagic}
+                    startAdventure={() => startAdventure(bonus === today)}
+                    adventure={snapshot.adventure}
                     discoveries={snapshot.magicDiscoveries.length}
                     {...{
                       state,
@@ -304,14 +345,12 @@ function Garden({
           openAbout={openAbout}
         />
       )}
-      {!settings.setupDone && !overlay && !dialog && (
-        <Setup
-          settings={settings}
-          save={(next) => actions.setSnapshot({ ...snapshot, settings: next })}
-        />
-      )}
       {dialog === "gate" && (
-        <ParentGate onClose={closeDialog} onPass={() => setDialog("parents")} />
+        <ParentGate
+          onClose={closeDialog}
+          onHome={home}
+          onPass={() => setDialog("parents")}
+        />
       )}
       {dialog === "about" && <AboutDialog onClose={closeDialog} />}
       {dialog === "parents" && (
@@ -331,7 +370,9 @@ function Garden({
                   }
                 : undefined
             }
-            start={(items, compare) => start(items, "learn", compare)}
+            start={(items, compare) => {
+              if (!resting) start(items, "learn", compare);
+            }}
             snapshot={snapshot}
             onChange={actions.setSnapshot}
             onClose={closeDialog}

@@ -1,5 +1,6 @@
 import {
   BADGE_IDS,
+  assistanceReasons,
   activityGuides,
   type LearningState,
   type AppSettings,
@@ -11,24 +12,38 @@ import {
   isValidStoredSession,
 } from "../game/session";
 import { sceneIds, type SceneId, type ParkSession } from "../game/contracts";
+import {
+  createAdventureProgress,
+  migrateAdventure,
+  isAdventureProgress,
+  type AdventureProgress,
+} from "../game/adventure/progress";
 import { intervals, stages } from "./scheduler";
 import { books } from "./bookProgress";
 import { chapterEnds } from "./trail";
 import { accessories, landmarks, type Wardrobe, type Landmark } from "./garden";
 import { discoveryChars } from "../activities/MagicWorkbench/recipes";
 import { catalogById } from "./catalog";
+import { restoreDaily, type DailyTask } from "./daily";
 
 export type AppSnapshot = {
   version: 3;
+  daily?: DailyTask;
   wardrobe: Wardrobe;
   gardenDecor: Landmark["id"][];
   magicDiscoveries: string[];
   stamps: Record<string, number>;
   learning: LearningState;
+  adventure: AdventureProgress;
   scenes: { park: ParkSession } & Partial<Record<SceneId, ParkSession>>;
   books: Record<
     string,
-    { unlockedAt: number; readCount: number; page?: number }
+    {
+      unlockedAt: number;
+      readCount: number;
+      page?: number;
+      lastReadAt?: number;
+    }
   >;
   settings: AppSettings;
 };
@@ -49,6 +64,7 @@ export function createSnapshot(): AppSnapshot {
       parentKnown: [],
       days: {},
     },
+    adventure: createAdventureProgress(),
     scenes: { park: createParkSession() },
     books: {},
     settings: {
@@ -56,13 +72,14 @@ export function createSnapshot(): AppSnapshot {
       pinyin: false,
       enableStroke: false,
       pace: "gentle",
-      setupDone: false,
+      setupDone: true,
       heardGuides: [],
       dailyLimitMinutes: 15,
       limitBooks: false,
       bedtime: false,
       enableSfx: true,
       enableSpeakAlong: true,
+      enableMicrophone: false,
       dailyNewLimit: 3,
       quizChoices: "auto",
       sessionMinutes: 5,
@@ -85,6 +102,14 @@ function validSettings(value: unknown) {
     [10, 15, 20, 30, "unlimited"].includes(value.dailyLimitMinutes as number) &&
     ["gentle", "steady"].includes(value.pace as string) &&
     uniqueList(value.heardGuides, activityGuides) &&
+    (value.enableMicrophone === undefined ||
+      typeof value.enableMicrophone === "boolean") &&
+    (value.guidePractice === undefined ||
+      (isRecord(value.guidePractice) &&
+        Object.entries(value.guidePractice).every(
+          ([key, n]) =>
+            activityGuides.some((guide) => guide === key) && n === 1,
+        ))) &&
     [
       "limitBooks",
       "bedtime",
@@ -188,6 +213,9 @@ function validProgress(id: string, raw: unknown) {
           "assisted",
           "independent",
         ].includes(e.outcome) &&
+        (e.assistance === undefined ||
+          (e.outcome === "assisted" &&
+            assistanceReasons.includes(e.assistance))) &&
         (e.chosenId === undefined ||
           (e.outcome === "incorrect" &&
             e.chosenId !== id &&
@@ -300,6 +328,7 @@ function isSnapshot(
             !d.ids.length)) &&
         ids(d.ids),
     ) &&
+    isAdventureProgress(value.adventure) &&
     isRecord(value.scenes) &&
     isValidStoredSession(value.scenes.park) &&
     Object.entries(value.scenes).every(
@@ -314,6 +343,7 @@ function isSnapshot(
         book &&
         isRecord(b) &&
         timestamp(b.unlockedAt) &&
+        (b.lastReadAt === undefined || timestamp(b.lastReadAt)) &&
         count(b.readCount) &&
         (b.page === undefined || (count(b.page) && b.page < book.pages.length))
       );
@@ -343,7 +373,9 @@ export function parseBackup(raw: string | null): AppSnapshot | null {
       delete v.flowerEquipped;
       delete v.flowerUnlocked;
     }
-    // 仅补齐后续版本新增的设置，旧版必填字段仍须完整通过校验。
+    // 仅补齐旧版缺少的字段，不覆盖已有但损坏的进度。
+    if (!("adventure" in v)) v.adventure = createAdventureProgress();
+    else v.adventure = migrateAdventure(v.adventure);
     if (isRecord(v.settings))
       v.settings = {
         dailyLimitMinutes: 15,
@@ -355,6 +387,8 @@ export function parseBackup(raw: string | null): AppSnapshot | null {
         ...v.settings,
       };
     if (!isSnapshot(v)) return null;
+    v.settings.setupDone = true;
+    if (v.daily) v.daily = restoreDaily(v.daily, v);
     for (const id of sceneIds) {
       const s = v.scenes[id];
       if (s) v.scenes[id] = restoreParkSession(s, id);

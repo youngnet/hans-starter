@@ -91,10 +91,19 @@ export type BadgeRecords = Partial<
 
 export type ActivityMode = "learn" | "listen" | "pair" | "apple";
 export type MasteryStage = "seed" | "sprout" | "bud" | "bloom";
+export const assistanceReasons = [
+  "retry",
+  "picture",
+  "sample",
+  "muted",
+  "unavailable",
+] as const;
+export type Assistance = (typeof assistanceReasons)[number];
 export type LearningEvent = {
   at: number;
   outcome: LearningOutcome | "stroke" | "build";
   chosenId?: string;
+  assistance?: Assistance;
 };
 export type CharacterProgress = {
   stage: MasteryStage;
@@ -141,9 +150,11 @@ export type AppSettings = Settings & {
   pace: "gentle" | "steady";
   setupDone: boolean;
   heardGuides: ActivityGuide[];
+  guidePractice?: Partial<Record<ActivityGuide, 1>>;
   enableStroke: boolean;
   enableSfx: boolean;
   enableSpeakAlong: boolean;
+  enableMicrophone?: boolean;
   dailyNewLimit: 1 | 2 | 3;
   quizChoices: "auto" | 2 | 3 | 4;
 };

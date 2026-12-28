@@ -1,6 +1,6 @@
 import { useContext, useEffect, useLayoutEffect, useRef } from "react";
 import { flushSync } from "react-dom";
-import { House, Play, Ear, SpeakerSlash } from "@phosphor-icons/react";
+import { Books, House, Play, Ear, SpeakerSlash } from "@phosphor-icons/react";
 import { Dialog } from "../components/Dialog";
 import { speakGuide, stopAudio } from "../media/audioEngine";
 import RabbitCompanion from "../media/RabbitCompanion";
@@ -87,26 +87,33 @@ export function PauseDialog({
   resume,
   exit,
   sound,
+  shelf,
+  exitLabel = "回花园",
 }: {
   resume: () => void;
   exit: () => void;
   sound: boolean;
+  shelf?: () => void;
+  exitLabel?: string;
 }) {
   const background = useContext(ActivityControls)?.background;
   useEffect(() => {
-    if (!sound || document.hidden || background) return;
+    if (!sound || exitLabel !== "回花园" || document.hidden || background)
+      return;
     const timer = window.setTimeout(() => {
       if (!document.hidden) void speakGuide("pause");
     }, 80);
     return () => window.clearTimeout(timer);
-  }, [sound, background]);
+  }, [sound, background, exitLabel]);
   function keepPlaying() {
     stopAudio();
     resume();
   }
   return (
     <Dialog
-      title="要回花园休息了吗？"
+      title={
+        exitLabel === "回花园" ? "要回花园休息了吗？" : `要${exitLabel}吗？`
+      }
       onClose={keepPlaying}
       className="rest-dialog"
     >
@@ -115,9 +122,14 @@ export function PauseDialog({
         <Play size={32} weight="fill" />
         继续玩
       </button>
+      {shelf && (
+        <button className="button secondary" onClick={shelf}>
+          <Books size={32} weight="duotone" /> 回书架
+        </button>
+      )}
       <button className="button secondary" onClick={exit}>
         <House size={32} weight="duotone" />
-        回花园
+        {exitLabel}
       </button>
     </Dialog>
   );
@@ -129,7 +141,7 @@ export function MutedNotice() {
       <RabbitCompanion mood="think" />
       <Ear size={32} />
       <SpeakerSlash size={30} />
-      静音陪读，请家人一起读
+      声音关着，看图也能玩
     </span>
   );
 }

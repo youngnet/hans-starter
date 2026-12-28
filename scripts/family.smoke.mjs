@@ -59,7 +59,6 @@ try {
       point.y + point.height / 2,
     );
   }
-  await tap("继续");
   await page.waitForFunction(
     () =>
       window.heard.at(-1) === "/audio/ri.m4a" &&
@@ -81,7 +80,7 @@ try {
   await page.getByRole("button", { name: /添加宝贝/ }).tap();
   await page.getByLabel("宝贝昵称").fill("朵朵");
   await tap("保存档案");
-  await tap("进入花园");
+  await button("和小兔一起玩").waitFor();
   assert.equal(await button("生活寻宝卡").count(), 0);
   await openParents(page);
   await page.getByRole("button", { name: /🐰 宝贝/ }).tap();

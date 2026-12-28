@@ -126,6 +126,9 @@ export function ParkGame({
   paused,
   reducedMotion,
   onAction,
+  helpLevel,
+  onMove,
+  onHelp,
   sceneId = "park",
 }: ParkSceneProps) {
   const scene = scenes[sceneId];
@@ -138,6 +141,9 @@ export function ParkGame({
       aria-busy="false"
     >
       <SceneExplorer
+        helpLevel={helpLevel}
+        onMove={onMove}
+        onHelp={onHelp}
         scene={currentScene}
         interaction={task}
         completed={completed}

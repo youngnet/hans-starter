@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import {
-  ArrowCounterClockwise,
+  Check,
+  ChatTeardropDots,
   Microphone,
   SpeakerHigh,
   Stop,
@@ -12,7 +13,7 @@ import {
   speakGuide,
   stopAudio,
 } from "../../media/audioEngine";
-import { listenForVoice } from "../../media/voiceLevel";
+import { listenForVoice, microphoneGranted } from "../../media/voiceLevel";
 import type { CharacterData, AppSettings } from "../../types";
 import { sceneFor, SoundScene } from "./scenes";
 import "./speak.css";
@@ -21,18 +22,23 @@ type Phase =
   | "ready"
   | "requesting"
   | "listening"
-  | "family"
   | Exclude<Awaited<ReturnType<typeof listenForVoice>>, "cancelled">;
 const notices = {
   requesting: "正在准备麦克风，请稍等…",
-  quiet: "没听清，休息一下再试吧。",
-  denied: "没有麦克风权限，和家人一起读吧。",
-  unavailable: "麦克风暂时用不了，和家人一起读吧。",
-  timeout: "麦克风还没准备好，稍后再试吧。",
+  quiet: "小声读也可以，读好了就点勾。",
+  denied: "自己读一读，读好了就点勾。",
+  unavailable: "自己读一读，读好了就点勾。",
+  timeout: "自己读一读，读好了就点勾。",
 };
 
-type Props = { item: CharacterData; settings: AppSettings };
-export default function SpeakAlong({ item, settings }: Props) {
+type Props = {
+  item: CharacterData;
+  settings: AppSettings;
+  onDialog?: (open: boolean) => void;
+};
+export default function SpeakAlong({ item, settings, onDialog }: Props) {
+  const [canListen, setCanListen] = useState(false);
+  const [turn, setTurn] = useState(false);
   const [open, setOpen] = useState(false);
   const [phase, setPhase] = useState<Phase>("ready");
   const [level, setLevel] = useState(0);
@@ -41,7 +47,7 @@ export default function SpeakAlong({ item, settings }: Props) {
   const playing = useRef(0);
   const scene = sceneFor(item.char);
   const busy = phase === "requesting" || phase === "listening";
-  const done = phase === "heard" || phase === "family";
+  const done = phase === "heard";
 
   function cancel() {
     active.current?.abort();
@@ -52,16 +58,24 @@ export default function SpeakAlong({ item, settings }: Props) {
   function close() {
     cancel();
     setOpen(false);
+    onDialog?.(false);
   }
   // 在弹窗关闭和旅程暂停、切字、离开时都停止采集，恢复时必须重新点击。
   useLayoutEffect(() => {
     if (!open) return;
+    let alive = true;
+    if (settings.enableMicrophone)
+      void microphoneGranted().then((ok) => {
+        if (alive) setCanListen(ok);
+      });
     const onVisibilityChange = () => {
       if (document.hidden) close();
     };
     window.addEventListener("pagehide", close);
     document.addEventListener("visibilitychange", onVisibilityChange);
     return () => {
+      alive = false;
+      onDialog?.(false);
       window.removeEventListener("pagehide", close);
       document.removeEventListener("visibilitychange", onVisibilityChange);
       cancel();
@@ -72,27 +86,48 @@ export default function SpeakAlong({ item, settings }: Props) {
     if (active.current || !settings.sound) return;
     setDemoFailed(false);
     const id = ++playing.current;
-    void speakCharacter(item.id).then((ok) => {
-      if (id === playing.current && !ok) setDemoFailed(true);
-    });
+    setTurn(false);
+    const yourTurn = () => {
+      if (id === playing.current) setTurn(true);
+    };
+    void speakCharacter(item.id, { onEnded: yourTurn, onError: yourTurn }).then(
+      (ok) => {
+        if (id === playing.current && !ok) {
+          setDemoFailed(true);
+          setTurn(true);
+        }
+      },
+    );
   }
   function prepare() {
     setPhase("ready");
+    setCanListen(false);
+    setTurn(!settings.sound);
+    onDialog?.(true);
     setOpen(true);
     demo();
   }
-  function celebrate(result: "heard" | "family") {
-    setPhase(result);
-    if (result === "heard" && settings.sound) void speakGuide(scene.guide);
-    else feedback("bloom", settings.sound && settings.enableSfx);
-  }
   async function start() {
-    if (active.current || document.hidden) return;
+    if (
+      active.current ||
+      document.hidden ||
+      !settings.enableMicrophone ||
+      !canListen
+    )
+      return;
     cancel();
     const request = new AbortController();
     active.current = request;
     setLevel(0);
     setPhase("requesting");
+    const granted = await microphoneGranted();
+    if (request.signal.aborted) return;
+    if (!granted || document.hidden) {
+      active.current = null;
+      setCanListen(false);
+      setPhase("denied");
+      return;
+    }
     const result = await listenForVoice(request.signal, (value) => {
       if (request.signal.aborted) return;
       setPhase("listening");
@@ -100,28 +135,29 @@ export default function SpeakAlong({ item, settings }: Props) {
     });
     if (active.current !== request) return;
     active.current = null;
-    if (result === "heard") celebrate(result);
-    else if (result !== "cancelled") setPhase(result);
+    if (result === "cancelled") return;
+    setPhase(result);
+    if (result === "heard" && settings.sound) void speakGuide(scene.guide);
+    else if (result === "denied" || result === "unavailable")
+      setCanListen(false);
   }
   const message =
-    phase === "ready"
-      ? demoFailed
-        ? "示范音暂时打不开，可以和家人一起读。"
-        : scene.invitation + "吧！"
-      : phase === "listening"
+    phase === "ready" || phase === "listening"
+      ? turn || demoFailed || busy
         ? "轮到你啦，读一读「" + item.char + "」"
-        : phase === "heard" || phase === "family"
-          ? scene.celebration
-          : notices[phase];
+        : "先听小兔读一遍"
+      : done
+        ? scene.celebration
+        : notices[phase];
   return (
     <>
       <button className="button secondary speak-entry" onClick={prepare}>
-        <Microphone weight="duotone" size={25} />
+        <ChatTeardropDots weight="duotone" size={25} />
         开口跟读
       </button>
       {open && (
         <Dialog className="speak-dialog" title="开口跟读" onClose={close}>
-          <SoundScene scene={scene.name} celebrate={done} />
+          <SoundScene scene={scene.name} celebrate={done || (turn && !busy)} />
           <div className="voice-word">
             <div>
               {settings.pinyin && <small>{item.pinyin}</small>}
@@ -133,13 +169,13 @@ export default function SpeakAlong({ item, settings }: Props) {
                 听示范
               </button>
             ) : (
-              <span>和家人一起读</span>
+              <span>看着字，读一读</span>
             )}
           </div>
           <div className="voice-status" role="status">
             {message}
           </div>
-          {phase === "listening" ? (
+          {phase === "listening" && (
             <div
               className="voice-meter"
               aria-label="当前音量"
@@ -152,24 +188,6 @@ export default function SpeakAlong({ item, settings }: Props) {
                 <i key={i} className={i < level ? "lit" : ""} />
               ))}
             </div>
-          ) : (
-            !done && (
-              <div className="voice-privacy">
-                {phase === "ready" ? (
-                  <>
-                    点「开始跟读」才会使用麦克风。
-                    <br />
-                    只在本机测音量，不录音、不上传。
-                  </>
-                ) : busy ? (
-                  "请家长确认麦克风权限。"
-                ) : phase === "denied" ? (
-                  "如需开启，请家长在系统或浏览器设置中允许使用麦克风。"
-                ) : (
-                  "不用麦克风也可以点「和家人读完了」。"
-                )}
-              </div>
-            )
           )}
           <div className="voice-controls">
             {busy ? (
@@ -178,43 +196,34 @@ export default function SpeakAlong({ item, settings }: Props) {
                 onClick={() => {
                   cancel();
                   setPhase("ready");
+                  setTurn(true);
                 }}
               >
-                <Stop weight="fill" size={21} />
-                停止跟读
+                <Stop weight="fill" size={21} /> 停止跟读
               </button>
-            ) : done ? (
-              <>
-                <button className="button secondary" onClick={prepare}>
-                  <ArrowCounterClockwise size={21} />
-                  再读一次
-                </button>
-                <button className="button primary" onClick={close}>
-                  回到字卡
-                </button>
-              </>
             ) : (
-              <button className="button primary" onClick={() => void start()}>
-                <Microphone weight="fill" size={23} />
-                {phase === "ready" ? "开始跟读" : "再试一次"}
-              </button>
-            )}
-          </div>
-          {!done && (
-            <div className="voice-alternatives">
-              {!busy && (
+              canListen && (
                 <button
-                  onClick={() => {
-                    cancel();
-                    celebrate("family");
-                  }}
+                  className="button secondary"
+                  onClick={() => void start()}
                 >
-                  和家人读完了
+                  <Microphone weight="fill" size={23} /> 检测音量
                 </button>
-              )}
-              <button onClick={close}>这次跳过</button>
-            </div>
-          )}
+              )
+            )}
+            <button
+              className="button primary"
+              onClick={() => {
+                close();
+                feedback("bloom", settings.sound && settings.enableSfx);
+              }}
+            >
+              <Check size={27} weight="bold" /> 读好了
+            </button>
+          </div>
+          <div className="voice-alternatives">
+            <button onClick={close}>这次跳过</button>
+          </div>
         </Dialog>
       )}
     </>

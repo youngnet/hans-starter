@@ -47,9 +47,7 @@ it("熟悉期先挖空部件并提供听音、图片和静音辅助入口", () =
   ).toBeNull();
   expect(screen.getByRole("button", { name: "听花的读音" })).toBeTruthy();
   expect(screen.getByRole("button", { name: "听图画和解释" })).toBeTruthy();
-  expect(
-    screen.getByRole("button", { name: "声音关着，和家人一起读" }),
-  ).toBeTruthy();
+  expect(screen.getByRole("button", { name: "看样字" })).toBeTruthy();
   expect(screen.getByLabelText("第一个部件").textContent).toBe("？");
 });
 

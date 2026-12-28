@@ -19,8 +19,10 @@ import { characters } from "./data/content";
 vi.mock("./media/audioEngine", () => ({
   playSequence: vi.fn(async () => true),
   currentPlayback: () => 0,
+  audioTimeoutMs: 8000,
   observePlayback: () => () => {},
   audiblePlayback: () => null,
+  speechBusy: () => false,
   feedback: vi.fn(),
   speakWord: vi.fn(async () => true),
   speakCharacter: vi.fn(async () => true),
@@ -178,7 +180,7 @@ it("首次徽章入册，刷新后能查看获得原因且同一轮不误算重�
   fireEvent.click(screen.getByRole("button", { name: "答案日" }));
   await screen.findByRole("button", { name: "浇浇水" }, { timeout: 2000 });
   expect(screen.queryByRole("dialog")).toBeNull();
-  expect(screen.queryByRole("button", { name: "玩好了" })).toBeNull();
+  expect(screen.getByRole("button", { name: "玩好了" })).toBeTruthy();
   await waitFor(() =>
     expect(Object.keys(stored().learning.badges)).toEqual(["learn"]),
   );
@@ -632,13 +634,16 @@ it("徽章支持键盘翻面查看日期", async () => {
   expect(flip.getAttribute("aria-pressed")).toBe("true");
 });
 
-it("点 L1 主卡大字可以直接变形，听读音仍有独立入口", async () => {
+it("点 L1 主卡大字读音，魔法棒打开变形并能直接回到字卡", async () => {
   render(<App />);
   fireEvent.click(screen.getByRole("button", { name: "认识日" }));
-  const word = await screen.findByRole("button", { name: "看看日怎么变" });
-  fireEvent.click(word);
+  const word = await screen.findByRole("button", { name: "听日的读音" });
+  fireEvent.click(word.querySelector("strong")!);
+  expect(screen.queryByRole("dialog")).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "变一变" }));
   expect(screen.getByRole("dialog", { name: "日的变形故事" })).toBeTruthy();
-  fireEvent.click(screen.getByRole("button", { name: "关闭" }));
+  fireEvent.change(screen.getByRole("slider"), { target: { value: "100" } });
+  fireEvent.click(screen.getByRole("button", { name: "回到字卡" }));
   expect(screen.getByRole("button", { name: "听日的读音" })).toBeTruthy();
 });
 
@@ -689,15 +694,15 @@ it("读完绘本立即入册并显示盖章反馈，直接退出和重载不重�
   expect(screen.queryByText(/已盖进探险护照/)).toBeNull();
 });
 
-it("首次选择启蒙和点亮，刷新保留两字节奏且儿童侧没有静音开关", async () => {
+it("新档直接进入轻松启蒙和点亮，刷新保留两字节奏且儿童侧没有静音开关", () => {
   localStorage.clear();
   const app = render(<App />);
-  expect(
-    screen
-      .getByRole("button", { name: /轻松启蒙/ })
-      .getAttribute("aria-pressed"),
-  ).toBe("true");
-  fireEvent.click(screen.getByRole("button", { name: "进入花园" }));
+  expect(screen.queryByRole("dialog")).toBeNull();
+  expect(stored().settings).toMatchObject({
+    pace: "gentle",
+    setupDone: true,
+    enableMicrophone: false,
+  });
   expect(screen.getAllByRole("button", { name: /^认识.$/ })).toHaveLength(2);
   expect(screen.queryByRole("button", { name: "关闭声音" })).toBeNull();
   app.unmount();
@@ -738,7 +743,8 @@ it("在家长门内添加和切换宝贝，各自保留设置与进度，刷新�
     target: { value: "朵朵" },
   });
   fireEvent.click(screen.getByRole("button", { name: "保存档案" }));
-  fireEvent.click(await screen.findByRole("button", { name: "进入花园" }));
+  await screen.findByRole("button", { name: "和小兔一起玩" });
+  expect(await screen.findByLabelText("当前档案：朵朵")).toBeTruthy();
   expect(screen.queryByRole("button", { name: "听日的嫩芽" })).toBeNull();
   expect(stored().settings.pinyin).toBe(true);
   app.unmount();
@@ -771,4 +777,74 @@ it("七日混淆可以直接对比，查看后保留累计次数", async () => {
     expect(stored().learning.reviewedConfusions?.ri?.["mu-eye"]).toBe(1),
   );
   expect(stored().learning.confusions.ri["mu-eye"]).toBe(1);
+});
+
+it("首页整轮在答对动画中退出可续同一道题，关声也不丢辅助标记，最后一题立即结算", async () => {
+  const tap = async (name: string) =>
+    fireEvent.click(await screen.findByRole("button", { name }));
+  let view = render(<App />);
+  await tap("和小兔一起玩");
+  for (let i = 0; i < 2; i++) {
+    await tap("动手玩");
+    await tap("这次先跳过");
+  }
+  const planned = stored().daily!.round!.steps;
+  await waitFor(() =>
+    expect(screen.getByLabelText("答案日").hasAttribute("disabled")).toBe(
+      false,
+    ),
+  );
+  await tap("答案日");
+  expect(stored().daily?.round?.index).toBe(5);
+  await tap("暂停");
+  await tap("回花园");
+  await tap("继续玩");
+  expect(stored().daily?.round?.steps).toEqual(planned);
+  await tap("看看图片提示");
+  await tap("收起图片提示");
+  view.unmount();
+  view = render(<App />);
+  await tap("继续玩");
+  expect(
+    (await screen.findByRole("progressbar")).getAttribute("aria-valuenow"),
+  ).toBe("6");
+  await waitFor(() =>
+    expect(screen.getByLabelText("答案水").hasAttribute("disabled")).toBe(
+      false,
+    ),
+  );
+  await tap("答案水");
+  expect(stored().daily?.done).toEqual(["ri", "shui"]);
+  expect(stored().learning.sessions).toBe(1);
+  view.unmount();
+  render(<App />);
+  expect(await screen.findByText("今日小任务完成啦")).toBeTruthy();
+  expect(stored().learning.progress.ri.independentCount).toBe(1);
+  expect(stored().learning.progress.shui.assistedCount).toBe(1);
+  expect(stored().learning.sessions).toBe(1);
+  expect(stored().learning.badges.revisit).toBeUndefined();
+  openParents();
+  expect(await screen.findByText(/「水」看过图片提示后选对了/)).toBeTruthy();
+});
+
+it("未完成的推荐轮不能绕过家长时限，单次加时能续玩，退出后恢复休息", async () => {
+  const view = render(<App />);
+  fireEvent.click(screen.getByRole("button", { name: "和小兔一起玩" }));
+  fireEvent.click(await screen.findByRole("button", { name: "动手玩" }));
+  view.unmount();
+  const s = stored();
+  s.learning.days[dayKey(Date.now())] = { sessions: 0, ids: [], seconds: 900 };
+  localStorage.setItem(APP_STORAGE_KEY, JSON.stringify(s));
+  render(<App />);
+  expect(screen.queryByRole("button", { name: "继续玩" })).toBeNull();
+  expect(screen.getByRole("button", { name: "小兔睡着了" })).toBeTruthy();
+  openParents();
+  fireEvent.click(await screen.findByRole("button", { name: "再玩一轮" }));
+  fireEvent.click(await screen.findByRole("button", { name: "继续玩" }));
+  expect(
+    await screen.findByRole("button", { name: "这次先跳过" }),
+  ).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", { name: "暂停" }));
+  fireEvent.click(screen.getByRole("button", { name: "回花园" }));
+  expect(screen.getByRole("button", { name: "小兔睡着了" })).toBeTruthy();
 });

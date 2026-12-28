@@ -108,3 +108,77 @@
   .world-story-panel.world-reward { align-items:center; text-align:center; padding:18px 12px; background:radial-gradient(#fffcedfa,#fff8dddb 65%,#fff8ddb0); }
   .world-reward h1 { font-size:clamp(22px, 6vw, 28px); }
 }
+
+.world-toolbar .world-location {
+  background: #fffdf4;
+  box-shadow: 0 3px #e3dcc5;
+  border-radius: 30px;
+  padding: 2px 16px 2px 7px;
+  color: #345a40;
+  font-weight: 600;
+}
+.world-helper { width: 40px; }
+.world-quiz .world-hint {
+  height: 72px;
+  margin: 14px 0;
+  background: #fff0bf;
+  padding: 4px 18px;
+}
+.world-hint > :first-child { width: 62px; height: 60px; object-fit: contain; }
+.world-hint strong { font: 500 58px/1.1 "Kaiti SC", STKaiti, KaiTi, serif; }
+.world-answer.wrong { background: #e1e1d6; color: #818278; box-shadow: none; }
+.world-answers:is([data-help="1"], [data-help="2"]) .world-answer:not(:disabled) {
+  outline: 3px solid #ecc261;
+  outline-offset: 2px;
+}
+.world-answers .world-answer.rabbit-focus { background: #fff2c8; }
+.world-quiz .text-button { min-height: 48px; border-radius: 24px; }
+.world-quiz .world-quiz-feedback { min-height: 30px; }
+.world-playfield .scene-rabbit-help {
+  width: 10%;
+  height: 23%;
+  min-width: 44px;
+  min-height: 44px;
+  background: transparent;
+  border: 0;
+}
+.world-playfield [data-guide] {
+  box-shadow: 0 0 18px #ffe980, inset 0 0 16px #fffcc99c;
+  border-radius: 50%;
+}
+.world-playfield [data-guide]:not([data-guide="0"]) {
+  outline: 4px solid #ffe07b;
+}
+.world-playfield :is([data-guide="2"],[data-guide="3"])::after {
+  content: "";
+  position: absolute;
+  right: -2%;
+  bottom: -12%;
+  width: clamp(36px, 5.5vmin, 54px);
+  aspect-ratio: 68/76;
+  background: url("/assets/garden/tap.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+.scene-example {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  stroke: #fff797;
+  stroke-width: 8;
+  fill: none;
+  stroke-linecap: round;
+  filter: drop-shadow(0 2px 2px #935003);
+}
+.scene-example path { stroke-dasharray: .03 .04; }
+@media (prefers-reduced-motion: no-preference) {
+  .world-playfield [data-guide]::after { animation: rabbit-tap 1.35s ease-in-out 2; }
+  .scene-example path { animation: show-route 2s linear 2; }
+  @keyframes show-route { to { stroke-dashoffset: -.7; } }
+}
+@media (max-height: 700px) {
+  .world-phase-quiz .world-quiz, .world-phase-card .world-word-card {
+    padding: 12px; min-height: 430px;
+  }
+}

@@ -2,13 +2,17 @@ import rows from "../data/characters.json?catalog";
 import stories from "../data/books.json";
 import type { LearningState } from "../types";
 
-export const characters = rows.map(([id, char, level, theme, buildable]) => ({
-  id,
-  char,
-  level,
-  theme,
-  buildable,
-}));
+export const characters = rows.map(
+  ([id, char, level, theme, strokes, parts]) => ({
+    id,
+    char,
+    level,
+    theme,
+    strokes,
+    buildable: !!parts,
+    radicals: parts ? { parts: parts[0], distractor: parts[1] } : undefined,
+  }),
+);
 export type CatalogItem = (typeof characters)[number];
 export const catalogById = new Map(characters.map((item) => [item.id, item]));
 export const catalogByChar = new Map(characters.map((c) => [c.char, c]));

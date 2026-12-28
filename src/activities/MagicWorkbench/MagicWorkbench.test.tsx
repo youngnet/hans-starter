@@ -5,7 +5,13 @@ import { createSnapshot } from "../../domain/storage";
 import { markKnown, record } from "../../domain/scheduler";
 import MagicWorkbench from ".";
 
-const audio = vi.hoisted(() => ({ feedback: vi.fn() }));
+const audio = vi.hoisted(() => ({
+  feedback: vi.fn(),
+  stopAudio: vi.fn(),
+  speakGuide: vi.fn(async () => true),
+  observePlayback: () => () => {},
+  speechBusy: () => false,
+}));
 vi.mock("../../media/audioEngine", () => audio);
 
 const learning = createSnapshot().learning;
@@ -39,7 +45,9 @@ it("初始展示少量积木，点击两块木头会发现林并显示成功反�
 
   expect(screen.getByRole("heading", { name: "汉字积木魔法台" })).toBeTruthy();
   expect(screen.getByRole("button", { name: "积木木" })).toBeTruthy();
-  expect(screen.getByText(/把两块积木放到木桌上/)).toBeTruthy();
+  expect(screen.getByText("木 ＋ 木 → 林")).toBeTruthy();
+  expect(audio.speakGuide).not.toHaveBeenCalled();
+  expect(onDiscover).not.toHaveBeenCalled();
 
   const wood = screen.getByRole("button", { name: "积木木" });
   fireEvent.click(wood);
@@ -66,6 +74,10 @@ it("错误组合温柔提示，已发现卡片可以回看且退出可用", () =
   fireEvent.click(screen.getAllByRole("button", { name: "积木木" })[0]);
   fireEvent.click(screen.getByRole("button", { name: "积木日" }));
   expect(screen.getByRole("status").textContent).toContain("再试一块");
+  expect(screen.getByRole("button", { name: "取下木" })).toBeTruthy();
+  expect(screen.queryByRole("button", { name: "取下日" })).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "小兔帮忙" }));
+  expect(audio.speakGuide).toHaveBeenCalledWith("magic");
   expect(screen.getByRole("button", { name: "查看奇遇发现" })).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: "查看奇遇发现" }));
   expect(screen.getByText("两棵树，变成树林")).toBeTruthy();

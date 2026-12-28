@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { ArrowRight, Users } from "@phosphor-icons/react";
+import { ArrowRight, House, Users } from "@phosphor-icons/react";
 import { Dialog } from "../components/Dialog";
 import styles from "./Dialogs.module.css";
 
@@ -19,9 +19,11 @@ function challenge(previous?: string) {
 
 export function ParentGate({
   onClose,
+  onHome,
   onPass,
 }: {
   onClose: () => void;
+  onHome: () => void;
   onPass: () => void;
 }) {
   const [question, setQuestion] = useState(() => challenge());
@@ -75,6 +77,12 @@ export function ParentGate({
           进入家长专区 <ArrowRight size={19} />
         </button>
       </form>
+      <button
+        className="button secondary full-width gate-home"
+        onClick={onHome}
+      >
+        <House weight="duotone" size={26} /> 回花园
+      </button>
     </Dialog>
   );
 }

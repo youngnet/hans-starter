@@ -8,10 +8,13 @@ import {
 import { SpeakerHigh } from "@phosphor-icons/react";
 import {
   currentPlayback,
+  audioTimeoutMs,
   observePlayback,
   audiblePlayback,
   playSequence,
   type SequenceTrack,
+  type PlaybackEvents,
+  speakCharacter,
   speakGuide,
   speakExploration,
   stopAudio,
@@ -19,13 +22,24 @@ import {
 } from "../media/audioEngine";
 import type {
   AnswerResult,
+  Assistance,
   CharacterData,
   EffortBadgeId,
   AppSettings,
 } from "../types";
 import type { Evidence } from "../domain/scheduler";
 
+import { useRabbitHelp, type HelpButton } from "./useRabbitHelp";
+import type { RoundEvent, StepProgress } from "../domain/daily";
+
 export type ActivityStepProps = {
+  saved?: StepProgress;
+  choices?: string[];
+  checkpoint?: (event: RoundEvent) => void;
+  helpButton?: HelpButton;
+  onExplore?: () => void;
+  onNarrated?: () => void;
+  onPractice?: (success: boolean) => void;
   item: CharacterData;
   paused: boolean;
   onMuted?: () => void;
@@ -39,9 +53,24 @@ export type ActivityStepProps = {
   onAnswer: (result: AnswerResult, evidence: Evidence) => void;
 };
 
-// 同一轮的不同题目各自持有播放证明。切后台、静音、切题都让未返回的播放请求失效。
+type QuestionProps = Omit<ActivityStepProps, "settings"> & {
+  settings: Pick<AppSettings, "sound">;
+  answered?: boolean;
+  onAudioProof?: (heard: boolean) => void;
+};
+
+// 只在当前题音已经启动、没展示过答案时允许独立答对。暂停后重新取得播放凭据。
 export function useReading(
-  { item, settings, paused, onEffort, onMuted }: ActivityStepProps,
+  {
+    item,
+    settings,
+    paused,
+    onEffort,
+    onMuted,
+    saved,
+    checkpoint,
+    onAudioProof,
+  }: QuestionProps,
   waitForAudio = false,
 ) {
   const [notice, setNotice] = useState("");
@@ -50,78 +79,115 @@ export function useReading(
   const heard = useRef(false);
   const questionId = useRef(-1);
   const [pendingQuestion, setPendingQuestion] = useState<number | null>(null);
-  const helped = useRef(!settings.sound);
+  const helped = useRef(!settings.sound || !!saved?.helped);
+  const [sample, setSample] = useState(!settings.sound || !!saved?.example);
+  function hint(example: boolean, reason?: Assistance) {
+    helped.current = true;
+    if (example) {
+      setSample(true);
+      // 已切换到看样找字，即使题音卡在启动阶段也可以马上点选。
+      if (pendingQuestion !== null) {
+        token.current++;
+        setPendingQuestion(null);
+        stopAudio();
+      }
+    }
+    checkpoint?.({ type: "hint", example, reason });
+  }
   useLayoutEffect(() => {
-    if (!settings.sound) helped.current = true;
+    if (!settings.sound && waitForAudio) hint(true, "muted");
     return () => {
       token.current++;
       heard.current = false;
       stopAudio();
     };
   }, [settings.sound, paused, item.id]);
+  function failed() {
+    heard.current = false;
+    onAudioProof?.(false);
+    setPendingQuestion(null);
+    if (waitForAudio) hint(true, "unavailable");
+    setNotice(
+      settings.sound
+        ? "暂时无法播放，看看图和字吧。"
+        : "声音关着，看图也能玩。",
+    );
+  }
   async function read(
-    play: () => Promise<boolean>,
-    fallback: string,
+    play: (events: PlaybackEvents) => Promise<boolean>,
     question = false,
     intentional = true,
+    onEnded?: () => void,
   ) {
     if (paused) return;
     const current = ++token.current;
     setNotice("");
-    if (question) heard.current = false;
-    if (!settings.sound) onMuted?.();
-    const playback = settings.sound && play().catch(() => false);
+    if (question) {
+      heard.current = false;
+      onAudioProof?.(false);
+    }
+    if (!settings.sound) {
+      onMuted?.();
+      return;
+    }
+    const playback = play({
+      onEnded: () => {
+        if (current === token.current) onEnded?.();
+      },
+      onError: () => {
+        if (current !== token.current) return;
+        token.current++;
+        failed();
+      },
+    }).catch(() => false);
     const id = currentPlayback();
     if (question) {
       questionId.current = id;
-      if (waitForAudio && settings.sound) setPendingQuestion(id);
+      if (waitForAudio) setPendingQuestion(id);
     }
     const ok = await playback;
     if (current !== token.current) return;
     if (question && waitForAudio) setPendingQuestion(null);
     if (id !== currentPlayback()) return;
     if (ok) {
-      if (question) heard.current = true;
+      if (question) {
+        heard.current = true;
+        onAudioProof?.(true);
+      }
       if (intentional) onEffort("listening");
-    } else {
-      helped.current = true;
-      setNotice(
-        (settings.sound ? "暂时无法播放，" : "声音关着，") +
-          "和家人一起读“" +
-          fallback +
-          "”",
-      );
-    }
+    } else failed();
   }
-  const sentence = (intentional = true, before: SequenceTrack[] = []) =>
+  const sentence = (
+    intentional = true,
+    before: SequenceTrack[] = [],
+    onEnded?: () => void,
+  ) =>
     read(
-      () =>
+      (events) =>
         speakExploration(
           item.id,
           item.theme,
           {
             text: item.sentence + item.question,
             highlight: setHighlight,
+            ...events,
           },
           before,
         ),
-      item.sentence,
       true,
       intentional,
+      onEnded,
     );
-  // 设备长时间没有启动播放时，允许家长陪读。过期请求不能再提供听音证明。
   useLayoutEffect(() => {
     if (pendingQuestion === null || paused || !settings.sound) return;
     const timeout = window.setTimeout(() => {
       if (pendingQuestion !== currentPlayback()) return;
       token.current++;
       stopAudio();
-      helped.current = true;
-      setPendingQuestion(null);
-      setNotice("暂时无法播放，和家人一起读“" + item.word + "”");
-    }, 8000);
+      failed();
+    }, audioTimeoutMs);
     return () => window.clearTimeout(timeout);
-  }, [pendingQuestion, paused, settings.sound, item.word]);
+  }, [pendingQuestion, paused, settings.sound]);
   return {
     read,
     sentence,
@@ -129,71 +195,106 @@ export function useReading(
     notice,
     heard,
     helped,
+    hint,
+    sample,
     questionId,
     pendingQuestion,
   };
 }
 
 export function useQuestion(
-  props: ActivityStepProps,
+  props: QuestionProps,
   prompt: "sentence" | "character",
+  count: number,
 ) {
-  const voice = useReading(props, prompt === "character");
-  const [wrong, setWrong] = useState<string[]>([]);
+  const voice = useReading(props, true);
+  const [wrong, setWrong] = useState<string[]>(props.saved?.wrong ?? []);
   const retry = wrong.length > 0;
-  const [solved, setSolved] = useState(false);
-  const waiting =
-    prompt === "character" &&
-    props.settings.sound &&
-    voice.pendingQuestion !== null;
+  const [solved, setSolved] = useState(!!props.answered);
+  const [holding, setHolding] = useState(false);
+  const [suggest, setSuggest] = useState(
+    wrong.length >= 2 ||
+      !!(
+        props.saved?.example &&
+        (retry || props.saved.assistance === "sample")
+      ),
+  );
+  const waiting = props.settings.sound && voice.pendingQuestion !== null;
   function ask(before: SequenceTrack[] = [], intentional = false) {
-    if (prompt === "sentence") void voice.sentence(false, before);
+    if (prompt === "sentence") void voice.sentence(intentional, before);
     else
       void voice.read(
-        () => playSequence([...before, props.item.id], 100),
-        props.item.word,
+        (events) =>
+          before.length
+            ? playSequence([...before, { name: props.item.id, events }], 100)
+            : speakCharacter(props.item.id, events),
         true,
         intentional,
       );
   }
-  // 每题独立挂载。暂停会清除听音证明，恢复后重新播题。
+  function demonstrate() {
+    voice.hint(true);
+    setSuggest(true);
+  }
+  const help = useRabbitHelp({
+    active: !props.paused && !solved && !holding,
+    button: props.helpButton,
+    lastChoice: retry && count - wrong.length === 1,
+    action: wrong.length,
+    onHelp(level) {
+      if (level >= 2) props.onPractice?.(false);
+      if (level === 2 && props.settings.sound)
+        ask(["guides/" + (prompt === "sentence" ? "fill" : "listen")]);
+      if (level === 3) demonstrate();
+    },
+  });
   useLayoutEffect(() => {
     if (props.autoPrompt && props.settings.sound && !props.paused && !solved)
-      ask(props.beforePrompt);
+      ask(retry || props.saved?.helped ? [] : props.beforePrompt);
   }, [props.paused, props.settings.sound]);
+  function replay() {
+    help.reset();
+    if (solved) props.onExplore?.();
+    ask([], true);
+  }
   function choose(id: string, evidence: Evidence) {
     if (waiting || solved || props.paused || wrong.includes(id)) return;
     if (retry) props.onEffort("trying");
     if (id !== props.item.id) {
+      props.checkpoint?.({ type: "wrong", choice: id });
       if (!retry) props.onAnswer("incorrect", { ...evidence, chosenId: id });
+      else demonstrate();
+      props.onPractice?.(false);
       setWrong([...wrong, id]);
       if (props.settings.sound) ask(["guides/retry"]);
       props.effect("retry");
       return;
     }
     setSolved(true);
-    props.onAnswer(
-      voice.heard.current && !voice.helped.current && !retry
-        ? "independent"
-        : "assisted",
-      evidence,
-    );
+    const independent = voice.heard.current && !voice.helped.current && !retry;
+    props.onAnswer(independent ? "independent" : "assisted", evidence);
+    props.onPractice?.(independent);
     props.onSolved();
     if (props.settings.sound) {
-      if (evidence.sentence) void voice.sentence(false);
+      if (evidence.sentence) void voice.sentence(false, [], props.onNarrated);
       else void speakGuide("correct");
     }
     props.effect(evidence.sentence ? "sentence" : "correct");
   }
   return {
     ...voice,
-    ask,
+    replay,
     waiting,
     choose,
     solved,
     retry,
     wrong,
-    suggest: wrong.length >= 2 && !solved,
+    help,
+    hold(active: boolean) {
+      setHolding(active);
+      if (active) help.reset();
+    },
+    suggest: suggest && !solved,
   };
 }
 
@@ -266,6 +367,7 @@ export function Tile({
   label,
   text,
   drop,
+  onHold,
   onPick,
   disabled,
   wrong,
@@ -274,6 +376,7 @@ export function Tile({
   label: string;
   text: string;
   drop?: RefObject<HTMLElement | null>;
+  onHold?: (active: boolean) => void;
   onPick: () => void;
   disabled?: boolean;
   wrong?: boolean;
@@ -282,6 +385,7 @@ export function Tile({
   const drag = useRef<{ id: number; x: number; y: number } | null>(null);
   const moved = useRef(false);
   function reset(button: HTMLButtonElement) {
+    if (drag.current) onHold?.(false);
     button.style.transform = "";
     button.style.zIndex = "";
     drag.current = null;
@@ -291,7 +395,8 @@ export function Tile({
       className={
         "journey-tile" +
         (wrong ? " wrong" : "") +
-        (suggested ? " suggested" : "")
+        (suggested ? " suggested" : "") +
+        (suggested && !disabled ? " rabbit-point" : "")
       }
       aria-label={label}
       disabled={disabled}
@@ -302,6 +407,7 @@ export function Tile({
         if (!drop || !e.isPrimary || e.button !== 0) return;
         moved.current = false;
         drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
+        onHold?.(true);
         e.currentTarget.setPointerCapture(e.pointerId);
       }}
       onPointerMove={(e) => {
