@@ -7,6 +7,8 @@ const TREES := preload("res://art/garden.png")
 const OCEAN := preload("res://art/ocean.png")
 const SIGNS := preload("res://art/signs.png")
 const GLOW := preload("res://art/glow.png")
+const POND_SIGN := preload("res://art/pond-sign.png")
+const PAINTING := Rect2(681, 345, 46, 46)
 const HOME := Vector2(640, 560)
 const RIDE_TIME := 3.8
 
@@ -377,8 +379,12 @@ func _effects() -> void:
 		_tile(26, point - Vector2(0, 25), 29)
 
 func _draw() -> void:
+	if mode == "pond":
+		return
 	update_view()
 	_landscape()
+	if mode == "walk" and zone == "home":
+		draw_texture_rect(POND_SIGN, PAINTING, false)
 	var all := props + furniture + objects
 	if mode == "walk" and ride in ["", "mill", "apple", "ball"]:
 		all.append({"kind": "rabbit", "at": player, "w": 46})

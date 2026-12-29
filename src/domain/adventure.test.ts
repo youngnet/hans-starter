@@ -11,6 +11,7 @@ import {
   isItem,
   itemIds,
   items,
+  pond,
   sightIds,
   owner,
   owns,
@@ -26,7 +27,8 @@ import {
   giftCount,
   letter,
   nextSearch,
-  readings,
+  reading,
+  wordTrack,
   voice,
 } from "../game/adventure/island";
 import lines from "../game/adventure/voices.json";
@@ -214,12 +216,14 @@ it("地图、汉字、词语和本地音频一一对应，选择题有唯一正�
   }
   for (const line of Object.keys(lines))
     local(voice(line as keyof typeof lines));
+  for (const { id, word } of Object.values(pond)) local(wordTrack(id, word));
   const all = [...itemIds, ...friendIds, ...sightIds];
+  expect(reading("mill")).toBe("island/words/feng-0");
   expect(new Set(all.map((key) => letter(key).char)).size).toBe(37);
   for (const key of all) {
     expect(letter(key).words).toContain(entry(key).word);
     expect(entry(key).word).toContain(letter(key).char);
-    readings(key).forEach(local);
+    local(reading(key));
     local("stories/" + entry(key).id);
     if (isItem(key)) {
       const choices = choicesFor(key, createAdventureProgress());

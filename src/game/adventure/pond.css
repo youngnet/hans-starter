@@ -1,0 +1,111 @@
+.pond .isle-top {
+  gap: clamp(6px, 1.7vmin, 14px);
+}
+.pond .isle-top .isle-name {
+  margin-inline: auto;
+  padding-inline: clamp(8px, 2vmin, 19px);
+  font-size: clamp(15px, 2.5vmin, 21px);
+}
+@media (min-width: 400px) {
+  .pond .isle-top .isle-pad:first-child {
+    margin-right: calc(var(--pad) + clamp(6px, 1.7vmin, 14px));
+  }
+}
+.pond-words {
+  display: flex;
+  gap: clamp(19px, 5vmin, 42px);
+  margin-bottom: clamp(2px, 1.4vh, 14px);
+}
+.pond-card {
+  --art: clamp(43px, 8vmin, 74px);
+  --pale: #ffe9a3;
+  --lip-color: #efa13f;
+  --base: #ad5d29;
+  position: relative;
+  width: clamp(118px, 26vmin, 205px);
+  height: clamp(70px, min(18vmin, 17vh), 118px);
+  padding: 1px 4px 5px;
+  background: linear-gradient(#fffcdf 25%, var(--pale));
+  box-shadow: inset 0 4px #ffffed, inset 0 -4px var(--lip-color),
+    0 4px var(--base), 0 7px var(--edge), 0 12px 17px #16466359;
+  border: 3px solid var(--edge);
+  border-radius: clamp(21px, 4vmin, 30px);
+  display: flex;
+  gap: clamp(6px, 1.25vmin, 12px);
+  justify-content: center;
+  align-items: center;
+  color: #723815;
+  font-size: clamp(37px, 8vmin, 66px);
+  line-height: 1.06;
+}
+.pond-card.water {
+  --pale: #abecf7;
+  --lip-color: #5fc7de;
+  --base: #2584a4;
+  color: #165476;
+}
+.pond-card small {
+  display: block;
+  font-size: clamp(14px, 2.3vmin, 19px);
+  font-weight: 600;
+  line-height: 1.1;
+}
+.pond-card[aria-pressed="true"] {
+  translate: 0 3px;
+  box-shadow: inset 0 4px #ffffed, inset 0 -4px var(--lip-color),
+    0 4px var(--edge), 0 7px 14px #16466359;
+}
+.pond-card svg {
+  box-sizing: content-box;
+  position: absolute;
+  right: -8px;
+  top: -12px;
+  padding: 3px;
+  border: 2px solid #fffad6;
+  border-radius: 50%;
+  background: #1d8767;
+  box-shadow: 0 2px 0 #145851;
+  color: white;
+}
+.pond-card:not([data-help="0"]) {
+  outline: 4px solid #fff18d;
+  outline-offset: 3px;
+}
+.pond-card:active {
+  transform: translateY(4px);
+}
+/* 与 Godot 小画的水中太阳中心对齐，旋转后仍按画布比例命中。 */
+.pond .pond-reflection,
+.pond .pond-reflection:active:not(:disabled) {
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  transform: translate(-50%, -50%);
+  transition: none;
+  width: max(80px, min(44vw, 30vh));
+  height: max(56px, min(30vw, 21vh));
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+}
+.pond-reflection.rabbit-point::after {
+  animation-delay: 1.6s;
+  right: 2%;
+  bottom: 0;
+  top: auto;
+}
+@media (max-height: 420px) {
+  .pond-words {
+    margin-bottom: 0;
+  }
+  .pond-card {
+    height: 63px;
+    font-size: 34px;
+  }
+}
+@media (max-width: 360px) {
+  .pond .isle-top .isle-name {
+    padding-inline: 5px;
+    font-size: 14px;
+  }
+}

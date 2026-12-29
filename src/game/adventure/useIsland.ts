@@ -7,7 +7,7 @@ import {
 } from "react";
 import { stopAudio } from "../../media/audioEngine";
 import type { AdventureProgress } from "./progress";
-import type { Mode } from "./island";
+import type { Mode, PondState } from "./island";
 
 type Engine = Window & {
   HanziAdventure?: { receive?: (message: string) => void };
@@ -17,6 +17,7 @@ type State = {
   progress: AdventureProgress;
   paused: boolean;
   mode: Mode;
+  pond?: PondState;
   selected?: string;
   signs: boolean;
   onEvent: (type: string, value: string) => void;
@@ -26,6 +27,7 @@ export function useIsland({
   progress,
   paused,
   mode,
+  pond,
   selected,
   signs,
   onEvent,
@@ -84,6 +86,7 @@ export function useIsland({
     send({
       type: "state",
       mode,
+      pond,
       paused,
       selected: selected ?? "",
       reduced,
@@ -93,7 +96,7 @@ export function useIsland({
       zone: progress.zone,
       received: progress.gifts,
     });
-  }, [send, ready, mode, paused, selected, reduced, progress, signs]);
+  }, [send, ready, mode, pond, paused, selected, reduced, progress, signs]);
 
   // 布置与寻物时避开悬浮工具栏，留给引擎的区域按比例传递，兼容不同 DPR。
   useLayoutEffect(() => {

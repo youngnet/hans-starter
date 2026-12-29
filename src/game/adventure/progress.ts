@@ -1,6 +1,6 @@
 import island from "../../../godot/adventure/island.json";
 
-export const { plot, items, friends, sights } = island;
+export const { plot, items, friends, sights, pond } = island;
 export const activities: Partial<Record<Item, string>> = island.play;
 export type Item = keyof typeof items;
 export type Sight = keyof typeof sights;

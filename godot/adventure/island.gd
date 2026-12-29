@@ -1,6 +1,8 @@
 extends "res://island_view.gd"
 
 const Navigation := preload("res://navigation.gd")
+const SunPond := preload("res://sun_pond.gd")
+var pond := SunPond.new()
 const TOUCH_MAP := preload("res://art/sights.png")
 const SPEED := 164.0
 const ARRIVAL := {"fox": Vector2(0, 47), "deer": Vector2(46, 9),
@@ -21,6 +23,8 @@ var held := ""
 var elapsed_press := 0.0
 
 func _ready() -> void:
+	pond.hide()
+	add_child(pond)
 	build_world()
 	get_viewport().size_changed.connect(_resize)
 	if OS.has_feature("web"):
@@ -62,6 +66,8 @@ func _receive(args: Array) -> void:
 
 func _resize() -> void:
 	_cancel_drag()
+	if pond.visible:
+		pond.queue_redraw()
 	queue_redraw()
 
 func _cancel_drag() -> void:
@@ -91,6 +97,9 @@ func _sync(state: Dictionary) -> void:
 	if mode != state.mode or zone != state.zone:
 		_stop()
 	mode = state.mode
+	pond.visible = mode == "pond"
+	if pond.visible:
+		pond.sync(state.pond, reduced)
 	if not initialized or layout_state != state.layout:
 		layout_state = state.layout
 		set_furniture(layout_state)
@@ -160,6 +169,9 @@ func _arrive() -> void:
 		_send("riding", ride)
 	elif obj.kind == "friend":
 		_send("friend", obj.id)
+	elif obj.kind == "sign":
+		if signs:
+			_send("sign", obj.id)
 	else:
 		_send("item", obj.id)
 
@@ -196,6 +208,9 @@ func _process(delta: float) -> void:
 	if frozen:
 		return
 	var dt := minf(delta, 0.067)
+	if mode == "pond":
+		pond.advance(dt)
+		return
 	clock += dt
 	if not reduced:
 		if ride != "wheel":
@@ -222,9 +237,6 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 func _pick(p: Vector2) -> Dictionary:
-	for label in labels:
-		if label.box.has_point(p):
-			return label.item
 	var nearest: Dictionary = {}
 	var best := INF
 	for obj in furniture + objects:
@@ -237,7 +249,7 @@ func _pick(p: Vector2) -> Dictionary:
 				nearest = obj
 	return nearest
 
-# 场景点读不改变路径。先检查前景物件，再按底图的 4 像素分区查找实景字。
+# 先检查前景物件，再按底图的 4 像素分区查找实景字。
 func _sight(p: Vector2) -> String:
 	if (p - player + Vector2(0, 24)).length() < 23 and ride.is_empty():
 		return "rabbit"
@@ -260,9 +272,24 @@ func _sight(p: Vector2) -> String:
 
 func _tap(p: Vector2) -> void:
 	if mode == "walk":
+		if zone == "home" and PAINTING.has_point(p):
+			_send("pond")
+			return
 		if bird.distance_to(player) < 162 and (bird - Vector2(0, 25)).distance_to(p) < 26:
 			_send("map")
 			return
+		# 字牌可以直接点读。只有隔着桥点到另一区的字牌时才需要先走过去。
+		if signs:
+			for label in labels:
+				if label.box.has_point(p):
+					var item: Dictionary = label.item
+					var area: String = "home" if item.kind == "home" else item.get("owner", item.id)
+					if area == zone:
+						_stop()
+						_send("sign", item.id)
+					else:
+						_walk_to(item.at + Vector2(0, 16), {"kind": "sign", "id": item.id, "at": item.at})
+					return
 		var obj := _pick(p)
 		if obj.is_empty():
 			var sight := _sight(p)
@@ -299,7 +326,7 @@ func _tap(p: Vector2) -> void:
 	_send("place", JSON.stringify({"id": id, "col": grid.x, "row": grid.y}))
 
 func _unhandled_input(event: InputEvent) -> void:
-	if frozen:
+	if frozen or mode == "pond":
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_ESCAPE:

@@ -81,6 +81,29 @@ func check_scene() -> void:
 			if scene.path.is_empty():
 				break
 		verify(scene.zone == "home", "从 %s 走回家" % friend)
+	var spot: Vector2 = scene.player
+	var state := {"zone": "home", "paused": false, "mode": "pond", "night": true,
+		"signs": true, "reduced": false, "selected": "", "received": [], "layout": layout,
+		"pond": {"sun": false, "water": true, "ripples": 1}}
+	scene._sync(state)
+	verify(scene.pond.visible and scene.pond.water and not scene.pond.sun, "先点水")
+	state.pond.sun = true
+	scene._sync(state)
+	for step in range(50):
+		scene._process(1.0 / 30)
+	verify(scene.pond.sunrise == 1 and scene.pond.wave == scene.pond.DURATION, "倒影形成")
+	state.pond.ripples += 1
+	scene._sync(state)
+	scene._process(0.05)
+	var elapsed: float = scene.pond.wave
+	state.paused = true
+	scene._sync(state)
+	scene._process(0.05)
+	verify(elapsed == scene.pond.wave and elapsed < 0.1, "暂停时冻结波纹")
+	state.paused = false
+	state.mode = "walk"
+	scene._sync(state)
+	verify(not scene.pond.visible and scene.night and scene.player == spot, "回到原来的地点和时间")
 	scene.queue_free()
-	print("Star Island: 20 items, 4 friends, 10 actions, 8 crossings. Errors: ", failures)
+	print("Star Island: 20 items, 4 friends, 10 actions, 8 crossings, sun pond. Errors: ", failures)
 	quit(0 if failures == 0 else 1)

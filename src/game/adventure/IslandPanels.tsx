@@ -19,7 +19,7 @@ import {
   entry,
   letter,
   nameOf,
-  readings,
+  reading,
   voice,
   type Panel,
 } from "./island";
@@ -83,7 +83,7 @@ type Props = {
   learning: LearningState;
   pinyin: boolean;
   audible: boolean;
-  show: (panel?: Panel) => void;
+  show: (panel?: Panel, action?: "read") => void;
   speak: (...tracks: string[]) => void;
   visit: (zone: Zone) => void;
   design: (id: Item) => void;
@@ -165,7 +165,7 @@ function FriendPanel({
       <button
         className="isle-host"
         aria-label={"听一听，" + npc.word}
-        onClick={() => speak(...readings(who), voice(who))}
+        onClick={() => speak(reading(who), voice(who))}
       >
         <Sprite tile={npc.tile} />
         <span>
@@ -183,7 +183,7 @@ function FriendPanel({
           <button
             key={id}
             aria-label={"认识" + items[id].word}
-            onClick={() => show({ kind: "item", id })}
+            onClick={() => show({ kind: "item", id }, "read")}
           >
             <ObjectArt id={id} />
             <Word id={id} />
@@ -234,7 +234,7 @@ function Journal(props: Props) {
                   key={id}
                   className={seen ? "" : "isle-locked"}
                   aria-label={"看看" + entry(id).word}
-                  onClick={() => show({ kind: "sight", id, fromBook: true })}
+                  onClick={() => show({ kind: "sight", id, fromBook: true }, "read")}
                 >
                   <Sprite tile={entry(id).tile} />
                   <Word id={id} />
@@ -275,7 +275,7 @@ function Collection({
               onClick={() =>
                 inventory
                   ? design(id)
-                  : show({ kind: "item", id, fromBook: true })
+                  : show({ kind: "item", id, fromBook: true }, "read")
               }
             >
               <ObjectArt id={id} />
@@ -322,7 +322,7 @@ function ReadCard({
       <button
         className="isle-reading"
         aria-label={"读一读，" + item.char + "，" + entry(id).word}
-        onClick={() => speak(...readings(id))}
+        onClick={() => speak(reading(id))}
       >
         <Sprite tile={entry(id).tile} />
         <span className="isle-letter">
@@ -467,7 +467,7 @@ function Quiz({
       <button
         className="isle-clue"
         aria-label={"再听一次，" + items[id].word}
-        onClick={() => speak(...readings(id))}
+        onClick={() => speak(reading(id))}
       >
         <ObjectArt id={id} />
         <span>
@@ -558,7 +558,7 @@ export function IslandPanels(props: Props) {
               <button
                 key={id}
                 aria-label={"听一听，" + nameOf(id)}
-                onClick={() => speak(...readings(id))}
+                onClick={() => speak(reading(id))}
               >
                 <ObjectArt id={id} />
                 <Word id={id} />
@@ -582,7 +582,7 @@ export function IslandPanels(props: Props) {
         <>
           <button
             className="isle-clue"
-            onClick={() => speak(...readings(panel.id))}
+            onClick={() => speak(reading(panel.id))}
           >
             <ObjectArt id={panel.id} />
             <Word id={panel.id} />

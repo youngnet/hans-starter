@@ -32,6 +32,7 @@ import { learnedCount } from "../../domain/bookProgress";
 import { upcoming } from "../../domain/trail";
 import type { AppSnapshot } from "../../domain/storage";
 import { trailProgress } from "../../domain/catalog";
+import { dayKey } from "../../domain/scheduler";
 import { GrowthBed } from "./GrowthBed";
 import type { CharacterData, LearningState } from "../../types";
 import "./home.css";
@@ -70,6 +71,37 @@ function isEvening() {
   const hour = new Date().getHours();
   return hour >= 18 || hour < 7;
 }
+
+// 只在本次打开应用期间记住提示，离开再回花园不重复播放，也不写入学习档案。
+const invited = new Set<string>();
+function SunRipple({ profile }: { profile: string }) {
+  const [visible, setVisible] = useState(() => !invited.has(profile));
+  useEffect(() => {
+    if (!visible) return;
+    invited.add(profile);
+    const timer = window.setTimeout(() => setVisible(false), 4200);
+    return () => window.clearTimeout(timer);
+  }, [profile, visible]);
+  if (!visible) return null;
+  return (
+    <svg className="garden-ripple" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="22" fill="#fffefa" />
+      <circle cx="24" cy="24" r="19" fill="#fff1bc" />
+      <g stroke="#d67929" strokeWidth="2" strokeLinecap="round">
+        <circle cx="24" cy="23" r="8" fill="#ffb737" />
+        <path d="M24 8v3M12 13l3 2M36 13l-3 2M9 22h3M39 22h-3" />
+      </g>
+      <path d="M5 24h38a19 19 0 0 1-38 0" fill="#49b9bd" />
+      <path
+        d="M12 28h24m-19 5h14m-10 5h6"
+        stroke="#fff3ac"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
 export default function GardenHome({
   state,
   resting,
@@ -103,6 +135,20 @@ export default function GardenHome({
   const [waving, setWaving] = useState(false);
   const [dusk, setDusk] = useState(isEvening);
   const done = status === "done";
+  const profileId = profile?.id ?? "default";
+  const today = dayKey(Date.now());
+  const showRipple =
+    done &&
+    !blocked &&
+    !panel &&
+    ["ri", "shui"].every((id) => {
+      const at = state.progress[id]?.completedAt;
+      return (
+        at !== undefined &&
+        dayKey(at) === today &&
+        daily.some((c) => c.id === id)
+      );
+    });
   const help = useRabbitHelp({
     active: !resting && !done && !blocked && !panel,
     action: status,
@@ -326,6 +372,7 @@ export default function GardenHome({
               >
                 <img alt="" src="/assets/garden/island.png" />
                 家园冒险
+                {showRipple && <SunRipple key={profileId} profile={profileId} />}
               </button>
             </div>
             <div className="garden-route">

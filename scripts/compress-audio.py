@@ -631,6 +631,9 @@ def publish(root: Path, converter: Callable[[Path, Path], None] = convert_clip) 
     revision_entries = {}
     with tempfile.TemporaryDirectory(prefix="hans-audio-publish-", dir=root) as temp_dir:
         staging = Path(temp_dir) / "audio"
+        # 星灯岛引导和字词连读单独制作，整批替换课程时一并保留。
+        if (output / "island").is_dir():
+            shutil.copytree(output / "island", staging / "island")
         # 连读 WAV 仍参与完整性检查和切片，客户端只点读单个词。
         # 仅复用同码率、源文件及压缩文件哈希同时匹配的音频，仍进行完整解码校验。
         cached = _reusable_slices(_read_slice_manifest(output / "manifest.json")) if converter is convert_clip else {}

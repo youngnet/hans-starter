@@ -161,6 +161,7 @@ async function run(width, height, reduce = false) {
     await shot("grown");
     await tap("玩好了");
     await button("再玩一轮").waitFor();
+    await page.locator(".garden-adventure .garden-ripple").waitFor();
     const plant = await button("听日的嫩芽").boundingBox();
     const nav = await page.locator(".mobile-nav").boundingBox();
     assert(
@@ -198,6 +199,10 @@ async function run(width, height, reduce = false) {
         [428, 926],
         [768, 1024],
         [820, 1180],
+        [568, 320],
+        [667, 375],
+        [844, 390],
+        [915, 412],
       ]) {
         await page.setViewportSize({ width: w, height: h });
         await page.evaluate(

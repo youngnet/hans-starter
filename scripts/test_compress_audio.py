@@ -225,6 +225,11 @@ class CompressionTests(unittest.TestCase):
         self.assertEqual(revision.read_text(), "old revision")
 
     def test_publish_converts_every_source_clip_and_writes_m4a_manifest(self):
+        island = self.root / "public/audio/island"
+        (island / "words").mkdir(parents=True)
+        (island / "welcome.m4a").write_bytes(b"guide")
+        (island / "words/feng-0.m4a").write_bytes(b"pair")
+
         def fake_convert(source, destination):
             destination.parent.mkdir(parents=True, exist_ok=True)
             destination.write_bytes(b"....ftypM4A " + source.read_bytes())
@@ -232,6 +237,8 @@ class CompressionTests(unittest.TestCase):
         with patch.object(compressor, "valid_m4a", return_value=True), patch.object(compressor, "codec_for_m4a", return_value="aac"), patch.object(compressor, "duration_seconds", return_value=0.1), patch.object(compressor, "decoded_audio_valid", return_value=True):
             manifest = compressor.publish(self.root, converter=fake_convert)
         self.assertTrue((self.root / "public/audio/ri.m4a").is_file())
+        self.assertEqual((island / "welcome.m4a").read_bytes(), b"guide")
+        self.assertEqual((island / "words/feng-0.m4a").read_bytes(), b"pair")
         self.assertEqual(manifest["format"], "m4a")
         self.assertEqual(manifest["codec"], "aac")
         self.assertEqual(list(manifest["clips"]), ["ri.m4a", "stories/ri.m4a"])
@@ -334,7 +341,7 @@ class CompressionTests(unittest.TestCase):
         conversions.clear()
         current = self.root / "public/audio/words/ri-0.m4a"
         current.write_bytes(b"tampered")
-        decoded = lambda path, expected: "public/audio/words" not in str(path)
+        decoded = lambda path, expected: path.parent != current.parent
         with patch.object(compressor, "valid_m4a", return_value=True), patch.object(compressor, "duration_seconds", return_value=0.2), patch.object(compressor, "decoded_audio_valid", side_effect=decoded):
             compressor.publish_word_slices(self.root, converter=fake_convert)
         self.assertEqual(len(conversions), 2)

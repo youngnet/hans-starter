@@ -57,8 +57,10 @@ async function play(width, height, touch, all = false) {
   });
   await page.addInitScript(() => {
     const play = HTMLMediaElement.prototype.play;
+    window.attempts = [];
     window.spoken = [];
     HTMLMediaElement.prototype.play = function () {
+      window.attempts.push(new URL(this.src).pathname);
       this.addEventListener(
         "playing",
         () => window.spoken.push(new URL(this.src).pathname),
@@ -81,6 +83,16 @@ async function play(width, height, touch, all = false) {
     touch ? button(n, scope).tap() : button(n, scope).click();
   const modal = page.locator("dialog[open]");
   const choose = (n) => press(n, modal);
+  // 记录 play()，即使缓存命中或语音被下一次点击打断，也能发现误读。
+  const mark = () => page.evaluate(() => window.attempts.length);
+  const attemptsSince = (since) =>
+    page.evaluate((i) => window.attempts.slice(i), since);
+  const quietSince = async (since) => assert.deepEqual(await attemptsSince(since), []);
+  const hearOnce = async (since, word) => {
+    const path = "/audio/island/words/" + word + ".m4a";
+    await page.waitForFunction((path) => window.spoken.includes(path), path);
+    assert.deepEqual(await attemptsSince(since), [path]);
+  };
   const stage = page.locator("main.adventure");
   const canvas = page.frameLocator("iframe[title=星灯岛]").locator("canvas");
   const snapshot = () =>
@@ -173,7 +185,8 @@ async function play(width, height, touch, all = false) {
       ["bear", "shop", 526, 857],
       ["home", "bridge", 381, 553],
     ];
-    for (const [zone, key, x, y] of stops) {
+    // 手机上也走一次回家、点小路的流程。
+    for (const [zone, key, x, y] of all ? stops : stops.slice(0, 1)) {
       const friend = friends[zone];
       if ((await snapshot()).adventure.zone !== zone) {
         await press("地图");
@@ -212,30 +225,27 @@ async function play(width, height, touch, all = false) {
     await page.waitForFunction(() =>
       window.spoken.includes("/audio/island/welcome.m4a"),
     );
+    const rabbit = await mark();
     await world(640, 555);
     await waitForSave(page, "adventure.discovered.0", "rabbit");
+    await quietSince(rabbit);
     await press("读一读，白兔");
+    await hearOnce(rabbit, "tu-rabbit-1");
     await choose("关闭");
+    const house = await mark();
     await world(576, 481);
     await modal.getByText("一起读一读").waitFor();
+    await quietSince(house);
     await choose("读一读，房，房子");
-    await page.waitForFunction(() =>
-      window.spoken.includes("/audio/words/fang-1.m4a"),
-    );
-    assert.ok(
-      await page.evaluate(() =>
-        window.spoken.includes("/audio/letters/25151.m4a"),
-      ),
-    );
+    await hearOnce(house, "fang-1");
     await shot("house");
     await choose("关闭");
-    if (all) {
-      // 点房子已经让小兔挪了位置，先借地图回到家门口。
-      await press("地图");
-      await choose("找狐狸");
-      await choose("关闭");
-      await explore();
-    }
+    const walk = await mark();
+    // 点房子已经让小兔挪了位置，先借地图回到家门口。
+    await press("地图");
+    await choose("找狐狸");
+    await choose("关闭");
+    await explore();
     await press("地图");
     await shot("map");
     await choose("找狐狸");
@@ -245,13 +255,20 @@ async function play(width, height, touch, all = false) {
     await page.waitForTimeout(500);
     await shot("hills");
     await world(584, 15, 640, 135);
+    await button("读一读，大海").waitFor();
+    await quietSince(walk);
     await press("读一读，大海");
+    await hearOnce(walk, "hai-0");
     await shot("sea");
     await choose("关闭");
-    await world(546, 130, 640, 135);
+    const wind = await mark();
+    // 点风车左上角的「风」字牌。
+    await world(516, 112, 640, 135);
     await modal.getByText("一起读一读").waitFor();
+    await hearOnce(wind, "feng-0");
     await shot("learn");
     await answer("mill", true);
+    const design = await mark();
     await choose("回家布置");
     await page.waitForTimeout(350);
     await shot("design");
@@ -291,8 +308,12 @@ async function play(width, height, touch, all = false) {
     await press("变成夜晚");
     await waitForSave(page, "adventure.night", true);
     await shot("night");
+    await quietSince(design);
     await press("听音找物");
     await page.waitForTimeout(350);
+    await page.waitForFunction(() =>
+      window.spoken.includes("/audio/island/search.m4a"),
+    );
     const p = (await snapshot()).adventure;
     const prompt = await page.locator(".isle-prompt b").innerText();
     const target = p.layout.find((obj) => char(obj.id) === prompt);
@@ -333,12 +354,14 @@ async function play(width, height, touch, all = false) {
               balloon: "热气球",
             }[friend.bonus];
             await choose("看看" + ride);
+            const riding = await mark();
             await choose("玩一玩");
             await page
               .locator('iframe[data-riding="' + friend.bonus + '"]')
               .waitFor();
             await page.waitForTimeout(700);
             await shot("ride-" + friend.bonus);
+            await quietSince(riding);
           } else await choose("继续逛逛");
         }
       }
@@ -354,10 +377,13 @@ async function play(width, height, touch, all = false) {
         }
         await press("汉字图鉴");
         await choose("看看" + items[id].word);
+        const riding = await mark();
         await choose(verb);
         await page.locator('iframe[data-riding="' + id + '"]').waitFor();
         await shot("play-" + id);
+        await quietSince(riding);
       }
+      const book = await mark();
       await press("汉字图鉴");
       await shot("album");
       await choose(/^岛上发现/);
@@ -367,6 +393,7 @@ async function play(width, height, touch, all = false) {
       );
       await shot("discoveries");
       await choose("关闭");
+      await quietSince(book);
     }
     const saved = (await snapshot()).adventure;
     assert.equal(saved.gifts.length, all ? 12 : 1);
@@ -381,7 +408,7 @@ async function play(width, height, touch, all = false) {
     assert.deepEqual(after.learning.progress, before.learning.progress);
     assert.deepEqual(after.scenes, before.scenes);
     await leave("游乐场");
-    assert.ok(tracks.some((url) => url.includes("/audio/letters/")));
+    assert.ok(tracks.includes("/audio/island/words/feng-0.m4a"));
     assert.deepEqual(errors, []);
     console.log(
       JSON.stringify({

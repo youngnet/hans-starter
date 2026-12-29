@@ -19,7 +19,10 @@ import {
 import lines from "./voices.json";
 
 export type Lead = keyof typeof lines;
-export type Mode = "walk" | "design" | "search";
+export type Mode = "walk" | "design" | "search" | "pond";
+// 小画只在游玩期间存在。重复点水也会产生新一圈波纹。
+export type PondState = { sun: boolean; water: boolean; ripples: number };
+export const stillPond: PondState = { sun: false, water: false, ripples: 0 };
 export type Panel =
   | { kind: "map" | "inventory" }
   | { kind: "book"; discoveries?: boolean }
@@ -34,13 +37,13 @@ export const voice = (line: Lead) => "island/" + line;
 export const entry = (key: Item | Friend | Sight) =>
   isFriend(key) ? friends[key] : isSight(key) ? sights[key] : items[key];
 export const letter = (key: Item | Friend | Sight) => byId.get(entry(key).id)!;
-export function readings(key: Item | Friend | Sight) {
+export function reading(key: Item | Friend | Sight) {
   const { id, word } = entry(key);
-  const { char, words } = letter(key);
-  return [
-    "letters/" + char.codePointAt(0),
-    "words/" + id + "-" + words.indexOf(word),
-  ];
+  return wordTrack(id, word);
+}
+// 单字和例词在同一条录音里，播放时不再换源或等计时器。
+export function wordTrack(id: string, word: string) {
+  return "island/words/" + id + "-" + byId.get(id)!.words.indexOf(word);
 }
 const rides: Partial<Record<Item, string>> = {
   wheel: "星星摩天轮",

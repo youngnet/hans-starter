@@ -154,6 +154,12 @@
     inset 0 -3px #eda64d,
     var(--lip);
 }
+.isle-menu:has(.isle-pond-entry) button:first-child {
+  margin-right: 0;
+}
+.isle-menu .isle-pond-entry {
+  margin-right: auto;
+}
 .isle-menu button:hover .isle-art,
 .isle-cards button:hover .isle-art,
 .isle-album button:hover .isle-art {
@@ -725,6 +731,24 @@
   }
 }
 @media (orientation: landscape) and (max-height: 580px) {
+  .adventure .rest-dialog .dialog-inner {
+    grid-template-columns: 1fr 2fr;
+    padding: 14px 20px 20px;
+    gap: 10px;
+    align-items: center;
+  }
+  .adventure .rest-dialog .dialog-heading {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  .adventure .rest-dialog .rabbit-companion {
+    grid-row: 2 / 4;
+    width: min(25vh, 104px);
+  }
+  .adventure .rest-dialog .button {
+    min-height: 54px;
+    font-size: 18px;
+  }
   .adventure {
     --top: max(8px, env(safe-area-inset-top));
     --bottom: max(13px, env(safe-area-inset-bottom));
@@ -841,7 +865,7 @@
   .adventure:is([data-mode="design"], [data-mode="search"]) .isle-top {
     justify-content: space-between;
   }
-  .adventure:not([data-mode="walk"]) .isle-name {
+  .adventure:is([data-mode="design"], [data-mode="search"]) .isle-name {
     display: none;
   }
   .adventure:not([data-mode="walk"]) .isle-tools,
@@ -946,7 +970,7 @@
   box-shadow: 0 6px 10px #fff8de;
   padding-block: 3px;
 }
-@media (max-width: 710px) {
+@media (max-width: 770px) {
   .isle-peek {
     bottom: calc(var(--bottom) + 95px);
     --art: 36px;
@@ -955,9 +979,8 @@
     font-size: 24px;
   }
 }
-@media (max-width: 710px) and (max-height: 500px) {
+@media (max-width: 770px) and (max-height: 500px) and (min-width: 560px) {
   .isle-peek {
-    left: calc(var(--side) + 80px);
     bottom: var(--bottom);
   }
 }

@@ -25,6 +25,8 @@ import {
 } from "../../media/audioEngine";
 import type { LearningState } from "../../types";
 import { IslandPanels, ObjectArt, Sprite, Word } from "./IslandPanels";
+import { SunPond } from "./SunPond";
+import pondPainting from "../../../godot/adventure/art/pond-sign.png";
 import {
   bonusOf,
   firstSpace,
@@ -32,7 +34,8 @@ import {
   letter,
   nameOf,
   nextSearch,
-  readings,
+  reading,
+  stillPond,
   voice,
   type Mode,
   type Panel,
@@ -99,6 +102,7 @@ export default function Adventure({
   onExit,
 }: Props) {
   const [mode, setMode] = useState<Mode>("walk");
+  const [pond, setPond] = useState(stillPond);
   const [panel, setPanel] = useState<Panel>();
   const [paused, pause] = useState(false);
   const [selected, select] = useState<Item>();
@@ -124,6 +128,7 @@ export default function Adventure({
   const { frame, bounds, ready, status, fail, retry, send } = useIsland({
     progress,
     mode,
+    pond: mode === "pond" ? pond : undefined,
     paused: blocked,
     selected,
     signs,
@@ -183,45 +188,32 @@ export default function Adventure({
     if (peek === id) return;
     onAction({ type: "notice", id });
     setPeek(id);
-    speak(...readings(id));
   }
 
-  function show(next?: Panel) {
+  function show(next?: Panel, action?: "read") {
     stopAudio();
     message("");
     setPeek(undefined);
     setPanel(next);
     if (!next) return;
     switch (next.kind) {
-      case "book":
-        if (!next.discoveries) speak(voice("book"));
-        break;
-      case "map":
-        speak(voice(next.kind));
-        break;
-      case "inventory":
-        speak(voice("design"));
-        break;
       case "friend":
         onAction({ type: "notice", id: next.who });
-        speak(voice(next.who), ...readings(next.who));
+        if (action === "read") speak(reading(next.who));
         break;
       case "item":
       case "sight":
-        speak(...readings(next.id));
+        if (action === "read") speak(reading(next.id));
         break;
       case "quiz":
-        speak(voice(next.missed ? "another" : "pick"), ...readings(next.id));
+        speak(voice(next.missed ? "another" : "pick"), reading(next.id));
         break;
       case "won":
-        speak(
-          voice(next.bonus ? "bonus" : "win"),
-          ...readings(next.bonus ?? next.id),
-        );
+        speak(voice(next.bonus ? "bonus" : "win"), reading(next.bonus ?? next.id));
         soundEffect("badge");
         break;
       case "found":
-        speak(voice("found"), ...readings(next.id));
+        speak(voice("found"), reading(next.id));
         soundEffect("correct");
         break;
     }
@@ -234,14 +226,16 @@ export default function Adventure({
     setTarget(undefined);
     setWrong(undefined);
   }
+  function openPond() {
+    show();
+    setPond(stillPond);
+    setMode("pond");
+    speak(voice("pond"));
+  }
   function visit(next: Zone) {
     walk();
     onAction({ type: "visit", zone: next });
-    if (next === "home") {
-      speak(voice("home"));
-    } else {
-      show({ kind: "friend", who: next });
-    }
+    if (next !== "home") show({ kind: "friend", who: next });
   }
   function collect(id: Item) {
     if (home || !gifts(zone).includes(id) || owns(progress, id)) return;
@@ -259,23 +253,16 @@ export default function Adventure({
     if (!home) onAction({ type: "visit", zone: "home" });
     setMode("design");
     select(id);
-    if (id)
-      speak(
-        ...readings(id),
-        voice(layout.some((obj) => obj.id === id) ? "move" : "design"),
-      );
-    else show({ kind: "inventory" });
+    if (!id) show({ kind: "inventory" });
   }
   function noSpace() {
     message("这里放不下，换块空地吧");
-    speak(voice("full"));
   }
   function place(id: Item, col: number, row: number) {
     if (!owns(progress, id) || !home) return;
     if (!fits(layout, id, col, row)) return noSpace();
     onAction({ type: "place", id, col, row });
     select(id);
-    speak(...readings(id));
     message(nameOf(id) + "摆好啦");
     soundEffect("drop");
   }
@@ -288,7 +275,7 @@ export default function Adventure({
     setMode("search");
     setTarget(id);
     setWrong(undefined);
-    speak(voice("search"), ...readings(id));
+    speak(voice("search"), reading(id));
   }
   function guess(id: Item) {
     if (!target || !layout.some((obj) => obj.id === id)) return;
@@ -298,13 +285,15 @@ export default function Adventure({
       show({ kind: "found", id });
     } else {
       setWrong(id);
-      speak(...readings(id), voice("another"), ...readings(target));
+      speak(reading(id), voice("another"), reading(target));
     }
   }
 
   // 引擎只回报操作，礼物解锁和题目判定留在宿主。
   function handleGame(type: string, value: string) {
     if (type === "pause") return suspend();
+    if (mode === "pond") return;
+    if (type === "pond" && mode === "walk" && home) return openPond();
     if (mode === "search") {
       if (type === "guess" && isItem(value)) guess(value);
       return;
@@ -338,17 +327,18 @@ export default function Adventure({
       onAction({ type: "visit", zone: value });
     if (type === "sight" && signs && isSight(value)) noticeSight(value);
     if (type === "map") show({ kind: "map" });
-    if (type === "friend" && isFriend(value) && zone === value)
-      show({ kind: "friend", who: value });
+    // 走近实物只打开卡片，点字牌才主动朗读。
+    const readSign = type === "sign" && signs;
+    if ((type === "friend" || readSign) && isFriend(value) && zone === value)
+      show({ kind: "friend", who: value }, readSign ? "read" : undefined);
     if (
-      type === "item" &&
+      (type === "item" || readSign) &&
       isItem(value) &&
       (home ? layout.some((p) => p.id === value) : gifts(zone).includes(value))
     ) {
-      show({ kind: "item", id: value });
+      show({ kind: "item", id: value }, readSign ? "read" : undefined);
     }
     if (type === "riding" && isItem(value) && activities[value]) {
-      speak(...readings(value));
       soundEffect(
         value === "boat" ? "water" : value === "ball" ? "drop" : "wind",
       );
@@ -365,7 +355,7 @@ export default function Adventure({
     onExit();
   }
   function guide() {
-    if (mode === "search" && target) speak(...readings(target));
+    if (mode === "search" && target) speak(reading(target));
     else if (mode === "design") speak(voice(placed ? "move" : "design"));
     else if (sound) speak(voice(home ? "welcome" : zone));
     else message(home ? "点地面散步，点地图找伙伴" : "点小伙伴或礼物，读一读");
@@ -386,7 +376,7 @@ export default function Adventure({
           src="/adventure/index.html"
           title="星灯岛"
           ref={frame}
-          inert={!ready || blocked}
+          inert={!ready || blocked || mode === "pond"}
           onError={fail}
         />
       )}
@@ -419,6 +409,19 @@ export default function Adventure({
             回{destination}
           </button>
         </section>
+      ) : mode === "pond" ? (
+        <SunPond
+          state={pond}
+          update={setPond}
+          paused={blocked}
+          audible={audible}
+          pinyin={pinyin}
+          speak={speak}
+          effect={soundEffect}
+          leave={walk}
+          restart={openPond}
+          suspend={suspend}
+        />
       ) : (
         <div className="isle-hud" inert={blocked}>
           <header className="isle-top">
@@ -492,9 +495,8 @@ export default function Adventure({
           {mode === "walk" && peek && (
             <button
               className="isle-peek"
-              aria-live="polite"
               aria-label={"读一读，" + sights[peek].word}
-              onClick={() => show({ kind: "sight", id: peek })}
+              onClick={() => show({ kind: "sight", id: peek }, "read")}
             >
               <Sprite tile={sights[peek].tile} />
               <Word id={peek} />
@@ -507,6 +509,16 @@ export default function Adventure({
                 <Sprite tile={26} />
                 地图
               </button>
+              {home && (
+                <button
+                  className="isle-pond-entry"
+                  aria-label="把太阳藏进水里"
+                  onClick={openPond}
+                >
+                  <img className="isle-art" src={pondPainting} alt="" />
+                  倒影
+                </button>
+              )}
               {home ? (
                 <button
                   onClick={search}
@@ -546,7 +558,7 @@ export default function Adventure({
                 <>
                   <button
                     className="isle-pick"
-                    onClick={() => speak(...readings(selected))}
+                    onClick={() => speak(reading(selected))}
                     aria-label={"再听，" + items[selected].word}
                   >
                     <ObjectArt id={selected} />

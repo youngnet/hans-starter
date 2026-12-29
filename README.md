@@ -2,6 +2,12 @@
 
 面向 3–6 岁儿童与家长共同使用的汉字启蒙应用。基于 React、TypeScript、Vite 和 Capacitor，在浏览器、Android 和 iOS 上使用本地资源，无需账号或后端。
 
+## 下载安装
+
+在 [GitHub Releases](https://github.com/youngnet/hans-starter/releases/latest) 下载最新版本。Android 7.0 及以上设备请选 `-release.apk`，`.aab` 供应用商店使用。升级前建议在家长专区为各个档案导出备份。同签名的旧版可直接覆盖安装，卸载会清除本地记录。
+
+部署网页版请下载 `-web.zip`，解压到静态站点根目录，通过 HTTP 或 HTTPS 访问。服务器需将 `.wasm` 作为 `application/wasm` 提供。可用随附的 `SHA256SUMS.txt` 核对下载文件。
+
 ## 运行
 
 ```sh
@@ -84,10 +90,13 @@ npm run preview
 
 在首页或「趣味游乐场」点「家园冒险」。这是同一个 App 中按需打开的全屏游戏。原有「去公园种花」仍可独立使用。
 
-- **散步和发现**　点地面跟着小兔散步，按住可连续走。点桥、海、花丛、小兔等实景，会听见单字和词语，点临时词卡可以听讲解。右上角可以切换昼夜、隐藏字牌或打开图鉴。画布获得焦点后支持方向键和空格或回车。返回键暂停，退出回原来的入口。
-- **四位朋友**　可以沿栈桥走到风铃坡、松果林、月牙湾、星光集市，也可以用地图直接找伙伴。点礼物听字和词，再选出词里藏起来的字。第一次选错会显示对照字，可重听和重试。正式学习已完成或家长已标熟悉的字可直接带走礼物。每位朋友有 3 件礼物，集齐后分别送星星摩天轮、木马、月牙秋千、热气球。
+- **散步和发现**　点地面跟着小兔散步，按住可连续走。点桥、海、花丛、小兔等实景会显示词卡，点词卡才会读出字和词。点物件可以走近查看，点旁边的汉字牌可以直接听读。鼠标和触屏操作相同。右上角可以切换昼夜、隐藏字牌或打开图鉴。画布获得焦点后支持方向键和空格或回车。返回键暂停，退出回原来的入口。
+- **四位朋友**　可以沿栈桥走到风铃坡、松果林、月牙湾、星光集市，也可以用地图直接找伙伴。点礼物词卡听字和词，再选出词里藏起来的字。第一次选错会显示对照字，可重听和重试。正式学习已完成或家长已标熟悉的字可直接带走礼物。每位朋友有 3 件礼物，集齐后分别送星星摩天轮、木马、月牙秋千、热气球。
 - **自由布置**　在 6 × 5 庭院里点一个物品，再点空地，或直接拖动已经放好的物品。大件占 2 × 2 格，左上角对齐。支持翻面、收起和「帮我摆」。放好后可再点读，试着摇果树、开汽车或坐摩天轮。
 - **找一找**　在已放好的实物中按读音或文字提示找物。关掉声音也可看图配字。图鉴分为 20 件物品、4 位朋友和 13 种场景发现，共 37 个不同的目标字。图鉴的星星表示在家找到过这个物件。
+- **水中的太阳**　在小兔家点桥边画牌或底部「倒影」。点「日」听「日光」，云朵散开。点「水」听「水花」，水面泛起涟漪。两个字任意顺序各点一次就能看到倒影，再点水中的太阳看它散开、聚拢。右上角可重玩或暂停，左上角回到原位置。减少动态时用静态水圈提示。小画沿用家长时长限制，退出后不保留操作，不改变昼夜、图鉴或正式学习成绩。
+
+孩子在首页推荐首轮学完「日、水」后，当天首次回花园时，原来的「家园冒险」按钮会短暂显示太阳倒影。本次打开应用期间每个档案只提示一次。孩子可以直接休息，也可随时从小兔家打开这幅画，无需先完成课程。
 
 ### 存档和学习
 
@@ -110,7 +119,7 @@ npm run dev
 
 导出会检查 GDScript、在临时资源包上运行 `scripts/check-island.gd`，确认四个出口、庭院放满、互动和跨岛路线均可用，再更新 `public/adventure/game.pck`。将它与场景源文件一起提交。升级引擎时同步更新模板、资源包和许可，并复测低图形上限的 Android WebView。当前加载页仅在片元变量上限低于 512 时缩小 Godot 4.5.1 固定的全局着色器数组，场景没有自定义全局着色器变量。
 
-素材均随应用提供。`godot/adventure/art/` 中的 `sprites.png` 是 96 像素方格图集，`parts.png` 拆开了转轮、座舱和秋千，`discoveries.png` 供实景卡使用，`signs.png` 使用思源黑体系列 Noto Sans SC 栅格字。变更底图时同步检查每 8 像素一格的 `paths.png`（白色可走）和每 4 像素一格的 `sights.png`（灰度值对应实景图块编号）。单字、词语、故事复用原有字库。17 条新增引导使用晓伊语音，文案在 `src/game/adventure/voices.json`，音频在 `public/audio/island/`。
+素材均随应用提供。`godot/adventure/art/` 中的 `sprites.png` 是 96 像素方格图集，`parts.png` 拆开了转轮、座舱和秋千，`discoveries.png` 供实景卡使用，`signs.png` 使用思源黑体系列 Noto Sans SC 栅格字。`pond-*.png` 是倒影小画的分层素材，`sun_pond.gd` 负责绘制云层和水波。变更底图时同步检查每 8 像素一格的 `paths.png`（白色可走）和每 4 像素一格的 `sights.png`（灰度值对应实景图块编号）。单字、词语、故事复用原有字库。20 条引导使用晓伊语音，文案在 `src/game/adventure/voices.json`，音频在 `public/audio/island/`。
 
 ## 场景与移动应用
 
@@ -132,7 +141,7 @@ Android 需要 Java 21 与 Android SDK 36。iOS 使用 Xcode 和 Swift Package M
 - `src/pages/SessionRunner` 负责单轮流程，`src/activities` 提供玩法。`src/domain` 负责课程、排序、复习和快照校验。独立答对按至少 24 小时间隔累计，基础复习间隔为 1、2、4、7、15、30 天。开花后可延长至 60、90、180 天。错误降低一档并安排当天复习。两个字互相混淆累计两次后，下次学习先展示「双胞胎字找不同」，由孩子点「继续」。提前退出不会消耗复习机会。复习后保留家长报告中的累计次数。四个阶段是陪学建议，不用于能力测评。
 - 浏览器用 localStorage，原生应用额外用 Capacitor Preferences。首个花园沿用原键，新增档案的键为 `little-hanzi-garden:v3:{profileId}`，索引键为 `little-hanzi-garden:v3:profiles`。旧 v3 存档沿用描红设置，默认切到稳步认字。`little-hanzi-garden:v3` 包含学习记录、设置、徽章、易混字复习次数、各场景进度、绘本阅读记录、衣橱、花园地标和奇遇发现卡。首批 v3 的胸针会保留在新衣橱中。当前快照与上一份有效快照分开保存。每日轮次检查点、星灯岛进度和麦克风开关立即发起保存。其他连续操作在最后一次修改约 400 毫秒后保存，页面隐藏、离开或原生应用暂停时会立即发起保存。只读取 v3 记录和备份，不迁移或清除旧版存档。单字保留最近 12 条轨迹，日历保留最近 366 个有活动的日期。
 - 运行 `node scripts/extract-strokes.mjs` 可从开发依赖提取 300 字的轮廓和中轴线。应用按需加载 `public/strokes/{id}.json`。再分发须保留[数据说明](public/strokes/NOTICE.md)和[文鼎公众授权书](public/strokes/ARPHICPL.TXT)。
-- 共 2,493 段本地 AAC/M4A，约 32.22 MiB，含星灯岛 17 段引导。另有 20 段离线互动采样，合计 235,084 字节。教学由晓晓朗读，小兔引导由晓伊朗读。原教学音频的 WAV 源文件只留在 `assets/source/audio/`。详见[生成与校音说明](docs/audio.md)和[插画与动画说明](docs/assets.md)。
+- 共 2,534 段本地 AAC/M4A，约 32.55 MiB，含星灯岛 20 段引导和 38 段字词连读。另有 20 段离线互动采样，合计 235,084 字节。教学由晓晓朗读，小兔引导由晓伊朗读。原教学音频的 WAV 源文件只留在 `assets/source/audio/`。详见[生成与校音说明](docs/audio.md)和[插画与动画说明](docs/assets.md)。
 
 ## 浏览器回归
 
@@ -148,6 +157,7 @@ JOURNEY_BASE_URL=http://127.0.0.1:5173 node scripts/wardrobe.smoke.mjs
 JOURNEY_BASE_URL=http://127.0.0.1:5173 node scripts/journey.smoke.mjs
 JOURNEY_BASE_URL=http://127.0.0.1:5173 node scripts/garden.smoke.mjs
 JOURNEY_BASE_URL=http://127.0.0.1:5173 node scripts/adventure.smoke.mjs
+JOURNEY_BASE_URL=http://127.0.0.1:5173 node scripts/pond.smoke.mjs
 PARK_BASE_URL=http://127.0.0.1:5173 node scripts/park-drag.smoke.mjs
 JOURNEY_BASE_URL=http://127.0.0.1:5173 node scripts/books.smoke.mjs
 JOURNEY_BASE_URL=http://127.0.0.1:5173 node scripts/speak-along.smoke.mjs
@@ -157,6 +167,8 @@ BOOK_TIMING=1 JOURNEY_BASE_URL=http://127.0.0.1:5173 node scripts/books.smoke.mj
 ```
 
 `adventure` 在平板、竖屏和横屏模拟触控，检查按需加载、语音实际开始播放、认字领礼物、自由布置、旋转屏幕、听音找物、退出重进和学习记录隔离。平板场景会集齐全部礼物并体验十种互动，截图保存在 `output/star-isle/`。
+
+`pond` 模拟从桥边画牌和「倒影」按钮进场，检查两种点字顺序、发音、静音、减少动态效果、点倒影、重玩、转屏、暂停和返回后的存档。截图保存在 `output/pond/`。
 
 `child-led` 在手机竖屏和平板横屏模拟触屏操作，核对 13 次点击、两次独立首答、无描红误记和完成状态。`resume` 检查中断续玩、首错停顿、辅助记录、静音和直接回家。儿童实际自主完成率需用[匿名试用观察表](docs/child-led-trial.md)另行评估。
 

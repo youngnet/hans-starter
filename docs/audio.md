@@ -18,6 +18,8 @@
 | `rhymes/{theme}-{i}.m4a` | 40 | 十首四句童谣，小兔和姐姐交替朗读 |
 | `guides/{key}.m4a` | 143 | 小兔引导和反馈，含 7 条跟读鼓励 |
 | `guides/morph-{id}.m4a` | 40 | L1 字形故事 |
+| `island/{key}.m4a` | 20 | 星灯岛独立引导，含倒影玩法 |
+| `island/words/{id}-{i}.m4a` | 38 | 星灯岛单字与场景词连读，序号与课程词语一致 |
 
 课程来自 `src/data/characters.json`，绘本正文来自 `src/data/books.json`，童谣来自 `src/data/rhymes.json`，引导文案来自 `src/data/guides.json`。常规字卡中的发、背、长、重、给、扫、茄、校采用完整例词，降低孤立读字选错读音的风险。源清单保留 1,970 段 WAV，均为单声道、44.1 kHz、16 位 PCM，保存在 `assets/source/audio/`。
 
@@ -44,6 +46,12 @@ python3 -B scripts/compress-audio.py
 生成程序先校验完整源批次，再替换源目录和清单。旧版指纹只有在文本、音色、语速和源哈希一致时才复用。压缩程序从词语 WAV 的停顿切分每个单词，检查哈希、容器、实际解码帧和时长。主音频、独立切片、分组时间轴、`src/data/audio-revision.json` 和 `assets/source/audio-timings.json` 共用发布事务。发布中断后，下次运行压缩程序会依据事务日志恢复上一批。更新资源后应重新构建前端。
 
 `public/audio/manifest.json` 记录主音频指纹、哈希、格式、时长和批次。`word-slices-manifest.json` 单独记录切片及对应主批次。前端播放地址带版本号，这两份清单供离线脚本校验，构建时排除在 `dist/` 之外。
+
+## 星灯岛点读
+
+星灯岛音频单独制作，课程发布时保留整个 `public/audio/island/` 目录。更新岛上词表或课程原声后，运行 `python3 -B scripts/build-island-readings.py`。脚本读取 `godot/adventure/island.json` 里的物品、朋友、风景和倒影字卡，从现有单字和词语 WAV 取出对应原声，离线生成连读文件。日光在风景和倒影中共用一条录音。
+
+单字和词语之间的目标停顿为 220 毫秒。脚本保留字尾 80 毫秒和词头 50 毫秒，中间补 90 毫秒静音。编码后用 FFmpeg 解码复测，以 10 毫秒为一帧，按 −55 dBFS 识别静音。停顿超出 180 至 260 毫秒会停止发布。点读只播放一个文件，任务引导与点读之间另留 175 毫秒。
 
 ## 播放和高亮
 

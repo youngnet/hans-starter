@@ -1,6 +1,10 @@
 {
   "plot": { "left": 448, "top": 420, "width": 6, "height": 5, "cellWidth": 64, "cellHeight": 56 },
   "home": { "name": "小兔家", "x": 640, "y": 582 },
+  "pond": {
+    "sun": { "id": "ri", "word": "日光" },
+    "water": { "id": "shui", "word": "水花" }
+  },
   "friends": {
     "fox":  { "name": "风铃坡", "id": "hu-fox", "word": "狐狸", "tile": 21, "x": 640, "y": 174, "spots": [[546,168],[674,103],[737,166]], "gifts": ["mill", "clock", "lamp"], "bonus": "wheel" },
     "deer": { "name": "松果林", "id": "lu", "word": "小鹿", "tile": 22, "x": 176, "y": 552, "spots": [[103,519],[168,470],[155,643]], "gifts": ["apple", "nest", "bamboo"], "bonus": "pony" },

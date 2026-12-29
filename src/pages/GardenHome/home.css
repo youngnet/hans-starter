@@ -185,6 +185,7 @@
   background: #245b3d;
 }
 .garden-actions .garden-adventure {
+  position: relative;
   color: #693d1e;
   background: #ffdd8c;
   box-shadow:
@@ -194,6 +195,26 @@
 .garden-adventure img {
   width: 2em;
   image-rendering: pixelated;
+}
+.garden-ripple {
+  position: absolute;
+  bottom: calc(100% - 0.62em);
+  right: 0.12em;
+  width: 2.25em;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 2px #593b2359);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .garden-ripple {
+    animation: invite 1.4s ease-in-out 3;
+  }
+  .garden-ripple > path:last-child {
+    transform-origin: center;
+    animation: ripple-light 1.4s ease-in-out 3;
+  }
+  @keyframes ripple-light {
+    50% { transform: translateY(1px) scaleX(0.64); }
+  }
 }
 .garden-adventure:hover {
   background: #ffe7a8;
@@ -805,4 +826,56 @@
   .garden-bunny { bottom: 64px; width: 88px; }
   .garden-bubble { max-width: 44vw; }
   .garden-home .growth-bed button { width: 46px; min-height: 60px; }
+}
+
+/* 手机横屏下把两个出发按钮留在底部导航上方，右侧留给小兔和花园物件。 */
+@media (orientation: landscape) and (min-width: 550px) and (max-height: 540px) {
+  .site-header.home-header { height: 60px; }
+  .garden-home:not(.resting) {
+    --dock: 0px;
+    min-height: max(256px, calc(100vh - var(--dock)));
+    margin-bottom: var(--dock);
+    align-items: center;
+  }
+  @supports (height: 100dvh) {
+    .garden-home:not(.resting) {
+      min-height: max(256px, calc(100dvh - var(--dock)));
+    }
+  }
+  @media (max-width: 850px) {
+    .garden-home:not(.resting) { --dock: calc(73px + env(safe-area-inset-bottom)); }
+  }
+  .garden-home:not(.resting) .garden-copy {
+    width: 51%;
+    padding: 60px 0 8px;
+  }
+  .garden-home:not(.resting) .garden-copy h1 { display: none; }
+  .garden-home .garden-copy .garden-greeting {
+    display: flex;
+    margin: 0 0 3px;
+    font-size: 15px;
+  }
+  .garden-today { margin: 0 0 13px; }
+  .garden-today button { width: clamp(44px, 13vh, 64px); font-size: 32px; }
+  .garden-actions { font-size: clamp(14px, 2.3vw, 18px); gap: 8px; }
+  .garden-actions .button { min-height: 46px; }
+  .garden-next { min-height: 44px; margin-top: 10px; gap: 4px; }
+  .garden-next .garden-artwork { width: 34px; }
+  .garden-home:not(.resting) .garden-play {
+    --object-size: clamp(44px, 13vh, 62px);
+    --object-gap: 8px;
+    min-width: 114px;
+    left: auto;
+    right: 2%;
+    bottom: 14%;
+  }
+  .garden-park { min-height: 44px; padding: 4px; }
+  .garden-bunny:not(.sleeping) {
+    left: 62%;
+    bottom: 21%;
+    width: clamp(66px, 24vh, 122px);
+  }
+  .garden-bubble { max-width: 21vw; min-height: 44px; font-size: 14px; padding: 4px 6px; bottom: 100%; }
+  .garden-home .growth-bed { bottom: 0; left: 62%; }
+  .garden-home .growth-bed button { width: clamp(38px, 6vw, 54px); min-height: 44px; }
 }
